@@ -355,6 +355,10 @@ function enterGame(){
  dialog.addEventListener('keydown',submitField);
  dialog.addEventListener('close',()=>{
   if(dialog.open)return;
+  if(scene.mamScene?.answerOnClose){
+   scene.mamScene.answerOnClose=false;
+   scene.mamScene.replyUntil=performance.now()+1100;
+  }
   neighbourScene?.dispose();neighbourScene=null;
   disposeViewer?.();disposeViewer=null;
   clearTimeout(fairTimer);audio.stopVoice();
@@ -639,7 +643,14 @@ function assistSpeaker(token){
  });
 }
 let cartSelected=-1;
-function openCart(){cartSelected=-1;show('cart');}
+function openCart(){
+ if(scene?.mamScene&&trip(state).stage==='intro'){
+  scene.mamScene.start=performance.now()-5000;
+  // Acknowledge only the direct visit. The map cue never advances a trip.
+  scene.mamScene.answerOnClose=true;
+ }
+ cartSelected=-1;show('cart');
+}
 function actOnCart(encoded){
  const [planet,revision,op,value]=encoded.split('|');
  if(op==='place'&&value.startsWith('-1,')){toast('Em chọn một giỏ trước nhé.');return;}

@@ -9,14 +9,20 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 |---|---|---|---|
 | [39 · Sân làng bên suối](docs/39-46/39.md) | Đã hợp nhất | [#43](https://github.com/linhhuynh3112-cyber/lang-trang/pull/43) · `codex/39-san-lang` | [So sánh 106%](docs/39-46/san-lang/106.jpg) · 263/263. Chi phí 3D tăng ở màn hình nhỏ. Chưa thử máy thật. |
 | [40 · Ba công trình dễ nhận ra](docs/39-46/40.md) | Đã hợp nhất | [#44](https://github.com/linhhuynh3112-cyber/lang-trang/pull/44) · `codex/40-ba-cong-trinh` | [Ba dáng không nhãn](docs/39-46/ba-cong-trinh/khong-nhan.jpg) · [So sánh 270%](docs/39-46/ba-cong-trinh/270.jpg) · 270/270. WebGL tốn thêm thời gian vẽ. Chưa thử máy thật hoặc với trẻ. |
-| [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Chờ duyệt | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
-| [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Chưa triển khai | — | — |
+| [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Đã hợp nhất | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
+| [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Nháp, đang tự duyệt | `codex/42-mam-biet-ke-chuyen` | [Sáu tư thế](docs/39-46/mam/sau-tu-the.jpg), [106%](docs/39-46/mam/106.jpg), [bốn hướng](docs/39-46/mam/bon-goc.jpg). Chưa thử máy thật hoặc với trẻ. |
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Chưa triển khai | — | — |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chưa triển khai | — | — |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
 | [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
 
 ## Nhật ký giai đoạn 39–46
+
+### Mục 42 · Mầm biết kể chuyện
+
+- Nhánh `codex/42-mam-biet-ke-chuyen` bắt đầu từ `ce63acf`, sau khi GitHub xác nhận gộp PR #45. Trong cảnh đầu ở làng Trái Đất, Mầm ôm giỏ, làm rơi cà rốt, cúi chỉ, ngước nhìn rồi chờ. Dùng thẻ đánh dấu đã thấy theo phiên; không sửa bản lưu, nhiệm vụ, kho hay phần thưởng. Dùng cùng cư dân Mầm đang có trong làng.
+- [Tầm chơi 106% trước/sau](docs/39-46/mam/106.jpg) (trái trước, phải sau), [sáu tư thế ở 270%](docs/39-46/mam/sau-tu-the.jpg) (đọc từ trái sang phải và từ trên xuống), [bốn hướng và giảm chuyển động](docs/39-46/mam/bon-goc.jpg) (giảm chuyển động ở hình cuối). Cảnh WebGL của game, làng Người · Trái Đất · thung lũng 82 · sáng nắng, 390 × 844. Khung dựng bằng Chromium 131 trên Linux, SwiftShader, không đại diện thiết bị thật.
+- Node.js 22.16.0: 277/277; danh sách ngoại tuyến khớp. `tools/mam-smoke.mjs` xác nhận tại sáu tư thế chỉ có một Mầm, dữ liệu không đổi và chế độ giảm chuyển động có tư thế tĩnh. Đã kiểm luồng mở/thoát và tải lại trên Chromium mô phỏng 390 × 844 và 768 × 1024; chưa nghiệm thu độ dễ nhận ra ở tầm chơi với trẻ. Bước sau: duyệt Mục 42 trước khi làm Mục 43.
 
 ### Mục 41 · Ánh sáng và chất liệu · [PR #45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45)
 

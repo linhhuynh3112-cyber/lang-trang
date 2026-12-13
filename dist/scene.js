@@ -1,3 +1,4 @@
+import {identity} from './villagers.js';
 import {startWorld,terrainHit} from './world-view.js';
 import {turnOffset} from './world-geometry.js';
 import {invitation} from './kite.js';
@@ -242,6 +243,7 @@ export class Scene {
     const prior=previous.get(w.id);
     if(prior&&!w.transfer)this.traffic.set(w.id,{...prior,delay:0});
    }
+   this.mamWalker=v.planet==='earth'?next.find(w=>identity(w,v)?.name==='Mầm'):null;
    this.residentPoses=null;this.walkers=next;this.streets=streetMap(this.walkers,v);this.terrainCache=new Map();this.cacheKey=null;
   }
  }
@@ -548,6 +550,16 @@ export class Scene {
   const second=preset?Math.min(299,Math.max(0,stamp-start)):stamp%300;
   const day={hour:this.weather.hour,sky:this.weather.sky,second,reduce:this.reduce};
   const actors=dayFrame(this.walkers,time/1000,this.v,this.traffic,obstacles,day).map(p=>localWork(p,this.period,this.motif));
+  if(cart){
+   const existing=actors.findIndex(p=>p.id===cart.id);
+   if(existing<0)actors.push(cart);
+   else actors[existing]=cart;
+  }
+  if(this.v.planet==='earth'&&!cart){
+   const mam=this.mamWalker;
+   const mapped=mam&&actors.find(p=>p.id===mam.id);
+   if(mapped)mapped.mamIdentity=true;
+  }
   meetNeighbours(actors);
   this.residentPoses=actors;
   let visitor=null,following=null;
@@ -573,7 +585,7 @@ export class Scene {
   }
   const label=document.getElementById(this.guestView?'neighbour-weather':'village-weather');
   if(label&&label.textContent!==this.weather.label)label.textContent=this.weather.label;
-  if(visitor){if(this.visit.walker.id!==120){const i=actors.findIndex(a=>a.id===this.visit.walker.id);if(i>=0)actors.splice(i,1);}actors.push(visitor);}
+  if(visitor){const i=actors.findIndex(a=>a.id===this.visit.walker.id);if(actors[i]?.cartIcon===undefined){if(i>=0&&this.visit.walker.id!==120)actors.splice(i,1);actors.push(visitor);}}
   for(const job of this.jobs||[]){
    const progress=buildProgress(job.b);
    if(progress>=1)continue;
@@ -598,7 +610,6 @@ export class Scene {
    meter.value=Math.round(p*100);const msg=p>=1?'Đã hoàn thiện':workLabels[p<.1?0:p<.48?1:p<.75?2:3];
    if(meter.nextElementSibling.textContent!==msg)meter.nextElementSibling.textContent=msg;}
   actors.push(...this.guides);
-  if(cart)actors.push(cart);
   if(!this.guestView&&!this.walkers.length)actors.push({id:mayorId,x:-1,y:0,dx:1,dy:0,walking:false,phase:0});
   const people=actors.sort((a,b)=>a.x+a.y-b.x-b.y);
   const elapsed=time/1000-(this.production?.start||0);
@@ -766,7 +777,7 @@ export class Scene {
   }
   let cartBadge;
   for(const {p,x,y} of this.peopleOnScreen){
-   if(p.cartIcon&&(!following||Math.abs(x+16-this.width*.49)>u*.19+14||Math.abs(y-16-this.height*.49)>u*.55+14))
+   if(p.cartIcon&&!p.mam&&(!following||Math.abs(x+16-this.width*.49)>u*.19+14||Math.abs(y-16-this.height*.49)>u*.55+14))
     cartBadge=[x+16,y-16,p.cartIcon];
    if(p.guide!==undefined&&!this.placement&&!following){
     c.save();oval(c,x,y-u*.61,7,7,'#ffdf83');
@@ -902,12 +913,12 @@ export class Scene {
    // The visible subject gets the tap even when a faded neighbour is in front.
    const focus=this.visit?.follow&&this.peopleOnScreen?.find(a=>a.p.id===this.residentId);
    if(focus&&Math.abs(x-focus.x)<u*.13&&y<focus.y+2&&y>focus.y-residentHeight(focus.p.role,u)){
-    this.talkTo?.(focus.p.id);return;
+    if(focus.p.cartIcon)this.openCart?.();else this.talkTo?.(focus.p.id);return;
    }
    const visible=this.peopleOnScreen||[];
    const actor=visible.find(a=>a.p===front?.p)||visible.slice().reverse().find(a=>{
     if(this.world){
-     if(a.p.cartIcon&&Math.abs(x-a.x-16)<=14&&Math.abs(y-a.y+16)<=14)return true;
+     if(a.p.cartIcon&&!a.p.mam&&Math.abs(x-a.x-16)<=14&&Math.abs(y-a.y+16)<=14)return true;
      if(a.p.guide!==undefined&&Math.hypot(x-a.x,y-a.y+u*.61)<12)return true;
      return false;
     }

@@ -1,4 +1,6 @@
 import {starter} from './world.js';
+import {mamPose,mamEnd,mamKey} from './mam-story.js';
+import {identity} from './villagers.js';
 import {carrier} from './village-work.js';
 
 export function cartResident(scene,time){
@@ -6,14 +8,33 @@ export function cartResident(scene,time){
  if(scene.guestView||scene.placement||(trip&&trip.stage!=='intro'&&!trip.promise))return null;
  const route=scene.cartWalk;
  if(!route?.length)return null;
- const repair=trip?.promise,still=scene.reduce||repair||route.length===1;
+ const repair=trip?.promise;
+ const known=scene.v.planet==='earth'&&(scene.mamWalker??scene.walkers?.find(w=>identity(w,scene.v)?.name==='Mầm'));
+ const id=known?.id??-810;
+ if(known&&!repair){
+  const key=mamKey(scene.v);
+  if(scene.mamScene?.key!==key){
+   let seen=false;
+   try {seen=sessionStorage.getItem('lang-mam-scene:'+key)==='yes';
+    sessionStorage.setItem('lang-mam-scene:'+key,'yes');
+   }catch{}
+   scene.mamScene={key,start:seen?time-mamEnd*1000:time};
+  }
+  if(scene.reduce)scene.mamScene.start=time-mamEnd*1000;
+  const p=carrier(route,route.length>1?(route.length-2+.23)/(route.length-1):0,id);
+  if(route.length>1){p.x-=.25;p.y+=.08;}
+  p.dx=.73;p.dy=.68; // Face down the path and toward the default viewpoint.
+  return {...p,crew:false,role:'farmer',walking:false,working:false,cartIcon:'🥕',
+   mam:mamPose((time-scene.mamScene.start)/1000,{reduce:scene.reduce,reply:time<(scene.mamScene.replyUntil||0)})};
+ }
+ const still=scene.reduce||repair||route.length===1;
  // Walk the last approach to the garden and turn at each end.
  const seconds=time/1000,leg=seconds%8/4,returning=leg>=1;
  const fraction=repair==='table'?0:still?1:(route.length-2+(returning?2-leg:leg))/(route.length-1);
- const p=carrier(route,fraction,-810);
+ const p=carrier(route,fraction,id);
  if(returning&&!still){p.dx*=-1;p.dy*=-1;}
  return {...p,crew:false,role:repair==='table'?'trader':'farmer',walking:!still,working:!!repair,
-  cartIcon:repair==='basket'?'🧺':repair==='table'?'🪵':'🥕'};
+  cartIcon:repair==='basket'?'🧺':repair==='table'?'🪵':'🥕',mam:repair&&scene.v.planet==='earth'?mamPose(0,{reply:true}):null};
 }
 
 export function cartLabel(c,x,y,text){

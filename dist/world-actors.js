@@ -21,6 +21,51 @@ function animal({box},walk){
  }
 }
 
+// The shoes stay planted; body mass shifts forward from the hips.
+function mamMesh({box,round,contact},p,skin,hair){
+ const m=p.mam,coat=CLOTH+0x2b7963,scarf=CLOTH+0xd85236;
+ const bend=m.lean,y=.035+bend*.7,z=.43-bend*.55;
+ contact(0,0,0,.23,.19,.52);
+ for(const k of [-1,1]){
+  box(k*.071,.008,0,.112,.163,.065,WOOD+wood);
+  box(k*.071,.014,.062,.098,.094,.202,0x393851,.10,.11,-bend*.7);
+ }
+ box(0,y*.48,.218,.27,.19,.27-bend*.16,coat,.226,.17);
+ box(0,y*.54+.035,.325,.25,.17,.06,scarf);
+ box(-.074,y*.52-.073,.318,.08,.05,.119,scarf,.052,.026,-.54);
+ box(0,y,z,.321,.274,.249,skin);
+ box(0,y-.021,z+.215,.353,.297,.083,hair,.27,.255);
+ box(-.123,y+.125,z+.173,.095,.027,.09,hair,.056,.021,.52);
+ box(.059,y+.135,z+.199,.112,.029,.063,hair,.086,.025,-.49);
+ for(const k of [-1,1]){
+  box(k*.168,y-.034,z+.03,.055,.215,.202,hair,.038,.18);
+  box(k*.071,y+.14,z+.109,.065,.027,m.blink?.012:.062,cream);
+  if(!m.blink)box(k*.071+.014*m.gaze,y+.158,z+.133-.025*m.gaze,.029,.013,.035,ink);
+  box(k*.076,y+.15,z+.188,.06,.021,.018,ink);
+ }
+ box(.014,y+.154,z+.065,m.phase==='drop'?.035:.061,.019,m.phase==='drop'?.038:.018,0x6b3731);
+ const rim=.325-bend*.22,front=.219+bend*.29;
+ box(-.04,front,rim-.133,.26,.173,.116,WOOD+0x88512a,.316,.217);
+ for(const k of [-1,1])box(-.04+k*.147,front,rim-.025,.025,.244,.036,WOOD+0xb47843);
+ for(const k of [-1,1])box(-.04,front+k*.115,rim-.025,.317,.029,.036,WOOD+0xbc8748);
+ const reach=m.reach,armZ=m.phase==='reply'?.51:rim-.014-.156*reach;
+ box(-.169,front-.107,rim-.024,.079,.174,.077,coat);
+ box(-.169,front-.006,rim-.014,.072,.07,.073,skin);
+ box(.135,y+.019,.289-bend*.31,.085,.19+.12*reach,.074,coat);
+ box(.147,front+.052*reach,armZ,.079,.084,.076,skin);
+ if(reach>0.6)box(.15,front+.102*reach,armZ+.002,.027,.057,.025,skin);
+ const a=m.carrot;
+ if(a.shown){
+  if(a.roll>.8)contact(a.x,a.y,.006,.12,.10,.46);
+  // Root and leafy crown shift forward and settle flat on the path.
+  for(let i=0;i<4;i++){
+   const l=i/3,turn=(1-a.roll)*.97;
+   round(a.x+.046*l,a.y-.095*l*a.roll,a.z+.107*l*turn,.031+.020*l,.031+.020*l,.049,0xee7029,6);
+  }
+  for(const k of [-1,0,1])box(a.x+.043+.024*k,a.y-.117*a.roll,a.z+.113*(1-a.roll),.018,.063,.05,0x4d8e36,.013,.028,.5*k);
+ }
+}
+
 export function actorMesh(mesh,s,p,z,time,tracked){
  const mayor=p.id===mayorId,guide=p.guide!==undefined,child=p.role==='pupil';
  const race=RACES[s.race],skin=SKIN+rgb(race.skin),hair=rgb(race.hair);
@@ -32,6 +77,11 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  const {box,round,contact}=mesh.part({p,tracked},p.x,p.y,z,angle,scale);
  const walk=p.walking&&!s.reduce?Math.sin(p.phase||0)*.57:0;
  if(p.animal){animal({box},walk);return;}
+ if(p.mam){mamMesh({box,round,contact},p,skin,hair);return;}
+ if(p.mamIdentity){
+  box(0,0,.33,.239,.199,.06,CLOTH+0xd85236);
+  box(-.102,-.115,.285,.06,.044,.123,CLOTH+0xd85236,.04,.022);
+ }
  if(s.v.planet==='earth'&&!asleep){
   contact(0,0,0,.26,.196,.46);
   if(p.cartIcon)contact(0,-.318,0,.31,.196,.37);
