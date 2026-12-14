@@ -1,6 +1,8 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+**15/12/2026 · 03 giờ 24** · [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) đã hợp nhất Mục 49, main `fbece3d`. LT-011 đạt, LT-002 và LT-017 còn kiểm tra thêm. Xem [LT-019](AUDIT_BACKLOG.md#lt-019) và nhánh `codex/hen-50` trước khi tiếp tục [Mục 50](docs/47-52/phieu.md#50).
+
 <a id="tien-do-49"></a>
 ## [Mục 49](docs/47-52/phieu.md#49) · Thư trong làng · 0.5.0
 
