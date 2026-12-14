@@ -11,6 +11,7 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
+| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Lỗi mới, cần duyệt phạm vi | Luyện tập Tiếng Anh · 29, 35 |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
 | P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
@@ -47,6 +48,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 3. Nghiệm thu từ bản có cơ chế mới trên một và hai cửa sổ, cả khi mất mạng, cập nhật thiếu tệp, làm dở và đã nhận thưởng. Mở lại đúng phiên bản, thấy ghi chú, giữ nguyên bản lưu, không thưởng lặp, không lặp tải trang. Cần thử Safari và biểu tượng Màn hình chính trên iOS thật. Các bản cũ chưa có điều khiển mới có thể cần đóng hết một lần.
 
 - **14/12/2026 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf`** · [Chuyển từ 0.2.0](docs/0.2.1/chuyen-ban.jpg) có thể cần đóng mọi cửa sổ một lần. Từ 0.2.1, [kiểm tra cập nhật](tools/offline-smoke.mjs) với [bản kế tiếp giả lập](docs/0.2.1/thu-nghiem.jpg) đạt ở hai khổ trên Chromium 158 Linux. Thiếu tệp thì giữ bộ cũ. Đủ tệp vẫn chờ thẻ thứ hai đóng. Thử lại khi ngoại tuyến thành công và tự chuyển ở sân sau khi nộp bài. Ghi chú chỉ hiện một lần. Chưa kết luận cho Safari hay ứng dụng Màn hình chính. Tiếp tục [quy trình trên máy thật](PROGRESS.md#cap-nhat-021) trước khi đóng mã.
+
+### LT-017
+
+**Lỗi duy trì lượt · P2 · Phát hiện và kiểm tra ngày 14/12/2026.** Main `b7301cd`, game 0.2.1, Chromium 158 Linux, 768 × 1024, giảm chuyển động, WebGL phần mềm, chạm mô phỏng, chuột và phím. Trẻ vẫn hoàn thành được bài và không mất điểm, nhưng bị mất ngữ cảnh của lần sai sau khi vô tình đóng bảng hoặc chuyển về làng.
+
+1. Tạo làng Người mới, mở **Luyện tập → Tiếng Anh → Hiện tại đơn**. Nghe `Jack ____ to the village every morning.`, đổi sang trắc nghiệm, chọn sai `cycling`, nhấn **Kiểm tra**, nghe lại rồi mở gợi ý. [Trước khi thoát](docs/audit/2026-12-14/tieng-anh-truoc.jpg), game còn đáp án B, câu đã điền, phản hồi sai và gợi ý.
+2. Nhấn Escape rồi mở **Luyện tập · Tiếp tục Tiếng Anh**. [Sau khi quay lại](docs/audit/2026-12-14/tieng-anh-sau.jpg), gợi ý và nhật ký `retry` vẫn còn, nhưng đáp án đã chọn, phản hồi **Chưa đúng** và chế độ trắc nghiệm đều mất. Bảng trở về ráp chữ trống. Tải lại khi ngoại tuyến cho cùng kết quả.
+3. Mong đợi lượt đang làm trở lại cùng kiểu nhập, đáp án sai và phản hồi, để trẻ tiếp tục từ đúng điểm dừng. Cần lưu phần lựa chọn theo mã câu, từ chối dữ liệu cũ khi câu đã đổi và không biến một lần thử thành hai lần.
+4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
 
 ### LT-008
 
@@ -315,3 +325,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - 0.2.1 · Main `6391fdf` sau #71, hồ sơ riêng, Chromium 158 Linux, chạm mô phỏng, phím và chuột. [LT-016](#lt-016) · Làm sai phép cộng rồi tự sửa bằng nhập số. 390 × 844 cập nhật thủ công sau khi đóng thẻ phụ, mở lại đúng câu 2 và ví 40/20/8. 768 × 1024 giảm chuyển động, không bị ngắt khi gõ, nộp xong về sân mới đếm 15 giây. Sau khi tự đổi bản và tải lại, ví vẫn 52/20/8. Bản 99.0.0 chỉ dùng thử cục bộ.
 - [LT-004](#lt-004) · Ngoại tuyến 390 × 844, nhận việc xếp xe cho Mầm từ làng cũ, giao rau, chơi lại, đoán sai, thoát, tải lại rồi cân 10 = 6 + 4 kg. Bộ sau cân 1 + 4 = 5 kg theo gợi ý. Khôi phục mốc trả đúng giỏ đang xếp, tiến độ giao hàng, ví và lịch sử. Nhãn kg và dòng báo bên nặng giúp tự sửa. Hiểu được lý do và tự áp dụng sang bộ khác vẫn cần quan sát trẻ vì gợi ý cuối cho cả cách xếp.
 - [Toán 4 Kết nối tri thức tập 1](dist/questions.js), cộng số tự nhiên và so sánh tổng khối lượng ở mức khởi động, chưa có căn cứ gắn số bài cụ thể. Mục tiêu giao rau gắn với việc cân xe, nhưng phần giải thích vẫn dựa nhiều vào chữ. Không có mã mới. Chưa đo tốc độ 3D dài hạn, kiểm tra trình đọc màn hình, Safari, máy thật hoặc học sinh.
+
+### 20 giờ 34 · 14/12/2026 · Giờ Việt Nam
+
+- 0.2.1 · Main `b7301cd`, hồ sơ Người mới trên bản GitHub Pages và máy chủ cục bộ riêng. Chơi trọn bài **Hiện tại đơn** bằng chuột, phím và chạm mô phỏng ở 768 × 1024, giảm chuyển động. Nghe câu có tốc độ 0,84, chọn sai `cycling`, nghe lại, mở gợi ý, thoát, mở lại ngoại tuyến rồi sửa thành `cycles`. Phản hồi giải thích dấu hiệu `every morning` và chủ ngữ số ít. Điểm ngoại giao 8 → 8 → 16, giữ 16 sau tải lại; vàng 28 và năng lượng 20 không đổi, không thấy lỗi console.
+- Thêm [LT-017](#lt-017). Trước khi thoát còn đáp án, phản hồi sai và gợi ý; sau khi quay lại chỉ gợi ý được bảo toàn, bảng tự đổi về ráp chữ trống. Ảnh ở 768 × 1024 là trình duyệt mô phỏng. Bản chạy công khai được chơi bằng trình duyệt đám mây với hồ sơ tách biệt; bản cục bộ dùng bộ đọc giả lập để kiểm tra chính xác câu, ngôn ngữ `en-GB` và tốc độ. Không coi đây là xác minh chất lượng âm thanh loa thật.
+- Kỹ năng đối chiếu nguồn `E1` trong [questions.js](dist/questions.js), Cambridge English A1 Movers; không thuộc bộ Kết nối tri thức lớp 4 và chưa có căn cứ tương ứng bài cụ thể trong sách giáo khoa. Bài yêu cầu vận dụng dấu hiệu thời gian và chia động từ, không thể chỉ nhớ vị trí vì đáp án được đổi thứ tự. Giao diện phủ gần hết cảnh 3D và câu chuyện chỉ dừng ở “Góc đón khách”, nên hệ quả lên làng còn yếu so với mục tiêu AAA. Tác vụ dài trên WebGL phần mềm có các khoảng 126–314 ms, chỉ ghi làm giới hạn mô phỏng, không suy ra FPS hay hiệu năng thiết bị thật. Chưa thử iOS, Android, trình đọc màn hình, giọng hệ thống thật hoặc quan sát học sinh.

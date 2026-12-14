@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 20 giờ 34** · Main `b7301cd` · 0.2.1. [Audit Tiếng Anh](AUDIT_BACKLOG.md#20-giờ-34--14122026--giờ-việt-nam) phát hiện [LT-017](AUDIT_BACKLOG.md#lt-017): thoát rồi quay lại giữ gợi ý nhưng mất đáp án sai, phản hồi và chế độ trắc nghiệm. Điểm ngoại giao, lịch ôn và tải lại ngoại tuyến vẫn đúng. Bản mới nhất ở PR tài liệu audit nếu PR còn mở. Đã hết 39–46, không tự sửa LT-017 hoặc mở giai đoạn mới khi chưa được duyệt. Lượt sau ưu tiên tái hiện LT-017 ở 390 × 844 hoặc luân phiên sang hành trình khác.
+
 **14/12/2026 · 19 giờ 28** · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf` · 0.2.1. [Nhật ký](AUDIT_BACKLOG.md#19-giờ-28--14122026--giờ-việt-nam) · [LT-016](AUDIT_BACKLOG.md#lt-016) đạt trên Chromium mô phỏng. Còn [đối chứng hai cách mở trên iOS thật](PROGRESS.md#cap-nhat-021). Không xóa dữ liệu trang. Có thể luân phiên sang nghe Tiếng Anh ở 768 × 1024. Đã hết 39–46, chờ duyệt kế hoạch mới.
 
 **14/12/2026 · 0.2.1** · [LT-016](AUDIT_BACKLOG.md#lt-016) trên `codex/update-021` từ main `9a76617` sau [#70](https://github.com/linhhuynh3112-cyber/lang-trang/pull/70). Kiểm tra đầu PR, đối chiếu [bằng chứng và thử lại](PROGRESS.md#cap-nhat-021). Chờ xác minh trên main và iOS thật. Giữ bài dở khi thử, không xóa dữ liệu trang. Từ 0.2.0 có thể cần đóng mọi cửa sổ một lần, từ 0.2.1 mới có tự chuyển bản ở sân. Chưa duyệt lộ trình mới.
