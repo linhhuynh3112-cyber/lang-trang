@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 19 giờ 13** · Đã hợp nhất [#69](https://github.com/linhhuynh3112-cyber/lang-trang/pull/69), main `6099cf2`, 305/305 đạt. [LT-016](AUDIT_BACKLOG.md#lt-016) tái hiện trên hai khổ mô phỏng. Đã duyệt cập nhật an toàn 0.2.1, kiểm tra nhánh `codex/update-021` và PR trước khi làm tiếp. Cần đối chứng trên iOS thật.
+
 **14/12/2026 · Lịch sử phiên bản** · Yêu cầu riêng sau Mục 46 trên `codex/lich-su-phien-ban`, từ main `153d529` sau [#68](https://github.com/linhhuynh3112-cyber/lang-trang/pull/68). Kiểm tra PR trước khi tiếp tục. Mở Cài đặt → Lịch sử phiên bản, kể cả khi không có mạng. [Ảnh và kiểm tra](PROGRESS.md#lich-su-phien-ban). Chờ duyệt lộ trình mới.
 
 **Khi phát hành bản game tiếp theo**, cập nhật `version` ở [package.json](package.json), thêm một mục đầu [releases.js](dist/releases.js) cùng số phiên bản, ngày Việt Nam dạng YYYY-MM-DD, tên ngắn và những thay đổi người chơi thấy. Giữ các mục cũ. PR chỉ sửa tài liệu không tăng phiên bản. Chạy lại bộ lệnh ngoại tuyến bên dưới và `node tools/offline-smoke.mjs` với Chromium để thử cả lúc bản mới còn chờ và sau khi mở lại.

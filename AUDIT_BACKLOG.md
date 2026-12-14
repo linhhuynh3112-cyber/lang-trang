@@ -4,10 +4,11 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Các việc sửa và đề xuất trong bảng cần duyệt phạm vi trước khi triển khai.
+Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã duyệt riêng LT-016 cho 0.2.1. Các việc khác cần duyệt phạm vi trước khi triển khai.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
+| P1 | [LT-016](#lt-016) | Tải bản mới xong vẫn phải đóng hết cửa sổ | Hạn chế đã tái hiện, đã duyệt nâng cấp | 0.2.1 · Cập nhật tự động |
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
@@ -36,6 +37,14 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 ![Sau kéo nhanh, sau đặt bằng bàn phím, xe lệch 1 và 5 kg, xe cân 3 và 3 kg](docs/audit/2026-12-14/xep-xe.jpg)
 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Kịch bản](tools/cart-load-smoke.mjs) trên Chromium 158 Linux, 390 × 844 và 768 × 1024. Kéo chuyển đúng một lần sang `[-1,0,0]`. Hủy, thả ngoài và ngón thứ hai chạm nền giữ nguyên bản lưu. Hai chạm và kéo chuột vẫn dùng được. [Xem trước và đổi góc](docs/39-46/xep-gio/thao-tac.jpg). Hạ thứ tự trong P2 vì chưa tái hiện sau sửa. Còn thử kéo nhanh, giữ và cuộn trên máy thật.
+
+### LT-016
+
+**P1 · Phát hiện và thử lại 14/12/2026** · Main `6099cf2` sau #69, game 0.2.0. Chromium 158 Linux, 390 × 844 và 768 × 1024 mô phỏng. Người chơi quay lại có thể bỏ lỡ cả bản sửa bài học nếu liên tục giữ thẻ hoặc ứng dụng cũ.
+
+1. Mở game đã lưu ngoại tuyến, hoàn thành một câu Toán, để câu kế tiếp mở ở thẻ thứ hai. Khi máy chủ có bản mới, nối mạng, kiểm tra cập nhật ở thẻ đầu, tải lại. [Ảnh sau khi tải lại](docs/audit/2026-12-14/cho-cap-nhat.jpg) vẫn ghi đang chơi 0.2.0 dù đã tải bản mới. Chỉ khi đóng hết rồi mở lại mới đổi bản. Đã thử cả 0.1.0 → 0.2.0 và 0.2.0 → bản kế tiếp mô phỏng.
+2. Mong nhận bản mới khi quay lại và tự chuyển lúc an toàn. Đã duyệt riêng nhánh `codex/update-021`. Kiểm tra lúc mở, quay lại, có mạng và mỗi 30 phút. Cho xem thay đổi, cập nhật ngay hoặc để sau. Chỉ kích hoạt khi tải đủ, không cắt bài, nhiệm vụ hoặc lượt ghi. Tôn trọng thẻ khác, giữ bản đang dùng khi lỗi.
+3. Nghiệm thu từ bản có cơ chế mới trên một và hai cửa sổ, cả khi mất mạng, cập nhật thiếu tệp, làm dở và đã nhận thưởng. Mở lại đúng phiên bản, thấy ghi chú, giữ nguyên bản lưu, không thưởng lặp, không lặp tải trang. Cần thử Safari và biểu tượng Màn hình chính trên iOS thật. Các bản cũ chưa có điều khiển mới có thể cần đóng hết một lần.
 
 ### LT-008
 
@@ -291,3 +300,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Main `24f33e3` sau #67. Hồ sơ riêng Người, thung lũng, hạt 82, Chromium 158 Linux WebGL phần mềm, sân 106%, 390 × 844 và 768 × 1024 mô phỏng, giảm chuyển động ở khổ lớn. Mở Cài đặt bằng chạm rồi Escape. Chưa có lịch sử phiên bản. Người phụ trách đã yêu cầu bổ sung riêng mục này ở bản kế tiếp.
 - [Bàn viết thư mời](docs/audit/2026-12-14/doc-hieu.jpg) qua chuột, chạm và phím. [Tiếng Việt 4 Kết nối tri thức tập 2](dist/questions.js), `vi-reading` hạng 1, giao diện Cơ bản. Chưa có số bài cụ thể. Chọn sai nơi Vy mang gạch, thoát, tải lại ngoại tuyến. Gợi ý chỉ câu đầu và đưa tiêu điểm về phương án. Sửa thành B (vườn hoa). Lặp B cho Sơn bị từ chối, phải tìm D (xưởng mộc). Năng lượng 20 → 30 → 30 → 41. Sau tải lại báo cáo ghi một câu sau gợi ý, một tự sửa, lịch ôn còn một ngày.
 - Phản hồi sai ban đầu chưa nêu chi tiết cần tìm, đoạn văn cho phép dò cụm sau “đến”. Đổi vị trí đáp án có tác dụng trong cặp này, chưa chứng minh trẻ hiểu đoạn. Tranh bàn viết thư gợi bối cảnh nhưng kết quả chủ yếu nằm trong bảng che làng. Không thấy lỗi trang hay phát hiện mới cần tách mã. LT-002 ở bảng lời giải và LT-015 Toán vẫn mở. Chưa thử thiết bị thật, đọc màn hình, hiệu năng dài hạn hoặc quan sát trẻ.
+
+### 19 giờ 13 · 14/12/2026 · Giờ Việt Nam
+
+- Main `6099cf2` sau #69. Thêm LT-016. Chạy trên máy chủ cục bộ, hai hồ sơ riêng, Canvas 2D, phím, chuột và chạm mô phỏng. Làng mới 390 × 844 và làng cũ 768 × 1024. Cộng số tự nhiên [Toán 4 Kết nối tri thức tập 1](dist/questions.js), mức cơ bản, chưa có số bài. Tự sửa 128 → 129 và 52 → 53 bằng nhập số, không dựa vào vị trí. Mỗi lượt chỉ thêm 12 vàng.
+- Tải thiếu bị từ chối. Sau khi tải đủ, thoát cả hai thẻ rồi mở ngoại tuyến giữ nguyên câu 2, ví 40/20/8. Trạng thái chờ nằm trong Cài đặt, khó thấy khi đang ở sân. Lượt này ưu tiên cập nhật, chưa đo tốc độ 3D, thử máy thật hoặc quan sát học sinh.
