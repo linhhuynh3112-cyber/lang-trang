@@ -4,12 +4,12 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Ưu tiên LT-008 trong Mục 47 (giao diện sân làng). Việc ngoài phiếu vẫn cần duyệt.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Ưu tiên LT-008 trong Mục 47 (giao diện sân làng). Việc ngoài phiếu vẫn cần duyệt.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Tái hiện, đã duyệt trong Mục 47 | Bản đồ, liên quan [43](docs/39-46/43.md) |
+| P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Chờ xác minh trên main sau Mục 47 | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Tái hiện cả hai khổ, chờ phiếu học tập | Luyện tập Tiếng Anh · 29, 35 |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
@@ -61,6 +61,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
 
 ### LT-008
+
+**15/12/2026 · 00 giờ 28** · Main `35fa2a6` vẫn nhận nhầm chạm ở 390 × 844. Tại (171, 365), lời mời phủ y = 329–388. Bản thử 0.3.0 trên `codex/ui-47` cùng gốc đặt nút ở y = 687–741. Tại 768 × 1024, Mầm ở (351, 441) vẫn nhận chạm trên cả hai bản. [Hồ sơ đối chiếu](#kiem-tra-47). Sau hợp nhất, chạy lại cả hai khổ có và không có sự kiện trước khi đóng.
 
 **21 giờ 04 · 14/12/2026** · Đã duyệt trong Mục 47. [Kiểm tra lại trên main 787c070](docs/audit/2026-12-14/dieu-390.jpg) với tình huống diều cố định. Điểm (171, 365) vẫn kích hoạt lời mời. Kiểm tra trên nhánh rồi xác minh lại trên main trước khi đóng.
 
@@ -341,3 +343,12 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Main `787c070`, 0.2.1, Chromium 158 Linux mô phỏng, hồ sơ riêng, chạm, chuột và phím. [LT-008](#lt-008) ở 390 × 844, WebGL phần mềm, Người 82 sáng nắng 106%. Khi lời mời che Mầm, chạm đã vào sự kiện. Dùng mục tiêu để giúp Mầm, xếp 1 so với 2 + 3 kg, xe báo lệch 4 kg. Thoát, tải lại ngoại tuyến, chuyển giỏ 2 kg sang trái rồi đi tiếp. Ví giữ 28/20/8. Rèn cộng và so sánh khối lượng, chưa có mã bài Kết nối tri thức cho chuyến xe.
 - [LT-017](#lt-017) ở 390 × 844, giảm chuyển động, đọc tiếng mô phỏng. A1 Movers cơ bản, `en-present` ở [thư viện](dist/advanced-en.js), chưa xác định bài SGK tương ứng. Với “Peter ____ to the village every morning”, thử running, xem gợi ý, thoát rồi vào lại. Mất lựa chọn và phản hồi, phải mở lại trắc nghiệm. Sửa thành runs sau khi tải lại ngoại tuyến, ngoại giao 8 → 16 đúng một lần. Chưa chứng minh vận dụng sang câu khác.
 - Cảnh 3D bị che ngay lúc cần nhận ra nhân vật. Độ nghiêng và lời báo chênh lệch giúp sửa, nhưng trẻ có thể thuộc vị trí. Mở lời mời nhầm làm đứt mạch giúp Mầm. Ở 768 × 1024, chạm (351, 441) vẫn vào được Mầm khi có diều, sửa xe và đi tiếp ngoại tuyến. Kịch bản focus-smoke hết 90 giây khi chạm đôi ở 390, chưa kết luận nguyên nhân. Chưa thử học sinh, trình đọc màn hình, iOS hay hiệu năng máy thật. Không phát sinh mã mới. Tiếp theo kiểm tra cả hai đích chạm và điều hướng Mục 47.
+
+<a id="kiem-tra-47"></a>
+## Nhật ký ngày 15/12/2026
+
+### 00 giờ 28 · 15/12/2026 · giờ Việt Nam
+
+- Main `35fa2a6` (0.2.1) và bản thử Mục 47 (0.3.0, cùng gốc). Chromium 158 Linux, hồ sơ riêng, chuột, phím, chạm mô phỏng, ngoại tuyến. Người 82, sáng nắng 106%, WebGL phần mềm, 390 × 844 và 768 × 1024. Tái hiện [LT-008](#lt-008) với lời mời diều cố định. Bản thử cho chạm Mầm lẫn củ cà rốt vào cận cảnh, lời mời riêng vẫn hoạt động. Từ mục tiêu đến lúc xe lên đường, thử 1 đối diện 2 + 3, thoát, tải lại, chuyển 2 sang trái được 3 = 3. Ví 28/20/8.
+- Thử vận dụng ở 768 × 1024, Canvas 2D, giảm chuyển động. Xếp 1 + 2 = 3, giao rau cho Vừng, đổi sang bộ 10, 6, 4. Lặp vị trí cũ bị báo bên trái nặng hơn 12 kg. Thoát, mở lại và sửa thành 10 = 6 + 4. Hai bản cùng ghi hai lần thử bộ mới, một kiện ở sổ giao, không cộng thêm vào kho hay ví. [Học liệu](dist/basket-lesson.js) ghi Toán 4, M1, mức 0, cộng và trừ số tự nhiên. [Thư viện](dist/questions.js) đối chiếu được tập 1 Kết nối tri thức với cuộc sống, chưa xác định số bài cụ thể.
+- Trong phút đầu trên bản thử, bảng gỗ và la bàn thu gọn để lộ sân, mục tiêu gắn củ cà rốt. Mô hình và diễn xuất giữ nguyên. Chạm nhầm ít có cơ hội cắt ngang lời nhờ của Mầm ở góc mẫu. Bếp vẫn ở màn riêng. Đổi vị trí giỏ buộc thay cách xếp, chưa chứng minh học sinh hiểu vì sao. Cần tiếp tục theo dõi LT-016 trên iOS và LT-017 ở phần học tập. Điều hướng trong mô phỏng 3D từng quá hạn 6 giây trên cả hai bản khi chạy đồng thời, kiểm tra 2D đạt cả hai khổ. Chưa đo máy thật, trình đọc màn hình hoặc học sinh. Không thêm mã mới.

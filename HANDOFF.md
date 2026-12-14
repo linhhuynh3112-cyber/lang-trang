@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · 00 giờ 28** · [Audit Mục 47](AUDIT_BACKLOG.md#kiem-tra-47) trên main `35fa2a6` và bản thử `codex/ui-47`. LT-008 còn trên 0.2.1, chờ xác minh sau khi 0.3.0 vào main. Đổi giỏ 10, 6, 4 kg, tự sửa và giao lại không nhân thưởng. Kiểm tra PR Mục 47 trước khi tiếp tục. Chưa chuyển sang 48.
+
 **14/12/2026 · 21 giờ 04** Đã duyệt lộ trình 0.3.0–0.8.0 sau Mục 46. [Audit trên main 787c070](AUDIT_BACKLOG.md#21-giờ-04--14122026--giờ-việt-nam) tái hiện LT-008 và LT-017 ở 390 × 844. Node 22 đạt 307/307, danh sách ngoại tuyến khớp. Chưa thử máy thật. Kiểm tra nhánh `codex/ui-47` và PR trước khi tiếp tục Mục 47 về giao diện sân làng và LT-008. Giữ LT-017 cho phần học tập. Bản game hiện tại vẫn là 0.2.1.
 
 **14/12/2026 · 20 giờ 34** · Main `b7301cd` · 0.2.1. [Audit Tiếng Anh](AUDIT_BACKLOG.md#20-giờ-34--14122026--giờ-việt-nam) phát hiện [LT-017](AUDIT_BACKLOG.md#lt-017): thoát rồi quay lại giữ gợi ý nhưng mất đáp án sai, phản hồi và chế độ trắc nghiệm. Điểm ngoại giao, lịch ôn và tải lại ngoại tuyến vẫn đúng. Bản mới nhất ở PR tài liệu audit nếu PR còn mở. Đã hết 39–46, không tự sửa LT-017 hoặc mở giai đoạn mới khi chưa được duyệt. Lượt sau ưu tiên tái hiện LT-017 ở 390 × 844 hoặc luân phiên sang hành trình khác.
