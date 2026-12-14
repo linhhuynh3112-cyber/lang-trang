@@ -1,6 +1,8 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+**15/12/2026 · 05 giờ 30** · Main `5a03e21` sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). [LT-002](AUDIT_BACKLOG.md#lt-002) đạt thêm ở van và bát. [LT-019](AUDIT_BACKLOG.md#lt-019) còn trên main 0.5.0. Tiếp tục đúng nhánh `codex/hen-50`, kiểm tra PR trước khi làm tiếp.
+
 **15/12/2026 · 03 giờ 24** · [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) đã hợp nhất Mục 49, main `fbece3d`. LT-011 đạt, LT-002 và LT-017 còn kiểm tra thêm. Xem [LT-019](AUDIT_BACKLOG.md#lt-019) và nhánh `codex/hen-50` trước khi tiếp tục [Mục 50](docs/47-52/phieu.md#50).
 
 <a id="tien-do-49"></a>

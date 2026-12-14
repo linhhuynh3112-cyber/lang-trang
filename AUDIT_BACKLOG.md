@@ -9,7 +9,7 @@ Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Đạt ở kệ 3 cm, còn kiểm tra các thao tác khác | Sân chung sau [44](docs/39-46/44.md) |
+| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Đạt ở kệ 3 cm, van và bát, còn kiểm tra lời giải | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Đạt trắc nghiệm khi mở lại, còn kiểm tra ráp chữ và khôi phục | Luyện tập Tiếng Anh · 29, 35 |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
 | P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
@@ -66,6 +66,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-002
 
+**15/12/2026 · 05 giờ 30** · Trên main `5a03e21`, Chromium Linux, Canvas ngoại tuyến, cả hai khổ. Sau khi giao rau, mở Chia bữa rồi Dẫn nước. Enter ở cả hai cột, thử thiếu, xin giúp, bỏ vật cuối. Mỗi lần đợi 450 ms rồi Tab và Shift+Tab đều trở về đúng nút. Đóng và tải lại khi còn một bát bên trái, chia đủ 3 và 2 bát. Tưới đủ 2 và 3 gáo. Cả hai đưa tiêu điểm về tiêu đề món khi xong. Chưa kiểm lại bước xem lời giải, giữ mở. Tên nút trùng là vấn đề riêng LT-013.
+
 **15/12/2026 · 03 giờ 24** · Main `fbece3d`, cả hai khổ. Enter chêm 3 cm, Tab rồi Shift+Tab trở lại đúng nút. Còn kiểm tra van, đặt bát và xem lời giải.
 
 **15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. Chêm kệ 3 cm bằng Enter vẫn mất tiêu điểm sau khi giao dịch hoàn tất. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
@@ -118,6 +120,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 3. Mục 48 đối chiếu lớp che và theo chân. Thử tiếp bằng làng phát triển qua giao diện. Nếu cần đổi cách phân chỗ làm việc, trình duyệt phạm vi trước khi sửa lịch cư dân. Nghiệm thu với bốn góc quay, không xếp trùng điểm làm việc, giữ lối đi và sản lượng khi trở lại, đối chiếu Mục 51.
 
 ### LT-019
+
+**15/12/2026 · 05 giờ 30** · Main `5a03e21` vẫn thiếu dòng kể lại ở cả hai thứ tự. Bản thử `codex/hen-50` (cây Git `3948019` trước đồng bộ tài liệu) có lời nhắn cho Mực, hai kết quả khác nhau và sổ ghi thứ tự. Chờ kiểm tra trên main sau khi hợp nhất. Giới hạn kể chuyện còn lại là cảnh bếp chỉ hiện kết quả, chưa thấy Mầm trên đường đưa cơm. Hai nút có thể được thử lần lượt. Chưa có quan sát học sinh, cần duyệt trước khi mở rộng phạm vi.
 
 **Đề xuất kể chuyện · P2 · 15/12/2026, phát hiện và kiểm tra trên main `fbece3d`** · Mỗi lượt đến bếp đều gặp, vẫn làm xong việc. Chromium Linux, Người 82, mô phỏng chạm 390 × 844 và giảm chuyển động 768 × 1024, chuột và phím, ngoại tuyến.
 
@@ -396,3 +400,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main `fbece3d` · 0.5.0 · Chromium Linux, WebGL phần mềm, hồ sơ thử tách biệt, hai khổ như LT-019. [Thử thư](tools/mail-smoke.mjs) sau khi sửa câu Anna và chêm kệ. LT-011 đạt, LT-002 và LT-017 đạt một phần. Tiếng Việt lớp 4 V2 mức 1, luyện dùng mốc nơi chốn. Chọn lại cây bàng khi Vừng đợi ở ao thì sai, đổi mốc mới được. Chưa đối chiếu số bài sách.
 - Trong phút đầu sau đặt tên món, có thể chọn giỏ hoặc bàn. Hình bếp 3D rõ đồ đã sửa nhưng sổ chưa ghi hệ quả. Ghi LT-019 sau hai thứ tự, một kiện, ví 28/20/8. Node 22 đạt 313/313. Chưa thử máy thật, trình đọc màn hình, học sinh hoặc xác minh LT-018 ở làng đông tự xây.
+
+### 15/12/2026 · 05 giờ 30 · Kiểm tra lại trước khi gửi Mục 50
+
+- Main `5a03e21`, 0.5.0 sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). Chromium Linux, Người 82, 390 × 844 và 768 × 1024 mô phỏng, hồ sơ riêng, chuột, chạm và phím. Đặt tên Súp nắng đầu mùa, hẹn, tải lại ngoại tuyến, sửa giỏ và lắp bàn theo hai thứ tự. WebGL phần mềm hiển thị đúng vật đã sửa nhưng sổ chỉ có Chuyến xe của Mầm. LT-019 còn trên main. Chia bữa và tưới luống bằng phím trên Canvas không tái hiện mất tiêu điểm LT-002, ví 28/20/8. Đây là luyện đếm và phân phối theo yêu cầu, chưa có căn cứ gán cho bài lớp 4 cụ thể.
+- Trên bản thử 0.6.0, đọc tin của Mực, nhầm ao rồi đổi sang gốc bàng sau khi mở lại, Mầm kể về thuyền giấy. Nhánh bàn cần phân biệt trước và sau tiếng trống. Đối chiếu Tiếng Việt 4 Kết nối tri thức V2, vi-place và vi-time mức 1, câu tự soạn. Node 22 đạt 313/313 trên main và 318/318 trên bản thử. Không thêm mã mới. Chưa thử máy thật, trình đọc màn hình và học sinh.
