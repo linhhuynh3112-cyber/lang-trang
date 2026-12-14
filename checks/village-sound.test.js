@@ -180,3 +180,12 @@ test('no Web Audio support still permits voice, preferences and navigation',t=>{
  move(null);audio.feedback('good');audio.speak({});
  assert.equal(voices.length,1);assert.equal(timers.size,0);
 });
+
+test('cart wood tap respects mute and only the level axle adds two chimes',t=>{
+ const {audio,active}=harness(t);
+ audio.feedback('wood-level');assert.equal(active.size,0);
+ audio.update('feedback','on',true);
+ audio.feedback('wood');assert.equal(active.size,2);
+ audio.feedback('wood-level');assert.equal(active.size,4);
+ audio.update('feedback','on',false);audio.feedback('wood');assert.equal(active.size,0);
+});

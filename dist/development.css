@@ -412,3 +412,35 @@
 }
 canvas.room-scene{height:auto;object-fit:contain;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse at 50% 70%,#9c6344,#472d36)}
 canvas.room-scene:active{cursor:grabbing}
+
+/* Earth courtyard. Keep the physical controls in tab order even when the
+   basket labels cross the beam. */
+.load-panel{max-width:36rem}
+.yard{position:relative;isolation:isolate}
+.yard-view{position:relative;overflow:hidden;user-select:none}
+.yard button{font:inherit;font-weight:700;min-height:46px;cursor:pointer}
+.yard button:focus-visible{outline:3px solid #006698;outline-offset:2px}
+.yard-turn{position:absolute;right:8px;top:8px;border-radius:50%;color:#fff;background:#194d47;width:46px;border:2px solid #ffeca3}
+.yard .yard-turn{font-size:1.45rem}
+.yard [data-label]{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);min-width:44px;height:44px;touch-action:none;cursor:grab;color:#fff;font-weight:800;font-size:clamp(.75rem,3vw,1rem);white-space:nowrap;letter-spacing:-.4px}
+.yard [data-label]::before{content:"";position:absolute;z-index:-1;inset:10px 2px;border-radius:8px;background:#50301d;box-shadow:0 0 0 1px #ffe595}
+.yard [data-label].picked::before{background:#005557;box-shadow:0 0 0 3px white}
+.yard-controls{position:relative;padding:12px 14px 14px}
+.yard .yard-goal{margin:0 50px 0 0;font-size:1.02rem;font-weight:750}
+.yard-guide{font-size:.9rem;margin:.3rem 44px .65rem 0;line-height:1.35}
+.yard .cart-basket{margin:0;touch-action:none;user-select:none;cursor:grab;border-radius:12px;display:grid;gap:3px;place-items:center;background:#fce6bc;color:#4b321e;border-color:#ba8a46}
+.yard .cart-basket[aria-pressed=true]{background:#185449;color:white}
+.yard-sides,.yard-actions{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+.yard-sides button,.yard-actions button{border:1px solid #8a9786;background:#fffdf4;border-radius:12px;color:#194d47}
+.yard-actions{grid-template-columns:1fr 2fr}
+.yard-actions [data-op=depart]{background:#205746;border-color:#205746;color:#fff}
+.yard-status{min-height:3.8rem;display:flex;align-items:center;font-size:.94rem;line-height:1.35;margin:10px 0;padding:9px 10px;border-radius:10px;background:#fee3a6;color:#643b15}
+.yard.level .yard-status{background:#dbefc9;color:#21492c}
+.yard.choosing .yard-sides button{border:2px dashed #228172}
+.yard[data-preview="-1"] .yard-sides button:first-child,.yard[data-preview="1"] .yard-sides button:last-child{background:#185449;color:white}
+.yard-view::after{position:absolute;top:12%;height:50%;width:41%;border-radius:18px;pointer-events:none;background:#fff6ac57;outline:3px dashed #fff;box-shadow:0 0 0 4px #285443}
+.yard[data-preview="-1"] .yard-view::after{content:"";left:4%}
+.yard[data-preview="1"] .yard-view::after{content:"";right:4%}
+.yard-ghost{position:absolute;transform:translate(-50%,-155%);padding:8px 10px;border-radius:12px;background:#153e39;color:white;white-space:nowrap;pointer-events:none;font-weight:700}
+@media(min-width:500px){.yard [data-label]{min-width:55px}}
+@media(max-height:520px) and (min-width:710px){.load-panel{max-width:58rem}.yard{display:grid;grid-template-columns:1fr 1fr;align-items:center}.yard-controls{padding:6px 10px}.yard-guide{display:none}.yard .yard-goal{min-height:44px}}

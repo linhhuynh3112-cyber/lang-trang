@@ -1,3 +1,4 @@
+import {loadingHere,mountLoad} from './cart-load.js';
 import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
 import {offlinePanel,connectOffline} from './pwa.js';
 import {dock,villageMenu,fitPanels,navigateDock,submitField} from './navigation.js';
@@ -117,7 +118,7 @@ async function replaceWorld(draft){
  }catch(e){showError(storageMessage(e));busy=false;}
 }
 let roomVisit,panelOpener,backToVillage=false;
-let disposeViewer;
+let disposeViewer,loadingYard;
 let scene,mode='',dialog,layer=null,filter='all',plan=null,picked=null;
 let learn={subject:'',skill:'',level:0,chosen:'',result:null};
 let flight;
@@ -503,6 +504,7 @@ function seasonalView(){
  return seasonPanel(state,button,current,fairDraft);
 }
 function renderDialog(){
+ if(layer==='cart'&&loadingYard&&loadingHere(state)){loadingYard.update(state);return;}
  neighbourScene?.dispose();neighbourScene=null;
  disposeViewer?.();disposeViewer=null;
  audio.stopVoice();
@@ -549,6 +551,10 @@ function renderDialog(){
  refreshAudio();
  if(layer==='settings')offline.refresh();
  dialog.querySelector('.panel-body').scrollTop=former;
+ if(layer==='cart'&&loadingHere(state)){
+  loadingYard=mountLoad(dialog,state,scene.budget.mode==='eco'||!scene.world,scene.reduce,actOnCart);
+  disposeViewer=()=>{loadingYard.dispose();loadingYard=null;};
+ }
  if(layer==='room'&&scene.world)disposeViewer=openRoom3D(dialog,roomVisit,roomPlot(state,roomVisit)?.ornament);
  if(layer==='model')disposeViewer=openModel(dialog,activeVillage(state),periodIndex(state),
   picked||{x:scene.cx,y:scene.cy},type=>getBuildName(type,state.race),scene.budget.mode==='eco',goToTile,state.race,scene.fieldColours.map(rgb));
@@ -684,7 +690,10 @@ function actOnCart(encoded){
   const after=trip(state);
   if(op==='place'||op==='replay')cartSelected=-1;
   if(after.stage!==before.stage||after.task!==before.task)show('cart');else renderDialog();
-  if(op==='place'){sound(after.slots.every(Boolean)&&tilt(state,after)===0?'balanced':'basket');}
+  if(op==='place'){
+   const level=after.slots.every(Boolean)&&tilt(state,after)===0;
+   sound(planet==='earth'?(level?'wood-level':'wood'):(level?'balanced':'basket'));
+  }
   else if((op==='push'&&after.steps>before.steps)||op==='piece')sound('good');
   if(!before.delivered&&after.delivered)sound('festival');
  });
@@ -1732,11 +1741,11 @@ app.addEventListener('click',e=>{
  if(target)menuActions[target.dataset.act]?.(target.dataset.value);
 });
 app.addEventListener('dragstart',e=>{
- const b=e.target.closest('[data-cart-basket]');if(b)e.dataTransfer.setData('text/x-cart-basket',b.dataset.cartBasket);
+ const b=e.target.closest('[data-cart-basket]');if(b&&!loadingYard)e.dataTransfer.setData('text/x-cart-basket',b.dataset.cartBasket);
 });
 app.addEventListener('dragover',e=>{if(e.target.closest('[data-cart-side]'))e.preventDefault();});
 app.addEventListener('drop',e=>{
- const side=e.target.closest('[data-cart-side]');if(!side)return;
+ const side=e.target.closest('[data-cart-side]');if(!side||loadingYard)return;
  e.preventDefault();const i=e.dataTransfer.getData('text/x-cart-basket');
  if(!['0','1','2'].includes(i))return;
  const [planet,rev]=side.dataset.value.split('|');actOnCart([planet,rev,'place',i+','+side.dataset.cartSide].join('|'));

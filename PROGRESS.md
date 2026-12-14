@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · Mục 44** · Xếp xe 3D tại bến Trái Đất. LT-002, LT-003 và phần bến của LT-005 chờ xác minh trên main. [Ảnh và thao tác](docs/39-46/xep-gio/thao-tac.jpg) · [Audit #54](https://github.com/linhhuynh3112-cyber/lang-trang/pull/54). Chưa chuyển sang 45.
+
 **14/12/2026 · Sau [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52)** · Mục 43 đã hợp nhất tại `b544728`. [Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49206782431) thành công. Trên main kiểm tra lại 18/18 lượt máy quay, chạm củ, tuyến biển chỉ đường và 282/282 bài kiểm thử. [LT-007 đã giải quyết](AUDIT_BACKLOG.md#lt-007). LT-002 và LT-001 còn mở. Thêm [LT-008](AUDIT_BACKLOG.md#lt-008) về lời mời che Mầm trên cả hai bản. Tiếp theo là Mục 44.
 
 **14/12/2026 · 10 giờ 28** · Audit trên `eb8c405` đạt 279/279. Tuyến biển tới lớp hoàn thành ngoại tuyến. [LT-001 và LT-002 còn mở, LT-007 thuộc Mục 43](AUDIT_BACKLOG.md). Chưa thử máy thật.
@@ -22,11 +24,36 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Đã hợp nhất | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
 | [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã hợp nhất | [#49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) · `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã hợp nhất | [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52) · `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
-| [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chưa triển khai | — | — |
+| [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chờ kiểm tra PR | `codex/44-xep-gio` | [Xe lệch và cân](docs/39-46/xep-gio/doi-chieu.jpg) |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
 | [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
 
 ## Nhật ký giai đoạn 39–46
+
+### Mục 44 · Xếp giỏ lên xe 3D · 14/12/2026
+
+Nhánh `codex/44-xep-gio` từ `0130124` sau [audit #54](https://github.com/linhhuynh3112-cyber/lang-trang/pull/54). [Phiếu 44](docs/39-46/44.md). Chỉ thay bước xếp ở Trái Đất. Dùng lại luật, bản lưu và khối lượng hiện có. Hai khay cách trục như nhau. Các giỏ cùng bên có chỗ riêng nhưng cùng tác động lên một khay.
+
+- [Sân ở 106% trước và sau](docs/39-46/xep-gio/san.jpg) giữ lối đi và chỗ đứng của Mầm. Hồ sơ Người, thung lũng Trái Đất 82, cùng giờ xuân sáng nắng. Màn xếp có góc riêng, không dùng mức phóng bản đồ.
+- [So sánh cùng bản lưu 1 và 5 kg, rồi cân 3 và 3](docs/39-46/xep-gio/doi-chieu.jpg). Từ trái qua phải là bản gốc, xe mới lệch phải và xe mới đã cân. Trên là 390 × 844, dưới là 768 × 1024. Viền xanh theo phím Enter. Chưa cần gọi gợi ý, chuyển 2 kg sang trái làm khay phải nhấc lên, tay Mầm về ngang, xe dừng ở giữa. Tiếng gõ gỗ đi kèm hai nốt khi cân nếu bật hiệu ứng.
+- [Trình tự thao tác](docs/39-46/xep-gio/thao-tac.jpg). Đọc theo hàng từ xe thiếu giỏ, xem trước lúc kéo, lệch trái 5 và 1, cân ở góc khác, mất WebGL và xác nhận đi đường. Đổi góc vẫn thấy nhãn hai bên cân ngang nhau, sai khác dưới 1 px CSS.
+- [LT-002](AUDIT_BACKLOG.md#lt-002) trên bản cũ, Enter đưa tiêu điểm về BODY. Nay Tab, Shift+Tab và Enter đặt, sửa, giữ viền trên đúng nút và khởi hành ở cả hai khổ. [LT-003](AUDIT_BACKLOG.md#lt-003) kéo 10 bước × 40 ms từ giỏ 1 kg sang trái, trước vẫn `[0,0,0]`, nay `[-1,0,0]` đúng một lần. Thả ngoài, hủy và ngón thứ hai chạm nền đều giữ nguyên bản lưu. [LT-005](AUDIT_BACKLOG.md#lt-005) tên hình ở bến đọc tổng và bên nặng, thiếu giỏ hoặc xe đã cân. Sân nhận hàng vẫn đọc cột 3 trên 3. Chờ kiểm tra trên main, chưa nghe bằng trình đọc màn hình hay thử cảm ứng thật.
+- Bản lưu cũ mở ngoại tuyến. Sau thử xe lệch, Escape và tải lại giữ nguyên từng byte, `rev=7`, `slots=[-1,1,1]`, `stage=load`. Chuyển 2 kg rồi đảo cách xếp. Lựa chọn ở thẻ cũ không ghi đè. Nhấn lặp khi cân chỉ sang `road` một lần, 11 → 12, chưa thêm hàng. Đi men bờ rồi qua cầu, gặp Vừng, hẹn bàn, chơi lại, lắp bàn và sửa đơn từ cốc lớn sang ba cốc nhỏ. Cuối lượt chỉ một kiện rau, ví 28/20/8, `done=["order"]`.
+- Học sinh cộng và so sánh khối lượng, thấy chuyển 2 kg giảm chênh lệch 4 kg. Mức nhập môn, liên hệ [Toán 4 Kết nối tri thức tập 1, M1, cộng và trừ](dist/questions.js) và [tổng hiệu](dist/advanced-math.js), chưa gắn số bài SGK. Bộ 4, 6, 10 vẫn qua bằng cách nhớ chỗ, giữ LT-004 cho 46. Bài cốc thuộc nhánh tiếng Anh A1 Movers, chưa có đối chiếu Kết nối tri thức. Không thay dữ liệu lớp 4 hoặc thêm nội dung lớp 5. LT-001 thuộc 45. LT-009 ngoài phiếu cần duyệt.
+
+Node 22.24.0, `npm test` 282 → 286 đạt. Chạy riêng game, world-3d, cart-load và village-sound 84/84, gồm 27 cách đặt × 12 lượt, lệnh cũ và hiệu ứng âm thanh mô phỏng. Đồng bộ và kiểm tra offline, kiểm tra diff. Chromium 158 Linux, hồ sơ riêng, DPR 1, chuột, phím, chạm mô phỏng, giảm chuyển động ở 768. [Kịch bản xe](tools/cart-load-smoke.mjs), world-smoke và navigation-smoke. Chạy với CHROMIUM và máy chủ cổng 8000. Thử thêm 2D tiết kiệm ở 390, mất WebGL ở cả hai khổ. Không có quan sát trẻ thật.
+
+Đo liên tiếp trên cùng máy với world-benchmark ở 135%, DPR 1, SwiftShader và Canvas. Bỏ 4 lượt đầu, trung vị 9 lần đọc điểm ảnh đồng bộ, đơn vị ms. Gốc `354ae1a` có dist giống hệt `0130124`.
+
+| Màn hình | WebGL trước → sau | 2D trước → sau |
+|---|---|---|
+| 390 × 844 | 67,9 → 57,4 | 62,9 → 58,8 |
+| 768 × 1024 | 111,9 → 117,0 | 129,1 → 128,6 |
+| 390 × 844 · CPU chậm 4 lần | 86,1 → 79,4 | 77,1 → 83,6 |
+
+Phép đo bản đồ không mở bảng xếp xe. Mô hình và lớp sự kiện chỉ khởi tạo khi vào bảng. Chênh lệch tăng giảm hai chiều chưa tách được khỏi tải máy, không suy ra FPS hay thời gian vẽ xe. Một lần navigation-smoke ở 768 quá 6 giây khi chạy song song, đã chạy lại riêng cùng cấu hình.
+
+Chưa thử iPhone và Android tầm trung. [Quy trình 10 phút mỗi máy](QUALITY_STANDARDS.md#thiet-bi) tại sân 82, kéo và xoay, phóng, chọn và theo Mầm, trở về, thử kéo ngay và nhấn giữ. Ghi phiên bản, số mẫu khi tương tác, tỷ lệ khoảng khung ≤ 33 ms, lỗi chạm, khựng, nhiệt nếu đo được. Chưa kết luận độ mượt trên thiết bị hay mức hoàn thiện AAA.
 
 ### Mục 43 · Máy quay và nút điều khiển · 14/12/2026
 
