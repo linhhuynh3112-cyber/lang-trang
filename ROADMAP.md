@@ -1,5 +1,21 @@
 # Lộ trình nâng cấp Làng Trạng
 
+<a id="ke-hoach-47-52"></a>
+## Mục 47–52 · Đã duyệt ngày 14/12/2026
+
+Bắt đầu từ [tiến độ](PROGRESS.md#tien-do-47-52) và [nhật ký](AUDIT_BACKLOG.md). Đối chiếu PR trước khi chọn đúng một phiếu theo thứ tự. Xem [chuẩn nghiệm thu](QUALITY_STANDARDS.md#trai-nghiem) và [luật game](GAME_DESIGN.md). Mỗi phiên bản phải có tình huống chơi được và bằng chứng về tác động trong 60 giây đầu. PR tài liệu không tính là bản nâng cấp.
+
+| Phiếu | Bản | Trẻ thấy hoặc làm được gì |
+|---|---|---|
+| [47 · Giao diện chính](docs/47-52/phieu.md#47) | 0.3.0 | Nhìn rõ việc cần làm, chạm đúng Mầm, điều khiển góc nhìn và trở lại bài dở. |
+| [48 · Mỹ thuật 3D](docs/47-52/phieu.md#48) | 0.4.0 | Nhận ra đường, công trình và công việc của cư dân qua hình khối, ánh sáng và chuyển động. |
+| [49 · Học trong thế giới 3D](docs/47-52/phieu.md#49) | 0.5.0 | Dùng kiến thức để hành động, thấy hệ quả, tự sửa và thử với dữ kiện khác. |
+| [50 · Lời hẹn](docs/47-52/phieu.md#50) | 0.6.0 | Gặp lại nhân vật nhớ quyết định của mình và chứng kiến hệ quả của lựa chọn. |
+| [51 · Phát triển làng](docs/47-52/phieu.md#51) | 0.7.0 | Cân nhắc xây dựng và khám phá, theo dõi kinh tế và thay đổi qua các thời kỳ. |
+| [52 · Học liệu](docs/47-52/phieu.md#52) | 0.8.0 | Luyện theo lớp 4 Kết nối tri thức với cuộc sống. Giữ tiến độ lớp 4 khi thử dữ liệu lớp 5. |
+
+Hết Mục 52, tổng kết kết quả, đề xuất đợt mới để duyệt và tiếp tục chơi thử. Các ghi chú chờ kế hoạch sau 46 dưới đây thuộc lịch sử.
+
 <a id="ke-hoach-39-46"></a>
 ## Mục 39–46 · Từ sân làng đến bữa cơm
 

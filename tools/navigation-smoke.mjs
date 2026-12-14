@@ -55,15 +55,35 @@ try{
   }
   await p.waitForSelector('#scene');
   assert(await focused('#scene'));
+  const compass=p.locator('.map-compass');
+  assert.equal(await compass.getAttribute('aria-expanded'),'false');
+  await compass.tap();
+  assert(await p.locator('[data-act=zoom-in]').isVisible());
   const small=await p.locator('.dock-button,.map-actions button,.hud button').evaluateAll(buttons=>buttons.filter(b=>{
    const r=b.getBoundingClientRect();
    return r.width<44||r.height<44||r.left<0||r.right>innerWidth||r.bottom>innerHeight;
   }).map(b=>b.dataset.act));
   assert.deepEqual(small,[]);
+  await p.locator('[data-act=zoom-in]').press('Escape');
+  assert(await focused('.map-compass'));
+  assert(await p.locator('[data-act=zoom-in]').isHidden());
+  await compass.click();
+  await tap('[data-act=overview]');
+  await p.locator('.map-scale').filter({hasText:'52%'}).waitFor();
+  await tap('[data-act=overview]');
+  await tap('[data-act=centre]');
+  const full=p.locator('.map-actions [data-act=fullscreen]');
+  for(const value of ['true','false']){
+   if(!await full.isVisible())await compass.tap();
+   await full.tap();
+   await p.waitForFunction(v=>document.querySelector('.map-actions [data-act=fullscreen]').getAttribute('aria-pressed')===v,value);
+  }
+  await p.locator('#scene').focus();
   await key('Tab');
   assert(await focused('.dock [data-act=village]'));
   await key('End');assert(await focused('.dock [data-act=world]'));
-  await key('ArrowRight');await key('Enter');
+  await key('Home');assert(await focused('.dock [data-act=village]'));
+  await key('End');await key('ArrowRight');await key('Enter');
   await tabTo('.village-link[data-act=coordinates]');await key('Enter');
   await tabTo('#coord-x');await keyboard(true);
   await visible('#coord-x');await visible('[data-act=coordinate-confirm]');
@@ -89,6 +109,10 @@ try{
   await key('Escape');
   await p.waitForSelector('.dock-button.pending');
   assert(await focused('.dock-button.pending'));
+  const resume=p.getByRole('button',{name:'Học tiếp · Toán',exact:true});
+  assert.equal(await resume.innerText(),'Học tiếp');
+  console.log(width,q.skill,q.prompt,q.answer);
+  if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+width+'-resume.jpg'});
   await p.reload();await tap('.dock [data-act=learn]');
   assert.equal(questionFrom(await read()).id,q.id);
   const second=await context.newPage();

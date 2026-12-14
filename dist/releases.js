@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.3.0', date:'2026-12-15', title:'Sân làng trong tầm tay',
+  changes:[
+   'Chạm củ cà rốt để tìm Mầm. Lời mời vui chơi đã chuyển xuống gần thanh gỗ dưới sân.',
+   'Chạm la bàn để mở các nút xem làng. Chọn Học tiếp ở giữa thanh gỗ để trở lại bài đang làm.'
+  ]
+ },
+ {
   version:'0.2.1', date:'2026-12-14', title:'Cập nhật khi em nghỉ tay',
   changes:[
    'Làng tự tìm bản mới khi mở game, khi em quay lại, khi có mạng và mỗi 30 phút chơi.',

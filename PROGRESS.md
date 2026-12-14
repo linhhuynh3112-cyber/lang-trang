@@ -1,3 +1,23 @@
+<a id="tien-do-47-52"></a>
+# Tiến độ 47–52 · Bắt đầu từ sân làng
+
+**15/12/2026 · [Mục 47](docs/47-52/phieu.md#47) · 0.3.0** · Nhánh `codex/ui-47`, cập nhật từ `35fa2a6` lên `9b9c1e6` sau [#75](https://github.com/linhhuynh3112-cyber/lang-trang/pull/75) chỉ thay tài liệu. Đối chiếu PR và [LT-008](AUDIT_BACKLOG.md#kiem-tra-47) trên main trước khi đóng lỗi. [48–52](ROADMAP.md#ke-hoach-47-52) đã duyệt, chưa triển khai trong lượt này.
+
+| Người 82 · sáng nắng · 106% | Trước · 0.2.1 | Sau · 0.3.0 |
+|---|---|---|
+| 390 × 844 | <img src="docs/47-52/390-truoc.jpg" width="210" alt="Lời mời che Mầm"> | <img src="docs/47-52/390-sau.jpg" width="210" alt="Sân thoáng, lời mời ở dưới"> |
+| 768 × 1024 | <img src="docs/47-52/768-truoc.jpg" width="280" alt="Dãy điều khiển bên phải"> | <img src="docs/47-52/768-sau.jpg" width="280" alt="La bàn thu gọn"> |
+
+**Trong 60 giây đầu**, nhìn thấy củ cà rốt cạnh lời nhờ của Mầm, chạm vào nhân vật để xem cận cảnh. Trên điện thoại, chạm (171, 365) trước đây lại thu dây diều. Lời mời chuyển từ vùng y = 329–388 xuống 687–741. Ở khổ lớn, (351, 441) đến đúng Mầm trên cả hai bản. Đã thử riêng chạm củ cà rốt, chạm lời mời một lần và sân vắng diều.
+
+- **Mỹ thuật** · Hình vẽ riêng cho năm lối vào trên thanh gỗ. Cảnh 3D, chuyển động và khoảng cách giữa người đứng gần nhau giữ nguyên, còn đánh giá ở 48.
+- **UI** · La bàn luôn hiện mức phóng, cả khi [xoay ngang](docs/47-52/ngang.jpg). Mở khi cần chỉnh góc. Lối giữa đổi thành [Học tiếp](docs/47-52/hoc-tiep.jpg) khi còn bài dở. Thử phím mũi tên, Home, End, Escape, chuột, chạm, kéo và chụm.
+- **Cách chơi** · Chọn giúp Mầm hoặc thu dây diều độc lập. Đặt 1 đối diện 2 + 3 kg, thấy bên phải nặng hơn 4 kg. Thoát và tải lại ngoại tuyến, chuyển 2 kg sang trái để xe cân và lên đường.
+- **Cốt truyện** · Giữ lời nhờ của Mầm và chuyến rau tới Vừng. Có thể theo việc đang làm liền mạch hơn. Chưa đổi diễn xuất hoặc kết truyện.
+- **Học tập** · [Toán 4](dist/basket-lesson.js), M1 mức 0, cộng và trừ số tự nhiên. [Thư viện](dist/questions.js) ghi Kết nối tri thức với cuộc sống tập 1, chưa đủ căn cứ gắn số bài. Khi đổi bộ, lặp vị trí cũ làm trái nặng hơn 12 kg. Quay lại sửa thành 10 = 6 + 4 rồi giao rau. Một kiện, ví 28/20/8, kho không tăng lần hai ở cả hai phiên bản. Chưa kết luận trẻ tự giải thích được. Giữ LT-017 cho phiếu học tập.
+
+**Thử lại** theo [hướng dẫn](HANDOFF.md#kiem-thu) với Node 22, Chromium 158 Linux, hồ sơ riêng. `npm test` đạt 307/307, `node checks/offline.mjs --check` khớp. Chạy từng tệp bằng Node trong `tools/` gồm `hud-smoke.mjs`, `focus-smoke.mjs`, `navigation-smoke.mjs`, `offline-smoke.mjs`. Đạt hai khổ mô phỏng. Điều hướng 3D từng quá thời gian khi chạy đồng thời trên cả hai bản, đạt khi chạy riêng trên 0.3.0 với WebGL phần mềm. Canvas 2D đạt trên cả hai bản. Đã thử giảm chuyển động, làng cũ và mới, hai thẻ, chuyển bản mô phỏng, ngoại tuyến. Sau #75 đã chơi lại bộ giỏ mới trên cả hai nhánh. Chưa thử iOS, Android thật, trình đọc màn hình, tốc độ trên thiết bị hay học sinh. Xem SHA và CI cuối trong PR.
+
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
