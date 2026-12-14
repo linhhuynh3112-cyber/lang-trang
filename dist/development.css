@@ -469,3 +469,23 @@ canvas.room-scene:active{cursor:grabbing}
 .balance-report ol{padding-left:1.4rem}
 .balance-report li{padding:10px 0;border-top:1px solid #cabe9c}
 .balance-report li p{margin:4px 0}
+
+/* The buttons on the houses and the text bank share the same letter IDs. */
+.mail-card{background:#fff6dd;border:1px solid #bb9154;border-radius:16px;color:#273d34;overflow:hidden}
+.mail-card p{margin:0;padding:.6rem .8rem;line-height:1.35}
+.mail-goal{background:#194947;color:#fff4cc;font-weight:700}
+.mail-stage{position:relative;background:#82b957}
+.mail-stage canvas{width:100%;display:block}
+.mail-stage [data-house]{position:absolute;top:0;bottom:0;width:46%;padding:0 0 .24rem;display:flex;align-items:flex-end;justify-content:center;margin:0;color:white;font-size:.86rem;text-shadow:0 1px 3px #111;background:linear-gradient(transparent 77%,#163729ed 93%);border:0;box-shadow:none;border-radius:0}
+.mail-stage [data-house="0"]{left:0}
+.mail-stage [data-house="1"]{right:0}
+.mail-stage .cart-btn[aria-pressed=true]{background:linear-gradient(transparent 77%,#784214 93%);box-shadow:inset 0 -4px #ffd570}
+.mail-stage .cart-btn:focus-visible{outline:3px solid #ffec75;outline-offset:-4px}
+.mail-note{background:#e4efd9;min-height:3em}
+.mail-note:focus-visible{outline-offset:-3px}
+.mail-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;background:#f2dfb7;padding:.25rem;min-height:54px;border-bottom:3px solid #ae7b43}
+.mail-line button{font-size:.9rem;padding:.2rem .35rem;margin:.1rem}
+.mail-actions,.mail-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:.35rem;gap:.38rem}
+.mail-card .cart-btn{min-height:44px}
+.mail-bank button,.mail-actions button{margin:0;padding:.4rem .2rem}
+.mail-actions button:first-child{background:#923a1e;color:white;border-color:#783319}

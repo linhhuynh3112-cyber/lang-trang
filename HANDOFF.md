@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · Mục 49 · 0.5.0** · Nhánh `codex/thu-49` trên `504827d` sau [#79](https://github.com/linhhuynh3112-cyber/lang-trang/pull/79). Đọc [tiến độ, ảnh và giới hạn](PROGRESS.md#tien-do-49), kiểm tra PR trước khi làm tiếp. Sau hợp nhất, chạy lại `tools/mail-smoke.mjs` trên main để cập nhật [LT-011](AUDIT_BACKLOG.md#lt-011), LT-017 và phần sân chung của LT-002 trong PR audit. Kiểm tra thêm tiêu điểm khi xem lời giải và LT-018 ở làng chơi thực. Phiên sau mới chuyển sang [Mục 50](docs/47-52/phieu.md#50) nếu 49 đã hợp nhất.
+
 **15/12/2026 · 02 giờ 29** · [#78](https://github.com/linhhuynh3112-cyber/lang-trang/pull/78) đã hợp nhất Mục 48, main `ac9ae5d`. [Nhật ký](AUDIT_BACKLOG.md#lt-011) xác nhận LT-011, LT-002 và LT-017 còn mở. Kiểm tra nhánh `codex/thu-49` và PR trước khi tiếp tục [Mục 49](docs/47-52/phieu.md#49).
 
 **15/12/2026 · Mục 48 · 0.4.0** · [Ảnh và kết quả chơi](PROGRESS.md#tien-do-48) trên `codex/art-48` sau [#77](https://github.com/linhhuynh3112-cyber/lang-trang/pull/77), main `4164389`. Kiểm tra PR của nhánh trước khi làm tiếp. Phiên sau, nếu 48 đã hợp nhất, thử lại Mầm, Vừng và [LT-018](AUDIT_BACKLOG.md#lt-018) trên main, ưu tiên làng xây qua giao diện. Đối chiếu thời gian vẽ trên [thiết bị](QUALITY_STANDARDS.md#thiet-bi) khi có máy. Đọc [phiếu 49](docs/47-52/phieu.md#49) trước khi triển khai vòng chơi mới. Giữ nguyên hồ sơ lớp 4 và kiểm tra lại phép cân khi đổi vị trí giỏ.

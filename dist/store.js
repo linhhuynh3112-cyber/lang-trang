@@ -46,6 +46,7 @@ function validate(s){
     !Object.hasOwn(RACES,s.race)||(s.awards!==undefined&&!Array.isArray(s.awards))||
     !Object.keys(CURRENCIES).every(k=>record(s.progress?.[k])&&Object.values(s.progress[k]).every(amount)))return false;
  if(![s.active,s.origin,s.race].every(k=>typeof k==='string'))return false;
+ if(s.pending?.wrongChoice!==undefined&&(!Number.isInteger(s.pending.wrongChoice)||s.pending.wrongChoice<0||s.pending.wrongChoice>15))return false;
  if(s.pending?.adaptive!==undefined&&typeof s.pending.adaptive!=='boolean')return false;
  if(s.pending&&(typeof s.pending.subject!=='string'||!Object.hasOwn(CURRENCIES,s.pending.subject)||s.pending.skill?.length>128))return false;
  if(s.savedAt!==undefined&&(!amount(s.savedAt)||s.savedAt>8640000000000000))return false;
@@ -214,6 +215,14 @@ export function grade(state,id,answer,awards,constructed=false){
 // grade() leaves incorrect guesses untouched. Only a submitted attempt is saved.
 export function submitLesson(s,id,answer,awards,constructed=false){
  const result=grade(s,id,answer,awards,constructed);
+ if(result.correct===false&&result.q.subject==='en'){
+  const index=constructed?undefined:result.q.options.indexOf(answer);
+  if(index!==s.pending.wrongChoice){
+   if(constructed)delete s.pending.wrongChoice;
+   else s.pending.wrongChoice=index;
+   result.attemptSaved=true;
+  }
+ }
  if(result.correct===false&&!s.pending.retried){
   if(!s.pending.usedHint)noteSupport(s,result.q,'retry');
   s.pending.retried=true;

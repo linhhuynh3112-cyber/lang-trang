@@ -1,3 +1,4 @@
+import {validMail,openLetter,currentLetter,directions,tip,checkLetter} from './mail.js';
 import {original} from './basket-lesson.js';
 import {beginSet,clue,current,explain,pending,validRecords} from './basket-record.js';
 // Each accepted move carries the village and trip revision drawn on screen.
@@ -12,7 +13,7 @@ export function initialTrip(){return {rev:0,round:0,stage:'intro',slots:[0,0,0],
 export function trip(s){return s.worlds[s.active].cartTrip??initialTrip();}
 export function validTrip(t){
  if(t===undefined)return true;
- return !!t&&natural(t.rev)&&natural(t.round)&&stages.includes(t.stage)&&Array.isArray(t.slots)&&t.slots.length===3&&t.slots.every(n=>[-1,0,1].includes(n))&&validRecords(t)&&
+ return !!t&&validMail(t)&&natural(t.rev)&&natural(t.round)&&stages.includes(t.stage)&&Array.isArray(t.slots)&&t.slots.length===3&&t.slots.every(n=>[-1,0,1].includes(n))&&validRecords(t)&&
  [1,2,3].includes(t.force)&&[1,2,3].includes(t.catcher)&&[0,1].includes(t.sail)&&[0,1].includes(t.path)&&natural(t.steps)&&t.steps<=3&&typeof t.delivered==='boolean'&&
  (t.task===''||activities.includes(t.task))&&Array.isArray(t.pieces)&&t.pieces.length<=12&&t.pieces.every(n=>natural(n)&&n<8)&&
  Array.isArray(t.done)&&t.done.length<=activities.length&&new Set(t.done).size===t.done.length&&t.done.every(n=>activities.includes(n))&&
@@ -29,7 +30,8 @@ export function shelter(s){
 export function orderSize(s,t){return 2+(t.round%2);}
 export function targetDepth(s){return 2+s.seed%3;}
 export function hint(s,t){
- if(t.task)return ({shelf:'Mực kê thước sát chân kệ. Hãy nhìn khoảng trống dưới chân ngắn.',sign:'Nếu chỉ thấy màu mái, người đi đường có phân biệt được hai ngôi nhà không?',message:'Người giao thư chỉ vào hai mái xanh. Chi tiết nào giúp phân biệt hai nhà?',order:'Khách chỉ vào chiếc cốc nhỏ, rồi giơ từng ngón tay.',portions:'Vừng đặt một bát cạnh mỗi ghế. Bàn nào còn thiếu?',water:'Mầm mở từng van một. Đếm số giọt mỗi luống còn cần.'})[t.task];
+ if(t.task==='message')return directions(t);
+ if(t.task)return ({shelf:'Mực kê thước sát chân kệ. Hãy nhìn khoảng trống dưới chân ngắn.',sign:'Nếu chỉ thấy màu mái, người đi đường có phân biệt được hai ngôi nhà không?',order:'Khách chỉ vào chiếc cốc nhỏ, rồi giơ từng ngón tay.',portions:'Vừng đặt một bát cạnh mỗi ghế. Bàn nào còn thiếu?',water:'Mầm mở từng van một. Đếm số giọt mỗi luống còn cần.'})[t.task];
  if(t.stage==='load')return 'Mầm đặt một ngón tay dưới trục xe. Bên nào đang kéo tay Mầm xuống?';
  return ({earth:'Nhìn tấm ván nối hai bờ trước khi đẩy.',moon:'Một nấc lực đưa kiện qua một cột mốc. Hãy cho Neo đứng ở nơi kiện sẽ rơi.',mars:'Cờ chỉ chiều gió. Dọc tường chắn gió, xe có thể giương buồm mà giữ được hàng.'})[s.active];
 }
@@ -41,10 +43,7 @@ export function taskFeedback(s,t){
   if(p[1]!==1)return 'Khách đang đứng cạnh ao. Em cần dẫn khách đến lớp dưới tán bàng.';
   return '';
  }
- if(t.task==='message'){
-  if(p.length<2)return 'Người giao thư thấy hai mái xanh. Bên cạnh nhà cần có gì nữa?';
-  return p.join(',')==='0,1,2'?'':p.includes(3)?'Người đưa thư đến bờ ao. Mực đang đợi ở nhà cạnh cây bàng.':'Hãy xếp lời chỉ dẫn từ hành động, qua mái nhà, đến dấu hiệu cuối đường.';
- }
+ if(t.task==='message')return directions(t);
  if(t.task==='order')return p.includes(1)?'Khách nhấc chiếc cốc lớn ra: “Small, please.”':p.length!==orderSize(s,t)?'Khách đếm từng chiếc rồi chỉ lại số lượng trong đơn.':'';
  const targets=t.task==='water'?[2,3]:[3,2],counts=[p.filter(n=>n===0).length,p.filter(n=>n===1).length];
  const off=counts.findIndex((n,i)=>n!==targets[i]);
@@ -69,7 +68,12 @@ export function cartMove(s,planet,revision,op,value){
  const t=trip(s);
  if(t.rev!==revision)return 'Chuyến xe đã thay đổi. Em hãy xem lại xe.';
  const n=Number(value),v=s.worlds[planet];
- if(t.task&&!['back','undo','piece','check','hint'].includes(op))return 'Em hãy cất đồ trên bàn trước.';
+ if(t.task&&!['back','undo','remove','piece','check','hint'].includes(op))return 'Em hãy cất đồ trên bàn trước.';
+ if(t.task==='message'&&!t.mail)openLetter(t,true);
+ if(t.mail?.receipt){
+  if(op==='mail-close'){openLetter(t);t.feedback='';t.rev++;return '';}
+  if(op!=='check')openLetter(t);
+ }
  let feedback='';
  const row=planet==='earth'?current(t):null;
  if(pending(row)&&['place','depart','hint'].includes(op))return 'Em dự đoán trước khi thử nhé.';
@@ -121,20 +125,35 @@ export function cartMove(s,planet,revision,op,value){
  else if(op==='promise'&&t.delivered&&['basket','table'].includes(value)&&!t.keepsakes.includes(value))t.promise=value;
  else if(op==='keep'&&t.promise&&value===t.promise){
   t.keepsakes.push(t.promise);t.promise='';feedback=value==='basket'?'Mầm thử chiếc quai em vừa đan. Giỏ đã kín đáy!':'Vừng đặt chiếc bát đầu tiên lên bàn em vừa lắp.';
- }else if(op==='activity'&&t.delivered&&activities.includes(value)){t.task=value;t.pieces=[];}
- else if(op==='back'&&t.task){t.task='';t.pieces=[];}
+ }else if(op==='activity'&&t.delivered&&activities.includes(value)){
+  t.task=value;t.pieces=[];
+  if(value==='message'){
+   openLetter(t);t.pieces=t.mail.draft.slice();
+   if(t.mail.tries)feedback=directions(t);
+  }
+ }
+ else if(op==='back'&&t.task){
+  if(t.task==='message')t.mail.draft=t.pieces.slice();
+  t.task='';t.pieces=[];
+ }
  else if(op==='undo'&&t.task)t.pieces.pop();
+ else if(op==='remove'&&t.task==='message'&&natural(n)&&n<t.pieces.length)t.pieces.splice(n,1);
  else if(op==='piece'&&t.task){
   const allowed={shelf:[1,2,3,4,5],message:[0,1,2,3],sign:[0,1,2],order:[0,1],water:[0,1],portions:[0,1]};
   if(!allowed[t.task].includes(n))return 'Em hãy chọn một vật trên bàn.';
   if(t.task==='shelf')t.pieces=[n];
-  else if(t.pieces.length<12)t.pieces.push(n);
+  else if(t.task==='message'){
+   const i=t.pieces.findIndex(k=>k===n||(n>=2&&k>=2));
+   if(i<0&&t.pieces.length<3)t.pieces.push(n);
+   else if(i>=0)t.pieces[i]=n;
+   else feedback='Chạm mảnh trong câu để bỏ rồi chọn lại nhé.';
+  }else if(t.pieces.length<12)t.pieces.push(n);
  }else if(op==='check'&&t.task){
-  feedback=taskFeedback(s,t);
+  feedback=t.task==='message'?checkLetter(t):taskFeedback(s,t);
   if(!feedback){
    if(!t.done.includes(t.task))t.done.push(t.task);
    if(t.task==='sign')t.sign=t.pieces[1];
-   feedback=({sign:'Khách đã đến lớp. Tấm biển của em được gắn cạnh trường.',shelf:'Kệ đã đứng thẳng. Mực xếp tập mẫu lên kệ mới.',message:'Người giao thư đã tìm đúng nhà của Mực.',order:'Khách kiểm túi rồi gật đầu: “Thank you!”',water:'Hai luống đã đủ nước. Mầm khóa van.',portions:'Năm người đã có phần ăn. Vừng mời cả bàn ngồi xuống.'})[t.task];
+   feedback=({sign:'Khách đã đến lớp. Tấm biển của em được gắn cạnh trường.',shelf:'Kệ đã đứng thẳng. Mực xếp tập mẫu lên kệ mới.',message:'Bác đã trao thư cho '+currentLetter(t).who+'.',order:'Khách kiểm túi rồi gật đầu: “Thank you!”',water:'Hai luống đã đủ nước. Mầm khóa van.',portions:'Năm người đã có phần ăn. Vừng mời cả bàn ngồi xuống.'})[t.task];
    t.task='';t.pieces=[];
   }
  }else if(op==='dispatch'&&t.delivered&&Object.hasOwn(loads,value)&&s.active===s.origin){
@@ -146,8 +165,9 @@ export function cartMove(s,planet,revision,op,value){
  }else if(op==='hint'&&row&&!t.task&&t.stage==='load'){
   row.help=Math.min(3,row.help+1);
   feedback=clue(row,t.slots);
- }else if(op==='hint')feedback=hint(s,t);
+ }else if(op==='hint')feedback=t.task==='message'?tip(t):hint(s,t);
  else return 'Việc này chưa sẵn sàng.';
+ if(t.task==='message'&&['piece','undo','remove'].includes(op))t.mail.stop=0;
  if(op!=='push'||t.stage!=='arrived')t.feedback=feedback;
  t.rev++;v.cartTrip=t;return '';
 }
