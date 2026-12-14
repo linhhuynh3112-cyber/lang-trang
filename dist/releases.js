@@ -1,6 +1,14 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.7.0',date:'2026-12-15',title:'Bên cánh bướm',
+  changes:[
+   'Trong Xây dựng, đi tìm dấu thiên nhiên hoặc thử đặt vườn gần đó. Xem đường đi và số vàng còn lại trước khi xây.',
+   'So sánh số giỏ để dành khi giao một phần ăn và khi giao tối đa. Xem lại kho chung sau mỗi ca.',
+   'Mở Làng đổi thay để xem công việc, tập quán và phát minh của thời em đang sống.'
+  ]
+ },
+ {
   version:'0.6.0',date:'2026-12-15',title:'Phần cơm của Mực',
   changes:[
    'Sau chuyến rau, chọn sửa giỏ với Mầm để mang cơm đi hoặc làm bàn với Vừng để giữ chỗ cho Mực.',
