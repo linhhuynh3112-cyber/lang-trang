@@ -8,17 +8,18 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
-| P1 | [LT-001](#lt-001) | Mầm đợi sửa giỏ nhưng nút mục tiêu đưa về bến xe | Đã tái hiện | [45](docs/39-46/45.md) |
+| P1 | [LT-001](#lt-001) | Hẹn với Mầm hoặc Vừng nhưng nút mục tiêu đưa về bến xe | Đã tái hiện | [45](docs/39-46/45.md) |
 | P1 | [LT-002](#lt-002) | Mất tiêu điểm bàn phím sau khi đặt giỏ | Đã tái hiện | [44](docs/39-46/44.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh bằng cảm ứng không đặt được giỏ | Cần thử máy thật | [44](docs/39-46/44.md) |
+| P2 | [LT-006](#lt-006) | Hai nhân vật cùng đại diện cho Mầm | Chờ xác minh trên main | [42](docs/39-46/42.md) |
 | P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đã có trong kế hoạch | [46](docs/39-46/46.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình báo xe đang đi ngay khi còn xếp hàng | Đã xác minh nhãn | [44](docs/39-46/44.md) |
 
-P0 là mất dữ liệu, sai thưởng nghiêm trọng hoặc kẹt luồng chính. P1 gây trở ngại lớn cho mục tiêu hoặc phương thức điều khiển. P2 làm giảm trải nghiệm nhưng còn cách thay thế. P3 là điểm cần làm rõ với tác động hiện biết nhỏ. Giữ nguyên mã qua các phiên, xếp theo mức rồi theo ảnh hưởng. Khi sửa, ghi PR và chuyển sang chờ kiểm tra. Chỉ đưa vào lịch sử đã xử lý khi có SHA trên main và kết quả thử lại.
+P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghiêm trọng hoặc kẹt luồng chính. P1 gây trở ngại lớn cho mục tiêu hoặc phương thức điều khiển. P2 làm giảm trải nghiệm nhưng còn cách thay thế. P3 là điểm cần làm rõ với tác động hiện biết nhỏ. Giữ nguyên mã qua các phiên, xếp theo mức rồi theo ảnh hưởng. Khi sửa, ghi PR và chuyển sang chờ kiểm tra. Chỉ đưa vào lịch sử đã xử lý khi có SHA trên main và kết quả thử lại.
 
 ## Bằng chứng và cách nghiệm thu
 
-Cả năm mục dùng mốc và hồ sơ trong [nhật ký bên dưới](#lan-dau). Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001, LT-002 và LT-006 kiểm tra gần nhất ngày 14/12/2026 ở lượt 09 giờ trên `d714d11`. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-001
 
@@ -46,6 +47,13 @@ Cả năm mục dùng mốc và hồ sơ trong [nhật ký bên dưới](#lan-da
 
 ![Sau kéo nhanh, sau đặt bằng bàn phím, xe lệch 1 và 5 kg, xe cân 3 và 3 kg](docs/audit/2026-12-14/xep-xe.jpg)
 
+### LT-006
+
+**Phát hiện ngày 14/12/2026 trên d714d11.** Tạo làng mẫu 82, chưa nhận chuyến, trời nắng ở 106%, Chromium WebGL 390 × 844. Lọc nhân vật hiện trên màn hình theo `p.id === 0 || p.cartIcon`. Có hai đối tượng, người làm vườn và người mang dấu chuyến xe. Khó biết nên chọn ai, dù nút mục tiêu vẫn hoạt động.
+
+- Dùng lại đúng cư dân Mầm cho cảnh rơi cà rốt. Kiểm tra một đối tượng duy nhất ở sáu tư thế, bốn hướng, khi tải lại và khi hẹn sửa giỏ. Không để Mầm thay Vừng ở lời hẹn làm bàn.
+- Có thể xử lý ngay trong Mục 42. Kịch bản cảnh trên nhánh `codex/42-mam-san-lang` ghi một đối tượng ở cả sáu tư thế. Chờ thử lại sau hợp nhất.
+
 ### LT-004
 
 **Cả hai kích thước.** Đặt hai giỏ đầu bên trái, giỏ cuối bên phải. Lượt đầu 1 + 2 = 3, lượt chơi lại 4 + 6 = 10. Cả hai đều qua với cùng chuỗi vị trí. Hàm `weights` trong [cart-journey.js](dist/cart-journey.js) luôn trả về hai số rồi đến tổng. Kết quả đúng chưa đủ để kết luận trẻ biết so sánh khối lượng.
@@ -69,3 +77,9 @@ Cả năm mục dùng mốc và hồ sơ trong [nhật ký bên dưới](#lan-da
 - **Kiểm tra thêm** · Ở 390 × 844, mở van một lần, thử sai rồi sửa đủ 2 và 3 gáo. Bản lưu ghi hoàn thành tưới nước. Một số lần thao tác nhanh chưa ghi nhận nút chơi lại hoặc xác nhận tưới. Khi cuộn nút vào giữa và chờ giữa các bước thì hoàn thành được. Cần tách độ trễ mô phỏng khỏi lỗi nhập liệu trước khi lập mã mới.
 - **Kiểm thử** · `npm test` đạt 275/275 và `node checks/offline.mjs --check` đạt. Chưa thử máy thật, âm thanh, trình đọc màn hình, học sinh, bản lưu cũ hoặc toàn bộ hành tinh. Đây là một tuyến chơi, chưa đủ để kết luận về cả game.
 - **Lần tới** · Kiểm tra trạng thái Mục 42 và khả năng tìm thấy Mầm ở góc mặc định. Thử lại LT-002 bằng bàn phím từ lúc mở bảng, rồi đổi sang tuyến Vừng và nhiệm vụ chỉ đường. Ghi SHA, môi trường, kết quả, giới hạn và bước tiếp theo cho từng lần thử.
+
+### 09 giờ 31 · 14/12/2026 · Giờ Việt Nam
+
+- Sau [#47](https://github.com/linhhuynh3112-cyber/lang-trang/pull/47), main `d714d11` đạt 275/275. Chromium 158, Linux, WebGL phần mềm, 768 × 1024 giảm chuyển động, chuột và phím, hồ sơ 82 ngoại tuyến. LT-002 còn xảy ra khi chọn giỏ 1 kg, Tab ba lần và Enter đặt trái. Tiêu điểm về BODY.
+- Thử lệch, tải lại, sửa cân và giao rau. LT-001 tái hiện với Vừng sau khi hẹn làm bàn và xếp lại xe. Mục tiêu ghi “Vừng đợi bên bàn ăn” nhưng mở bước xếp 4, 6, 10 kg. Hoàn thành chuyến thứ hai, lắp bàn, thử đường bờ ao rồi thay bằng cây bàng. Giao thư thành công, một kiện rau, ví 28/20/8. Phản hồi sai chỉ rõ mốc cần thay, chưa quan sát trẻ.
+- Thêm LT-006. Kiểm tra tiếp nhận diện và thao tác chạm khi xoay, rồi chuyển sang tuyến chêm kệ. Không mở rộng Mục 42 sang lỗi xếp xe. Chưa thử máy thật.

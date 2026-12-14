@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · 09 giờ 31** · Sau [#47](https://github.com/linhhuynh3112-cyber/lang-trang/pull/47), đã kiểm tra ngoại tuyến tuyến Vừng và Mực trên `d714d11`, đạt 275/275. [LT-001, LT-002 và LT-006](AUDIT_BACKLOG.md) còn mở. Chưa thử máy thật. Tiếp theo là Mục 42.
+
 **Audit ngày 14/12/2026** · [Kết quả và ưu tiên](AUDIT_BACKLOG.md) trên `ce63acf` sau khi [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) hợp nhất. Nhánh `codex/audit-lang-trang-20261214` chỉ cập nhật tài liệu và ảnh. Đã thử chuyến xe ngoại tuyến ở hai kích thước, 275/275 bài kiểm thử đạt. Chưa thử máy thật. [#46](https://github.com/linhhuynh3112-cyber/lang-trang/pull/46) đã đóng khi chưa hợp nhất. Kiểm tra lại Mục 42 trước khi tiếp tục.
 
 **Đối chiếu ngày 12/12/2026.** GitHub đã xác nhận [PR #40](https://github.com/linhhuynh3112-cyber/lang-trang/pull/40) cho Mục 38 trên [main](https://github.com/linhhuynh3112-cyber/lang-trang/commit/609f8da176ec6092da2cb0b14ddb8a880814e7b5). [PR #41](https://github.com/linhhuynh3112-cyber/lang-trang/pull/41) bảo trì biểu tượng và [PR #42](https://github.com/linhhuynh3112-cyber/lang-trang/pull/42) bàn giao kế hoạch đã hợp nhất. [PR #43](https://github.com/linhhuynh3112-cyber/lang-trang/pull/43) của Mục 39 đã hợp nhất tại `cbc8dac`, mốc gốc của Mục 40. [PR #44](https://github.com/linhhuynh3112-cyber/lang-trang/pull/44) của Mục 40 đã hợp nhất tại `b0bdfa7`. Xác minh lại [PR hiện tại](https://github.com/linhhuynh3112-cyber/lang-trang/pulls) trước mỗi phiên.
