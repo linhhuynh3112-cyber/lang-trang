@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 14 giờ 30** · [LT-004](AUDIT_BACKLOG.md#lt-004) tái hiện trên main `06373d4`. Mục cuối đang thử trên `codex/46-bo-gio`. Kiểm tra PR trước khi tiếp tục. Giữ bộ giỏ cũ và phân biệt chưa có dữ liệu với không dùng gợi ý.
+
 **14/12/2026 · Sau [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5)** · Mục 45 đã hợp nhất. 295/295 đạt, bốn hồ sơ giao rau ngoại tuyến đúng số kiện. [LT-001 đã giải quyết](AUDIT_BACKLOG.md#lt-001). [LT-005](AUDIT_BACKLOG.md#lt-005) chờ trình đọc màn hình. Phiên kế tiếp đối chiếu PR và [nhật ký](AUDIT_BACKLOG.md), làm [46](docs/39-46/46.md) với [LT-004](AUDIT_BACKLOG.md#lt-004) nếu chưa có phiên khác. Giữ vị trí giỏ đang xếp ở bản lưu cũ. LT-008 và LT-009 cần duyệt phạm vi.
 
 **14/12/2026 · Mục 45** · Nhánh `codex/45-bua-com` trên `12c1982` sau [#57](https://github.com/linhhuynh3112-cyber/lang-trang/pull/57). [Giao rau đến lời hẹn](docs/39-46/bua-com/giao.jpg). [LT-001 và LT-005](AUDIT_BACKLOG.md#lt-001) chờ kiểm tra lại trên main. Chạy `node tools/meal-smoke.mjs`, đối chiếu số kiện, tên món và lời hẹn khi xếp dở. Kiểm tra PR trước khi tiếp tục. [LT-004](AUDIT_BACKLOG.md#lt-004) dành cho 46.

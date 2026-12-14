@@ -57,6 +57,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - **14/12/2026 · 390 × 844 và 768 × 1024, `12c1982` và nhánh `e91811e`.** Trên bản trước và sau, lặp trái, trái, phải vẫn cân cả hai bộ. Ưu tiên LT-004 trong 46. Đối chiếu thư viện M1 Toán 4 Kết nối tri thức, tập 1. Cộng, trừ và so sánh khối lượng ở mức khởi động, chưa gắn số bài SGK. Thử đổi chỗ giỏ lớn để phân biệt suy luận với nhớ vị trí.
 
+- **14/12/2026 · 14 giờ 30** · [Kiểm tra lại trên main 06373d4](#14-giờ-30--14122026--giờ-việt-nam). Vẫn qua được cả hai bộ bằng cùng vị trí. Tiếp tục trong 46.
+
 ### LT-005
 
 **Màn xếp xe ở cả hai kích thước, kiểm tra bổ sung bằng mã nguồn.** So cảnh 1 kg đối diện 5 kg với cảnh 3 kg mỗi bên. [cart-art.js](dist/cart-art.js) đặt cùng nhãn “Xe chở rau trên đường, ở cột 0 trên 3” cho hình ở cả hai trạng thái. Các nút vẫn ghi tổng từng bên nên còn cách đọc số.
@@ -162,3 +164,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Đối chiếu `a5c7c1d` (cùng mã game với `12c1982` sau #57) với `e91811e` và [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5). Chromium 158 Linux, SwiftShader và Canvas, 390 × 844 và 768 × 1024, hồ sơ Người 82 riêng, ngoại tuyến. Chạm, kéo, chuột và phím. Thử thiếu giỏ, lệch 1 với 5, gợi ý, thoát và sửa thành 3 với 3. Men suối tới 1 rồi chuyển qua cầu tới 3, đặt tên và hẹn. Đã xác minh LT-001. LT-005 còn kiểm tra bằng âm thanh. LT-004 vẫn mở.
 - Chơi lại trên main với bốn hồ sơ đã cân xe. Dùng [kịch bản giao](tools/meal-smoke.mjs). Cầu 2 → 3, men suối 1 → 2 → 3, cùng Mầm tới 3. Mỗi hồ sơ ghi một kiện cho dự án 1. Khi đã mở Mặt Trăng, kho 2 → 3, sổ dự án không tăng. Tải lại giữa lúc dỡ, bỏ qua, xem lại, hai thẻ và nhấn lặp đều giữ số kiện, ví không đổi. 295/295 đạt.
 - [Khung hình](docs/39-46/bua-com/giao.jpg) cho thấy rau từ xe tới bếp và món đã dọn. Trẻ có thể giữ lời hẹn dù đã xếp dở chuyến khác. Cảnh cận vẫn tách khỏi đường thực trên bản đồ. Chưa đo độ liền mạch trên máy thật. [Phép đo bản đồ](PROGRESS.md#tien-do-39-46) cho thấy trung vị 2D khi CPU chậm 4 lần tăng 74,2 → 83,4 ms. Cần lặp trước khi kết luận. Chưa thử loa, iPhone, Android hay quan sát học sinh. Chưa thêm việc ngoài kế hoạch.
+
+### 14 giờ 30 · 14/12/2026 · Giờ Việt Nam
+
+- Main `06373d4` sau #59, 295/295. Hồ sơ thử riêng Người 82, 106%, Chromium 158 Linux, WebGL phần mềm, ngoại tuyến. 768 × 1024 chuột và phím giảm chuyển động rồi 390 × 844 chạm và phím. Nhận việc từ Mầm, thử thiếu giỏ, lệch 1 với 5 kg, xin gợi ý, thoát và tải lại, chuyển 2 kg sang trái, xe cân 3 với 3. Men suối rồi qua cầu tới Vừng. Chọn Súp nắng đầu mùa. Mở lại khi xếp dở, làm bàn hoặc sửa giỏ ngay ở bến. LT-001 không tái phát.
+- LT-004 tái hiện trên cả hai khổ. Lặp trái, trái, phải với 4, 6, 10 kg vẫn đi được. Sổ dự án giữ một kiện, ví 28/20/8. Trục xe nghiêng, các nút cho biết bên nặng nhưng lời nhắc khi thử sai chưa nói lệch bao nhiêu. Chưa có căn cứ phân biệt tự làm và làm sau gợi ý. Trong 46 kiểm tra dự đoán, hai hướng cân và báo cáo riêng. Liên hệ cộng và trừ số tự nhiên M1 Toán 4 tập 1 mức khởi động, chưa xác định bài SGK. Chưa thử máy thật, trình đọc màn hình hay quan sát học sinh.
