@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · Sau [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52)** · Mục 43 đã hợp nhất tại `b544728`. [Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49206782431) thành công. Trên main kiểm tra lại 18/18 lượt máy quay, chạm củ, tuyến biển chỉ đường và 282/282 bài kiểm thử. [LT-007 đã giải quyết](AUDIT_BACKLOG.md#lt-007). LT-002 và LT-001 còn mở. Thêm [LT-008](AUDIT_BACKLOG.md#lt-008) về lời mời che Mầm trên cả hai bản. Tiếp theo là Mục 44.
+
 **14/12/2026 · 10 giờ 28** · Audit trên `eb8c405` đạt 279/279. Tuyến biển tới lớp hoàn thành ngoại tuyến. [LT-001 và LT-002 còn mở, LT-007 thuộc Mục 43](AUDIT_BACKLOG.md). Chưa thử máy thật.
 
 **Sau #49 · 14/12/2026** · Mục 42 đã hợp nhất tại `dea861f`. [GitHub Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49200134966) thành công. Chạy lại hai kịch bản Mầm và kiểm tra ngoại tuyến trên main, [LT-006](AUDIT_BACKLOG.md#lt-006) đã giải quyết trong làng mẫu. Chưa thử máy thật. Phiên tiếp theo kiểm tra Mục 43.
@@ -19,7 +21,7 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [40 · Ba công trình dễ nhận ra](docs/39-46/40.md) | Đã hợp nhất | [#44](https://github.com/linhhuynh3112-cyber/lang-trang/pull/44) · `codex/40-ba-cong-trinh` | [Ba dáng không nhãn](docs/39-46/ba-cong-trinh/khong-nhan.jpg) · [So sánh 270%](docs/39-46/ba-cong-trinh/270.jpg) · 270/270. WebGL tốn thêm thời gian vẽ. Chưa thử máy thật hoặc với trẻ. |
 | [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Đã hợp nhất | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
 | [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã hợp nhất | [#49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) · `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
-| [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã thử trên nhánh | `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
+| [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã hợp nhất | [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52) · `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chưa triển khai | — | — |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
 | [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
@@ -28,7 +30,7 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 
 ### Mục 43 · Máy quay và nút điều khiển · 14/12/2026
 
-Nhánh `codex/43-may-quay` từ `5911656` sau [#51](https://github.com/linhhuynh3112-cyber/lang-trang/pull/51). [LT-007](AUDIT_BACKLOG.md#lt-007) chờ xác minh trên main. Ở 106%, chạm Mầm bên mái lều xanh trước đây mở bảng che cả giỏ lẫn củ vừa rơi. Bây giờ máy quay đưa Mầm vào giữa sân, giữ củ bên phải và chỉ mở bảng khi chọn **Giúp Mầm**. Chạm **Gợi ý** để xem việc cần làm hoặc **Trở lại** để về đúng chỗ. Tự kéo, xoay hoặc chụm sẽ ngắt chuyển động. Chế độ giảm chuyển động đến thẳng đích.
+Nhánh `codex/43-may-quay` từ `5911656` sau [#51](https://github.com/linhhuynh3112-cyber/lang-trang/pull/51). [LT-007](AUDIT_BACKLOG.md#lt-007) đã xác minh trên main `b544728`. Ở 106%, chạm Mầm bên mái lều xanh trước đây mở bảng che cả giỏ lẫn củ vừa rơi. Bây giờ máy quay đưa Mầm vào giữa sân, giữ củ bên phải và chỉ mở bảng khi chọn **Giúp Mầm**. Chạm **Gợi ý** để xem việc cần làm hoặc **Trở lại** để về đúng chỗ. Tự kéo, xoay hoặc chụm sẽ ngắt chuyển động. Chế độ giảm chuyển động đến thẳng đích.
 
 - [Đối chiếu](docs/39-46/may-quay/doi-chieu.jpg) theo hàng 390 × 844 và 768 × 1024. Từ trái sang phải là sân gốc, chạm trên bản gốc, chạm trên nhánh mới, trở lại. Gốc `eb8c405` có cùng dist với `5911656`. Lời mời sự kiện có thể xuất hiện lại sau khi thoát. [Đoạn 390](docs/39-46/may-quay/390.mp4) và [768 giảm chuyển động](docs/39-46/may-quay/768.mp4) dùng khung hình trình duyệt thu nhỏ, trình bày trong 6 giây. Cuối đoạn 390 dùng ảnh trở về của lượt lặp cùng góc. Thời lượng đã chỉnh để xem thao tác.
 - [Vùng chạm](docs/39-46/may-quay/nut.jpg) theo thứ tự Trở lại, Giúp Mầm, Gợi ý. Rộng 94,4 / 155,8 / 94,4 px ở 390 và 103,5 / 170,9 / 103,5 px ở 768, cao 50 px CSS. Nút ở cạnh dưới để dễ với một tay. Chưa đo tầm với thực tế.
@@ -57,7 +59,7 @@ WebGL tăng nhiều nhất 10,2 ms ở 768. Kịch bản đo lúc kéo ngoài c�
 | iPhone | Chưa thử | 0 mẫu | Chưa đo | Thiếu thiết bị |
 | Android tầm trung | Chưa thử | 0 mẫu | Chưa đo | Thiếu thiết bị |
 
-Sau khi xác nhận hợp nhất, [thử 10 phút mỗi máy](QUALITY_STANDARDS.md#thiet-bi) ở sân 82. Lặp kéo, xoay, phóng, chọn Mầm, trở về, theo chân. Ghi máy, hệ điều hành, trình duyệt, SHA, đếm khoảng giữa hai khung requestAnimationFrame liên tiếp khi thao tác, tính tỷ lệ ≤ 33 ms và đối chiếu mốc 95%. Ghi lỗi chạm, lúc khựng và nhiệt nếu đo được. Chưa đo pin hoặc quan sát học sinh. Xác minh LT-007 trên main trước khi đóng và chuyển sang [Mục 44](docs/39-46/44.md).
+Sau khi xác nhận hợp nhất, [thử 10 phút mỗi máy](QUALITY_STANDARDS.md#thiet-bi) ở sân 82. Lặp kéo, xoay, phóng, chọn Mầm, trở về, theo chân. Ghi máy, hệ điều hành, trình duyệt, SHA, đếm khoảng giữa hai khung requestAnimationFrame liên tiếp khi thao tác, tính tỷ lệ ≤ 33 ms và đối chiếu mốc 95%. Ghi lỗi chạm, lúc khựng và nhiệt nếu đo được. Chưa đo pin hoặc quan sát học sinh. Tiếp theo là [Mục 44](docs/39-46/44.md).
 
 ### Mục 42 · Mầm biết kể chuyện · 14/12/2026
 

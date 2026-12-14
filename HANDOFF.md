@@ -1,10 +1,6 @@
 # Bắt đầu phiên phát triển mới
 
-**14/12/2026 · Mục 43** · Sau [#51](https://github.com/linhhuynh3112-cyber/lang-trang/pull/51), kiểm tra PR `codex/43-may-quay` và [kết quả 18 lượt](PROGRESS.md#tien-do-39-46). Nếu đã hợp nhất, chạy lại `node tools/focus-smoke.mjs` trên main, xác minh [LT-007](AUDIT_BACKLOG.md#lt-007) rồi cập nhật PR audit. Tiếp theo [Mục 44](docs/39-46/44.md), ưu tiên LT-002 khi xếp giỏ và thử túi hàng của khách. LT-001 thuộc 45. Chưa thử 10 phút trên iPhone và Android.
-
-**14/12/2026 · 10 giờ 28** · Đọc [LT-007](AUDIT_BACKLOG.md#lt-007) và đối chiếu [phiếu 43](docs/39-46/43.md). Chỉ đóng sau khi kiểm tra lại trên main.
-
-**14/12/2026** · [Mục 42](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) đã vào main, [LT-006](AUDIT_BACKLOG.md#lt-006) đã xác minh. Tiếp theo kiểm tra PR của [Mục 43](docs/39-46/43.md), thử xoay, chụm, chọn Mầm và trở về sân ở cả hai khổ. Theo dõi 2D ở 390 px. Giữ LT-001 và LT-002 cho đúng phiếu.
+**14/12/2026 · Sau [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52)** · Mục 43 đã vào main tại `b544728`. [LT-007](AUDIT_BACKLOG.md#lt-007) đã xác minh ở hai khổ. Đọc nhật ký cuối tệp và kiểm tra PR [Mục 44](docs/39-46/44.md) trước khi bắt đầu. Ưu tiên [LT-002](AUDIT_BACKLOG.md#lt-002) khi xếp giỏ, kiểm tra LT-003, LT-005 và thử túi hàng của khách. Giữ LT-001 cho 45. [LT-008](AUDIT_BACKLOG.md#lt-008) cần duyệt riêng. Khi thử chạm Mầm, ghi lại cả lời mời sự kiện và phần tử dưới điểm chạm. [Thử 10 phút](QUALITY_STANDARDS.md#thiet-bi) trên iPhone và Android vẫn chờ thiết bị.
 
 [Kho mã](https://github.com/linhhuynh3112-cyber/lang-trang) · [Game trên GitHub Pages](https://linhhuynh3112-cyber.github.io/lang-trang/) · [PR đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls) · [GitHub Actions](https://github.com/linhhuynh3112-cyber/lang-trang/actions)
 
