@@ -10,6 +10,7 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 |---|---|---|---|---|
 | P1 | [LT-001](#lt-001) | Hẹn với Mầm hoặc Vừng nhưng nút mục tiêu đưa về bến xe | Đã tái hiện | [45](docs/39-46/45.md) |
 | P1 | [LT-002](#lt-002) | Mất tiêu điểm bàn phím sau khi đặt giỏ | Đã tái hiện | [44](docs/39-46/44.md) |
+| P2 | [LT-007](#lt-007) | Bảng chuyến xe che Mầm ngay khi chạm | Đề xuất trong lộ trình | [43](docs/39-46/43.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh bằng cảm ứng không đặt được giỏ | Cần thử máy thật | [44](docs/39-46/44.md) |
 | P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đã có trong kế hoạch | [46](docs/39-46/46.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình báo xe đang đi ngay khi còn xếp hàng | Đã xác minh nhãn | [44](docs/39-46/44.md) |
@@ -18,7 +19,7 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 ## Bằng chứng và cách nghiệm thu
 
-LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001 và LT-002 tái hiện trên `d714d11` và bản thử #49 ngày 14/12/2026. Xem thêm [LT-006 đã giải quyết](#lt-006). LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49 và gần nhất trên `eb8c405` ngày 14/12/2026. Xem thêm [LT-006 đã giải quyết](#lt-006). LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-001
 
@@ -36,6 +37,14 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Kiểm tra cách [app.js](dist/app.js) dựng lại hộp thoại khi số phiên bản thay đổi. Khôi phục tiêu điểm theo vị trí điều khiển ổn định.
 - Dùng Tab, Shift+Tab và Enter xếp đủ ba giỏ, sửa một giỏ và thử cho xe lăn. Sau mỗi lần đặt phải thấy viền tiêu điểm ở nút hợp lệ trong bảng. Escape vẫn đóng được bảng.
+
+### LT-007
+
+**Đề xuất trải nghiệm · Phát hiện và kiểm tra ngày 14/12/2026, 10 giờ 28.** Trên [main eb8c405](https://github.com/linhhuynh3112-cyber/lang-trang/commit/eb8c4050aa90ae5d70973c18e9264d3d612f1269), Chromium 158 mô phỏng cảm ứng, WebGL ở 390 × 844 và 768 × 1024. Làng Người, thung lũng 82, sáng nắng, tâm (−1,04, −2,02), góc 0°, zoom 106%.
+
+- Chờ củ rơi rồi chạm Mầm cạnh mái xanh. Bảng chuyến xe mở ngay trên nhân vật, tâm và zoom giữ nguyên. Có thể chơi tiếp nhưng khó quan sát Mầm và vật vừa rơi, nhất là khi thu xa. Chưa quan sát học sinh.
+- [Mục 43](docs/39-46/43.md) đã đủ điều kiện sau #49. Tập trung vào nhân vật trước khi mở bảng, giữ lối trợ giúp và trở lại. Không thay luật giao rau.
+- Nghiệm thu bằng ảnh cùng góc, thử ba lần ở từng mức 52%, 106%, 270% trên hai khổ. Khi thoát phải trả lại tâm, góc, zoom, tiêu điểm và trạng thái theo chân. Kiểm tra kéo, chụm, xoay, nhấn đôi và thoát giữa chuyển cảnh. Chờ xác minh lại trên main trước khi đóng mã.
 
 ### LT-003
 
@@ -89,3 +98,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Trên main `dea861f`, Chromium 158 mô phỏng 390 × 844, cảm ứng, WebGL, hồ sơ 82 riêng, âm thanh tắt. Đã thử xe trống, lệch, xin gợi ý, tải lại ngoại tuyến, sửa cân và giao rau. Ở kệ của Mực, miếng 1 cm khiến kệ vẫn nghiêng. Thay bằng 3 cm theo thước, kệ đứng thẳng và bản lưu ghi `done=["shelf"]`. Một kiện rau, ví 28/20/8.
 - Đã xác minh LT-006 trên main. Không phát hiện lỗi mới ở tuyến này. Chưa thử máy thật hoặc với trẻ. Phiên sau ưu tiên camera và điều khiển ở Mục 43, đổi tuyến sang biển chỉ đường.
+
+### 10 giờ 28 · 14/12/2026 · Giờ Việt Nam
+
+- [#50](https://github.com/linhhuynh3112-cyber/lang-trang/pull/50) đã hợp nhất. Thêm LT-007 trên `eb8c405`. Không phát hiện P0. Node 22 đạt 279/279. Đã ghi ảnh gốc ở cả hai khổ cho Mục 43.
+- Hồ sơ 82 riêng, 768 × 1024 ngoại tuyến, chuột và bàn phím, giảm chuyển động. Thử xe trống và xếp lệch, xin gợi ý, tải lại, sửa cân. LT-002 vẫn trả tiêu điểm về BODY. Hẹn Vừng, xếp lại xe và tải lại, LT-001 vẫn mở bến xe. Sau hai chuyến và lắp bàn, thử viết biển “Qua nhà mái xanh · Rẽ ở bờ ao”. Phản hồi chỉ rõ cây bàng, thay mảnh cuối thì khách tới lớp. Bản lưu ghi `sign=1`, ví 28/20/8, đúng một kiện rau.
+- Ưu tiên Mục 43. Giữ LT-002 và LT-001 cho 44 và 45. Chưa thử máy thật, nhiệt, pin hoặc học sinh. Lượt kế tiếp kiểm tra thao tác trên bản đã hợp nhất và thử túi hàng của khách.
