@@ -62,8 +62,11 @@ const fragment=`
   float bend=sin(q.y*6.+q.x*2.-clock*.85);
   float ripple=sin(q.x*7.+q.y*3.+clock*.6)+bend*.64;
   shore+=.012*ripple;
-  vec3 water=mix(vec3(.032,.505,.54),vec3(.38,.813,.676),1.-smoothstep(.0,.37,shore));
-  water+=vec3(.036,.07,.052)*ripple;
+  vec3 water=mix(vec3(.018,.436,.54),vec3(.33,.86,.731),1.-smoothstep(.0,.37,shore));
+  // Narrow reflected streaks trace the current. Keep the shoreline still.
+  float current=sin(13.*(q.x+q.y)+ripple+clock*.82+sin(q.x*9.-q.y*5.));
+  water+=vec3(.035,.077,.055)*ripple+vec3(.036,.061,.064)*current;
+  water+=vec3(.19,.25,.22)*smoothstep(.94,1.,current)*smoothstep(.28,1.,bend);
   water+=vec3(.28,.26,.19)*(1.-smoothstep(.0,.045,shore));
   if(detail>0.){
    float foam=sin(q.x*26.+bend*1.7+clock*1.1);
@@ -82,15 +85,16 @@ const fragment=`
   float dusk=clamp((sun.y-sun.x)*.65,0.,1.);
   vec3 warm=mix(vec3(1.,.962,.84),vec3(1.27,.74,.41),dusk);
   float shade=cover*strength;
-  vec3 sky=vec3(.59,.67,.78)+.078*n.z;
-  vec3 key=warm*(.13+.38*exposure);
-  return sky*(1.-.52*shade)+key*(1.-2.2*shade);
+  // Cool skylight above, warm reflected earth light below the eaves.
+  vec3 sky=mix(vec3(.64,.55,.49),vec3(.63,.74,.85),n.z*.5+.5);
+  vec3 key=warm*(.13+.41*exposure);
+  return sky*(1.-.46*shade)+key*max(0.,1.-2.2*shade);
  }
  vec3 village(vec3 rgb,vec3 n,float exposure,float cover){
   float dark=night*night;
   float sunlit=exposure*(1.-cover);
   vec3 light=daylight(n,exposure,cover);
-  vec3 moon=vec3(.298,.396,.71)+vec3(.14,.19,.26)*sunlit+.04*n.z;
+  vec3 moon=vec3(.322,.421,.712)+vec3(.14,.19,.26)*sunlit+.04*n.z;
   vec3 lit=rgb*mix(light,moon,dark);
   // Warm bounce under the brim and on hands, without washing out the eyes.
   if(material==5.){
@@ -112,7 +116,7 @@ const fragment=`
    falloff*=1.-max(n.z,0.)*smoothstep(0.,.16,dz);
    if(material==9.||(material==7.&&n.z>.5))falloff=0.;
    float pulse=1.+detail*(.032*sin(clock*4.)+.018*sin(clock*7.));
-   float glow=night*falloff*(.64*field.r+1.53*field.g*pulse);
+   float glow=night*falloff*(.83*field.r+1.86*field.g*pulse);
    lit+=vec3(1.,.49,.125)*(.19+rgb*.81)*glow;
   }
   return lit;
@@ -142,7 +146,10 @@ const fragment=`
    vec2 p=world.xy;
    float patch=sin(2.7*p.x+sin(3.7*p.y))+sin(2.3*p.y+sin(4.2*p.x));
    float blades=sin(26.*p.x+sin(19.*p.y))*sin(31.*p.y+3.*p.x);
-   rgb+=vec3(.046,.029,.009)*patch+vec3(.011,.011,.004)*blades;
+   // Broad washes of colour stay legible even in overview.
+   float wash=sin(p.x*.98+p.y*.74+patch*.61)+sin(p.y*1.4-p.x*.53);
+   rgb+=vec3(.047,.032,-.011)*patch+vec3(.042,.025,-.019)*wash;
+   rgb+=vec3(.019,.018,.008)*blades;
   }
   if(earth&&material==1.)rgb=stream(colour);
   else if(material==1.){
@@ -158,6 +165,10 @@ const fragment=`
    }
    if(material==7.)rgb*=1.+.046*detail*sin(68.*(p.x+p.y)) * sin(71.*(p.x-p.y+world.z));
    if(material==8.)rgb*=1.+.029*detail*sin(p.x*56.+2.*sin(p.y*23.))*sin(p.y*43.);
+  }
+  if(earth&&material==9.&&n.z>.1){
+   float fibre=sin(74.*world.y+3.*sin(world.z*5.));
+   rgb*=1.+.072*detail*fibre;
   }
   rgb+=highlight*vec3(.11,.075,.015);
   vec3 lit=rgb*(.75+.37*exposure+.074*n.z)*(1.-cover*strength);

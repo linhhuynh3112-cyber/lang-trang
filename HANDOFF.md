@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · Mục 48 · 0.4.0** · [Ảnh và kết quả chơi](PROGRESS.md#tien-do-48) trên `codex/art-48` sau [#77](https://github.com/linhhuynh3112-cyber/lang-trang/pull/77), main `4164389`. Kiểm tra PR của nhánh trước khi làm tiếp. Phiên sau, nếu 48 đã hợp nhất, thử lại Mầm, Vừng và [LT-018](AUDIT_BACKLOG.md#lt-018) trên main, ưu tiên làng xây qua giao diện. Đối chiếu thời gian vẽ trên [thiết bị](QUALITY_STANDARDS.md#thiet-bi) khi có máy. Đọc [phiếu 49](docs/47-52/phieu.md#49) trước khi triển khai vòng chơi mới. Giữ nguyên hồ sơ lớp 4 và kiểm tra lại phép cân khi đổi vị trí giỏ.
+
 **15/12/2026 · 01 giờ 23** · [#76](https://github.com/linhhuynh3112-cyber/lang-trang/pull/76) đã hợp nhất. Main `9af3a8a`, 0.3.0, xác minh [LT-008](AUDIT_BACKLOG.md#lt-008) đạt cả hai khổ. [LT-018](AUDIT_BACKLOG.md#lt-018) cần đối chiếu thêm ở làng đông. Kiểm tra nhánh `codex/art-48` và PR trước khi tiếp tục [Mục 48](docs/47-52/phieu.md#48).
 
 **15/12/2026 · Mục 47 · 0.3.0** · Xem [ảnh và kết quả](PROGRESS.md#tien-do-47-52) trên `codex/ui-47` sau [#75](https://github.com/linhhuynh3112-cyber/lang-trang/pull/75). Kiểm tra trạng thái PR trước khi làm tiếp. Sau hợp nhất, chạy lại `tools/hud-smoke.mjs` trên main ở cả hai khổ để xác minh [LT-008](AUDIT_BACKLOG.md#lt-008). Phiên kế tiếp mới chuyển sang [48](docs/47-52/phieu.md#48) nếu 47 đã hợp nhất. Lưu ý giới hạn iOS của LT-016 và giữ LT-017 cho 52.

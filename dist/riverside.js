@@ -7,7 +7,7 @@ const tau=Math.PI*2;
 export const groundZ=t=>t.wet?-.07:t.height*rise;
 const rock=[0x978577,0xb9a792,0x857d71,0xc6b89f];
 const leaves=[
- [0x236948,0x429345,0x76ad38,0xb7d949],
+ [0x145955,0x24815a,0x75b638,0xc3df58],
  [0x1d624c,0x308549,0x64a842,0x9bcc45],
  [0x924a32,0xd36c32,0xf59d39,0xffce61],
  [0x255d57,0x478e71,0x93bc97,0xe6f6f9]
@@ -71,21 +71,37 @@ export function grove(part,t,seed,season,lite,low){
   }
   tuft(part,u-.19,v+.1,0,.19,angle);
  }
- const crown=(a,b,z,r,n)=>{
-  round(a,b,z,r*.56,r,r*.76,LEAF+dark,n);
-  round(a,b,z+r*.76,r,r*.38,r*.78,LEAF+mid,n);
+ // Broad, staggered leaf clusters break up repeated cone silhouettes.
+ const crown=(a,b,z,r,col,n)=>{
+  // Shared ring edges, no hidden caps between layers. Use a single
+  // sunlit tip rather than a third full strip.
+  const {point,triangle,quad}=part;
+  const base=point(a,b,z),tip=point(a,b,z+r*1.58);
+  const edge=i=>{
+   const x=r*Math.cos(i*tau/n),y=r*Math.sin(i*tau/n);
+   return [point(a+x,b+y,z+r*.65),point(a+x*.74,b+y*.74,z+r*1.22)];
+  };
+  const first=edge(0);
+  let prev=first;
+  for(let i=1;i<=n;i++){
+   const next=i===n?first:edge(i);
+   triangle(base,next[0],prev[0],LEAF+dark);
+   quad(prev[0],next[0],next[1],prev[1],LEAF+col);
+   triangle(prev[1],next[1],tip,LEAF+(col===mid?light:cap));
+   prev=next;
+  }
  };
- const r=.41*size;
- crown(u,v,h-.09,r,lite?5:6);
- if(variant>.31)crown(u+.205,v-.12,h-.15,r*.72,5);
- round(u-.09,v+.07,h+r*.86,r*.78,r*.37,r*.61,LEAF+light,5);
- if(lite)return;
- round(u-.072,v+.035,h+r*1.42,r*.42,r*.19,r*.23,LEAF+cap,5);
- if(variant>.76)round(-.25,-.26,.01,.24,.1,.35,LEAF+mid,6);
- if(season===0&&variant>.42){
-  for(let i=0;i<3;i++){
-   const a=angle+i*2.2;
-   round(u+r*.89*Math.cos(a),v+r*.89*Math.sin(a),h+r*.56,.055,.026,.082,LEAF+0xffd8bb,5);
+ const r=.375*size;
+ crown(u,v,h-.10,r,mid,lite?5:7);
+ for(let i=0;i<(lite?1:variant<.4?2:3);i++){
+  const a=angle+i*tau/3;
+  const x=u+.243*Math.cos(a),y=v+.243*Math.sin(a);
+  crown(x,y,h-.16+i*.052,r*.62,i===1?light:mid,5);
+ }
+ if(!lite&&season===0&&variant>.43){
+  for(let i=0;i<4;i++){
+   const a=angle+i*1.73;
+   round(u+r*.7*Math.cos(a),v+r*.7*Math.sin(a),h+r*.70,.071,.045,.092,LEAF+0xffc6b3,5);
   }
  }
 }
@@ -185,15 +201,31 @@ export function trail(part,t,street,lite){
   const rim=ring.map(([a,b])=>point(Math.abs(a)===.5?a:a*size,Math.abs(b)===.5?b:b*size,z));
   rim.forEach((p,i)=>triangle(center,p,rim[(i+1)%rim.length],col));
  };
- band(1.24,.003,0xb8b75d);
- band(1,.006,SOIL+0xd6a565);
- band(.69,.009,SOIL+0xeabe80);
+ band(1.24,.003,0x9e923e);
+ band(1,.006,SOIL+0xc37c46);
+ band(.78,.009,SOIL+0xffce86);
  if(lite)return;
  for(const [i,[a,b]] of ring.entries()){
   if(i%3||Math.abs(a)===.5||Math.abs(b)===.5)continue;
   if((i+Math.floor(detail*9))%4===0)stone(part,a*.79,b*.79,.007,.031+detail*.022,i%2?0xf7dcaa:0xb38859);
   if((i===3&&detail>.32)||(i===9&&detail<.32))tuft(part,a*1.38,b*1.38,.003,.084,detail*tau);
  }
+}
+
+// A notched lotus leaf with five cupped petals, entirely on its water tile.
+export function lotus({point,triangle,round},t){
+ const angle=t.detail*tau,u=.15*Math.sin(angle),v=.13*Math.cos(angle);
+ const pad=(x,y,r,z)=>{
+  const edge=i=>point(x+r*Math.cos(angle+i*tau/10),y+r*Math.sin(angle+i*tau/10),z+.014);
+  for(let i=0;i<9;i++)triangle(point(x,y,z),edge(i),edge(i+1),i%2?0x469444:0x69ae47);
+ };
+ pad(u,v,.216,.009);
+ pad(-u,-v,.129,.026);
+ for(let i=0;i<5;i++){
+  const a=i*tau/5;
+  round(u+.055*Math.cos(a),v+.055*Math.sin(a),.033,.054,.014,.114,i%2?0xff89a4:0xffc1cb,5);
+ }
+ round(u,v,.055,.053,.038,.093,0xffde6b,6);
 }
 
 export const fireCentre=[-.155,.136];

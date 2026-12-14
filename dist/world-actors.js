@@ -21,8 +21,21 @@ function animal({box},walk){
  }
 }
 
+// Octagonal cheeks keep a flat plane for eyes, with a narrower chin.
+function face({point,quad},y,z,skin){
+ const ring=(r,h)=>[[-.10,-.14],[.10,-.14],[.17,-.079],[.17,.082],
+  [.102,.146],[-.102,.146],[-.17,.082],[-.17,-.079]].map(([x,v])=>point(x*r,y+v*r,z+h));
+ const jaw=ring(.72,0),cheeks=ring(1,.065),temples=ring(1,.244);
+ for(let i=0;i<8;i++){
+  const j=(i+1)%8;
+  quad(jaw[i],jaw[j],cheeks[j],cheeks[i],skin);
+  quad(cheeks[i],cheeks[j],temples[j],temples[i],skin);
+ }
+}
+
 // The shoes stay planted; body mass shifts forward from the hips.
-export function mamMesh({box,round,contact},p,skin,hair){
+export function mamMesh(part,p,skin,hair){
+ const {box,round,contact}=part;
  const m=p.mam,coat=CLOTH+0x2b7963,scarf=CLOTH+0xd85236;
  const bend=m.lean,y=.035+bend*.7,z=.43-bend*.55;
  contact(0,0,0,.23,.19,.52);
@@ -32,15 +45,31 @@ export function mamMesh({box,round,contact},p,skin,hair){
  }
  box(0,y*.48,.218,.27,.19,.27-bend*.16,coat,.226,.17);
  box(0,y*.54+.035,.325,.25,.17,.06,scarf);
+ box(0,y*.54+.035,.362,.253,.174,.014,0xffcf61);
  box(-.074,y*.52-.073,.318,.08,.05,.119,scarf,.052,.026,-.54);
- box(0,y,z,.321,.274,.249,skin);
+ face(part,y,z,skin);
+ // Twin knots and trailing scarf identify Mầm even from the back.
+ for(const k of [-1,1]){
+  const u=.158*k;
+  round(u,y-.077,z+.205,.068,.094,.077,hair);
+  round(u,y-.077,z+.282,.094,.052,.071,hair);
+  round(u,y-.077,z+.254,.095,.099,.034,scarf);
+  box(.115*k,y+.137,z+.079,.044,.02,.022,0xf07856);
+  box(.043*k,-.106,.235+bend*.32,.071,.03,.126,scarf,.05,.03,-.36-bend);
+ }
  box(0,y-.021,z+.215,.353,.297,.083,hair,.27,.255);
+ box(0,y-.097,z+.247,.277,.176,.085,hair,.18,.115);
+ box(0,y-.147,z+.086,.28,.054,.167,hair);
  box(-.123,y+.125,z+.173,.095,.027,.09,hair,.056,.021,.52);
  box(.059,y+.135,z+.199,.112,.029,.063,hair,.086,.025,-.49);
  for(const k of [-1,1]){
   box(k*.168,y-.034,z+.03,.055,.215,.202,hair,.038,.18);
   box(k*.071,y+.14,z+.104,.075,.027,m.blink?.012:.071,cream);
-  if(!m.blink)box(k*.071+.014*m.gaze,y+.16,z+.129-.018*m.gaze,.034,.016,.034,ink);
+  if(!m.blink){
+   const x=k*.071+.019*m.gaze,h=z+.119-.014*m.gaze;
+   box(x,y+.16,h,.046,.018,.052,ink);
+   box(x-.01,y+.172,h+.029,.017,.009,.018,0xffffea);
+  }
   box(k*.076,y+.15,z+.188,.06,.021,.018,ink);
  }
  box(.014,y+.154,z+.065,m.phase==='drop'?.035:.061,.019,m.phase==='drop'?.038:.018,0x6b3731);
@@ -55,6 +84,7 @@ export function mamMesh({box,round,contact},p,skin,hair){
   return;
  }
  const rim=.325-bend*.22,front=.219+bend*.29;
+ for(let i=0;i<3;i++)box(-.04,front,rim-.114+.033*i,.283+.016*i,.206+.014*i,.014,0xe7a643);
  box(-.04,front,rim-.133,.26,.173,.116,WOOD+0x88512a,.316,.217);
  for(const k of [-1,1])box(-.04+k*.147,front,rim-.025,.025,.244,.036,WOOD+0xb47843);
  for(const k of [-1,1])box(-.04,front+k*.115,rim-.025,.317,.029,.036,WOOD+0xbc8748);
@@ -73,9 +103,9 @@ export function mamMesh({box,round,contact},p,skin,hair){
   // Root and leafy crown shift forward and settle flat on the path.
   for(let i=0;i<4;i++){
    const l=i/3,turn=(1-a.roll)*.97;
-   round(a.x+.156*l*a.roll,a.y-.095*l*a.roll,a.z-.05+.128*l*turn,.022+.061*l,.022+.061*l,.104,0xff8312,7);
+   round(a.x+.156*l*a.roll,a.y-.095*l*a.roll,a.z-.05+.128*l*turn,.022+.061*l,.022+.061*l,.104,SKIN+0xff8010,7);
   }
-  for(const k of [-1,0,1])box(a.x+.195*a.roll+.042*k,a.y-.137*a.roll,a.z+.155*(1-a.roll),.042,.084,.086,0x43862d,.027,.046,.62*k);
+  for(const k of [-1,0,1])box(a.x+.195*a.roll+.042*k,a.y-.137*a.roll,a.z+.155*(1-a.roll),.054,.096,.121,0x65b52d,.027,.046,.62*k);
  }
 }
 
@@ -87,10 +117,11 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  const asleep=p.activity==='sleep'&&!p.walking;
  const angle=guide||asleep?-s.yaw-Math.PI/4:Math.atan2(-(p.dx??.7),p.dy??.7);
  const scale=p.mam?1.24:mayor?1.13:child?.85:1;
- const {box,round,contact}=mesh.part({p,tracked},p.x,p.y,z,angle,scale);
+ const part=mesh.part({p,tracked},p.x,p.y,z,angle,scale);
+ const {box,round,contact}=part;
  const walk=p.walking&&!s.reduce?Math.sin(p.phase||0)*.57:0;
  if(p.animal){animal({box},walk);return;}
- if(p.mam){mamMesh({box,round,contact},p,skin,hair);return;}
+ if(p.mam){mamMesh(part,p,skin,hair);return;}
  if(p.mamIdentity){
   box(0,0,.33,.239,.199,.06,CLOTH+0xd85236);
   box(-.102,-.115,.285,.06,.044,.123,CLOTH+0xd85236,.04,.022);
@@ -115,23 +146,38 @@ export function actorMesh(mesh,s,p,z,time,tracked){
   for(let i=0;i<3;i++)box(-.34+i*.13,0,.269+bob,.018,.37,.012,cream);
   return;
  }
- // Local +y is forward. Each leg swings from the hip, opposite its arm.
+ // During a stride only the recovering foot lifts. Keep the support
+ // foot on the ground, and solve each leg back to its own hip.
+ const drink=p.activity==='meal'||p.activity==='tea';
+ const carrying=drink||working||p.crew||p.shipment||p.cartIcon;
+ const load=drink?.31+.06*beat:.29+.035*beat;
  for(const k of [-1,1]){
-  box(k*.068,0,0,.095,.105,.196,0x43405d,.11,.11,walk*k);
-  box(k*.068,.02+Math.sin(walk*k)*.196,.192*(1-Math.cos(walk)),.115,.15,.063,wood);
-  const lift=working?.95+beat*.32:walk*-k;
-  box(k*.16,0,.262+bob,.085,.092,.168,coat,.09,.1,lift);
-  box(k*.16,.165*Math.sin(lift),.4+bob-.165*Math.cos(lift),.082,.084,.085,skin);
+  const step=.19*Math.sin(walk*k);
+  const heel=p.walking&&!s.reduce?.056*Math.max(0,k*Math.cos(p.phase||0)):0;
+  const leg=.196+bob-heel,len=Math.hypot(step,leg);
+  box(k*.068,0,.196+bob-len,.095,.105,len,0x43405d,.11,.11,Math.atan2(step,leg));
+  box(k*.068,.02+step,heel,.115,.15,.063,wood);
+  // Grip the rim instead of swinging through a load when walking.
+  const y=carrying?.216:-.165*Math.sin(walk*k);
+  const hand=carrying?load+.056:.425+bob-.165*Math.cos(walk);
+  const drop=.425+bob-hand,arm=Math.hypot(y,drop);
+  const x=k*(drink?(p.activity==='tea'?.095:.141):.157);
+  box(x,0,.425+bob-arm,.085,.092,arm,coat,.09,.1,Math.atan2(y,drop));
+  box(x,y,hand-.038,.082,.084,.085,skin);
  }
  box(0,0,.164+bob,.273,.194,.27,coat,.226,.172);
  box(0,0,.23+bob,.279,.198,.046,band);
  box(0,.074,.344+bob,.085,.052,.082,cream);
- box(0,0,.43+bob,.33,.292,.268,skin);
+ face(part,0,.43+bob,skin);
+ box(0,.148,.501+bob,.043,.015,.014,0x873d33);
+ box(.068,.103,.261+bob,.036,.023,.087,band,.032,.026,-.34);
  box(0,-.02,.665+bob,.36,.331,.103,hair,.313,.29);
  box(0,-.134,.502+bob,.35,.072,.18,hair);
  for(const k of [-1,1]){
   box(k*.164,0,.58+bob,.052,.21,.113,hair);
-  box(k*.077,.148,.54+bob,.038,.016,.053,ink);
+  box(k*.077,.148,.54+bob,.047,.022,.061,ink);
+  box(k*.077-.01,.162,.576+bob,.016,.008,.018,cream);
+  box(k*.072,.144,.622+bob,.065,.019,.015,hair);
   box(k*.112,.148,.506+bob,.043,.017,.023,0xed8262);
   if(s.race==='fairy')box(k*.196,-.109,.29,.19,.052,.24,0xffaed3,.086,.03);
   if(['demon','beast','woodland'].includes(s.race))box(k*.153,0,.69,.091,.117,.152,s.race==='demon'?gold:hair,.026,.03);
@@ -139,6 +185,10 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  if(hat||p.role==='farmer'||guide||s.period>=5){
   const color=hat?rgb(hat.ink):guide?coat-CLOTH:s.period>=6?0x75d2df:0xf6bd61;
   const conical=hat?hat.style===2:p.role==='farmer'&&s.period<5;
+  if(conical){
+   round(0,0,.711+bob,.294,.294,.024,0x99582c,12);
+   round(0,0,.81+bob,.189,.17,.014,0xffe293,12);
+  }
   round(0,0,.728+bob,conical?.287:.22,conical?.026:.16,conical?.19:.1,color);
   round(0,0,.72+bob,.233,.236,.036,hat?rgb(hat.trim):band);
  }else if(mayor||child||s.mayorLook?.gender==='female'&&p.id%2===0){
@@ -149,12 +199,12 @@ export function actorMesh(mesh,s,p,z,time,tracked){
   round(0,0,1.043+bob,.085,.004,.093,LAMP+gold,4);
  }
  if(bag)box(.183,.115,.205,.11,.11,.171,rgb(bag.ink));
- if(p.activity==='meal'||p.activity==='tea'){
-  const tea=p.activity==='tea',h=.31+.06*beat;
+ if(drink){
+  const tea=p.activity==='tea',h=load;
   round(0,.233,h,.069,tea?.081:.136,.111,tea?0x239769:cream);
   round(0,.233,h+.111,tea?.061:.11,.044,.038,tea?wood:gold);
  }else if(working||p.crew||p.shipment||p.cartIcon){
-  const y=.219,h=.29+beat*.035;
+  const y=.219,h=load;
   if(p.historical&&s.period>=6){
    box(0,y,h,.269,.082,.204,ink);
    box(0,y+.044,h+.025,.212,.012,.152,LAMP+0x67e0df);
@@ -175,6 +225,7 @@ export function actorMesh(mesh,s,p,z,time,tracked){
    box(0,y,h,.265,.134,.11,cream);box(0,y+.05,h,.273,.056,.126,0x245686);
   }else{
    box(0,y,h-.079,.283,.174,.179,WOOD+wood,.327,.206);
+   box(0,y,h+.062,.338,.216,.024,0xd99743);
    for(const k of [-1,0,1])round(k*.088,y,h+.085,.058,.037,.071,p.role==='farmer'?0x9ad153:gold,5);
   }
  }

@@ -89,3 +89,23 @@ test('Changing preview interpolates light only, motion reduction and natural ble
  assert.equal(previewSky(last,natural,null,20,false).sky,natural);
  assert.equal(night.previous,undefined);
 });
+
+test('A loaded walk keeps one foot down and both hands at the rim, even mid-stride',()=>{
+ const s=state(),m=new Mesh(),wood=0x89503b;
+ const person={id:7,x:0,y:0,dx:0,dy:1,walking:true,shipment:true,role:'farmer'};
+ for(let i=0;i<16;i++){
+  const phase=i*Math.PI/8;
+  actorMesh(m.reset(),s,{...person,phase},0,phase,false);
+  const shoes=[Infinity,Infinity],grip=[false,false];
+  for(let j=0;j<m.used;j+=7){
+   const [x,y,z,r,g,b]=m.buffer.subarray(j,j+6),side=+(x>0);
+   if((r<<16|g<<8|b)===wood)shoes[side]=Math.min(shoes[side],z);
+   if(Math.floor(r/256)===SKIN>>>24&&y>.17&&z<.45){
+    const rim=.29+.035*Math.sin(phase*4+person.id)+.062;
+    if(Math.abs(z-rim)<.05)grip[side]=true;
+   }
+  }
+  assert.ok(shoes.every(h=>h>=0&&h<.06)&&Math.min(...shoes)<1e-6);
+  assert.deepEqual(grip,[true,true]);
+ }
+});

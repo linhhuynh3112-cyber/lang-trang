@@ -1,6 +1,14 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.4.0', date:'2026-12-15', title:'Theo dấu Mầm bên suối',
+  changes:[
+   'Tìm Mầm với hai búi tóc buộc khăn đỏ. Nhìn theo ánh mắt và bàn tay của bạn để tìm củ cà rốt.',
+   'Theo đường đất qua mái lều đan, nhìn sen nở bên bờ nước và ngắm sân làng khi bếp lên đèn.',
+   'Khi mang giỏ, dân làng giữ hai tay bên vành giỏ và bước từng chân.'
+  ]
+ },
+ {
   version:'0.3.0', date:'2026-12-15', title:'Sân làng trong tầm tay',
   changes:[
    'Chạm củ cà rốt để tìm Mầm. Lời mời vui chơi đã chuyển xuống gần thanh gỗ dưới sân.',
