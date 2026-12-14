@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · 10 giờ 28** · Audit trên `eb8c405` đạt 279/279. Tuyến biển tới lớp hoàn thành ngoại tuyến. [LT-001 và LT-002 còn mở, LT-007 thuộc Mục 43](AUDIT_BACKLOG.md). Chưa thử máy thật.
+
 **Sau #49 · 14/12/2026** · Mục 42 đã hợp nhất tại `dea861f`. [GitHub Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49200134966) thành công. Chạy lại hai kịch bản Mầm và kiểm tra ngoại tuyến trên main, [LT-006](AUDIT_BACKLOG.md#lt-006) đã giải quyết trong làng mẫu. Chưa thử máy thật. Phiên tiếp theo kiểm tra Mục 43.
 
 **14/12/2026 · 09 giờ 31** · Sau [#47](https://github.com/linhhuynh3112-cyber/lang-trang/pull/47), đã kiểm tra ngoại tuyến tuyến Vừng và Mực trên `d714d11`, đạt 275/275. [LT-001, LT-002 và LT-006](AUDIT_BACKLOG.md) còn mở. Chưa thử máy thật. Tiếp theo là Mục 42.
