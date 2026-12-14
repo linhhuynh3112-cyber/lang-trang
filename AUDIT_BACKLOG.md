@@ -4,18 +4,18 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã hợp nhất Mục 48. Tiếp theo là Mục 49, dùng kiến thức để hành động. Việc ngoài phiếu vẫn cần duyệt.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã hợp nhất Mục 49, xác minh LT-011. Tiếp theo là Mục 50, xem LT-019. Việc ngoài phiếu vẫn cần duyệt.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Tái hiện ở kệ · 49 | Sân chung sau [44](docs/39-46/44.md) |
-| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Tái hiện cả hai khổ · 49 | Luyện tập Tiếng Anh · 29, 35 |
+| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Đạt ở kệ 3 cm, còn kiểm tra các thao tác khác | Sân chung sau [44](docs/39-46/44.md) |
+| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Đạt trắc nghiệm khi mở lại, còn kiểm tra ráp chữ và khôi phục | Luyện tập Tiếng Anh · 29, 35 |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
 | P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
-| P2 | [LT-011](#lt-011) | Chọn đúng cây bàng vẫn bị hỏi nhà cạnh gì khi câu chưa đủ | Tái hiện · 49 | Gửi lời chỉ đường |
 | P2 | [LT-018](#lt-018) | Cư dân đứng trùng nhau khi làng đông | Tái hiện trong cảnh dựng, cần đối chiếu làng chơi thật | 48, 51 |
+| P2 | [LT-019](#lt-019) | Sổ không kể lại em đã giúp ai trước và vì sao | Đề xuất đã duyệt, chờ xác minh trên main sau 50 | [50](docs/47-52/phieu.md#50) |
 | P2 | [LT-014](#lt-014) | Phải bỏ cả phần đúng để sửa một gáo thừa | Đề xuất, cần duyệt | Dẫn nước vào luống |
 | P2 | [LT-012](#lt-012) | Gợi ý yêu cầu nhìn khe dưới chân kệ nhưng hình chỉ có mặt kệ | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
 | P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
@@ -51,6 +51,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-017
 
+**15/12/2026 · 03 giờ 24** · Main `fbece3d`, cả hai khổ. Chọn running, xin gợi ý, Escape và tải lại ngoại tuyến còn trắc nghiệm và phản hồi sai. Sửa runs, ngoại giao 8 → 16. Giữ mở để thử ráp chữ, bước nhỏ, hai thẻ và khôi phục mốc với cùng câu.
+
 **15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. Câu Anna ____ to the library every morning. Chọn running, kiểm tra, gợi ý, Escape và tải lại ngoại tuyến. Mất cả nút đã chọn và phản hồi sai. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
 
 **21 giờ 04 · 14/12/2026** · Tái hiện ở 390 × 844 trên main 787c070, cả khi tải lại ngoại tuyến. Giữ mã cũ. Mục 47 chỉ thay lối vào, không thay bản lưu câu hỏi.
@@ -63,6 +65,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
 
 ### LT-002
+
+**15/12/2026 · 03 giờ 24** · Main `fbece3d`, cả hai khổ. Enter chêm 3 cm, Tab rồi Shift+Tab trở lại đúng nút. Còn kiểm tra van, đặt bát và xem lời giải.
 
 **15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. Chêm kệ 3 cm bằng Enter vẫn mất tiêu điểm sau khi giao dịch hoàn tất. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
 
@@ -105,19 +109,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 **Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
 
-### LT-011
-
-**15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. [Chọn đúng mỗi mốc](docs/audit/2026-12-15/390partial.jpg) vẫn bị hỏi lại. [Sai mốc](docs/audit/2026-12-15/390wrong.jpg) rồi mở lại và [sửa đúng](docs/audit/2026-12-15/390right.jpg) thì cảnh bị thay bằng bếp, không thấy trao thư. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
-
-**Lỗi phản hồi · P2 · Phát hiện và kiểm tra 14/12/2026.** [Main f4ea9d9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/f4ea9d99cf3de0ab526f4debde854a2dbe4470d3), Chromium 158 Linux ngoại tuyến, WebGL phần mềm, 390 × 844 và 768 × 1024 mô phỏng. Dễ khiến trẻ bỏ mốc đã tìm đúng khi cần sửa cấu trúc câu. Vẫn tự sửa được, chưa thấy sai thưởng.
-
-1. Giao rau cho Vừng, vào “Gửi lời chỉ đường”. Mực đợi ở nhà mái xanh cạnh cây bàng. Chọn riêng “cạnh cây bàng” rồi “Cho người giao thư đi thử”. Hình cho thấy người đưa thư cạnh nhà bên cây bàng, nhưng game hỏi “Bên cạnh nhà cần có gì nữa?”. Xin giúp vẫn hỏi chi tiết phân biệt hai nhà.
-2. [Thử riêng bốn mảnh ở 390 × 844](docs/audit/2026-12-14/bon-manh.jpg). Câu hỏi giống nhau dù người giao thư đứng giữa, cạnh ao hay cạnh cây. [Ở 768 × 1024](docs/audit/2026-12-14/gui-thu.jpg), từ trái sang phải là mốc đúng đứng riêng, câu đủ nhưng sai mốc sau tải lại, đổi mốc và kết quả. Với câu đủ, game chỉ rõ đã tới ao và cần tìm cây bàng.
-3. Mong đợi phản hồi phân biệt thiếu lời dẫn và sai địa điểm. Ví dụ khi đã có mốc đúng, “Em đã tìm đúng cây bàng. Hãy bắt đầu bằng lời yêu cầu rồi tả mái nhà. Đặt mốc này cuối câu nhé.” Để trẻ tự ghép. Kiểm tra [phản hồi và gợi ý](dist/cart-journey.js), [vị trí người giao thư](dist/cart-art.js) và tên truy cập của hình. Ngoài 39–46, cần duyệt trước khi sửa.
-4. Nghiệm thu trên hai khổ với từng mảnh riêng, câu thiếu mốc, sai mốc và đúng. Lời nhắc và mô tả hình phải khớp với lựa chọn, không hỏi lại mốc đã đúng. Thoát và mở lại giữ câu dang dở, tự sửa và thử lại chỉ có một dấu hoàn tất, không tăng ví hoặc số kiện.
-
-**Thử lại 14/12/2026 trên main `c7fa895`** · Ở cả hai khổ sau khi chêm kệ, chọn riêng “cạnh cây bàng” vẫn bị hỏi nhà cạnh gì. Bỏ và ghép đủ câu thì tìm đúng Mực. LT-011 còn mở.
-
 ### LT-018
 
 **Lỗi hiển thị · P2 · phát hiện và kiểm tra 15/12/2026.** Main `9af3a8a`, Chromium 158 Linux, WebGL phần mềm 390 × 844. Khó phân biệt người làm việc và đồ đang cầm. Chưa thấy chặn chơi.
@@ -125,6 +116,13 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 1. Dùng Scene với Người 82 thung lũng, chỉ số thời kỳ 3, thêm nhà cấp 2 ở x từ −4 đến 1, y = 2 trong hồ sơ dựng. Tắt nhãn, sáng nắng, tâm (−1, 0), 144%, khung 4 giây. [Ảnh](docs/audit/2026-12-15/dong.jpg).
 2. Mong đợi từng người có chỗ đứng. Thực tế hai người 30 và 33 cùng (−0,89, −3,30), nhiều người khác chen ở sân. Đây là phép thử tải, chưa xác nhận cùng mật độ qua xây dựng thông thường.
 3. Mục 48 đối chiếu lớp che và theo chân. Thử tiếp bằng làng phát triển qua giao diện. Nếu cần đổi cách phân chỗ làm việc, trình duyệt phạm vi trước khi sửa lịch cư dân. Nghiệm thu với bốn góc quay, không xếp trùng điểm làm việc, giữ lối đi và sản lượng khi trở lại, đối chiếu Mục 51.
+
+### LT-019
+
+**Đề xuất kể chuyện · P2 · 15/12/2026, phát hiện và kiểm tra trên main `fbece3d`** · Mỗi lượt đến bếp đều gặp, vẫn làm xong việc. Chromium Linux, Người 82, mô phỏng chạm 390 × 844 và giảm chuyển động 768 × 1024, chuột và phím, ngoại tuyến.
+
+1. Sau chuyến rau chọn Súp nắng đầu mùa. Hẹn Mầm, thoát và mở lại, đan quai, xem Sổ thị trưởng rồi làm bàn. Đảo thứ tự ở khổ lớn. Vật trong bếp thay đổi đúng nhưng sổ chỉ ghi “Chuyến xe của Mầm”. Làm xong cả hai thì cảnh giống nhau, không còn thấy lựa chọn nào đã giúp ai trước.
+2. Trong [phiếu 50](docs/47-52/phieu.md#50), nối hai việc với nhu cầu của một người bạn. Để lời hẹn đầu quyết định cách giúp, có thể trở lại sau khi nghỉ. Nghiệm thu khi hai thứ tự để lại hai kết quả phân biệt trong cảnh, lời cư dân và sổ khớp với đồ đã làm sau tải lại, xem lại và đổi hành tinh. Không cộng thêm kiện hay tiền. Phụ thuộc bếp sau chuyến rau, không mở rộng kinh tế.
 
 ### LT-014
 
@@ -167,6 +165,21 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-011
+
+**Đã xác minh 15/12/2026 · 03 giờ 24** · Sau [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80), main `fbece3d`, cả hai khổ. Thử riêng bốn mảnh và câu chỉ có lời yêu cầu với mái nhà. Bác chờ ở ngã ba khi câu thiếu, nhắc đúng phần còn thiếu khi chỉ chọn cây bàng và yêu cầu đổi nếu chọn ao. Ghép đủ nhưng sai, mở lại ngoại tuyến rồi sửa ở thẻ hai, thấy Mực nhận thư. Một dấu, một kiện, ví không đổi. Xem [ảnh và kịch bản](PROGRESS.md#tien-do-49).
+
+**15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. [Chọn đúng mỗi mốc](docs/audit/2026-12-15/390partial.jpg) vẫn bị hỏi lại. [Sai mốc](docs/audit/2026-12-15/390wrong.jpg) rồi mở lại và [sửa đúng](docs/audit/2026-12-15/390right.jpg) thì cảnh bị thay bằng bếp, không thấy trao thư. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
+
+**Lỗi phản hồi · P2 · Phát hiện và kiểm tra 14/12/2026.** [Main f4ea9d9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/f4ea9d99cf3de0ab526f4debde854a2dbe4470d3), Chromium 158 Linux ngoại tuyến, WebGL phần mềm, 390 × 844 và 768 × 1024 mô phỏng. Dễ khiến trẻ bỏ mốc đã tìm đúng khi cần sửa cấu trúc câu. Vẫn tự sửa được, chưa thấy sai thưởng.
+
+1. Giao rau cho Vừng, vào “Gửi lời chỉ đường”. Mực đợi ở nhà mái xanh cạnh cây bàng. Chọn riêng “cạnh cây bàng” rồi “Cho người giao thư đi thử”. Hình cho thấy người đưa thư cạnh nhà bên cây bàng, nhưng game hỏi “Bên cạnh nhà cần có gì nữa?”. Xin giúp vẫn hỏi chi tiết phân biệt hai nhà.
+2. [Thử riêng bốn mảnh ở 390 × 844](docs/audit/2026-12-14/bon-manh.jpg). Câu hỏi giống nhau dù người giao thư đứng giữa, cạnh ao hay cạnh cây. [Ở 768 × 1024](docs/audit/2026-12-14/gui-thu.jpg), từ trái sang phải là mốc đúng đứng riêng, câu đủ nhưng sai mốc sau tải lại, đổi mốc và kết quả. Với câu đủ, game chỉ rõ đã tới ao và cần tìm cây bàng.
+3. Mong đợi phản hồi phân biệt thiếu lời dẫn và sai địa điểm. Ví dụ khi đã có mốc đúng, “Em đã tìm đúng cây bàng. Hãy bắt đầu bằng lời yêu cầu rồi tả mái nhà. Đặt mốc này cuối câu nhé.” Để trẻ tự ghép. Kiểm tra [phản hồi và gợi ý](dist/cart-journey.js), [vị trí người giao thư](dist/cart-art.js) và tên truy cập của hình. Ngoài 39–46, cần duyệt trước khi sửa.
+4. Nghiệm thu trên hai khổ với từng mảnh riêng, câu thiếu mốc, sai mốc và đúng. Lời nhắc và mô tả hình phải khớp với lựa chọn, không hỏi lại mốc đã đúng. Thoát và mở lại giữ câu dang dở, tự sửa và thử lại chỉ có một dấu hoàn tất, không tăng ví hoặc số kiện.
+
+**Thử lại 14/12/2026 trên main `c7fa895`** · Ở cả hai khổ sau khi chêm kệ, chọn riêng “cạnh cây bàng” vẫn bị hỏi nhà cạnh gì. Bỏ và ghép đủ câu thì tìm đúng Mực. LT-011 còn mở.
 
 ### LT-008
 
@@ -378,3 +391,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main `ac9ae5d` sau [#78](https://github.com/linhhuynh3112-cyber/lang-trang/pull/78), 0.4.0. Chromium 158 Linux, WebGL phần mềm, 390 × 844 và 768 × 1024, chuột, phím, chạm mô phỏng, hồ sơ riêng Người 82 sau giao rau. Tái hiện LT-002, LT-011 và LT-017. Mở thư, chọn riêng mốc, xin giúp, dẫn tới [ao](docs/audit/2026-12-15/768wrong.jpg), thoát, mở lại ngoại tuyến và [đổi sang cây bàng](docs/audit/2026-12-15/768right.jpg). Trong phút đầu có hai nhà dễ so nhưng cảnh phẳng bị tách khỏi chuyến xe. Thứ tự mảnh cố định, chưa có lượt đổi đích để kiểm tra vận dụng. Đối chiếu cách diễn đạt nơi chốn với Tiếng Việt 4 V2, chưa đủ căn cứ gán câu cũ cho bài cụ thể.
 - Chơi từ Mầm tới Vừng ở 768 × 1024, 2D giảm chuyển động. Đổi bộ 1, 2, 3 thành 10, 6, 4 kg. Lặp vị trí cũ lệch trái 12 kg, sửa thành 10 = 6 + 4 sau khi mở lại. Một kiện, ví 28/20/8. Không phát hiện mã mới. Chưa thử máy thật, trình đọc màn hình, trẻ thật hoặc xác minh LT-018 bằng làng đông xây qua giao diện. Giữ số đo dựng hình và giới hạn ở [Mục 48](PROGRESS.md#tien-do-48).
+
+### 15/12/2026 · 03 giờ 24 · Trước Mục 50
+
+- Main `fbece3d` · 0.5.0 · Chromium Linux, WebGL phần mềm, hồ sơ thử tách biệt, hai khổ như LT-019. [Thử thư](tools/mail-smoke.mjs) sau khi sửa câu Anna và chêm kệ. LT-011 đạt, LT-002 và LT-017 đạt một phần. Tiếng Việt lớp 4 V2 mức 1, luyện dùng mốc nơi chốn. Chọn lại cây bàng khi Vừng đợi ở ao thì sai, đổi mốc mới được. Chưa đối chiếu số bài sách.
+- Trong phút đầu sau đặt tên món, có thể chọn giỏ hoặc bàn. Hình bếp 3D rõ đồ đã sửa nhưng sổ chưa ghi hệ quả. Ghi LT-019 sau hai thứ tự, một kiện, ví 28/20/8. Node 22 đạt 313/313. Chưa thử máy thật, trình đọc màn hình, học sinh hoặc xác minh LT-018 ở làng đông tự xây.
