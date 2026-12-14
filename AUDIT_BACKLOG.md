@@ -10,8 +10,8 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 |---|---|---|---|---|
 | P1 | [LT-001](#lt-001) | Hẹn với Mầm hoặc Vừng nhưng nút mục tiêu đưa về bến xe | Đã tái hiện | [45](docs/39-46/45.md) |
 | P1 | [LT-002](#lt-002) | Mất tiêu điểm bàn phím sau khi đặt giỏ | Đã tái hiện | [44](docs/39-46/44.md) |
-| P2 | [LT-007](#lt-007) | Bảng chuyến xe che Mầm ngay khi chạm | Đề xuất trong lộ trình | [43](docs/39-46/43.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh bằng cảm ứng không đặt được giỏ | Cần thử máy thật | [44](docs/39-46/44.md) |
+| P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đã có trong kế hoạch | [46](docs/39-46/46.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình báo xe đang đi ngay khi còn xếp hàng | Đã xác minh nhãn | [44](docs/39-46/44.md) |
 
@@ -19,7 +19,7 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 ## Bằng chứng và cách nghiệm thu
 
-LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49 và gần nhất trên `eb8c405` ngày 14/12/2026. Xem thêm [LT-006 đã giải quyết](#lt-006). LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` và gần nhất trên `b544728` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-001
 
@@ -38,14 +38,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Kiểm tra cách [app.js](dist/app.js) dựng lại hộp thoại khi số phiên bản thay đổi. Khôi phục tiêu điểm theo vị trí điều khiển ổn định.
 - Dùng Tab, Shift+Tab và Enter xếp đủ ba giỏ, sửa một giỏ và thử cho xe lăn. Sau mỗi lần đặt phải thấy viền tiêu điểm ở nút hợp lệ trong bảng. Escape vẫn đóng được bảng.
 
-### LT-007
-
-**Đề xuất trải nghiệm · Phát hiện và kiểm tra ngày 14/12/2026, 10 giờ 28.** Trên [main eb8c405](https://github.com/linhhuynh3112-cyber/lang-trang/commit/eb8c4050aa90ae5d70973c18e9264d3d612f1269), Chromium 158 mô phỏng cảm ứng, WebGL ở 390 × 844 và 768 × 1024. Làng Người, thung lũng 82, sáng nắng, tâm (−1,04, −2,02), góc 0°, zoom 106%.
-
-- Chờ củ rơi rồi chạm Mầm cạnh mái xanh. Bảng chuyến xe mở ngay trên nhân vật, tâm và zoom giữ nguyên. Có thể chơi tiếp nhưng khó quan sát Mầm và vật vừa rơi, nhất là khi thu xa. Chưa quan sát học sinh.
-- [Mục 43](docs/39-46/43.md) đã đủ điều kiện sau #49. Tập trung vào nhân vật trước khi mở bảng, giữ lối trợ giúp và trở lại. Không thay luật giao rau.
-- Nghiệm thu bằng ảnh cùng góc, thử ba lần ở từng mức 52%, 106%, 270% trên hai khổ. Khi thoát phải trả lại tâm, góc, zoom, tiêu điểm và trạng thái theo chân. Kiểm tra kéo, chụm, xoay, nhấn đôi và thoát giữa chuyển cảnh. Chờ xác minh lại trên main trước khi đóng mã.
-
 ### LT-003
 
 **390 × 844.** Từ giữa giỏ 1 kg, kéo ngay tới giữa nút Trái bằng 10 bước cảm ứng cách nhau khoảng 40 ms rồi thả. Cả ba giỏ vẫn dưới đất, `slots=[0,0,0]`. Chọn giỏ rồi chọn bên xe hoạt động được. Hướng dẫn hiện mời kéo thả nhưng không nói cần giữ lâu hay dùng chuột.
@@ -54,6 +46,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Thả đúng đích phải chuyển một giỏ đúng một lần. Hủy, cuộn hoặc thả ngoài phải giữ nguyên. Kiểm tra lại thao tác hai chạm và kéo chuột.
 
 ![Sau kéo nhanh, sau đặt bằng bàn phím, xe lệch 1 và 5 kg, xe cân 3 và 3 kg](docs/audit/2026-12-14/xep-xe.jpg)
+
+### LT-008
+
+**Lỗi giao diện · Phát hiện và kiểm tra ngày 14/12/2026 · P2.** [Main b544728](https://github.com/linhhuynh3112-cyber/lang-trang/commit/b5447288dcb612ba236c0c5be15e30f083cd5ffd), Chromium 158 Linux, WebGL phần mềm, cảm ứng mô phỏng 390 × 844, ngoại tuyến. Lỗi xảy ra trước khi vào cận cảnh, khác LT-007. Trẻ có thể vào nhầm hoạt động nhưng còn đường qua nút mục tiêu.
+
+1. Vào sân Người, thung lũng 82, sáng nắng, tâm (−1,04, −2,02), góc 0°, 106%. Đợi lời mời “Diều đòi làm học sinh”. Loại sự kiện thay đổi theo lượt.
+2. Vị trí (171, 365) trên Mầm ban đầu thuộc bản đồ. Khi lời mời hiện, nút “Thu dây diều” phủ từ x=10 đến 240, y=329 đến 388. Chạm điểm cũ tham gia sự kiện, chuyển sang 150%. Có thể vào cảnh Mầm từ nút “Theo củ cà rốt lăn”.
+3. Mong đợi Mầm và củ vẫn nhìn thấy, hai hành động có vùng riêng. [Ảnh trước và khi lời mời hiện](docs/audit/2026-12-14/su-kien.jpg). Đối chiếu bản trước #52 (dist trùng `5911656`), cùng tọa độ bị “Hứng chiếc bánh” che và nhận chạm.
+4. Có thể kiểm tra tiếp bằng cách ghi phần tử dưới điểm chạm trước khi nhấn. Cần duyệt thay đổi vị trí lời mời trên bản đồ ngoài phạm vi đã hợp nhất của #52. Thử dời nút khi giao vùng với nhân vật. Nghiệm thu trên cả hai khổ, khi có và không có sự kiện, chạm Mầm và củ vào đúng cận cảnh, chạm nút vẫn tham gia sự kiện đúng một lần. Không cho chạm xuyên nút.
 
 ### LT-004
 
@@ -77,6 +78,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Dùng lại đúng cư dân Mầm cho cảnh rơi cà rốt. Kiểm tra một đối tượng duy nhất ở sáu tư thế, bốn hướng, khi tải lại và khi hẹn sửa giỏ. Không để Mầm thay Vừng ở lời hẹn làm bàn.
 - **Xác minh ngày 14/12/2026** · [Mục 42, PR #49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) đã hợp nhất. Trên [main dea861f](https://github.com/linhhuynh3112-cyber/lang-trang/commit/dea861fc83bc98f7397f164065fd11f8960269ac), cùng hồ sơ và môi trường, `tools/mam-smoke.mjs` xác nhận chỉ một đối tượng trong [sáu tư thế](docs/39-46/mam/dien.jpg) và [bốn hướng](docs/39-46/mam/xoay.jpg). `tools/mam-visit.mjs` kiểm tra hai thẻ, tải lại và chạm Mầm. Bản lưu giữ nguyên. Kiểm thử hàm phân biệt hai lời hẹn. Mở lại cùng mã nếu xuất hiện hai Mầm.
+
+### LT-007
+
+**Đề xuất trải nghiệm · Phát hiện và kiểm tra ngày 14/12/2026, 10 giờ 28.** Trên [main eb8c405](https://github.com/linhhuynh3112-cyber/lang-trang/commit/eb8c4050aa90ae5d70973c18e9264d3d612f1269), Chromium 158 mô phỏng cảm ứng, WebGL ở 390 × 844 và 768 × 1024. Làng Người, thung lũng 82, sáng nắng, tâm (−1,04, −2,02), góc 0°, zoom 106%.
+
+- Chờ củ rơi rồi chạm Mầm cạnh mái xanh. Bảng chuyến xe mở ngay trên nhân vật, tâm và zoom giữ nguyên. Có thể chơi tiếp nhưng khó quan sát Mầm và vật vừa rơi, nhất là khi thu xa. Chưa quan sát học sinh.
+- [Mục 43](docs/39-46/43.md) đã đủ điều kiện sau #49. Tập trung vào nhân vật trước khi mở bảng, giữ lối trợ giúp và trở lại. Không thay luật giao rau.
+- Nghiệm thu bằng ảnh cùng góc, thử ba lần ở từng mức 52%, 106%, 270% trên hai khổ. Khi thoát phải trả lại tâm, góc, zoom, tiêu điểm và trạng thái theo chân. Kiểm tra kéo, chụm, xoay, nhấn đôi và thoát giữa chuyển cảnh.
+- **Đã giải quyết · 14/12/2026 · 10 giờ 44** · [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52) tại `536a06e`, xác minh trên [main b544728](https://github.com/linhhuynh3112-cyber/lang-trang/commit/b5447288dcb612ba236c0c5be15e30f083cd5ffd). Cùng làng, hai khổ, ngoại tuyến. [Kịch bản](tools/focus-smoke.mjs) trả đúng 18/18 lượt, giữ người đang theo chân. Ở 390 chạm củ tại (193, 408) và (192, 396) lần lượt ở 106% và 270% đều vào cận cảnh rồi thoát đúng chỗ. [Ảnh so sánh](docs/39-46/may-quay/doi-chieu.jpg) · [Vùng chạm](docs/39-46/may-quay/nut.jpg). Mở lại LT-007 nếu bảng che ngay khi chạm hoặc mất góc nhìn khi về sân.
 
 <a id="lan-dau"></a>
 ## Nhật ký ngày 14/12/2026
@@ -104,3 +114,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - [#50](https://github.com/linhhuynh3112-cyber/lang-trang/pull/50) đã hợp nhất. Thêm LT-007 trên `eb8c405`. Không phát hiện P0. Node 22 đạt 279/279. Đã ghi ảnh gốc ở cả hai khổ cho Mục 43.
 - Hồ sơ 82 riêng, 768 × 1024 ngoại tuyến, chuột và bàn phím, giảm chuyển động. Thử xe trống và xếp lệch, xin gợi ý, tải lại, sửa cân. LT-002 vẫn trả tiêu điểm về BODY. Hẹn Vừng, xếp lại xe và tải lại, LT-001 vẫn mở bến xe. Sau hai chuyến và lắp bàn, thử viết biển “Qua nhà mái xanh · Rẽ ở bờ ao”. Phản hồi chỉ rõ cây bàng, thay mảnh cuối thì khách tới lớp. Bản lưu ghi `sign=1`, ví 28/20/8, đúng một kiện rau.
 - Ưu tiên Mục 43. Giữ LT-002 và LT-001 cho 44 và 45. Chưa thử máy thật, nhiệt, pin hoặc học sinh. Lượt kế tiếp kiểm tra thao tác trên bản đã hợp nhất và thử túi hàng của khách.
+
+### 10 giờ 44 · 14/12/2026 · Giờ Việt Nam
+
+- Sau [#51](https://github.com/linhhuynh3112-cyber/lang-trang/pull/51) và [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52), thử lại trên main `b544728`. Chromium 158 Linux, WebGL phần mềm và 2D, hồ sơ 82 riêng. Chạm Mầm, xem gợi ý, xoay, kéo, chụm, đổi hướng, trở về sân. LT-007 đã xác minh. Node 22 đạt 282/282. Chưa thử máy thật hoặc quan sát trẻ.
+- 768 × 1024, chuột và bàn phím, giảm chuyển động, ngoại tuyến. Xe trống, xếp lệch, gợi ý, thoát, tải lại rồi cân đúng. LT-002 vẫn đưa tiêu điểm về BODY sau khi đặt giỏ. LT-001 vẫn mở màn xếp xe từ lời hẹn Vừng. Lắp bàn, sửa mốc bờ ao thành cây bàng. Khách đến lớp, một kiện rau, ví 28/20/8 như trên nhánh. Ghi LT-008 khi thử riêng lời mời. Một lần chạy focus-smoke đã hết 90 giây chờ sau chạm đôi ở 390. Lần chạy lại có ảnh đạt cả hai khổ. Chưa đủ bằng chứng quy nguyên nhân lần hết giờ cho lời mời.
+- Tiếp theo kiểm tra PR Mục 44 và LT-002. Thử LT-003 nếu có thiết bị. Đổi sang túi hàng của khách. Giữ LT-001 cho Mục 45.
