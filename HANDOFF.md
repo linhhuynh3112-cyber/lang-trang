@@ -8,6 +8,14 @@
 
 Nếu muốn chỉ định mục, thay “một mục kế tiếp” bằng “Mục 39 · Sân làng bên suối” hoặc tên tương ứng trong [bảng 39–46](ROADMAP.md#ke-hoach-39-46). Khi có phản hồi, dùng “Tiếp tục Mục N trên PR hiện tại, xử lý các tiêu chí chưa đạt và kiểm thử lại. Không tự merge.”
 
+## Chơi thử và bàn giao sau mỗi lần audit
+
+1. Đọc [danh sách ưu tiên](AUDIT_BACKLOG.md) trên main và tìm [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+audit+in%3Atitle). Nếu có, đọc cả bản trên đầu nhánh PR để giữ những phát hiện chưa hợp nhất. Đối chiếu mã với PR tính năng và tiến độ trước khi chọn việc.
+2. Dùng hồ sơ thử riêng trên main mới nhất. Chơi qua giao diện, thử sai rồi sửa, thoát và vào lại. Đổi tuyến chơi theo gợi ý cuối nhật ký. Khi đối chiếu một PR, ghi riêng SHA và kết quả của từng bản.
+3. Sau mỗi lượt, cập nhật AUDIT_BACKLOG.md ngay cả khi không thấy lỗi mới. Gộp theo mã, bổ sung bằng chứng, xếp lại ưu tiên và ghi bước kiểm tra tiếp. Chỉ đóng sau khi thử lại trên main đã có bản sửa. Giữ lịch sử ngắn và tránh đưa dữ liệu người chơi vào kho.
+4. Cập nhật cùng PR tài liệu audit nếu còn mở. Nếu chưa có, tạo nhánh riêng từ main và mở PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra lại đầu nhánh trước khi ghi để tránh đè cập nhật song song. Liên kết bản ghi trong PROGRESS.md và báo đường dẫn PR. Không tự merge.
+5. Dùng ưu tiên để chọn ca thử và đề xuất sửa trong phạm vi phiếu đang làm. Giữ thứ tự lộ trình và PR tính năng riêng. Báo ngay nếu gặp nguy cơ mất dữ liệu hoặc kẹt luồng chính.
+
 ## Chọn đúng việc
 
 1. Đọc [quy tắc](AGENTS.md), [tiến độ](PROGRESS.md), [lộ trình](ROADMAP.md) và [thiết kế](GAME_DESIGN.md). Với giai đoạn 39–46, đọc [chuẩn chung](QUALITY_STANDARDS.md) và xem [cảnh mẫu](GAME_DESIGN.md#san-lang). Xem thêm [CLAUDE.md](CLAUDE.md) khi phối hợp trên cùng kho.
