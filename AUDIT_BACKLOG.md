@@ -14,7 +14,8 @@ Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
 | P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
-| P2 | [LT-018](#lt-018) | Cư dân đứng trùng nhau khi làng đông | Tái hiện trong cảnh dựng, cần đối chiếu làng chơi thật | 48, 51 |
+| P2 | [LT-018](#lt-018) | Cư dân đứng trùng nhau khi làng đông | Xác nhận từ làng xây qua giao diện, cần duyệt sửa lịch cư dân | 48, 51 |
+| P2 | [LT-020](#lt-020) | Khó biết xây vườn hay giữ vàng thì đủ phần góp | Đề xuất thuộc phiếu 51, chờ xác minh trên main | [51](docs/47-52/phieu.md#51) |
 | P2 | [LT-014](#lt-014) | Phải bỏ cả phần đúng để sửa một gáo thừa | Đề xuất, cần duyệt | Dẫn nước vào luống |
 | P2 | [LT-012](#lt-012) | Gợi ý yêu cầu nhìn khe dưới chân kệ nhưng hình chỉ có mặt kệ | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
 | P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
@@ -112,11 +113,20 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-018
 
+**15/12/2026 · 06 giờ 33** · Xác nhận trên main `8bb6acc` với làng đã xây qua UI, không cần sáu nhà. Hạt 82, 17 bài, ví thử 500 mỗi loại. Chromium Linux, Canvas 390 × 844 ngoại tuyến. Thêm và nâng nhà lên cấp 2 theo thứ tự x từ −4 đến 1, y = 2. Bỏ qua (−2, 2) do bị chặn đúng vì cắt lối nhà (−3, 2). Còn 250 vàng, 360 năng lượng, 500 ngoại giao. Đổi sang Mặt Trăng rồi về và khôi phục thành công. Dùng bản lưu năm nhà mới trong Scene WebGL phần mềm như dưới, bốn góc. [Ảnh 144%](docs/audit/2026-12-15/nam-nha.jpg). Ở giây thứ 4, ba cặp đang làm việc 30/29, 5/27 và 31/12 trùng vị trí ở cả bốn góc. Giữ P2, đề xuất phân chỗ đứng quanh đích, cần duyệt ngoài phiếu 51.
+
 **Lỗi hiển thị · P2 · phát hiện và kiểm tra 15/12/2026.** Main `9af3a8a`, Chromium 158 Linux, WebGL phần mềm 390 × 844. Khó phân biệt người làm việc và đồ đang cầm. Chưa thấy chặn chơi.
 
 1. Dùng Scene với Người 82 thung lũng, chỉ số thời kỳ 3, thêm nhà cấp 2 ở x từ −4 đến 1, y = 2 trong hồ sơ dựng. Tắt nhãn, sáng nắng, tâm (−1, 0), 144%, khung 4 giây. [Ảnh](docs/audit/2026-12-15/dong.jpg).
 2. Mong đợi từng người có chỗ đứng. Thực tế hai người 30 và 33 cùng (−0,89, −3,30), nhiều người khác chen ở sân. Đây là phép thử tải, chưa xác nhận cùng mật độ qua xây dựng thông thường.
 3. Mục 48 đối chiếu lớp che và theo chân. Thử tiếp bằng làng phát triển qua giao diện. Nếu cần đổi cách phân chỗ làm việc, trình duyệt phạm vi trước khi sửa lịch cư dân. Nghiệm thu với bốn góc quay, không xếp trùng điểm làm việc, giữ lối đi và sản lượng khi trở lại, đối chiếu Mục 51.
+
+### LT-020
+
+**Đề xuất P2 · Phát hiện và kiểm tra 15/12/2026 · 06 giờ 33** · `8bb6acc`, 0.6.0, Người 82, Trái Đất thung lũng, sáng nắng. Chromium Linux, WebGL phần mềm 390 × 844 và 768 × 1024, hồ sơ riêng, chạm, chuột, phím và tải lại ngoại tuyến. Thường gặp khi mở Xây dựng, vẫn tự tính được nếu chuyển qua lại giữa các bảng.
+
+1. Từ cùng bản lưu, so sánh đặt vườn (−4, 1) và tìm dấu bướm ở (−4, 2). Thử ô nước (5, 1), hủy rồi làm lại. Chọn giao dụng cụ khi kho trống, đổi sang giao một phần ăn. Ví và lượng còn lại khác nhau nhưng danh sách xây chỉ cho biết sản lượng riêng. Sau bốn bài, muốn góp hai giỏ cho kho giống thì phải tự nối thông tin từ ba bảng.
+2. [Phiếu 51](docs/47-52/phieu.md#51) cho phép so sánh trước khi trả tiền. Dùng dự báo ca, lối đi và địa điểm thực. Nghiệm thu khi cả hai dự báo khớp kho sau giao, ca không lặp sau tải lại, còn đường học khi cạn lượt. Nhánh `codex/nga-re-51` thử được 3 và 1 giỏ, còn 5 bộ học liệu ở cả hai nhánh. Chờ xác minh sau hợp nhất. Phép cộng trừ số lượng hỗ trợ lập kế hoạch, chưa có căn cứ quy thành một bài SGK.
 
 ### LT-014
 
@@ -410,3 +420,7 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 ### 15/12/2026 · 05 giờ 38 · Sau khi hợp nhất Mục 50
 
 - 0.6.0 `8bb6acc`, Chromium Linux mô phỏng 390 × 844 và 768 × 1024, WebGL phần mềm và Canvas. Đọc tin của Mực, thử sai, thoát, sửa, xem hậu quả và đối chiếu sổ. LT-019 chuyển sang đã giải quyết. Luyện nhận biết nơi chốn và thời gian, Tiếng Việt 4 V2 mức 1, chưa xác minh số bài SGK. Node 22 đạt 318/318, chỉ mục ngoại tuyến đạt, Pages triển khai thành công. Chưa thử máy thật, trình đọc màn hình hoặc học sinh.
+
+### 15/12/2026 · 06 giờ 33 · Tính phần ăn
+
+- Main `8bb6acc` · 0.6.0 · 318/318. Chơi lại hai lời hẹn của Mực, LT-019 vẫn đạt. Xây vườn hoặc theo dấu, thử sai, sửa và giao một phần. Xây còn 10 vàng, 14 năng lượng, 8 ngoại giao và 3 giỏ. Khám phá còn 28, 20, 8 và 1 giỏ. LT-020 mới. Xác nhận LT-018 với làng xây qua giao diện. LT-016 vẫn chờ iOS thật. Chưa thử bằng máy thật, trình đọc màn hình hoặc với học sinh.
