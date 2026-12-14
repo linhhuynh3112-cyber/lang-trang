@@ -1,6 +1,15 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+<a id="lich-su-phien-ban"></a>
+## Cài đặt · Lịch sử phiên bản · 14/12/2026
+
+Yêu cầu riêng sau Mục 46, nhánh `codex/lich-su-phien-ban` từ main `153d529` sau [#68](https://github.com/linhhuynh3112-cyber/lang-trang/pull/68). Bản 0.2.0 hiển thị số đang chạy và cho mở nhật ký mới trước, có ngày và thay đổi bằng tiếng Việt. Các lần cập nhật trước cùng số 0.1.0, tóm tắt Chuyến xe của Mầm theo mốc gần nhất [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61). Không dùng mã bộ nhớ đệm làm phiên bản game.
+
+- [Trước, thu gọn, mở trên 390](docs/phien-ban/390.jpg) và [trước, mở bằng phím trên 768](docs/phien-ban/768.jpg). Trên Chromium 158 Linux mô phỏng, vùng chạm cao 58,8 px, Tab giữ viền khi mở bằng Enter, Space thu gọn, Escape về sân. LT-002 ở bảng lời giải là việc riêng, vẫn mở trong [nhật ký](AUDIT_BACKLOG.md#lt-002).
+- Lặp [ca đọc hiểu](docs/audit/2026-12-14/doc-hieu.jpg) ở hai khổ khi ngoại tuyến. Mở lịch sử giữa hai lần trả lời không đổi bài dở, năng lượng 20 → 30 → 30 → 41, báo cáo vẫn ghi một câu sau gợi ý và một tự sửa. Không đổi học liệu hay cách thưởng.
+- Node 22, 305/305 đạt, danh sách ngoại tuyến khớp. [Thử cập nhật](tools/offline-smoke.mjs) trên hai thẻ, bản tải dở, cũ và mới. Thử thêm chuyển từ 0.1.0 sang 0.2.0 trên máy chủ cục bộ với WebGL tắt. Mở lại ngoại tuyến giữ nguyên bản lưu và câu Toán thứ hai, ví 40/20/8. Chưa thử trên máy thật, với trình đọc màn hình hay học sinh. Xác nhận PR và Pages khi hợp nhất, tiếp tục audit, chờ duyệt kế hoạch sau 46.
+
 **14/12/2026 · 18 giờ 45** · Main `24f33e3` sau #67. [Đọc hiểu Tiếng Việt](AUDIT_BACKLOG.md#18-giờ-45--14122026--giờ-việt-nam) qua hai khổ mô phỏng ngoại tuyến. Lặp B không được thưởng, tự sửa D thành công. 303/303 đạt. Chưa thử trên máy thật. Kiểm tra PR lịch sử phiên bản trong Cài đặt trước khi làm tiếp. Lượt audit sau thử nghe Tiếng Anh và điểm ngoại giao.
 
 **14/12/2026 · 18 giờ 26** · Main `90c7050` sau #66. [LT-015](AUDIT_BACKLOG.md#lt-015) đổi khung đèn thành chậu cây khi xem mẫu Toán cơ bản. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm khi mở lời giải. Hai khổ mô phỏng ngoại tuyến đều phân biệt đúng tự sửa và xem mẫu. Cơ bản nhận 24 vàng cho hai câu đúng, nâng cao nhận 18 cho một câu. 303/303 đạt. Chưa thử máy thật hay với học sinh. Kết thúc ở 46, chưa sửa game.

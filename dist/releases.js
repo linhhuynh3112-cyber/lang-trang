@@ -1,0 +1,18 @@
+// Newest first. Keep past notes with the version that shipped them.
+export const releases = [
+ {
+  version:'0.2.0', date:'2026-12-14', title:'Có gì mới trong làng?',
+  changes:[
+   'Mở Cài đặt để xem phiên bản đang chơi và những thay đổi của từng bản, kể cả khi không có mạng.'
+  ]
+ },
+ {
+  version:'0.1.0', date:'2026-12-14', title:'Từ sân làng đến bữa cơm',
+  changes:[
+   'Theo dấu cà rốt để giúp Mầm. Em có thể đưa máy quay về sân sau khi khám phá làng.',
+   'Xếp giỏ lên xe, nhìn xe nghiêng để sửa và thử cân lại với bộ giỏ khác.',
+   'Giao rau cho Vừng, chọn món và tìm lại lời hẹn khi quay về làng.',
+   'Góc phụ huynh cho biết lúc nào em tự làm, tự sửa hoặc cần gợi ý khi cân xe.'
+  ]
+ }
+];

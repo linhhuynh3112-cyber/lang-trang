@@ -2,6 +2,7 @@ import {appointment} from './meal-view.js';
 import {mountMeal} from './meal-scene.js';
 import {loadingHere,mountLoad} from './cart-load.js';
 import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
+import {releases} from './releases.js';
 import {offlinePanel,connectOffline} from './pwa.js';
 import {dock,villageMenu,fitPanels,navigateDock,submitField} from './navigation.js';
 import {canReplay,report,replayCard} from './production.js';
@@ -1269,8 +1270,19 @@ function refreshAudio(){
   slider.nextElementSibling.textContent=slider.value+'%';
  }
 }
+function releaseHistory(){
+ return `<details class="release-history">
+  <summary><span class="release-icon">${icon('book')}</span><span>Lịch sử phiên bản<small>Đang chơi · ${escape(releases[0].version)}</small></span>${icon('arrow')}</summary>
+  <ol>${releases.map(({version,date,title,changes})=>`
+   <li><div class="release-meta"><strong>Phiên bản ${escape(version)}</strong>
+    <time datetime="${escape(date)}">${escape(date.split('-').reverse().join('/'))}</time></div>
+    <h3>${escape(title)}</h3>
+    <ul>${changes.map(note=>`<li>${escape(note)}</li>`).join('')}</ul>
+   </li>`).join('')}</ol>
+ </details>`;
+}
 function settingsPanel(){
- return {title:'Cài đặt',glyph:'settings',body:`<div class="settings">${offlinePanel()}<details class="map-performance"><summary>Độ mượt bản đồ</summary>${frameReport()}</details>${button('parent','Góc phụ huynh · Báo cáo luyện tập','button secondary')}${audioPanel()}
+ return {title:'Cài đặt',glyph:'settings',body:`<div class="settings">${offlinePanel()}${releaseHistory()}<details class="map-performance"><summary>Độ mượt bản đồ</summary>${frameReport()}</details>${button('parent','Góc phụ huynh · Báo cáo luyện tập','button secondary')}${audioPanel()}
   <label class="setting-row motion-option"><input type="checkbox" id="reduce-field" ${preferences.getItem('lang-motion')==='reduce'?'checked':''}> Giảm chuyển động</label>
   <label class="setting-row"><span><strong>Bầu trời trong làng</strong><br>Tự đổi theo ngày và mùa trong game.</span><select id="sky-preset"><option value="">Tự nhiên</option>${skies[state.active].map(([v,n])=>`<option value="${v}" ${scene.skyPreset===v?'selected':''}>${n}</option>`).join('')}</select></label>
   ${canSpaceVillage(activeVillage(state))?`<div class="setting-row"><div><strong>Làng mở đầu</strong><p>Giãn nhà, trường và vườn để chừa thêm lối đi.</p></div>${button('space-village','Giãn bố cục','button secondary')}</div>`:''}

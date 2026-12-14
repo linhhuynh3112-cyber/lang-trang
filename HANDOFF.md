@@ -1,5 +1,9 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · Lịch sử phiên bản** · Yêu cầu riêng sau Mục 46 trên `codex/lich-su-phien-ban`, từ main `153d529` sau [#68](https://github.com/linhhuynh3112-cyber/lang-trang/pull/68). Kiểm tra PR trước khi tiếp tục. Mở Cài đặt → Lịch sử phiên bản, kể cả khi không có mạng. [Ảnh và kiểm tra](PROGRESS.md#lich-su-phien-ban). Chờ duyệt lộ trình mới.
+
+**Khi phát hành bản game tiếp theo**, cập nhật `version` ở [package.json](package.json), thêm một mục đầu [releases.js](dist/releases.js) cùng số phiên bản, ngày Việt Nam dạng YYYY-MM-DD, tên ngắn và những thay đổi người chơi thấy. Giữ các mục cũ. PR chỉ sửa tài liệu không tăng phiên bản. Chạy lại bộ lệnh ngoại tuyến bên dưới và `node tools/offline-smoke.mjs` với Chromium để thử cả lúc bản mới còn chờ và sau khi mở lại.
+
 **14/12/2026 · 18 giờ 45** · Main `24f33e3` sau #67. [Đọc hiểu Tiếng Việt](AUDIT_BACKLOG.md#18-giờ-45--14122026--giờ-việt-nam) qua hai khổ mô phỏng ngoại tuyến. Lặp B không được thưởng, tự sửa D thành công. 303/303 đạt. Chưa thử trên máy thật. Kiểm tra PR lịch sử phiên bản trong Cài đặt trước khi làm tiếp. Lượt audit sau thử nghe Tiếng Anh và điểm ngoại giao.
 
 **14/12/2026 · 18 giờ 26** · Main `90c7050` sau #66. [LT-015](AUDIT_BACKLOG.md#lt-015) đổi khung đèn thành chậu cây khi xem mẫu Toán cơ bản. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm khi mở lời giải. Lượt tới đổi sang đọc hiểu Tiếng Việt, thử chọn nhầm, mở gợi ý, kiểm tra tiêu điểm, năng lượng và báo cáo sau khi tải lại ngoại tuyến. Chờ duyệt kế hoạch sau 46.
