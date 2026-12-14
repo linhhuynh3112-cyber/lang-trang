@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 19 giờ 28** · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf` · 0.2.1. [Nhật ký](AUDIT_BACKLOG.md#19-giờ-28--14122026--giờ-việt-nam) · [LT-016](AUDIT_BACKLOG.md#lt-016) đạt trên Chromium mô phỏng. Còn [đối chứng hai cách mở trên iOS thật](PROGRESS.md#cap-nhat-021). Không xóa dữ liệu trang. Có thể luân phiên sang nghe Tiếng Anh ở 768 × 1024. Đã hết 39–46, chờ duyệt kế hoạch mới.
+
 **14/12/2026 · 0.2.1** · [LT-016](AUDIT_BACKLOG.md#lt-016) trên `codex/update-021` từ main `9a76617` sau [#70](https://github.com/linhhuynh3112-cyber/lang-trang/pull/70). Kiểm tra đầu PR, đối chiếu [bằng chứng và thử lại](PROGRESS.md#cap-nhat-021). Chờ xác minh trên main và iOS thật. Giữ bài dở khi thử, không xóa dữ liệu trang. Từ 0.2.0 có thể cần đóng mọi cửa sổ một lần, từ 0.2.1 mới có tự chuyển bản ở sân. Chưa duyệt lộ trình mới.
 
 **14/12/2026 · 19 giờ 13** · Đã hợp nhất [#69](https://github.com/linhhuynh3112-cyber/lang-trang/pull/69), main `6099cf2`, 305/305 đạt. [LT-016](AUDIT_BACKLOG.md#lt-016) tái hiện trên hai khổ mô phỏng. Đã duyệt cập nhật an toàn 0.2.1, kiểm tra nhánh `codex/update-021` và PR trước khi làm tiếp. Cần đối chứng trên iOS thật.

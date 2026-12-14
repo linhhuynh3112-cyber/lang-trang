@@ -4,11 +4,11 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã duyệt riêng LT-016 cho 0.2.1. Các việc khác cần duyệt phạm vi trước khi triển khai.
+Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Các việc khác cần duyệt phạm vi trước khi triển khai.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
-| P1 | [LT-016](#lt-016) | Tải bản mới xong vẫn phải đóng hết cửa sổ | Hạn chế đã tái hiện, đã duyệt nâng cấp | 0.2.1 · Cập nhật tự động |
+| P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
@@ -45,6 +45,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 1. Mở game đã lưu ngoại tuyến, hoàn thành một câu Toán, để câu kế tiếp mở ở thẻ thứ hai. Khi máy chủ có bản mới, nối mạng, kiểm tra cập nhật ở thẻ đầu, tải lại. [Ảnh sau khi tải lại](docs/audit/2026-12-14/cho-cap-nhat.jpg) vẫn ghi đang chơi 0.2.0 dù đã tải bản mới. Chỉ khi đóng hết rồi mở lại mới đổi bản. Đã thử cả 0.1.0 → 0.2.0 và 0.2.0 → bản kế tiếp mô phỏng.
 2. Mong nhận bản mới khi quay lại và tự chuyển lúc an toàn. Đã duyệt riêng nhánh `codex/update-021`. Kiểm tra lúc mở, quay lại, có mạng và mỗi 30 phút. Cho xem thay đổi, cập nhật ngay hoặc để sau. Chỉ kích hoạt khi tải đủ, không cắt bài, nhiệm vụ hoặc lượt ghi. Tôn trọng thẻ khác, giữ bản đang dùng khi lỗi.
 3. Nghiệm thu từ bản có cơ chế mới trên một và hai cửa sổ, cả khi mất mạng, cập nhật thiếu tệp, làm dở và đã nhận thưởng. Mở lại đúng phiên bản, thấy ghi chú, giữ nguyên bản lưu, không thưởng lặp, không lặp tải trang. Cần thử Safari và biểu tượng Màn hình chính trên iOS thật. Các bản cũ chưa có điều khiển mới có thể cần đóng hết một lần.
+
+- **14/12/2026 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf`** · [Chuyển từ 0.2.0](docs/0.2.1/chuyen-ban.jpg) có thể cần đóng mọi cửa sổ một lần. Từ 0.2.1, [kiểm tra cập nhật](tools/offline-smoke.mjs) với [bản kế tiếp giả lập](docs/0.2.1/thu-nghiem.jpg) đạt ở hai khổ trên Chromium 158 Linux. Thiếu tệp thì giữ bộ cũ. Đủ tệp vẫn chờ thẻ thứ hai đóng. Thử lại khi ngoại tuyến thành công và tự chuyển ở sân sau khi nộp bài. Ghi chú chỉ hiện một lần. Chưa kết luận cho Safari hay ứng dụng Màn hình chính. Tiếp tục [quy trình trên máy thật](PROGRESS.md#cap-nhat-021) trước khi đóng mã.
 
 ### LT-008
 
@@ -163,6 +165,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · 14 giờ 30** · [Kiểm tra lại trên main 06373d4](#14-giờ-30--14122026--giờ-việt-nam). Vẫn qua được cả hai bộ bằng cùng vị trí. Tiếp tục trong 46.
 
 - **Đã giải quyết phần cơ chế ngày 14/12/2026 · Mục 46, [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61) trên [main 95038c9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/95038c9528df2d8bfc3fd6a1c9180df2067f7ac3).** Chromium 158 Linux, 390 × 844, ngoại tuyến, phím, chuột và chạm mô phỏng. [Trước và sau](docs/39-46/bo-gio/doi-chieu.jpg) · [Lặp vị trí rồi sửa](docs/39-46/bo-gio/tu-sua.jpg) · [Hai kết quả](docs/39-46/bo-gio/ket-qua.jpg). Cùng chuỗi trái, trái, phải bị chặn ở 10, 6, 4 kg. Đổi 6 kg sang phải thì đi được. Trên main đã thử lại cả khi đúng ngay và sau gợi ý. Bốn hạt giống, mỗi hạt 18 lượt trong kiểm thử, giỏ lớn thay đổi vị trí, nhận cả hai phía cân. Cần quan sát riêng để biết trẻ có giải thích được hay không.
+
+- **14/12/2026 · 19 giờ 28** · [Chơi lại](tools/basket-smoke.mjs) trên `9a76617`, `387c3a1` và main `6391fdf`, 390 × 844. Dự đoán sai vẫn được ghi riêng khi xếp đúng ngay. Đổi vị trí giỏ lớn từ đầu sang giữa, xem cả ba gợi ý ở bộ sau. Báo cáo phân biệt hai cách làm. Chưa thấy LT-004 tái phát.
 
 ### LT-001
 
@@ -305,3 +309,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main `6099cf2` sau #69. Thêm LT-016. Chạy trên máy chủ cục bộ, hai hồ sơ riêng, Canvas 2D, phím, chuột và chạm mô phỏng. Làng mới 390 × 844 và làng cũ 768 × 1024. Cộng số tự nhiên [Toán 4 Kết nối tri thức tập 1](dist/questions.js), mức cơ bản, chưa có số bài. Tự sửa 128 → 129 và 52 → 53 bằng nhập số, không dựa vào vị trí. Mỗi lượt chỉ thêm 12 vàng.
 - Tải thiếu bị từ chối. Sau khi tải đủ, thoát cả hai thẻ rồi mở ngoại tuyến giữ nguyên câu 2, ví 40/20/8. Trạng thái chờ nằm trong Cài đặt, khó thấy khi đang ở sân. Lượt này ưu tiên cập nhật, chưa đo tốc độ 3D, thử máy thật hoặc quan sát học sinh.
+
+### 19 giờ 28 · 14/12/2026 · Giờ Việt Nam
+
+- 0.2.1 · Main `6391fdf` sau #71, hồ sơ riêng, Chromium 158 Linux, chạm mô phỏng, phím và chuột. [LT-016](#lt-016) · Làm sai phép cộng rồi tự sửa bằng nhập số. 390 × 844 cập nhật thủ công sau khi đóng thẻ phụ, mở lại đúng câu 2 và ví 40/20/8. 768 × 1024 giảm chuyển động, không bị ngắt khi gõ, nộp xong về sân mới đếm 15 giây. Sau khi tự đổi bản và tải lại, ví vẫn 52/20/8. Bản 99.0.0 chỉ dùng thử cục bộ.
+- [LT-004](#lt-004) · Ngoại tuyến 390 × 844, nhận việc xếp xe cho Mầm từ làng cũ, giao rau, chơi lại, đoán sai, thoát, tải lại rồi cân 10 = 6 + 4 kg. Bộ sau cân 1 + 4 = 5 kg theo gợi ý. Khôi phục mốc trả đúng giỏ đang xếp, tiến độ giao hàng, ví và lịch sử. Nhãn kg và dòng báo bên nặng giúp tự sửa. Hiểu được lý do và tự áp dụng sang bộ khác vẫn cần quan sát trẻ vì gợi ý cuối cho cả cách xếp.
+- [Toán 4 Kết nối tri thức tập 1](dist/questions.js), cộng số tự nhiên và so sánh tổng khối lượng ở mức khởi động, chưa có căn cứ gắn số bài cụ thể. Mục tiêu giao rau gắn với việc cân xe, nhưng phần giải thích vẫn dựa nhiều vào chữ. Không có mã mới. Chưa đo tốc độ 3D dài hạn, kiểm tra trình đọc màn hình, Safari, máy thật hoặc học sinh.
