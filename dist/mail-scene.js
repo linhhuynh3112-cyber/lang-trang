@@ -58,7 +58,7 @@ function lane(l){
  return m;
 }
 
-function person(mesh,x,y,turn,phase,reach,race,who){
+export function person(mesh,x,y,turn,phase,reach,race,who){
  const {box,round,contact}=mesh.part({},x,y,0,turn);
  const skin=SKIN+rgb(RACES[race].skin),shirt=CLOTH+({Mực:0x295b94,Vừng:0xc04122,Mầm:0x167561}[who]||0xe57423);
  contact(0,0,.01,.52,.39,.5);
