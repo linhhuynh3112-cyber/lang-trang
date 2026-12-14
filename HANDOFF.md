@@ -1,6 +1,6 @@
 # Bắt đầu phiên phát triển mới
 
-**14/12/2026 · 09 giờ 31** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-006) trước khi kiểm tra Mầm từ bốn hướng. PR #47 đã hợp nhất. Tiếp tục đúng Mục 42, kiểm tra lại PR mở trước khi tạo nhánh.
+**14/12/2026 · 09 giờ 31** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-006) trước khi kiểm tra Mầm từ bốn hướng. PR audit #48 đã hợp nhất. Xem [bằng chứng Mục 42](PROGRESS.md#tien-do-39-46) và tìm nhánh `codex/42-mam-san-lang`. Sau khi hợp nhất, chạy lại `tools/mam-smoke.mjs` và `tools/mam-visit.mjs` trên main trước khi đóng LT-006. Đo lại 2D ở 390 px và ưu tiên kiểm tra chọn Mầm khi xoay ở Mục 43.
 
 [Kho mã](https://github.com/linhhuynh3112-cyber/lang-trang) · [Game trên GitHub Pages](https://linhhuynh3112-cyber.github.io/lang-trang/) · [PR đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls) · [GitHub Actions](https://github.com/linhhuynh3112-cyber/lang-trang/actions)
 
