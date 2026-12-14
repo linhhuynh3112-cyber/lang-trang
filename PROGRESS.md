@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · 19 giờ 13** · Đã hợp nhất [#69](https://github.com/linhhuynh3112-cyber/lang-trang/pull/69), main `6099cf2`, 305/305 đạt. [LT-016](AUDIT_BACKLOG.md#lt-016) tái hiện trên hai khổ mô phỏng. Đã duyệt cập nhật an toàn 0.2.1, kiểm tra nhánh `codex/update-021` và PR trước khi làm tiếp. Cần đối chứng trên iOS thật.
+
 <a id="lich-su-phien-ban"></a>
 ## Cài đặt · Lịch sử phiên bản · 14/12/2026
 
