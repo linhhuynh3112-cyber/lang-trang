@@ -14,13 +14,30 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [39 · Sân làng bên suối](docs/39-46/39.md) | Đã hợp nhất | [#43](https://github.com/linhhuynh3112-cyber/lang-trang/pull/43) · `codex/39-san-lang` | [So sánh 106%](docs/39-46/san-lang/106.jpg) · 263/263. Chi phí 3D tăng ở màn hình nhỏ. Chưa thử máy thật. |
 | [40 · Ba công trình dễ nhận ra](docs/39-46/40.md) | Đã hợp nhất | [#44](https://github.com/linhhuynh3112-cyber/lang-trang/pull/44) · `codex/40-ba-cong-trinh` | [Ba dáng không nhãn](docs/39-46/ba-cong-trinh/khong-nhan.jpg) · [So sánh 270%](docs/39-46/ba-cong-trinh/270.jpg) · 270/270. WebGL tốn thêm thời gian vẽ. Chưa thử máy thật hoặc với trẻ. |
 | [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Đã hợp nhất | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
-| [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Chưa hợp nhất | [#46](https://github.com/linhhuynh3112-cyber/lang-trang/pull/46) đã đóng | Đối chiếu lại với main trước khi tiếp tục. |
+| [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã triển khai trên nhánh | `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Chưa triển khai | — | — |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chưa triển khai | — | — |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
 | [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
 
 ## Nhật ký giai đoạn 39–46
+
+### Mục 42 · Mầm biết kể chuyện · 14/12/2026
+
+Nhánh `codex/42-mam-san-lang`, gốc `379f3f7` sau [#48](https://github.com/linhhuynh3112-cyber/lang-trang/pull/48). Kế thừa phần diễn của [#46 đã đóng](https://github.com/linhhuynh3112-cyber/lang-trang/pull/46), nối tay với giỏ, tăng độ rõ của mắt và củ, dịch điểm đứng để mái lều không che củ ở góc đầu. Tách lời hẹn Vừng khỏi Mầm. Dùng thời gian của cảnh cho phản hồi sau khi đóng bảng. Không thêm trạng thái vào bản lưu hoặc phát thưởng.
+
+- [LT-006](AUDIT_BACKLOG.md#lt-006) từ hai đối tượng còn một ở làng mẫu. Mầm cúi chỉ, ngước lên chờ, giơ tay khi người chơi trở lại. Giảm chuyển động dùng tư thế chờ. Hướng sau lưng không thấy mắt, có thể xoay hoặc mở từ mục tiêu. Ở 106% nên dựa vào dáng và củ cam, khó đọc riêng con ngươi.
+- [Ảnh đối chiếu](docs/39-46/mam/doi-chieu.jpg) có bản gốc bên trái, bản mới bên phải, hàng trên 106%, hàng dưới 270% với bản mới giảm chuyển động. [Bốn hướng](docs/39-46/mam/xoay.jpg) theo cùng thứ tự mức phóng. Ảnh cắt từ Chromium 158, WebGL phần mềm, 390 × 844, DPR 1, thung lũng 82, sáng nắng. Gốc trước #48 có nội dung dist giống hệt. [Phim không lời](docs/39-46/mam/mam.mp4) dùng 66 khung từ game, lấy mẫu 15 Hz, 4,4 giây theo đồng hồ cảnh. Không phải phép đo FPS.
+- Node 22.24.0 đạt 279/279, nhóm resident-routes, resident-routines, world-3d và mam-story đạt 29/29. Chạy `node tools/mam-smoke.mjs` với `SHOTS` và `FRAMES` trỏ đến hai thư mục có sẵn để lưu ảnh và khung phim. Đã kiểm tra chọn củ ở 106% và 270%, bốn hướng ở 52%, 106%, 144%, 270%, sáu tư thế và giảm chuyển động. `node tools/mam-visit.mjs` kiểm tra hai thẻ, mở bằng phím, đóng, tải lại ngoại tuyến và chạm Mầm. Bản lưu giữ nguyên. Kịch bản world-smoke đạt trên cả hai khổ, có bản cũ, kéo, xoay, chụm, theo chân, chuyển hành tinh và dự phòng 2D. Các pha diễn còn đúng khi lấy mẫu cách nhau 200 ms.
+- `node tools/world-benchmark.mjs` trên Linux, Chromium 158, SwiftShader, 135%, DPR 1. Một lượt mỗi bản, bỏ 4 lần đầu, lấy trung vị 9 lần tiếp theo. Thời gian vẽ tính bằng ms.
+
+| Màn hình và CPU | WebGL trước → sau | 2D trước → sau |
+|---|---|---|
+| 390 × 844 | 50,8 → 48,3 | 66,5 → 87,4 |
+| 768 × 1024 | 98,3 → 88,5 | 141,5 → 141,5 |
+| 390 × 844, CPU chậm 4 lần | 68,5 → 63,8 | 72,9 → 71,3 |
+
+Chế độ 2D ở 390 px tăng 20,9 ms trong lượt này. Bản 2D dùng hình cũ và có thêm xử lý danh tính, chưa tách được nguyên nhân khỏi dao động môi trường. Khi đo xen kẽ riêng 2D cùng cấu hình 390 px ba lượt mỗi bản, bản gốc lần lượt 75,5 / 66,0 / 128,1 ms và bản mới 75,5 / 52,3 / 70,8 ms. Chưa thấy mức tăng ổn định. Chưa thử thiết bị thật, nhiệt, pin hay học sinh. LT-001 và LT-002 vẫn theo phiếu 45 và 44. Chỉ chuyển sang Mục 43 sau khi xác nhận hợp nhất và kiểm tra LT-006 trên main.
 
 ### Mục 41 · Ánh sáng và chất liệu · [PR #45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45)
 

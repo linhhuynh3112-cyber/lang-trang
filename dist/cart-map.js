@@ -1,19 +1,44 @@
 import {starter} from './world.js';
+import {mamPose,mamEnd,mamKey} from './mam-story.js';
 import {carrier} from './village-work.js';
 
 export function cartResident(scene,time){
  const trip=scene.v.cartTrip;
- if(scene.guestView||scene.placement||(trip&&trip.stage!=='intro'&&!trip.promise))return null;
+ if(scene.guestView||scene.placement)return null;
+ const key=mamKey(scene.v);
+ const storyActive=scene.mamScene?.key===key;
+ const replying=!!(storyActive&&time<scene.mamScene.replyUntil);
+ if(trip&&trip.stage!=='intro'&&!trip.promise&&!(replying&&trip.stage==='load'))return null;
  const route=scene.cartWalk;
  if(!route?.length)return null;
- const repair=trip?.promise,still=scene.reduce||repair||route.length===1;
+ const repair=trip?.promise;
+ const known=repair!=='table'&&scene.v.planet==='earth'&&scene.mamWalker;
+ const id=known?.id??-810;
+ if(known&&!repair){
+  if(!storyActive){
+   let seen=false;
+   try {seen=sessionStorage.getItem('lang-mam-scene:'+key)==='yes';
+    sessionStorage.setItem('lang-mam-scene:'+key,'yes');
+   }catch{}
+   scene.mamScene={key,start:seen?time-mamEnd*1000:time};
+  }
+  const story=scene.mamScene;
+  story.now=time;
+  if(scene.reduce||story.answered)story.start=time-mamEnd*1000;
+  const p=carrier(route,route.length>1?(route.length-2+.23)/(route.length-1):0,id);
+  if(route.length>1){p.x-=.48;p.y+=.31;}
+  p.dx=.73;p.dy=.68; // Face down the path and toward the default viewpoint.
+  return {...p,crew:false,role:'farmer',walking:false,working:false,cartIcon:'🥕',
+   mam:mamPose((time-scene.mamScene.start)/1000,{reduce:scene.reduce,reply:replying})};
+ }
+ const still=scene.reduce||repair||route.length===1;
  // Walk the last approach to the garden and turn at each end.
  const seconds=time/1000,leg=seconds%8/4,returning=leg>=1;
  const fraction=repair==='table'?0:still?1:(route.length-2+(returning?2-leg:leg))/(route.length-1);
- const p=carrier(route,fraction,-810);
+ const p=carrier(route,fraction,id);
  if(returning&&!still){p.dx*=-1;p.dy*=-1;}
  return {...p,crew:false,role:repair==='table'?'trader':'farmer',walking:!still,working:!!repair,
-  cartIcon:repair==='basket'?'🧺':repair==='table'?'🪵':'🥕'};
+  cartIcon:repair==='basket'?'🧺':repair==='table'?'🪵':'🥕',mam:known&&repair==='basket'?mamPose(mamEnd,{repair:true}):null};
 }
 
 export function cartLabel(c,x,y,text){
