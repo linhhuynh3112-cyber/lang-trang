@@ -1,6 +1,8 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+**15/12/2026 · 01 giờ 23** · [#76](https://github.com/linhhuynh3112-cyber/lang-trang/pull/76) đã hợp nhất. Main `9af3a8a`, 0.3.0, xác minh [LT-008](AUDIT_BACKLOG.md#lt-008) đạt cả hai khổ. [LT-018](AUDIT_BACKLOG.md#lt-018) cần đối chiếu thêm ở làng đông. Kiểm tra nhánh `codex/art-48` và PR trước khi tiếp tục [Mục 48](docs/47-52/phieu.md#48).
+
 **15/12/2026 · [Mục 47](docs/47-52/phieu.md#47) · 0.3.0** · Nhánh `codex/ui-47`, cập nhật từ `35fa2a6` lên `9b9c1e6` sau [#75](https://github.com/linhhuynh3112-cyber/lang-trang/pull/75) chỉ thay tài liệu. Đối chiếu PR và [LT-008](AUDIT_BACKLOG.md#kiem-tra-47) trên main trước khi đóng lỗi. [48–52](ROADMAP.md#ke-hoach-47-52) đã duyệt, chưa triển khai trong lượt này.
 
 | Người 82 · sáng nắng · 106% | Trước · 0.2.1 | Sau · 0.3.0 |

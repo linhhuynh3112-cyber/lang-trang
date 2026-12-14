@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · 01 giờ 23** · [#76](https://github.com/linhhuynh3112-cyber/lang-trang/pull/76) đã hợp nhất. Main `9af3a8a`, 0.3.0, xác minh [LT-008](AUDIT_BACKLOG.md#lt-008) đạt cả hai khổ. [LT-018](AUDIT_BACKLOG.md#lt-018) cần đối chiếu thêm ở làng đông. Kiểm tra nhánh `codex/art-48` và PR trước khi tiếp tục [Mục 48](docs/47-52/phieu.md#48).
+
 **15/12/2026 · Mục 47 · 0.3.0** · Xem [ảnh và kết quả](PROGRESS.md#tien-do-47-52) trên `codex/ui-47` sau [#75](https://github.com/linhhuynh3112-cyber/lang-trang/pull/75). Kiểm tra trạng thái PR trước khi làm tiếp. Sau hợp nhất, chạy lại `tools/hud-smoke.mjs` trên main ở cả hai khổ để xác minh [LT-008](AUDIT_BACKLOG.md#lt-008). Phiên kế tiếp mới chuyển sang [48](docs/47-52/phieu.md#48) nếu 47 đã hợp nhất. Lưu ý giới hạn iOS của LT-016 và giữ LT-017 cho 52.
 
 **15/12/2026 · 00 giờ 28** · [Audit Mục 47](AUDIT_BACKLOG.md#kiem-tra-47) trên main `35fa2a6` và bản thử `codex/ui-47`. LT-008 còn trên 0.2.1, chờ xác minh sau khi 0.3.0 vào main. Đổi giỏ 10, 6, 4 kg, tự sửa và giao lại không nhân thưởng. Kiểm tra PR Mục 47 trước khi tiếp tục. Chưa chuyển sang 48.
