@@ -9,18 +9,17 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-001](#lt-001) | Hẹn với Mầm hoặc Vừng nhưng nút mục tiêu đưa về bến xe | Đã tái hiện | [45](docs/39-46/45.md) |
-| P1 | [LT-002](#lt-002) | Mất tiêu điểm bàn phím sau khi đặt giỏ | Đã tái hiện | [44](docs/39-46/44.md) |
-| P2 | [LT-003](#lt-003) | Kéo nhanh bằng cảm ứng không đặt được giỏ | Cần thử máy thật | [44](docs/39-46/44.md) |
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
-| P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đã có trong kế hoạch | [46](docs/39-46/46.md) |
-| P3 | [LT-005](#lt-005) | Mô tả hình báo xe đang đi ngay khi còn xếp hàng | Đã xác minh nhãn | [44](docs/39-46/44.md) |
+| P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đề xuất sư phạm đã có trong kế hoạch | [46](docs/39-46/46.md) |
+| P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
+| P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đã sửa ở bến, còn sân nhận | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
 P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghiêm trọng hoặc kẹt luồng chính. P1 gây trở ngại lớn cho mục tiêu hoặc phương thức điều khiển. P2 làm giảm trải nghiệm nhưng còn cách thay thế. P3 là điểm cần làm rõ với tác động hiện biết nhỏ. Giữ nguyên mã qua các phiên, xếp theo mức rồi theo ảnh hưởng. Khi sửa, ghi PR và chuyển sang chờ kiểm tra. Chỉ đưa vào lịch sử đã xử lý khi có SHA trên main và kết quả thử lại.
 
 ## Bằng chứng và cách nghiệm thu
 
-LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và gần nhất trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-001
 
@@ -32,13 +31,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ![Nút đan quai ở sân chung, lời nhắc trên bản đồ và màn xếp xe sau khi nhấn lời nhắc](docs/audit/2026-12-14/loi-hen.jpg)
 
-### LT-002
-
-**Cả hai kích thước.** Đưa tiêu điểm tới giỏ 1 kg, nhấn Enter, đưa tiêu điểm tới “Trái · 0 kg”, nhấn Enter. Giỏ sang trái nhưng `document.activeElement.tagName` đổi từ `BUTTON` sang `BODY` ở cả hai lượt. Người chơi mất dấu vị trí điều khiển mỗi lần đặt.
-
-- Kiểm tra cách [app.js](dist/app.js) dựng lại hộp thoại khi số phiên bản thay đổi. Khôi phục tiêu điểm theo vị trí điều khiển ổn định.
-- Dùng Tab, Shift+Tab và Enter xếp đủ ba giỏ, sửa một giỏ và thử cho xe lăn. Sau mỗi lần đặt phải thấy viền tiêu điểm ở nút hợp lệ trong bảng. Escape vẫn đóng được bảng.
-
 ### LT-003
 
 **390 × 844.** Từ giữa giỏ 1 kg, kéo ngay tới giữa nút Trái bằng 10 bước cảm ứng cách nhau khoảng 40 ms rồi thả. Cả ba giỏ vẫn dưới đất, `slots=[0,0,0]`. Chọn giỏ rồi chọn bên xe hoạt động được. Hướng dẫn hiện mời kéo thả nhưng không nói cần giữ lâu hay dùng chuột.
@@ -47,6 +39,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Thả đúng đích phải chuyển một giỏ đúng một lần. Hủy, cuộn hoặc thả ngoài phải giữ nguyên. Kiểm tra lại thao tác hai chạm và kéo chuột.
 
 ![Sau kéo nhanh, sau đặt bằng bàn phím, xe lệch 1 và 5 kg, xe cân 3 và 3 kg](docs/audit/2026-12-14/xep-xe.jpg)
+
+- **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Kịch bản](tools/cart-load-smoke.mjs) trên Chromium 158 Linux, 390 × 844 và 768 × 1024. Kéo chuyển đúng một lần sang `[-1,0,0]`. Hủy, thả ngoài và ngón thứ hai chạm nền giữ nguyên bản lưu. Hai chạm và kéo chuột vẫn dùng được. [Xem trước và đổi góc](docs/39-46/xep-gio/thao-tac.jpg). Hạ thứ tự trong P2 vì chưa tái hiện sau sửa. Còn thử kéo nhanh, giữ và cuộn trên máy thật.
 
 ### LT-008
 
@@ -79,7 +73,17 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Tách mô tả bến xe, đường đi và sân chung. Tại bến, nêu bên nặng hoặc xe đã cân, phân biệt còn giỏ dưới đất.
 - Kiểm tra tên truy cập của `.cart-scene` ở ba bước rồi nghe lại bằng trình đọc màn hình. Không đọc cột đường khi xe chưa xuất phát.
 
+- **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · Ở cả hai khổ Chromium, nhãn bến đọc số giỏ còn lại, “Phải nặng hơn” khi 1 và 5 kg rồi “Xe đã cân” khi mỗi bên 3 kg. Lên đường đọc cột 0 trên 3. Đi cùng Mầm tới Vừng vẫn đọc “Xe chở rau trên đường, ở cột 3 trên 3”. Khi dựng sân chung ở 45, cho biết đã đến nơi và ai nhận rau. Chưa nghe trên trình đọc màn hình.
+
 ## Đã giải quyết
+
+### LT-002
+
+**Cả hai kích thước.** Đưa tiêu điểm tới giỏ 1 kg, nhấn Enter, đưa tiêu điểm tới “Trái · 0 kg”, nhấn Enter. Giỏ sang trái nhưng `document.activeElement.tagName` đổi từ `BUTTON` sang `BODY` ở cả hai lượt. Người chơi mất dấu vị trí điều khiển mỗi lần đặt.
+
+- Kiểm tra cách [app.js](dist/app.js) dựng lại hộp thoại khi số phiên bản thay đổi. Khôi phục tiêu điểm theo vị trí điều khiển ổn định.
+- Dùng Tab, Shift+Tab và Enter xếp đủ ba giỏ, sửa một giỏ và thử cho xe lăn. Sau mỗi lần đặt phải thấy viền tiêu điểm ở nút hợp lệ trong bảng. Escape vẫn đóng được bảng.
+- **Đã xác minh 14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Đối chiếu](docs/39-46/xep-gio/doi-chieu.jpg) trên Chromium 158 Linux ở 390 × 844 và 768 × 1024. Từ bản lưu cũ, dùng Tab, Shift+Tab, Enter đặt 1 kg trái, 2 và 3 kg phải, chuyển 2 kg sang trái. Cả bốn lần ở mỗi khổ đều giữ viền tại nút đích. Đi cùng Mầm đến Vừng, Escape đóng được bảng. [Bước xếp](dist/cart-load.js) cập nhật nút tại chỗ.
 
 ### LT-006
 
@@ -135,3 +139,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Sau [#53](https://github.com/linhhuynh3112-cyber/lang-trang/pull/53), main `354ae1a`, 282/282, ngoại tuyến đạt. Hồ sơ mới thung lũng 82, Chromium 158 Linux, WebGL phần mềm. Vào cận cảnh Mầm, giúp nhặt củ, thử xe trống rồi lệch 1 và 5 kg, gợi ý, thoát, tải lại, chuyển 2 kg, giao hàng. Lặp lại với 4, 6, 10 kg, lắp bàn, đổi cốc lớn thành nhỏ, sửa thiếu số lượng đến khi khách cảm ơn. Một kiện rau, ví 28/20/8.
 - 390 × 844 chạm mô phỏng và phím, 768 × 1024 chuột và phím với giảm chuyển động. LT-002 về BODY và LT-005 đọc cột 0 khi còn ở sân trên cả hai. LT-003 kéo nhanh ở 390 giữ nguyên ba số 0. LT-001 vẫn đưa về xếp xe sau lời hẹn Vừng. LT-009 mới. Xe vẽ phẳng nhỏ, khó tách từng khay. Ưu tiên LT-002, LT-003, LT-005 ở [44](docs/39-46/44.md).
 - Toán 4 Kết nối tri thức tập 1, [thư viện](dist/questions.js) có cộng, trừ và tổng hiệu. Chuyển 2 kg làm chênh lệch giảm 4 kg, mức khởi động dễ hơn bài tìm hai số. LT-004 vẫn qua với cùng chuỗi vị trí, chưa chứng minh biết vận dụng. Cốc nhỏ luyện số lượng và kích cỡ, gần mục how-many của A1 Movers. Chưa có căn cứ gắn đơn hàng với bài SGK cụ thể. Chưa thử thiết bị thật, trình đọc màn hình hay học sinh.
+
+### 11 giờ 40 · 14/12/2026 · Giờ Việt Nam
+
+- Đối chiếu `0130124` sau #54, [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55) `ff8444f` và [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059). 286/286, ngoại tuyến, Chromium 158 Linux, SwiftShader, DPR 1, hồ sơ Người thung lũng 82 riêng. Chạm mô phỏng, chuột và phím ở 390 × 844 và 768 × 1024. Từ mục tiêu Mầm, thử thiếu, lệch, Escape, tải lại nguyên `rev=7`, tự sửa, đảo bên, đổi góc, hai thẻ, mất WebGL rồi khởi hành một lần. Thử thêm 2D ở 390. Đóng LT-002, LT-003 chờ máy thật, LT-005 còn ở sân nhận.
+- So với [hình cũ](docs/audit/2026-12-14/xep-xe.jpg), hai tay Mầm và độ cao khay nay chỉ rõ bên nặng. Luyện cộng, so sánh kg và chuyển 2 kg để khử chênh lệch 4 kg. Trên nhánh #55 vẫn tái hiện LT-001, LT-004 và LT-009 khi hẹn bàn, xếp 4 + 6 = 10 và đổi cốc. Chưa thấy lỗi mới. Chưa đo độ mượt trên máy thật hoặc quan sát học sinh. Xe còn chuyển đột ngột từ cận cảnh 3D sang hình đường đi cũ.
+- Lần tới ưu tiên LT-001 trong phiếu 45, thử cả hai lời hẹn sau tải lại. Kiểm tra LT-005 khi Vừng nhận rau. LT-008 và LT-009 chờ duyệt riêng. Giữ LT-004 cho 46.
