@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · Mục 46** · Nhánh `codex/46-bo-gio` sau [#60](https://github.com/linhhuynh3112-cyber/lang-trang/pull/60). [LT-004](AUDIT_BACKLOG.md#lt-004) chờ xác minh trên main. Chạy `node tools/basket-smoke.mjs`, kiểm tra dự đoán, tự sửa và báo cáo sau khôi phục. [Phiếu quan sát trống](docs/39-46/bo-gio/quan-sat.md). Đây là mục cuối, tiếp tục audit và chờ duyệt kế hoạch mới.
+
 **14/12/2026 · 14 giờ 30** · [LT-004](AUDIT_BACKLOG.md#lt-004) tái hiện trên main `06373d4`. Mục cuối đang thử trên `codex/46-bo-gio`. Kiểm tra PR trước khi tiếp tục. Giữ bộ giỏ cũ và phân biệt chưa có dữ liệu với không dùng gợi ý.
 
 **14/12/2026 · Sau [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5)** · Mục 45 đã hợp nhất. 295/295 đạt, bốn hồ sơ giao rau ngoại tuyến đúng số kiện. [LT-001 đã giải quyết](AUDIT_BACKLOG.md#lt-001). [LT-005](AUDIT_BACKLOG.md#lt-005) chờ trình đọc màn hình. Phiên kế tiếp đối chiếu PR và [nhật ký](AUDIT_BACKLOG.md), làm [46](docs/39-46/46.md) với [LT-004](AUDIT_BACKLOG.md#lt-004) nếu chưa có phiên khác. Giữ vị trí giỏ đang xếp ở bản lưu cũ. LT-008 và LT-009 cần duyệt phạm vi.

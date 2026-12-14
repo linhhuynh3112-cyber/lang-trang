@@ -990,7 +990,11 @@ test('cart trips restore every step, apply different transport rules, and pay on
   const wallet={...s.wallet},load=s.worlds[planet].shipments[1].food;
   assert.equal(load,1);assert.ok(cartMove(s,planet,old,'push',''));move('dish',1);
   move('promise','table');s=JSON.parse(JSON.stringify(s));move('keep','table');assert.deepEqual(trip(s).keepsakes,['table']);
-  move('replay');assert.notDeepEqual(weights(s,trip(s)),[1,2,3]);for(const [i,side] of [[0,1],[1,1],[2,-1]])move('place',i+','+side);move('depart');
+  move('replay');assert.notDeepEqual(weights(s,trip(s)),[1,2,3]);
+  if(planet==='earth')move('guess','0');
+  const kg=weights(s,trip(s));
+  kg.forEach((w,i)=>move('place',i+','+(w===Math.max(...kg)?-1:1)));move('depart');
+  assert.equal(trip(s).stage,'road');
   if(planet==='moon'){move('force',2);move('catcher',2);}
   while(trip(s).stage==='road')move('push');
   assert.equal(s.worlds[planet].shipments[1].food,load);assert.deepEqual(wallet,s.wallet);

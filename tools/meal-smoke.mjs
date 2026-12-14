@@ -105,7 +105,7 @@ try{
   await op('keep',k).waitFor();await shot('before');
   await reload();await op('keep',k).waitFor();await shot('after');
   assert.match(await get('.meal-promise').innerText(),/Súp nắng/);
-  await op('replay').click();await get('[data-cart-basket="0"]').tap();
+  await op('replay').click();await op('guess','1').tap();await get('[data-cart-basket="0"]').tap();
   await get('[data-cart-side="1"]').tap();
   await p.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).worlds.earth.cartTrip.slots[0]===1,STORAGE_KEY);
   await reload();await op('keep',k).press('Enter');
