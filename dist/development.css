@@ -489,3 +489,16 @@ canvas.room-scene:active{cursor:grabbing}
 .mail-card .cart-btn{min-height:44px}
 .mail-bank button,.mail-actions button{margin:0;padding:.4rem .2rem}
 .mail-actions button:first-child{background:#923a1e;color:white;border-color:#783319}
+
+/* Letter from the village kitchen */
+.supper{background:#fff5d7;border:1px solid #d1b27b;border-top:5px solid #9e4123;border-radius:14px;padding:12px;margin-bottom:14px;color:#423221}
+.supper small{color:#8c351a;font-weight:750;letter-spacing:.035em}
+.supper h3{margin:.3rem 0;color:#174f46;font-size:1.2rem}
+.supper div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.supper button{color:white;background:#18564d;border:0;box-shadow:0 3px #0b372f;margin:2px 0;padding:.45rem}
+.supper button:only-child{grid-column:span 2}
+.supper button:focus-visible,.supper:focus-visible{outline:3px solid #985119;outline-offset:2px}
+.supper .supper-hint{border-left:4px solid #9e4123;padding-left:8px;font-weight:600}
+.supper-log{background:#fff7df;border-left:4px solid #a34523;padding:10px 12px;margin-bottom:12px;border-radius:0 12px 12px 0}
+.supper-log b{color:#83371d}
+.supper-log p{margin:.25em 0 0;line-height:1.45}

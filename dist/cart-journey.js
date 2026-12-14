@@ -1,3 +1,4 @@
+import {noteFor} from './supper.js';
 import {validMail,openLetter,currentLetter,directions,tip,checkLetter} from './mail.js';
 import {original} from './basket-lesson.js';
 import {beginSet,clue,current,explain,pending,validRecords} from './basket-record.js';
@@ -18,6 +19,7 @@ export function validTrip(t){
  (t.task===''||activities.includes(t.task))&&Array.isArray(t.pieces)&&t.pieces.length<=12&&t.pieces.every(n=>natural(n)&&n<8)&&
  Array.isArray(t.done)&&t.done.length<=activities.length&&new Set(t.done).size===t.done.length&&t.done.every(n=>activities.includes(n))&&
  [-1,0,1,2].includes(t.dish)&&['','basket','table'].includes(t.promise)&&Array.isArray(t.keepsakes)&&t.keepsakes.length<=2&&new Set(t.keepsakes).size===t.keepsakes.length&&t.keepsakes.every(n=>['basket','table'].includes(n))&&Object.hasOwn(loads,t.cargo)&&
+ (t.supper===undefined||(t.delivered&&t.keepsakes.length>0&&['retry','shared'].includes(t.supper)))&&
  (t.sign===undefined||[1,2].includes(t.sign))&&(t.card===undefined||Object.hasOwn(loads,t.card))&&(t.feedback===undefined||typeof t.feedback==='string'&&t.feedback.length<260);
 }
 export function weights(s,t){return current(t)?.kg??original(s.seed,t.round);}
@@ -122,9 +124,11 @@ export function cartMove(s,planet,revision,op,value){
   Object.assign(t,{round:t.round+1,stage:'load',steps:0,slots:[0,0,0],force:1,catcher:1,sail:0,path:0});
   if(planet==='earth')beginSet(t,s.seed);
  }else if(op==='dish'&&t.delivered&&[0,1,2].includes(n))t.dish=n;
- else if(op==='promise'&&t.delivered&&['basket','table'].includes(value)&&!t.keepsakes.includes(value))t.promise=value;
+ else if(op==='promise'&&!t.promise&&t.delivered&&['basket','table'].includes(value)&&!t.keepsakes.includes(value))t.promise=value;
  else if(op==='keep'&&t.promise&&value===t.promise){
-  t.keepsakes.push(t.promise);t.promise='';feedback=value==='basket'?'Mầm thử chiếc quai em vừa đan. Giỏ đã kín đáy!':'Vừng đặt chiếc bát đầu tiên lên bàn em vừa lắp.';
+  t.keepsakes.push(t.promise);t.promise='';feedback=value==='basket'?'Mầm nhấc thử giỏ. “Quai mới chắc quá!”':'Vừng đặt chiếc bát đầu tiên lên bàn em vừa lắp.';
+ }else if(op==='supper'&&planet==='earth'&&t.delivered&&t.stage==='arrived'&&t.keepsakes.length&&t.supper!=='shared'&&['0','1'].includes(value)){
+  t.supper=n===noteFor(s,t).target?'shared':'retry';
  }else if(op==='activity'&&t.delivered&&activities.includes(value)){
   t.task=value;t.pieces=[];
   if(value==='message'){
@@ -172,9 +176,9 @@ export function cartMove(s,planet,revision,op,value){
  t.rev++;v.cartTrip=t;return '';
 }
 
-export function cartMemory(t,prop){
- if(prop==='seed'&&t.keepsakes.includes('basket'))return 'Tớ thử nhấc giỏ lên rồi. Chiếc quai hai đứa sửa chắc thật, hôm nay chẳng rơi một củ nào!';
- if(prop==='ladle'&&t.keepsakes.includes('table'))return 'Chiếc bàn mình lắp đã có bát đũa. Tớ để cho em một chỗ ở đầu bàn.';
+export function cartMemory(t,prop,name){
+ if((!name||name==='Mầm')&&prop==='seed'&&t.keepsakes.includes('basket'))return 'Tớ thử nhấc giỏ lên rồi. Chiếc quai hai đứa sửa chắc thật, hôm nay chẳng rơi một củ nào!';
+ if((!name||name==='Vừng')&&prop==='ladle'&&t.keepsakes.includes('table'))return 'Chiếc bàn mình lắp đã có bát đũa. Tớ để cho em một chỗ ở đầu bàn.';
  if(['seed','ladle'].includes(prop)&&t.dish>=0)return 'Hôm nay trên bảng thực đơn có món “'+dishes[t.dish]+'”. Tớ vẫn nhớ chuyến rau đầu tiên của em.';
  if(['stamp','measure'].includes(prop)&&t.done.includes('shelf'))return 'Tập mẫu vẫn đứng thẳng trên chiếc kệ em đã chêm. Tớ vừa xếp thêm một cuốn ở đầu hàng.';
  if(prop==='flag'&&t.card)return 'Bưu thiếp đã tới nhà rồi! Tớ vẽ đúng kiện '+loads[t.card]+' em gửi trên chuyến ấy.';

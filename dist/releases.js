@@ -1,6 +1,14 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.6.0',date:'2026-12-15',title:'Phần cơm của Mực',
+  changes:[
+   'Sau chuyến rau, chọn sửa giỏ với Mầm để mang cơm đi hoặc làm bàn với Vừng để giữ chỗ cho Mực.',
+   'Đọc lời nhắn để tìm đúng nơi hoặc hẹn đúng lúc. Nếu nhầm, em có thể sửa ngay.',
+   'Mở Sổ thị trưởng để xem lại lời hẹn và điều đã xảy ra ở bếp.'
+  ]
+ },
+ {
   version:'0.5.0',date:'2026-12-15',title:'Thư trong làng',
   changes:[
    'Sau chuyến rau, mở Gửi lời chỉ đường. Chạm nhà, ghép lời và xem bác đưa thư đi theo câu của em.',

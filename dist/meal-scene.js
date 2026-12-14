@@ -1,3 +1,4 @@
+import {person as reader} from './mail-scene.js';
 // The cart travels in a miniature of the two paths. Its milestones are
 // independent of the walkable tiles of a particular (possibly old) village.
 import {Mesh,WOOD,LEAF,WATER,LAMP,SKIN,CLOTH,ROOF,rgb} from './world-geometry.js';
@@ -177,6 +178,26 @@ export function mealPose(t,from,ms){
  const phase=ms<travel?'roll':!arrival?'stop':time<920?'meet':time<2380?'carry':time<2990?'set':time<3940?'serve':'meal';
  return {s,x,y,d,time,meet,carry,lower,serve,phase,done:phase==='stop'||phase==='meal'};
 }
+function thankYou(mesh,t,race){
+ const {box,round,contact}=mesh.part({},0,0,0);
+ if(t.keepsakes[0]==='table'){
+  reader(mesh,3.34,1.02,-.43,0,.55,race,'Mực');
+  round(4.03,1.82,.66,.14,.23,.18,0x237674);
+  round(4.03,1.82,.84,.23,.23,.026,0xffe7a7);
+  for(const k of [-1,1])box(4.06,2.14+k*.04,.66,.59,.033,.031,wood);
+ }else{
+  // Broad folded hull and a tapering sail beside the cart.
+  const x=2.04,y=1.71;
+  contact(x,y,.01,.91,.44,.55);
+  box(x,y,.01,.97,.25,.36,0xfff2c6,1.68,.61);
+  box(x,y,.37,1.68,.61,.093,0x198798,1.86,.68);
+  box(x,y,.465,1.72,.58,.018,0xffdda4);
+  box(x,y,.48,1.22,.15,.79,0xeb4226,.04,.075);
+  box(x,y,.48,.044,.16,.94,wood);
+  box(x+.2,y,1.21,.41,.055,.19,0xffca32);
+ }
+}
+
 function actors(t,p,race){
  const mesh=new Mesh(),{s,x,y,d,meet,carry,lower,serve,time}=p;
  const bridge=!t.path?Math.min(ease((s-.23)*8),ease((1.77-s)*8))*.093:0;
@@ -214,6 +235,7 @@ function actors(t,p,race){
   for(const k of [-1,1])for(const j of [-1,1])box(4.65+k*.81,1.84+j*.33,.07,.13,.13,.48,wood);
   box(4.65,1.84,.54,1.97,.93,.114,honey);
  }
+ if(t.supper==='shared'&&p.phase==='meal')thankYou(mesh,t,race);
  if(serve){
   const bx=mix(5.62,4.65,serve),by=mix(.24,1.84,serve);
   const z=mix(1.05,table?.66:t.promise==='table'?.16:.079,serve)+.36*Math.sin(pi*serve);
@@ -232,6 +254,7 @@ export function mountMeal(root,t,race,eco,reduce,from,sound){
  const fixed=landscape(),button=root.querySelector('.meal-skip'),caption=root.querySelector('.meal-caption');
  let canvas=root.querySelector('canvas'),gl,cpu,frame,last,elapsed,previous;
  const names={roll:'Mầm đẩy xe',meet:'Vừng ra đón',carry:'Vừng dỡ rau',set:'Rau đã tới bếp',serve:'Vừng dọn món',meal:'Cơm làng đã sẵn sàng',stop:t.steps?'Xe dừng ở mốc '+t.steps+' / 3':'Chọn đường tới bếp'};
+ if(t.supper==='shared')names.meal=t.keepsakes[0]==='table'?'Mực đến ăn cùng làng':'Thuyền giấy Mực tặng';
  function fallback(){
   gl?.dispose();gl=null;
   const copy=canvas.cloneNode();canvas.replaceWith(copy);canvas=copy;
