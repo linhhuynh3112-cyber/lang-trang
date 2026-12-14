@@ -6,6 +6,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {extname} from 'node:path';
 import {chromium} from 'playwright-core';
+import {releases} from '../dist/releases.js';
 import {newGame} from '../dist/world.js';
 import {STORAGE_KEY,encodeSave,questionFrom} from '../dist/store.js';
 
@@ -18,8 +19,12 @@ for(const path of readdirSync('dist',{recursive:true})){
 }
 const html=files.get(root+'index.html').toString();
 const next=html.replace('<body>','<body data-updated="yes">');
+const notes=files.get(root+'releases.js').toString();
+const future={version:'99.0.0',date:'2099-01-01',title:'Bản thử',changes:['Đã đổi phiên bản.']};
+const updatedNotes='export const releases='+JSON.stringify([future,...releases])+';';
 const digest=s=>createHash('sha256').update(s).digest('base64');
 const worker=files.get(root+'offline.js').toString().replace(digest(html),digest(next))
+ .replace(digest(notes),digest(updatedNotes))
  .replace(/const version='[^']+'/, "const version='test-update'");
 let release;
 const server=createServer((req,res)=>{
@@ -30,6 +35,7 @@ const server=createServer((req,res)=>{
  res.setHeader('Cache-Control','no-store');
  if(release!=='first'&&path===root+'offline.js')return res.end(worker);
  if(release==='next'&&path===root+'index.html')return res.end(next);
+ if(release==='next'&&path===root+'releases.js')return res.end(updatedNotes);
  res.end(files.get(path));
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -49,6 +55,23 @@ try{
   let p=await context.newPage();
   const tap=act=>p.locator('[data-act="'+act+'"]').first().tap();
   const status=text=>p.locator('[data-status]').filter({hasText:text}).waitFor();
+  const history=async entries=>{
+   const list=p.locator('.release-history'),summary=list.locator('summary');
+   assert((await summary.innerText()).includes(entries[0].version));
+   assert((await summary.boundingBox()).height>=44);
+   await summary.press('Enter');
+   assert.equal(await list.locator('ol>li').count(),entries.length);
+   for(const [i,item] of entries.entries()){
+    const row=list.locator('ol>li').nth(i);
+    assert((await row.innerText()).includes(item.version));
+    assert.equal(await row.locator('time').getAttribute('datetime'),item.date);
+    assert.deepEqual(await row.locator('ul li').allTextContents(),item.changes);
+   }
+   assert(await list.evaluate(e=>e.scrollWidth<=e.clientWidth));
+   assert(await summary.evaluate(e=>e===document.activeElement));
+   await summary.tap();
+   assert(await list.locator('ol').isHidden());
+  };
   const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),STORAGE_KEY);
   const capture=async name=>{
    if(!process.env.SHOTS||width!==390)return;
@@ -73,6 +96,7 @@ try{
   p=await context.newPage();
   await p.goto(url+'?from=home');
   await tap('settings');await status('Đang chơi không cần mạng');
+  await history(releases);
   await p.locator('.offline-panel summary').press('Enter');
   assert(await p.locator('[data-act=check-update]').isDisabled());
   await capture('choi-ngoai-tuyen');
@@ -106,6 +130,7 @@ try{
   release='next';
   await tap('check-update');
   await status('Đã tải bản mới');
+  await history(releases);
   await capture('ban-cap-nhat');
   assert.deepEqual(await read(),saved);
   await p.close();
@@ -116,6 +141,9 @@ try{
   p=await context.newPage();
   await p.goto(url);
   await p.waitForSelector('body[data-updated] #scene');
+  await tap('settings');
+  await history([future,...releases]);
+  await p.keyboard.press('Escape');
   await tap('learn');await p.waitForSelector('[data-act=check-answer]');
   assert.deepEqual(await read(),saved);
   assert.equal((await p.evaluate(()=>caches.keys())).length,1);
