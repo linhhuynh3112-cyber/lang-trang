@@ -1,6 +1,14 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+<a id="audit-tieng-anh-2034"></a>
+## Audit Tiếng Anh · 14/12/2026 · 20 giờ 34
+
+Main `b7301cd`, game 0.2.1. [Lượt chơi và giới hạn](AUDIT_BACKLOG.md#20-giờ-34--14122026--giờ-việt-nam) trên 768 × 1024, Chromium 158 Linux, giảm chuyển động, chuột, phím và chạm mô phỏng. Chọn sai hiện tại đơn, nghe lại, mở gợi ý, thoát, vào lại ngoại tuyến và sửa đúng. Ví 28/20/8 → 28/20/16 đúng một lần, lịch ôn còn một ngày và không có lỗi console.
+
+- Thêm [LT-017](AUDIT_BACKLOG.md#lt-017), có [ảnh trước](docs/audit/2026-12-14/tieng-anh-truoc.jpg) và [sau khi quay lại](docs/audit/2026-12-14/tieng-anh-sau.jpg). Gợi ý được giữ nhưng đáp án sai, phản hồi và chế độ trắc nghiệm bị mất. Chờ duyệt phạm vi liên quan Mục 29 và 35, chưa sửa game.
+- Node 22 chạy 307/307. Danh sách ngoại tuyến khớp. Chưa thử giọng hệ thống, loa, thiết bị thật, trình đọc màn hình hoặc trẻ. Không có mục tiếp theo trong 39–46 được phép triển khai.
+
 <a id="cap-nhat-021"></a>
 ## Cập nhật an toàn · 0.2.1 · 14/12/2026
 
