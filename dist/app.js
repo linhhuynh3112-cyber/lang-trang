@@ -1618,7 +1618,7 @@ const menuActions={
  crop:op=>transact(s=>tend(s,activeVillage(s),op),()=>{show('economy');sound('good');}),
  'wild-view':()=>{close();const trail=scene.woodTrail;if(trail.length){[scene.cx,scene.cy]=trail[Math.floor(trail.length*.7)];scene.zoom=2;}},
  'see-service':()=>{close();scene.cx=-1;scene.cy=0;scene.zoom=Math.max(1.6,scene.zoom);picked={x:-1,y:0};plan=null;renderCallout();},
- 'check-update':()=>offline.check(),'install-game':()=>offline.install(),
+ 'check-update':()=>offline.check(),'open-update':()=>offline.openUpdate(),'install-game':()=>offline.install(),
  village:()=>show('village'),quest:()=>show('quest'),world:()=>show('world'),settings:()=>show('settings'),about:()=>show('about'),reset:()=>show('reset'),
  coordinates:()=>show('coordinates'),close:()=>close(),filter:v=>{filter=v;renderDialog();},
  'build-pick':v=>{
@@ -1878,5 +1878,16 @@ window.addEventListener('storage',e=>{
  if(layer==='learn'&&learn.subject&&current.pending&&current.pending.serial!==learn.serial)resumeLesson(current.pending);
  if(dialog.open&&layer)renderDialog();
 });
-const offline=connectOffline(toast);
+// A transaction persists synchronously before its UI result. Never save a stale tab
+// over another one, or discard a form/placement that exists only on this page.
+function canRestart(manual){
+ if(busy||warning||plan||document.querySelector('.save-panel[open]'))return false;
+ if(mode==='setup'&&setup.phase!==0)return false;
+ if(layer&&!(manual&&layer==='settings'))return false;
+ if(!manual&&(state?.pending||picked||scene?.watch||scene?.visit||scene?.production||scene?.mamFocus))return false;
+ try{return stored!==undefined&&localStorage.getItem(STORAGE_KEY)===stored;}
+ catch{return false;}
+}
+const offline=connectOffline(toast,canRestart,!!state);
 if(state){enterGame();mirror(state,true);}else startScreen();
+offline.presentNotes();

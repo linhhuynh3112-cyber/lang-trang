@@ -29,7 +29,10 @@ Mở [Làng Trạng](https://linhhuynh3112-cyber.github.io/lang-trang/) khi có 
 
 1. Trên màn hình bắt đầu hoặc trong **Cài đặt**, mở **Chơi ngoại tuyến**. Chờ dòng **Sẵn sàng chơi khi mất mạng**. Lần đầu cần tải khoảng 15 MB. Nếu chưa tải đủ, kiểm tra mạng và chỗ trống rồi chọn **Thử tải lại**.
 2. Có thể chơi ngay trong trình duyệt. Nếu muốn có biểu tượng riêng, chọn **Cài Làng Trạng** khi có nút này hoặc dùng trình đơn cài đặt của trình duyệt. Trên iPhone và iPad, mở Safari rồi chọn **Chia sẻ → Thêm vào Màn hình chính**. Trình duyệt và ứng dụng đã cài có thể lưu dữ liệu riêng. Tải bản sao từ **Sổ lưu làng** trước khi đổi và kiểm tra lại trạng thái ngoại tuyến trong ứng dụng.
-3. Khi kết nối trở lại, game kiểm tra cập nhật. Có thể chọn **Kiểm tra cập nhật** để thử ngay. Khi thấy **Đã tải bản mới**, hoàn tất thao tác đang làm, đóng mọi thẻ và cửa sổ game rồi mở lại. Nội dung vừa gõ nhưng chưa gửi không được lưu. Nếu tải lỗi, vẫn có thể chơi bản đã tải đủ.
+3. Từ bản **0.2.1**, game tự tìm bản mới khi mở, khi quay lại từ nền, khi có mạng trở lại và mỗi 30 phút trong lúc mở game. Muốn kiểm tra ngay, chọn **Cài đặt → Chơi ngoại tuyến → Kiểm tra cập nhật**.
+4. Khi tải đủ, game chờ em nghỉ tay ở sân rồi báo trước 15 giây. **Xem thay đổi** dừng đếm. **Để sau** hoãn nhắc 30 phút trong phiên này. Em có thể mở **Chơi ngoại tuyến → Xem bản mới → Cập nhật ngay** sau khi hoàn tất việc đang làm. Nếu còn cửa sổ Làng Trạng khác, lưu xong rồi đóng cửa sổ đó và chọn **Thử lại**. Khi mở lại, em sẽ thấy ghi chú của phiên bản mới. Nếu tải lỗi, tiếp tục dùng bản đã tải đủ.
+
+**Lần đầu chuyển từ 0.2.0 hoặc cũ hơn** có thể vẫn cần đóng hết các thẻ game sau khi thấy **Đã tải bản mới**, rồi mở lại. Với biểu tượng iOS, đóng ứng dụng trong trình chuyển đổi ứng dụng, sau đó mở lại từ chính biểu tượng đang dùng. Kiểm tra **Cài đặt → Lịch sử phiên bản**. Gửi câu trả lời trước khi đóng vì nội dung vừa gõ chưa gửi có thể mất.
 
 Trình duyệt có thể thu hồi bộ nhớ đệm. Không xóa dữ liệu trang để cập nhật game. Xem phần [sao lưu](#lưu-và-khôi-phục-làng) để giữ riêng một bản làng.
 

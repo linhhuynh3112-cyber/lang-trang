@@ -1,3 +1,4 @@
+import {releases} from '../dist/releases.js';
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -13,7 +14,7 @@ const template=src.replace(/const version=[\s\S]*?const scope=/,'const scope=');
 const index=JSON.stringify(hashes,null,1);
 const version=createHash('sha256').update(template).update(index).digest('hex').slice(0,16);
 const result=template.replace('const scope=',()=>
- "const version='"+version+"';\nconst assets="+index+";\nconst scope=");
+ "const version='"+version+"';\nconst release="+JSON.stringify(releases[0])+";\nconst assets="+index+";\nconst scope=");
 if(process.argv.includes('--check')){
  if(result!==src)throw Error('Run node checks/offline.mjs to refresh the offline cache.');
 }else writeFileSync(path,result);

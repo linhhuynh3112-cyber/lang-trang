@@ -1,5 +1,6 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='a002e10e1c7f8d38';
+const version='9e43e6a8c0ad0e4d';
+const release={"version":"0.2.1","date":"2026-12-14","title":"Cập nhật khi em nghỉ tay","changes":["Làng tự tìm bản mới khi mở game, khi em quay lại, khi có mạng và mỗi 30 phút chơi.","Em có thể làm xong bài trước, xem thay đổi hoặc để sau. Khi em nghỉ ở sân làng, game sẽ báo trước khi tự mở lại.","Muốn cập nhật sớm hơn? Vào Cài đặt → Chơi ngoại tuyến sau khi làm xong việc."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
  "advanced-math.js": "sha256-Mk+dGhXPFQfT23FXuN+3QFMwCtmfMnjhnIzawng2LKc=",
@@ -7,7 +8,7 @@ const assets={
  "adventure-ui.css": "sha256-wtN1CSXWwQDy5/vXTAvvhttOSBuFPVFKK2QyoMB3+Zo=",
  "adventure.js": "sha256-lwYKJPsLnNhTDuIc5UOh7lz0MX8PJ+u6XaiVJw1+aqo=",
  "answer-reactions.js": "sha256-TmGP/vlfGtSC9n8n4+v5BqAXP8ceHACqWEDzMOA1wHQ=",
- "app.js": "sha256-Dz2Ek+YICsfE/4WegnmgujLBuxzUMDJtXZXTTy4Dh8k=",
+ "app.js": "sha256-O1FEokEoRt0dBnpCjbce1do5LbE5rfP19FXCu0iD3XY=",
  "art.js": "sha256-F1U6HMHb9j7nltDw4HhKS3CG8l7dApp7NUU0hBSgXLA=",
  "assets/adviser-beast.webp": "sha256-L3BFk132DVDOc/VZ+futDJPrCLfCZ5FvIiqeK5acyMY=",
  "assets/adviser-demon.webp": "sha256-WvdWJwZgPDftxe5PEr1mQ4GOSHwY36qqppnwCmDvydQ=",
@@ -396,6 +397,7 @@ const assets={
  "flower-fair.js": "sha256-ih/GljJvG5TZKnmdEAk2nT+wJ1AOw+gG4agkTW+sw6I=",
  "frame-budget.js": "sha256-eCt0ocUlmPjeoXsiM/aULIB4mqJclyWfPDCO7uxqgog=",
  "fullscreen.js": "sha256-IaZnvmciQPaEmK1RFcq+Q244auyJ9GfxNyJPZBt1pxk=",
+ "game-update.js": "sha256-zZ8dnYEEHzNurxyOViCK449Pf4ozCrzEu6cCTLvsXPA=",
  "ground-scroll.js": "sha256-OBdk6J212SEiA+yFg/aON870JGsOXkC7Txe9KOZxYQI=",
  "guide-map.js": "sha256-dBVWK46xKBZr9Z4kZ55qlSP2XKSjzai5bsSg3Whd3pI=",
  "guided-step.js": "sha256-4sxpNQNt4hc541cyQVS7fj7sK+snYKOcfJwTI2JOgtg=",
@@ -426,7 +428,7 @@ const assets={
  "model-view.js": "sha256-CloCGwFQ9Y2DZ32OYnH1wfZp+FC/odYQ2DbqDm9mstQ=",
  "model.js": "sha256-IrRYjIdUcsqArOmehVyeEWGBoqkvs3ucuaB0qX333Jg=",
  "models.js": "sha256-PmC/9CdUp/mm8Rj3POYb9ewb76k7Pm3BTwedHomsMDo=",
- "navigation.css": "sha256-i4Nlr/CMVgiguyHR8QbvkBI4OGwdzLm+sR1AeJsMXl0=",
+ "navigation.css": "sha256-SNcei9lovA0EqpW1SeVS6kzSZcJhfKzgSwNTBpW3O8Y=",
  "navigation.js": "sha256-xpvZyUzLR+vxcG+QjGyRsRhBewM55fThZ6YA5J3/YDo=",
  "neighbours.js": "sha256-sDeBZKGQoM77dzpYdDIZXNowxeMq0MUUnJozbow1nqM=",
  "parent-report.css": "sha256-uNJQEFK6EurvknDe69F3D0rfbPfcL3CcYZzQ0f89Zi4=",
@@ -437,9 +439,9 @@ const assets={
  "preferences.js": "sha256-MTQHyYc89sN3rAhLn0B2gMmFDiAbJA7X5bJHuG4uq28=",
  "production.js": "sha256-gVvBGZQW8Rp41wf29jden7c8fT+FvYfHD1zHtb3amtE=",
  "project-board.js": "sha256-QtKyg1kZ9PQE76zWebHxm+kQjeA7y1NgqTAcKCcgESk=",
- "pwa.js": "sha256-H5cFm5BL8JRhtn8uLZyFe9/MxW49GZ90apbaJdEEoFY=",
+ "pwa.js": "sha256-yQYcskw5APRJ5MAgh2J7yqf1sryPkWz38HSwHk2X4Zw=",
  "questions.js": "sha256-R7Lb5ogUdQq/4UA1uVwBs7UI8CRSU/9MnnJri/oKLqs=",
- "releases.js": "sha256-1sW94smag9RxLpO0Zz8seYpVBw/7qqdnMru94qryKM0=",
+ "releases.js": "sha256-i5o9AdX5aRfj3PhuDq7/bqJuayQLYzYGxVT3uKsYycE=",
  "resident-life.js": "sha256-JRA00f6hg+9nKFZq+EXGTLayIGlBq5nDEgJJVl+B06A=",
  "resident-memory.js": "sha256-pgpE8LfwwYgIWBryEaByZn3BzOODWTcGFIQqeMekdhg=",
  "resident-routines.js": "sha256-AmpzAHgP5EISMBsESzBjvlzGQxlAttu9XwUT2NEGy0k=",
@@ -508,7 +510,7 @@ async function install(){
  }
 }
 
-// Leave the current game and its drafts alone until the last window closes.
+// Normal activation still waits for all windows. Only a checked, idle client can opt in.
 self.addEventListener('install',event=>event.waitUntil(install()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys()){
@@ -523,9 +525,32 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim();
 })()));
 
+// A waiting worker can see clients of the previous worker only with includeUncontrolled.
+async function updateRequest(event,port){
+ try{
+  const source=event.source;
+  if(!source?.id||!source.url.startsWith(scope))return port.postMessage({error:'scope'});
+  if(event.data.type==='update-info')return port.postMessage({release});
+  if(event.data.version!==release.version||!self.registration.waiting)
+   return port.postMessage({error:'changed'});
+  const cache=await caches.open(cacheName);
+  const present=new Set((await cache.keys()).map(key=>key.url));
+  if([...files.keys()].some(url=>!present.has(url)))return port.postMessage({error:'incomplete'});
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  const game=windows.filter(client=>client.url.startsWith(scope));
+  if(game.length!==1||game[0].id!==source.id)return port.postMessage({error:'windows'});
+  await self.skipWaiting();
+  port.postMessage({activating:true});
+ }catch{port.postMessage({error:'unavailable'});}
+}
+
 self.addEventListener('message',event=>{
  const port=event.ports[0];
- if(event.data?.type!=='offline-status'||!port)return;
+ if(!port)return;
+ if(['update-info','apply-update'].includes(event.data?.type)){
+  event.waitUntil(updateRequest(event,port));return;
+ }
+ if(event.data?.type!=='offline-status')return;
  event.waitUntil((async()=>{
   try{
    const cache=await caches.open(cacheName);

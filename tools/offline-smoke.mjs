@@ -24,6 +24,7 @@ const future={version:'99.0.0',date:'2099-01-01',title:'Bản thử',changes:['�
 const updatedNotes='export const releases='+JSON.stringify([future,...releases])+';';
 const digest=s=>createHash('sha256').update(s).digest('base64');
 const worker=files.get(root+'offline.js').toString().replace(digest(html),digest(next))
+ .replace('const release='+JSON.stringify(releases[0]),'const release='+JSON.stringify(future))
  .replace(digest(notes),digest(updatedNotes))
  .replace(/const version='[^']+'/, "const version='test-update'");
 let release;
@@ -74,9 +75,9 @@ try{
   };
   const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),STORAGE_KEY);
   const capture=async name=>{
-   if(!process.env.SHOTS||width!==390)return;
+   if(!process.env.SHOTS)return;
    await p.waitForTimeout(400);
-   await p.screenshot({path:process.env.SHOTS+'/'+name+'.jpg',quality:88});
+   await p.screenshot({path:process.env.SHOTS+'/'+width+'-'+name+'.jpg',quality:88});
   };
   await p.goto(url);
   await status('Sẵn sàng');
@@ -108,11 +109,15 @@ try{
   await tap('learn');await p.locator('[data-act=study-subject][data-value=math]').tap();
   await p.waitForSelector('#lesson-number');
   const initial=await read();
-  await p.locator('#lesson-number').fill(questionFrom(initial).answer);
+  const answer=questionFrom(initial).answer;
+  await p.locator('#lesson-number').fill(String(Number(answer)-1));
+  await p.keyboard.press('Enter');await p.waitForSelector('.reaction');
+  assert.equal((await read()).wallet.math,initial.wallet.math);
+  await p.locator('#lesson-number').fill(answer);
   await p.keyboard.press('Enter');await p.waitForSelector('.reaction.good');
   await tap('review-skill');
   await p.waitForSelector('[data-act=check-answer]');
-  const saved=await read();
+  let saved=await read();
   assert.equal(saved.wallet.math,initial.wallet.math+12);
   assert(saved.pending);
   await p.keyboard.press('Escape');
@@ -128,27 +133,56 @@ try{
   await p.locator('[data-info]').filter({hasText:'Chưa cập nhật được'}).waitFor();
   assert.equal((await p.evaluate(()=>caches.keys())).length,1);
   release='next';
-  await tap('check-update');
+  if(width===390)await tap('check-update');
+  else await p.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
   await status('Đã tải bản mới');
   await history(releases);
   await capture('ban-cap-nhat');
   assert.deepEqual(await read(),saved);
-  await p.close();
-  assert.equal(await other.locator('body').getAttribute('data-updated'),null);
+  const prompt=p.locator('.game-update[open]');
+  await tap('open-update');await prompt.locator('summary').press('Enter');
+  assert.equal(await prompt.locator('li').first().innerText(),future.changes[0]);
+  await capture('xem-thay-doi');
+  await prompt.locator('.secondary').tap();
+  await tap('open-update');await prompt.locator('.primary').click();
+  await prompt.getByText(/cửa sổ khác/).waitFor();
+  await capture('nhieu-the');
+  assert.deepEqual(await read(),saved);
   assert(await other.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting));
+  assert(await other.locator('[data-act=check-answer]').isVisible());
   await other.close();
   await context.setOffline(true);
-  p=await context.newPage();
-  await p.goto(url);
-  await p.waitForSelector('body[data-updated] #scene');
+  if(width===390){
+   await prompt.locator('.primary').press('Enter');
+  }else{
+   // A saved question blocks the timer even on the map. Allow the next idle
+   // prompt by starting another visit, then finish the question through the UI.
+   await p.reload();await p.waitForSelector('#scene');
+   await p.waitForTimeout(6500);assert.equal(await prompt.count(),0);
+   await tap('learn');
+   await p.locator('#lesson-number').fill(questionFrom(saved).answer);
+   await p.waitForTimeout(5500);assert.equal(await prompt.count(),0);
+   await p.keyboard.press('Enter');await p.waitForSelector('.reaction.good');
+   saved=await read();assert.equal(saved.pending,null);
+   await p.keyboard.press('Escape');
+   await prompt.waitFor();
+   await capture('tu-dong');
+  }
+  await p.waitForSelector('body[data-updated] #scene',{timeout:35000});
+  await p.waitForSelector('.game-update[open]');
+  assert.match(await p.locator('.game-update h2').innerText(),/99\.0\.0/);
+  await capture('da-cap-nhat');
+  await p.locator('.game-update .primary').tap();
   await tap('settings');
   await history([future,...releases]);
   await p.keyboard.press('Escape');
-  await tap('learn');await p.waitForSelector('[data-act=check-answer]');
+  if(saved.pending){await tap('learn');await p.waitForSelector('[data-act=check-answer]');}
+  await p.reload();await p.waitForSelector('body[data-updated] #scene');
+  assert.equal(await prompt.count(),0);
   assert.deepEqual(await read(),saved);
   assert.equal((await p.evaluate(()=>caches.keys())).length,1);
   assert.deepEqual(errors,[]);
-  console.log(width,height,'OK',saved.wallet,saved.pending.serial);
+  console.log(width,height,'OK',saved.wallet,saved.pending?.serial);
   await context.close();
  }
 }finally{await browser.close();server.close();}

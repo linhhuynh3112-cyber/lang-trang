@@ -1,6 +1,16 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+<a id="cap-nhat-021"></a>
+## Cập nhật an toàn · 0.2.1 · 14/12/2026
+
+[LT-016](AUDIT_BACKLOG.md#lt-016) trên `codex/update-021`, từ main `9a76617` sau [#70](https://github.com/linhhuynh3112-cyber/lang-trang/pull/70). Đã thử trên nhánh, cần xác nhận lại trên main. Phạm vi riêng sau Mục 46. [Cách cập nhật](README.md#cài-làng-trạng-và-chơi-ngoại-tuyến).
+
+- [Trái sang phải](docs/0.2.1/chuyen-ban.jpg) · Cài đặt 0.2.0 chỉ nhắc đóng thẻ, Cài đặt 0.2.1 cho mở bản mới, ghi chú sau khi từ 0.2.0 lên 0.2.1. Đã thử đổi bộ tệp thật ở máy chủ cục bộ, làng mới và làng cũ thiếu history. Đóng hết thẻ rồi mở lại ngoại tuyến giữ nguyên câu 2 và ví 40/20/8.
+- [Đếm ngược, đọc trước và chặn nhiều thẻ](docs/0.2.1/thu-nghiem.jpg) · 99.0.0 là dữ liệu thử trong [kịch bản trình duyệt](tools/offline-smoke.mjs). Chromium 158 Linux Canvas, hồ sơ riêng, chuột, phím, cảm ứng mô phỏng. Thử nối mạng khi máy chủ chỉ có một phần bản mới, giữ được bộ cũ. Khi đủ, không chuyển lúc còn thẻ khác. 390 × 844 chọn Thử lại khi ngoại tuyến và mở lại đúng câu 2. 768 × 1024 giảm chuyển động, đợi khi đang nhập, trả lời đúng, về sân mới đếm 15 giây. Ví 52/20/8, không nhận thêm khi tải lại. Tự sửa phép cộng Toán 4 như [lượt gốc](AUDIT_BACKLOG.md#lt-016), không đổi học liệu.
+- Thử thêm với navigator.standalone mô phỏng, Người, thung lũng, hạt 82. Gọi hàm hẹn 30 phút hoặc phát sự kiện hiển thị lúc đang xếp giỏ. Không ngắt nhiệm vụ. Sau khi thoát ra sân, xem thay đổi hơn 16 giây rồi hoãn. Bản lưu vẫn khớp, giỏ đầu ở trái. Không chờ đủ 30 phút thực. Node 22, 307/307, danh sách ngoại tuyến và kiểm tra diff đạt. Chưa thử trên thiết bị thật, trình đọc màn hình hay với trẻ.
+- **Thử tiếp trên iOS** · Mở riêng Safari và biểu tượng Màn hình chính, sao lưu từng làng. Dùng hai bản kế tiếp từ 0.2.1 trên cùng địa chỉ thử. Khi gõ dở, đưa ứng dụng ra nền, phát bản mới, mở lại có mạng. Kiểm tra bài không bị cắt trong phiên đang chạy. Gửi đáp án, về sân, thử Để sau, Xem thay đổi, Cập nhật ngay rồi thử một lượt tự động. So phiên bản, số dư, nhiệm vụ và lịch ôn sau khi mở lại ở chế độ máy bay. Ghi riêng nếu hệ điều hành đóng tiến trình.
+
 **14/12/2026 · 19 giờ 13** · Đã hợp nhất [#69](https://github.com/linhhuynh3112-cyber/lang-trang/pull/69), main `6099cf2`, 305/305 đạt. [LT-016](AUDIT_BACKLOG.md#lt-016) tái hiện trên hai khổ mô phỏng. Đã duyệt cập nhật an toàn 0.2.1, kiểm tra nhánh `codex/update-021` và PR trước khi làm tiếp. Cần đối chứng trên iOS thật.
 
 <a id="lich-su-phien-ban"></a>
