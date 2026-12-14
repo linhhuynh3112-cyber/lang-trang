@@ -1,3 +1,4 @@
+import {advanceFocus,releaseCamera} from './mam-focus.js';
 import {identity} from './villagers.js';
 import {startWorld,terrainHit} from './world-view.js';
 import {turnOffset} from './world-geometry.js';
@@ -163,6 +164,7 @@ export class Scene {
   this.paused=true;this.resize.disconnect();this.world?.dispose();this.world=null;
  }
  turn(step){
+  releaseCamera(this);
   if(!this.world)return;
   this.yaw=((Math.round(this.yaw/(Math.PI/2))+step+4)%4)*Math.PI/2;
   this.hover=null;
@@ -184,7 +186,7 @@ export class Scene {
   if(this.canvas.height!==height)this.canvas.height=height;
  }
  unit(){return (this.width<580?70:88)*this.zoom;}
- changeZoom(delta){this.zoom=Math.max(.48,Math.min(2.7,this.zoom*(delta>0?1.2:.8333333)));}
+ changeZoom(delta){releaseCamera(this);this.zoom=Math.max(.48,Math.min(2.7,this.zoom*(delta>0?1.2:.8333333)));}
  overview(){this.zoom=this.zoom<=.62?1:.52;}
  recenter(){
   if(this.v?.layout===2){this.cx=-2.1;this.cy=-1.8;}
@@ -520,6 +522,7 @@ export class Scene {
   target.drawImage(overlay,0,0,this.width,this.height);
  }
  draw(time){
+  if(this.mamFocus)advanceFocus(this,performance.now());
   const c=this.ctx,u=this.unit(),d=this.dpr;
   const percent=Math.round(this.zoom*100);
   if(this.scaleLabel&&this.lastPercent!==percent){this.scaleLabel.textContent=percent+'%';this.lastPercent=percent;}
@@ -559,7 +562,7 @@ export class Scene {
   meetNeighbours(actors);
   if(cart)actors.push(cart);
   this.residentPoses=actors;
-  let visitor=null,following=null;
+  let visitor=null,following=this.mamFocus?cart:null;
   if(this.visit?.follow){
    following=actors.find(p=>p.id===this.visit.walker.id);
    if(following){
@@ -664,7 +667,7 @@ export class Scene {
   const sites=light.lamps?lampSites(this.objects,u,b=>buildProgress(b)>=1):[];
   this.drawWater(c,time,shiftX,shiftY,light);
   this.drawGroundShadows(c,light,time,shiftX,shiftY);
-  if(following){
+  if(following&&this.visit){
    const route=this.visit.walker.daily||this.visit.walker;
    c.save();c.lineJoin='round';c.lineCap='round';c.beginPath();
    for(const [i,[x,y]] of route.points.entries()){
@@ -773,7 +776,7 @@ export class Scene {
    c.lineJoin='round';c.lineWidth=5;c.strokeStyle='#174b45';c.stroke();
    c.lineWidth=2.5;c.strokeStyle='#ffe799';c.stroke();c.restore();
   }
-  if(following){
+  if(following&&this.visit){
    const path=this.visit.walker.daily||this.visit.walker;
    c.save();c.beginPath();c.setLineDash([4,7]);c.lineWidth=3;c.strokeStyle='#fff1a1';
    for(const [x,y] of path.points)c.lineTo(...this.project(x,y,walkingHeight(this,x,y)));
@@ -791,6 +794,7 @@ export class Scene {
   this.mapHints(c,time,cartBadge);
  }
  mapHints(c,time,cartBadge){
+  if(this.mamFocus){if(!this.world&&cartBadge)cartLabel(c,...cartBadge);return;}
   const u=this.unit();
   this.traceHits=this.traces&&!this.watch?paintTraces(this,c):[];
   paintLetter(this,c,time);
@@ -899,7 +903,7 @@ export class Scene {
   return null;
  }
  pick(x,y){
-  if(!this.v)return;
+  if(!this.v||this.mamFocus)return;
   if(this.watch){
    const {sx,sy,top,scale}=marker(this);
    if(Math.hypot(x-sx,y-top)<=36*scale||Math.hypot(x-sx,y-sy)<=24*scale)this.onTrace();
