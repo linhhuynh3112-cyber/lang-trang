@@ -1,3 +1,4 @@
+import {mailReport} from './mail.js';
 import {balanceReport} from './basket-record.js';
 import {historyLimit,practiceReport} from './practice-history.js';
 import {SUBJECTS,SKILLS,generate} from './questions.js';
@@ -70,7 +71,7 @@ export function reportView(s,{days=7,subject=''},button,escape,now=new Date()){
   ${rows.length?`<label class="family-print"><input type="checkbox" ${rows.length<=20?'checked':''}> In kèm nhật ký ${rows.length} câu</label>`:''}
   ${button('report-print','In hoặc lưu PDF','button secondary')}
  </section>
- ${balanceReport(s)}`;
+ ${balanceReport(s)}${mailReport(s)}`;
 }
 
 export function lastResults(s){

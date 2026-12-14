@@ -1,10 +1,10 @@
+import {mailPanel} from './mail-view.js';
 import {appointment,mealView} from './meal-view.js';
 import {loadingHere,loadPanel} from './cart-load.js';
 import {trip,weights,tilt,planets,dishes,loads,activities,targetDepth,orderSize,shelter,signTexts} from './cart-journey.js';
 import {cartArt,messengerArt} from './cart-art.js';
 
 export const names={portions:'Chia bữa ở sân làng',water:'Dẫn nước vào luống',shelf:'Chêm chân kệ của Mực',message:'Gửi lời chỉ đường',sign:'Viết biển tới lớp',order:'Chuẩn bị túi cho khách'};
-const parts=['Hãy đến','nhà mái xanh','cạnh cây bàng','bên bờ ao'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const english=(s,t)=>'May I have '+(orderSize(s,t)===2?'two':'three')+' small cups, please?';
 export {english};
@@ -20,9 +20,6 @@ function workbench(s,t,btn){
  }else if(t.task==='sign'){
   text='Hai ngôi nhà có cùng màu mái. Viết biển dẫn khách đến lớp dưới tán bàng bằng hai mảnh chữ.';
   body=messengerArt(p.includes(2)?[3]:p.includes(1)?[2]:[])+'<div class="cart-tray">'+(p.map(i=>signTexts[i]).join(' · ')||'Biển gỗ chưa có chữ')+'</div>'+[2,0,1].map(i=>add(i,signTexts[i])).join('');
- }else if(t.task==='message'){
-  text='Mực đợi ở nhà mái xanh cạnh cây bàng. Em ghép một lời chỉ đường để người giao thư tìm được nhà.';
-  body=messengerArt(p)+'<div class="cart-houses"><span>🌳 🏠<small>Cạnh cây bàng</small></span><span>🏠 🐟<small>Bên bờ ao</small></span></div><div class="cart-tray">'+(p.map(i=>parts[i]).join(' ')||'Lời nhắn của em…')+'</div>'+[2,0,3,1].map(i=>add(i,parts[i])).join('');
  }else if(t.task==='shelf'){
   const gap=targetDepth(s),n=p[0]||0;
   text='Mực mang tập mẫu sang xưởng. Người thợ làm xong chiếc kệ nhưng sách cứ trượt sang một bên. Chân bên phải hụt '+gap+' cm. Em đo rồi đặt một miếng chêm để sách đứng thẳng.';
@@ -32,7 +29,7 @@ function workbench(s,t,btn){
   text=water?'Hai luống cần lần lượt 2 và 3 gáo. Mỗi lần em mở van, một gáo nước chảy vào luống.':'Bàn bên trái có ba khách. Bàn bên phải có hai khách. Mỗi người cần một phần ăn.';
   body='<div class="cart-houses">'+targets.map((n,i)=>'<div><strong>'+(water?'Luống ':'Bàn ')+(i+1)+'</strong><small>'+(water?'🌱':'🪑').repeat(n)+'</small><small>'+((water?'💧':'🍚').repeat(p.filter(x=>x===i).length)||'—')+'</small>'+add(i,water?'Mở van':'Đặt bát')+'</div>').join('')+'</div>';
  }
- return '<h3>'+names[t.task]+'</h3><p>'+text+'</p>'+body+'<div class="cart-actions">'+btn('undo','Bỏ vật cuối')+btn('check',t.task==='message'?'Cho người giao thư đi thử':'Thử xem')+btn('hint','Nhờ một tay')+btn('back','Về sân chung')+'</div>';
+ return '<h3>'+names[t.task]+'</h3><p>'+text+'</p>'+body+'<div class="cart-actions">'+btn('undo','Bỏ vật cuối')+btn('check','Thử xem')+btn('hint','Nhờ một tay')+btn('back','Về sân chung')+'</div>';
 }
 export function cartPanel(s,selected=-1){
  const earth=s.active==='earth',reminder=earth?appointment(trip(s)):'';
@@ -42,6 +39,7 @@ export function cartPanel(s,selected=-1){
   return panel;
  }
  const t=trip(s),btn=toolsFor(s,t),kg=weights(s,t),tilted=tilt(s,t);
+ if(t.task==='message'||t.mail?.receipt)return mailPanel(t,btn,esc);
  let content='';
  if(t.task)content=workbench(s,t,btn);
  else if(t.stage==='intro')content='<h3>Củ cà rốt chạy mất rồi!</h3><p>Mầm ôm chiếc giỏ thủng. “Tớ cứ tưởng hôm nay hái được ít. Hóa ra rau về làng trước cả tớ!”</p>'+btn('start','Nhặt củ cà rốt')+btn('start','Theo Mầm về vườn');

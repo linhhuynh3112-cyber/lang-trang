@@ -1,6 +1,27 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tien-do-49"></a>
+## [Mục 49](docs/47-52/phieu.md#49) · Thư trong làng · 0.5.0
+
+15/12/2026 · Nhánh `codex/thu-49` từ `ac9ae5d`, đồng bộ `504827d` sau [#79](https://github.com/linhhuynh3112-cyber/lang-trang/pull/79). Xem trạng thái PR trên GitHub. [LT-011](AUDIT_BACKLOG.md#lt-011), [LT-017](AUDIT_BACKLOG.md#lt-017) và [LT-002](AUDIT_BACKLOG.md#lt-002) ở sân chung chờ xác minh trên main. Không đóng toàn bộ LT-002, nhất là phần xem lời giải ngoài sân.
+
+**Trong phút đầu của tình huống** · Sau chuyến rau, chọn Việc quanh sân → Gửi lời chỉ đường. Ở 0.4.0, xe rau chiếm phần trên, chọn mỗi cây bàng đã thấy bác ở cạnh nhà. Nay thấy bác đội nón đứng giữa ngã ba. Chạm nhà hoặc chọn mảnh lời rồi bấm Đưa thư đi. Chỉ có “cạnh cây bàng” thì bác chờ em thêm lời yêu cầu. Ghép “Hãy đến nhà mái xanh bên bờ ao” thì bác đi tới ao. Đổi mỗi mốc, thấy Mực ra nhận thư và hiểu vì sao màu mái chưa đủ.
+
+![390 × 844, trên 0.4.0 và dưới 0.5.0. Từ trái sang phải là câu thiếu, nhầm ao và sửa đúng](docs/47-52/49-thu.jpg)
+
+[768 × 1024, giảm chuyển động](docs/47-52/49-bang.jpg) · [Bác đi trên đường, Vừng ở gần nước, sửa đúng và Mực ở làng đảo vị trí](docs/47-52/49-doi.jpg). Các ảnh chụp giao diện Chromium 158 Linux, DPR 1, hồ sơ riêng Người 82 thung lũng, sau khi giao rau và hẹn đan quai. Bản thử còn sửa đúng bài tiếng Anh trước khi gửi thư, vì vậy ví ngoại giao ở nền tăng từ 8 lên 16.
+
+1. **Mỹ thuật** · Cảnh 3D riêng trong cửa sổ nhiệm vụ, mái ngói, đèn lồng, nón, cây bàng, ao sen. Cảnh dùng lưới 3D và ánh sáng của game, độc lập với vị trí xây nhà trong làng. Canvas khi mất WebGL. Không thay đường đi của làng chính.
+2. **UI** · Cả hai nhà và mảnh chữ đều chọn được bằng chuột, chạm hoặc phím. Nút chính cao tối thiểu 44 px. Khi dùng Enter ở kệ, kiểm tra tiêu điểm vẫn ở 3 cm sau khi vẽ lại và sau Tab rồi Shift+Tab. Mất WebGL vẫn gửi được lá cuối. Lời nhắc khi thiếu câu ghi nhận mốc đúng.
+3. **Gameplay** · Bốn thư, thay người nhận, mốc, thứ tự mảnh và vị trí nhà. Chọn lại cây bàng sau khi Mực nhận thư đưa bác đến sai nhà của Vừng. Thay bằng bờ ao, không phải bỏ phần đúng. Sau Escape và tải lại ngoại tuyến, đổi mốc và gửi ở thẻ thứ hai, cả hai cùng thấy kết quả. Một dấu `message` trong sổ như bản cũ, một kiện rau. Không phát tiền khi đọc lại, ví suốt phần thư 28/20/16.
+4. **Truyện** · Mực chờ thư cạnh cây bàng, Vừng ở gần nước, Mầm chờ dưới bóng cây. Hệ quả hiện tại là gặp người nhận và trao thư. Chưa thay quan hệ hay lời hẹn của Mục 50.
+5. **Học tập** · [Dữ liệu thư](dist/mail-lesson.js) tách khỏi cơ chế. [Tiếng Việt 4 Kết nối tri thức với cuộc sống tập 2](dist/questions.js), V2, vi-place, mức 1. Thư đầu là bài dẫn phân biệt nơi đến. “Cạnh cây bàng” bổ nghĩa cho nhà trong câu này. Ba thư sau luyện đưa trạng ngữ nơi chốn lên đầu câu, có dấu phẩy. Ví dụ “Bên bờ ao, Vừng đợi thư.” Các câu tự soạn, chưa xác nhận số bài SGK. Ba bước trợ giúp tới câu mẫu. Báo cáo riêng sáu thư gần nhất mỗi làng, tách khỏi điểm luyện tập. Trong thử nghiệm lần lượt 3, 2, 1, 1 lượt thử, chỉ thư đầu có gợi ý. Chưa đo khả năng chuyển giao ở trẻ thật.
+
+**Đối chứng và hồi quy** · Node 22, `npm test` 309 → 313 đạt, gồm bản lưu cũ, dữ liệu sai, thao tác lặp, phiên bản cũ ở thẻ khác. Tạo và kiểm chỉ mục ngoại tuyến. Với máy chủ cổng 8000, chạy `node tools/mail-smoke.mjs`, đặt BASELINE=1 khi phục vụ dist 0.4.0 và SHOTS trỏ tới thư mục trống để lưu ảnh. Chơi lại sau khi đồng bộ main. Luyện trực tiếp Hiện tại đơn, chọn running trong “Anna ____ to the library every morning.”, kiểm tra, gợi ý, tải lại mất mạng. Bản cũ mất lựa chọn, bản thử còn đáp án và phản hồi, sửa runs được 8 điểm ngoại giao đúng một lần. Chỉ lưu chỉ số lựa chọn trắc nghiệm tiếng Anh đã nộp sai. Thử thêm cân 1 + 2 = 3, đổi bộ 10, 6, 4 và giao rau cho Vừng, không lặp kiện. Đã chạy đạt trong tools gồm mail-smoke, parent-report-smoke, offline-smoke (chuyển bản mô phỏng), hud-smoke và world-smoke (chọn mái, xoay, chụm, làng bên, mất WebGL, các hành tinh). art-frames cho ảnh sân làng giống từng byte giữa hai bản ở 52%, 106%, 144% và 270%, sáng nắng 390 × 844. Cảnh thư có góc cố định riêng. [LT-018](AUDIT_BACKLOG.md#lt-018) vẫn tái hiện trên cảnh dựng sáu nhà, cư dân 30 và 33 trùng điểm (−0,89, −3,30).
+
+**Hiệu năng** · Một lượt world-benchmark mỗi bản, SwiftShader và Canvas ở 135%, trung vị 9 khung cuối trong 13 khung, đọc điểm ảnh đồng bộ. 3D / 2D, ms trước → sau. 390 × 844 là 55,6 / 61,1 → 56,6 / 80,4. 768 × 1024 là 94,5 / 115,9 → 89,2 / 124,2. 390 chậm CPU 4 lần là 68,0 / 68,5 → 59,2 / 68,9. Phép đo làng chính không chạy cảnh thư. Bộ vẽ bản đồ không đổi, chưa tách được dao động của máy. Không suy ra FPS hay mức tiêu thụ pin. Chưa thử [10 phút trên điện thoại thật](QUALITY_STANDARDS.md#thiet-bi), trình đọc màn hình, học sinh lớp 4 hoặc làng đông xây thủ công.
+
 **15/12/2026 · 02 giờ 29** · [#78](https://github.com/linhhuynh3112-cyber/lang-trang/pull/78) đã hợp nhất Mục 48, main `ac9ae5d`. [Nhật ký](AUDIT_BACKLOG.md#lt-011) xác nhận LT-011, LT-002 và LT-017 còn mở. Kiểm tra nhánh `codex/thu-49` và PR trước khi tiếp tục [Mục 49](docs/47-52/phieu.md#49).
 
 <a id="tien-do-48"></a>

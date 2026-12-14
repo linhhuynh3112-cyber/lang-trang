@@ -1,4 +1,6 @@
+import {currentLetter} from './mail.js';
 import {appointment} from './meal-view.js';
+import {mountMail} from './mail-scene.js';
 import {mountMeal} from './meal-scene.js';
 import {loadingHere,mountLoad} from './cart-load.js';
 import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
@@ -432,8 +434,9 @@ function syncGame(reset){
  if(job)document.querySelector('#goal').innerHTML=button('field-go','<img alt="" src="./assets/field-'+job.art+'.webp"><span><small>'+job.who+' đang chờ em</small><strong>'+job.title+'</strong></span>','map-letter',job.place);
  const cart=v.cartTrip;
  const awaitingDish=state.active==='earth'&&cart?.stage==='arrived'&&cart.delivered&&cart.dish<0&&!cart.task;
- if(!cart?.delivered||cart.promise||cart.stage!=='arrived'||awaitingDish){
-  const goal=cart?.promise?(cart.promise==='basket'?'Mầm đợi bên chiếc giỏ':'Vừng đợi bên bàn ăn'):awaitingDish?'Đặt tên món với Vừng':cart&&cart.stage!=='intro'?'Tiếp tục chuyến xe':'Theo củ cà rốt lăn';
+ const mailing=cart?.task==='message'||cart?.mail?.receipt;
+ if(mailing||!cart?.delivered||cart.promise||cart.stage!=='arrived'||awaitingDish){
+  const goal=mailing?'Thư trong làng':cart?.promise?(cart.promise==='basket'?'Mầm đợi bên chiếc giỏ':'Vừng đợi bên bàn ăn'):awaitingDish?'Đặt tên món với Vừng':cart&&cart.stage!=='intro'?'Tiếp tục chuyến xe':'Theo củ cà rốt lăn';
   document.querySelector('#goal').innerHTML=button('cart-open',sign('carrot')+'<span><small>'+(state.active==='earth'&&cart?.promise&&cart.dish>=0?dishes[cart.dish]:'Chuyến xe của Mầm')+'</small><strong>'+goal+'</strong></span>','map-letter');
  }
  const appointment=v.buildings[v.promise];
@@ -530,7 +533,9 @@ function renderDialog(fromStep){
   loadingYard.update(state);return;
  }
  neighbourScene?.dispose();neighbourScene=null;
- disposeViewer?.();disposeViewer=null;
+ const mail=layer==='cart'&&trip(state);
+ const reuse=mail&&(mail.task==='message'||mail.mail?.receipt)&&disposeViewer?.letter===currentLetter(mail);
+ if(!reuse){disposeViewer?.();disposeViewer=null;}
  audio.stopVoice();
  clearTimeout(fairTimer);
  const focused=document.activeElement;
@@ -579,6 +584,12 @@ function renderDialog(fromStep){
   loadingYard=mountLoad(dialog,state,scene.budget.mode==='eco'||!scene.world,scene.reduce,actOnCart);
   disposeViewer=()=>{loadingYard.dispose();loadingYard=null;};
  }
+ if(layer==='cart'&&dialog.querySelector('.mail-stage')){
+  const stage=dialog.querySelector('.mail-stage');
+  if(reuse)disposeViewer.update(stage,mail,fromStep==='letter');
+  else disposeViewer=mountMail(stage,mail,state.race,
+   scene.budget.mode==='eco'||!scene.world,scene.reduce,fromStep==='letter');
+ }
  if(layer==='cart'&&dialog.querySelector('.meal-view')){
   const t=trip(state);
   disposeViewer=mountMeal(dialog.querySelector('.meal-view'),t,state.race,scene.budget.mode==='eco'||!scene.world,scene.reduce,
@@ -593,7 +604,13 @@ function renderDialog(fromStep){
  if(layer==='development')paintStages(dialog,state);
  if(dialog.open)attachPad(dialog,learn);
  if(returnKey&&dialog.open){
-  const match=[...dialog.querySelectorAll('[data-act]')].find(b=>b.dataset.act===returnKey.act&&b.dataset.value===returnKey.value);
+  // Ignore only the changing revision for focus. Dispatch still verifies it.
+  const key=value=>value?.replace(/\|\d+\|/,'|');
+  const match=[...dialog.querySelectorAll('[data-act]')].find(b=>{
+   if(b.dataset.act!==returnKey.act)return false;
+   if(returnKey.act!=='cart-do')return b.dataset.value===returnKey.value;
+   return key(b.dataset.value)===key(returnKey.value)&&b.dataset.house===focused.dataset.house;
+  });
   if(match&&!match.disabled)match.focus({preventScroll:true});
   else if(layer==='learn'){
    const next=dialog.querySelector('.feedback:last-of-type, .answer:not(:disabled), .piece-bank button:not(:disabled), [data-act="check-answer"]:not(:disabled)');
@@ -719,8 +736,16 @@ function actOnCart(encoded){
   const after=trip(state);
   if(op==='place'||op==='replay')cartSelected=-1;
   const travelling=planet==='earth'&&op==='push'&&after.steps>before.steps;
-  if(travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
+  if(before.task==='message'&&op==='check'){
+   if(after.task)renderDialog('letter');else show('cart','letter');
+   dialog.querySelector('.mail-note')?.focus({preventScroll:true});
+   dialog.querySelector('.panel-body').scrollTop=0;
+   sound(after.task?'wood':'festival');
+   return;
+  }
+  if(op==='mail-close'||travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
   else renderDialog();
+  if(op==='remove'&&after.task==='message')dialog.querySelector('.mail-bank button')?.focus();
   if(travelling)return;
   if(op==='guess')dialog.querySelector('[data-cart-basket]')?.focus();
   if(planet==='earth'&&['promise','keep','dish'].includes(op)){
@@ -1341,6 +1366,10 @@ function useLessonHelp(action,index){
 }
 function resumeLesson(pending){
  learn={subject:pending.subject,skill:pending.auto?'':pending.skill,level:pending.level,serial:pending.serial,settingsOpen:learn.settingsOpen??false,chosen:'',result:null};
+ if(pending.subject==='en'&&pending.retried&&Number.isInteger(pending.wrongChoice)){
+  const q=questionFrom(state),chosen=q?.options[pending.wrongChoice];
+  if(chosen&&chosen!==q.answer)Object.assign(learn,{choice:true,chosen,retried:true,result:{q,correct:false},reaction:nextReaction(false,true)});
+ }
 }
 function ask(subject,skill='',fresh=false,selection,guide){
  transact(draft=>startPractice(draft,subject,skill,fresh,selection),()=>{

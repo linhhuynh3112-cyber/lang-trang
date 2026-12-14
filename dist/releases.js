@@ -1,6 +1,14 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.5.0',date:'2026-12-15',title:'Thư trong làng',
+  changes:[
+   'Sau chuyến rau, mở Gửi lời chỉ đường. Chạm nhà, ghép lời và xem bác đưa thư đi theo câu của em.',
+   'Nếu bác đến nhầm nhà, đổi mốc rồi thử lại. Gửi tiếp cho Vừng và Mầm để luyện cách nói nơi chốn.',
+   'Khi quay lại bài Tiếng Anh, em có thể xem lựa chọn trắc nghiệm vừa sai và sửa tiếp.'
+  ]
+ },
+ {
   version:'0.4.0', date:'2026-12-15', title:'Theo dấu Mầm bên suối',
   changes:[
    'Tìm Mầm với hai búi tóc buộc khăn đỏ. Nhìn theo ánh mắt và bàn tay của bạn để tìm củ cà rốt.',
