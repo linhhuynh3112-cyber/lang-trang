@@ -27,16 +27,19 @@ export function audioSettings(store=preferences){
 function channel(ctx){
  const bus=ctx.createGain(),active=new Set();
  bus.connect(ctx.destination);
- function play(src,at,length,peak,filter){
+ function play(src,at,length,peak,filter,pan=0){
   const gain=ctx.createGain(),end=at+length;
   gain.gain.setValueAtTime(.00001,at);
   gain.gain.linearRampToValueAtTime(peak,at+(filter ? .45 : .016));
   if(filter)gain.gain.linearRampToValueAtTime(.00001,end);
   else gain.gain.exponentialRampToValueAtTime(.00001,end);
   if(filter)src.connect(filter);
-  (filter||src).connect(gain);gain.connect(bus);
+  (filter||src).connect(gain);
+  const stereo=pan&&ctx.createStereoPanner?.();
+  if(stereo){stereo.pan.value=pan;gain.connect(stereo);stereo.connect(bus);}
+  else gain.connect(bus);
   active.add(src);
-  src.onended=()=>{active.delete(src);src.disconnect();filter?.disconnect();gain.disconnect();};
+  src.onended=()=>{active.delete(src);src.disconnect();filter?.disconnect();gain.disconnect();if(stereo)stereo.disconnect();};
   src.start(at);src.stop(end);
  }
  return {
@@ -45,12 +48,12 @@ function channel(ctx){
    for(const src of active){src.disconnect();src.stop();}
    active.clear();
   },
-  at(time){
+  at(time,pan=0){
    return (from,to,offset,length,peak,type='sine')=>{
     const src=ctx.createOscillator(),at=time+offset;
     src.type=type;src.frequency.setValueAtTime(from,at);
     if(from!==to)src.frequency.exponentialRampToValueAtTime(to,at+length);
-    play(src,at,length,peak);
+    play(src,at,length,peak,null,pan);
    };
   },
   noise(buffer,at,freq,peak){
@@ -149,12 +152,14 @@ export function villageSound(current,changed){
   unlocked=true;
   if(ctx?.state!=='running')sync();
  }
- function feedback(kind){
+ function feedback(kind,pan=0){
   if(!enabled('feedback')||!visible())return;
   unlocked=true;
   if(!wake())return;
   stop('feedback');
-  const tone=buses.feedback.at(ctx.currentTime),oops=kind==='oops';
+  const tone=buses.feedback.at(ctx.currentTime,pan),oops=kind==='oops';
+  if(kind==='wheel'){tone(144,82,0,.13,.055,'triangle');tone(292,199,.06,.08,.032);return;}
+  if(kind==='soup'){tone(443,710,0,.14,.048);tone(544,832,.11,.18,.043);tone(785,785,.26,.23,.042);return;}
   if(kind==='wood'||kind==='wood-level'){
    tone(335,175,0,.112,.10,'triangle');
    tone(835,531,0,.058,.046);

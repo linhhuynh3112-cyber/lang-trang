@@ -444,3 +444,16 @@ canvas.room-scene:active{cursor:grabbing}
 .yard-ghost{position:absolute;transform:translate(-50%,-155%);padding:8px 10px;border-radius:12px;background:#153e39;color:white;white-space:nowrap;pointer-events:none;font-weight:700}
 @media(min-width:500px){.yard [data-label]{min-width:55px}}
 @media(max-height:520px) and (min-width:710px){.load-panel{max-width:58rem}.yard{display:grid;grid-template-columns:1fr 1fr;align-items:center}.yard-controls{padding:6px 10px}.yard-guide{display:none}.yard .yard-goal{min-height:44px}}
+
+.meal-strip,.meal-promise,.meal-route{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.meal-strip{padding:4px 12px;background:#194a42;color:#ffefbc;min-height:52px}
+.meal-skip{background:#ffe7a8;color:#392817;border:0;border-radius:10px;min-height:44px;padding:0 12px;font:inherit;font-weight:700}
+.meal-route{padding:7px 12px;background:#f8ebc8}
+.meal-route span{flex:1;white-space:nowrap;font-size:.9rem;text-align:center;padding:4px;border-radius:16px;border:1px solid #947852;font-weight:700}
+.meal-route .passed{background:#24554a;color:#fff;border-color:#24554a}
+.meal-route .passed::before{content:'✓ '}
+.meal-promise{padding:8px 12px;background:#ffedb7;color:#503416;margin-bottom:8px;border-radius:12px}
+.meal-promise small,.meal-promise strong{display:block}
+.meal-promise button{max-width:45%;background:#194a42;color:#fff}
+.meal-skip:focus-visible,.meal-promise button:focus-visible{outline:3px solid #ce6f00;outline-offset:2px}
+.meal-route span:last-child{flex:1.6}

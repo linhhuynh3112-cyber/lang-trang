@@ -189,3 +189,19 @@ test('cart wood tap respects mute and only the level axle adds two chimes',t=>{
  audio.feedback('wood-level');assert.equal(active.size,4);
  audio.update('feedback','on',false);audio.feedback('wood');assert.equal(active.size,0);
 });
+
+test('wheel, crate and soup move across the stereo field and honour mute',t=>{
+ const {audio,contexts,active}=harness(t);
+ audio.update('feedback','on',true);
+ const pans=[];
+ contexts[0].createStereoPanner=()=>{
+  const pan={};pans.push(pan);
+  return {pan,connect(){},disconnect(){}};
+ };
+ for(const [cue,position,count] of [['wheel',-.27,2],['wood',-.43,2],['wood',.16,2],['soup',.63,3]]){
+  pans.length=0;audio.feedback(cue,position);
+  assert.equal(active.size,count);assert.deepEqual(pans.map(x=>x.value),Array(count).fill(position));
+ }
+ audio.update('muted','on',true);audio.feedback('wheel',-.27);
+ assert.equal(active.size,0);
+});

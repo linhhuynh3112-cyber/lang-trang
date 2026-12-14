@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · Mục 45** · Nhánh `codex/45-bua-com` trên `12c1982` sau [#57](https://github.com/linhhuynh3112-cyber/lang-trang/pull/57). [Giao rau đến lời hẹn](docs/39-46/bua-com/giao.jpg). [LT-001 và LT-005](AUDIT_BACKLOG.md#lt-001) chờ kiểm tra lại trên main. Chạy `node tools/meal-smoke.mjs`, đối chiếu số kiện, tên món và lời hẹn khi xếp dở. Kiểm tra PR trước khi tiếp tục. [LT-004](AUDIT_BACKLOG.md#lt-004) dành cho 46.
+
 **14/12/2026 · Sau [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55)** · Mục 44 đã hợp nhất tại [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059). [Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49213715481) thành công. Trên main đạt 286/286, kiểm tra ngoại tuyến, ba lượt xếp xe và hai lượt bàn phím từ bản lưu cũ đến Vừng. [Đã xác minh LT-002](AUDIT_BACKLOG.md#lt-002). LT-003 chờ máy thật. Tiếp theo là Mục 45 với LT-001 và phần sân nhận rau của LT-005.
 
 **14/12/2026 · Mục 44** · Xếp xe 3D tại bến Trái Đất. LT-002, LT-003 và phần bến của LT-005 chờ xác minh trên main. [Ảnh và thao tác](docs/39-46/xep-gio/thao-tac.jpg) · [Audit #54](https://github.com/linhhuynh3112-cyber/lang-trang/pull/54). Chưa chuyển sang 45.
@@ -27,10 +29,40 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã hợp nhất | [#49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) · `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã hợp nhất | [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52) · `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Đã hợp nhất | [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55) · `codex/44-xep-gio` | [Xe lệch và cân](docs/39-46/xep-gio/doi-chieu.jpg) |
-| [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
+| [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chờ kiểm tra PR | `codex/45-bua-com` | [Giao rau](docs/39-46/bua-com/giao.jpg) |
 | [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
 
 ## Nhật ký giai đoạn 39–46
+
+### Mục 45 · Từ chiếc xe đến bữa cơm · 14/12/2026
+
+Nhánh `codex/45-bua-com`, gốc `12c1982` sau [#57](https://github.com/linhhuynh3112-cyber/lang-trang/pull/57). [Phiếu 45](docs/39-46/45.md). Chỉ diễn lại hành trình đã ghi ở Trái Đất. Cảnh thu nhỏ có hai đường riêng nên làng cũ thiếu đoạn đường trên bản đồ vẫn đi được. Trục bánh và nhịp chân dùng chung quãng đường. Vừng đón, dỡ cả khay rau, đặt cạnh bếp và dọn món. Giảm chuyển động hiện thẳng kết quả. Bỏ qua, đóng và xem lại không gọi lệnh giao.
+
+- [Cùng hồ sơ trước và sau](docs/39-46/bua-com/truoc-sau.jpg) · Người, thung lũng 82, xuân sáng nắng, 390 × 844 ở 106%. Bên trái là `a5c7c1d`, có cùng dist với `12c1982`. Bên phải là nhánh 45. Bản đồ giữ bố cục. Màn giao dùng góc cận riêng. Sau khi xếp lại, giỏ 4 kg bên phải vẫn ở nguyên khi thực hiện lời hẹn.
+- [Từ xe tới bếp](docs/39-46/bua-com/giao.jpg) · 390 × 844. Xem theo hàng từ trái sang phải. Vừng nhận khay, dọn món rồi hiện lời hẹn. [Trước khi thoát và khi mở lại](docs/39-46/bua-com/hen.jpg) · Mầm chờ sửa giỏ ở 390 × 844 và Vừng chờ lắp bàn ở 768 × 1024. Cả hai cùng nhớ “Súp nắng đầu mùa”.
+- [LT-001](AUDIT_BACKLOG.md#lt-001) · Trước phải đi thêm chuyến dù đã hẹn. Nay có nút cho đúng kỷ vật ở cả bến và đường, dùng lại lệnh keep có kiểm tra rev. Tải lại giữa lúc nhận rau có thể trở lại bước đặt tên. [LT-005](AUDIT_BACKLOG.md#lt-005) · Hình trước báo xe đang đi tại cột 3. Nay báo Vừng đã nhận rau ở sân, tên món và bàn khi đã lắp. Chờ xác minh trên main, chưa thử trình đọc màn hình.
+- **Kiểm tra học tập** · Thử thiếu giỏ, lệch 1 và 5 kg, gợi ý, thoát, quay lại rồi chuyển 2 kg để về 3 và 3. Trẻ dùng phép cộng, trừ và so sánh số tự nhiên. Chọn bước 2 hoặc 1 và theo dõi khoảng còn lại là vận dụng ở mức khởi động. Liên hệ [M1 Toán 4 Kết nối tri thức tập 1](dist/questions.js), [tổng và hiệu](dist/advanced-math.js), chưa gắn số bài SGK. Không tính đi cùng Mầm là bằng chứng tự giải. LT-004 còn mở vì có thể lặp vị trí với 4, 6, 10. Không đổi học liệu hay dữ liệu tiến độ lớp 4.
+
+| Hồ sơ riêng | Mốc đã thấy | Sổ dự án 1, rau | Kho chung, rau |
+|---|---|---|---|
+| Qua cầu | 0 → 2 → 3 | 0 → 1 | 0 → 0 |
+| Men suối, giảm chuyển động và tắt tiếng | 0 → 1 → 2 → 3 | 0 → 1 | 0 → 0 |
+| Đi cùng Mầm, hai thẻ và nhấn lặp | 0 → 3 | 0 → 1 | 0 → 0 |
+| Đi cùng Mầm, thời đại 3, 2D, đổi làng | 0 → 3 | 0 → 0 | 2 → 3 |
+
+Khi tải lại lúc Vừng nhận rau, [deliver](dist/cart-journey.js) đã đặt delivered và ghi một lần vào `shipments[1].food` hoặc `supplies.food`. Đóng cảnh, xem lại và chơi lại không tăng số đó. Trên bản đồ có lời nhắc tên người và món, trong bảng có giỏ đứt quai hoặc mặt bàn chờ lắp. Bản lưu cũ đã giao vẫn dùng được. Không thay ngày, giá hay thưởng.
+
+Node 22.24.0, `npm test` 286 → 295 đạt, riêng game và village-sound 72/72. Đồng bộ và kiểm tra offline, diff sạch. Chromium 158 Linux, SwiftShader, DPR 1, chuột, phím và chạm mô phỏng. [Kịch bản giao](tools/meal-smoke.mjs) chạy bằng CHROMIUM, máy chủ :8000 và SHOTS tùy chọn. Cả `node tools/audio-smoke.mjs` và `node tools/offline-smoke.mjs` đạt ở hai kích thước trên.
+
+Đo world-benchmark ở 135% trên cùng máy. Bỏ 4 lượt đầu, trung vị 9 lần đọc điểm ảnh đồng bộ, ms.
+
+| Màn hình | WebGL trước → sau | 2D trước → sau |
+|---|---|---|
+| 390 × 844 | 69,7 → 63,0 | 62,1 → 62,7 |
+| 768 × 1024 | 121,8 → 120,5 | 123,3 → 120,9 |
+| 390 × 844 · CPU chậm 4 lần | 82,4 → 80,2 | 74,2 → 83,4 |
+
+Bản đồ không mở cảnh giao, nên chưa thể quy mức tăng 9,2 ms ở 2D chậm cho hoạt ảnh. Chưa đo trên iPhone và Android tầm trung. [Quy trình 10 phút mỗi máy](QUALITY_STANDARDS.md#thiet-bi) tại sân 82, kéo, xoay, phóng, chọn Mầm, trở về, theo chân và giao rau. Ghi số mẫu, tỷ lệ khoảng khung ≤ 33 ms, chạm lỗi, khựng và nhiệt nếu đo được. Chưa nghe qua loa thật hoặc quan sát trẻ. Chưa kết luận đạt AAA.
 
 ### Mục 44 · Xếp giỏ lên xe 3D · 14/12/2026
 

@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · Mục 45** · Nhánh `codex/45-bua-com` trên `12c1982` sau [#57](https://github.com/linhhuynh3112-cyber/lang-trang/pull/57). [Giao rau đến lời hẹn](docs/39-46/bua-com/giao.jpg). [LT-001 và LT-005](AUDIT_BACKLOG.md#lt-001) chờ kiểm tra lại trên main. Chạy `node tools/meal-smoke.mjs`, đối chiếu số kiện, tên món và lời hẹn khi xếp dở. Kiểm tra PR trước khi tiếp tục. [LT-004](AUDIT_BACKLOG.md#lt-004) dành cho 46.
+
 **14/12/2026 · 12 giờ 22** · [LT-001 và LT-005](AUDIT_BACKLOG.md#lt-001) còn tái hiện trên cả hai khổ ở `a5c7c1d`. Kiểm tra nhánh `codex/45-bua-com` trước khi làm tiếp. Thử giữ lời hẹn khi đã xếp một giỏ, kiểm tra cả sổ giao lẫn kho.
 
 **14/12/2026 · Sau [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55)** · Đã kiểm tra Mục 44 trên [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059). [LT-002 đã giải quyết](AUDIT_BACKLOG.md#lt-002). LT-003 đạt trên mô phỏng, còn thử máy thật. Phiên sau đối chiếu PR và [tiến độ](PROGRESS.md#tien-do-39-46) rồi làm [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md). Ưu tiên LT-001, thử lời hẹn của cả Mầm và Vừng sau tải lại và so nhãn LT-005 khi đã đến sân. Kiểm tra hồi quy với `node tools/cart-load-smoke.mjs`. Chưa phát triển 45 trong phiên này.

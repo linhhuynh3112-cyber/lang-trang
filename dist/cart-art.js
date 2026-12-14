@@ -22,7 +22,7 @@ export function cartArt(planet,t,kg,slope,cover){
   return side?basket(side*(17+(pos%2)*24),-20-Math.floor(pos/2)*19,kg[i]):'';
  }).join('');
  const moons=planet==='earth'?'<path d="M37 38q15 -9 27 0m9 -10q12 -7 20 0" fill="none" stroke="#a69c78" stroke-width="2"/>':'<g fill="#fff2d3"><circle cx="45" cy="34" r="2"/><circle cx="160" cy="26" r="1.5"/><circle cx="360" cy="24" r="2"/><circle cx="305" cy="40" r="1.4"/></g>';
- return '<svg class="cart-scene" viewBox="0 0 440 190" role="img" aria-label="Xe chở rau trên đường, ở cột '+t.steps+' trên 3"><defs><linearGradient id="cart-sky" x2="0%" y2="100%"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient></defs><rect width="440" height="190" fill="url(#cart-sky)"/>'+moons+
+ return '<svg class="cart-scene" viewBox="0 0 440 190" role="img" aria-label="'+(planet==='earth'?(t.stage==='intro'?'Mầm chờ em ở vườn cà rốt.':'Sân chung bên bếp của Vừng.'):'Xe chở rau trên đường, ở cột '+t.steps+' trên 3')+'"><defs><linearGradient id="cart-sky" x2="0%" y2="100%"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient></defs><rect width="440" height="190" fill="url(#cart-sky)"/>'+moons+
  '<circle cx="335" cy="42" r="20" fill="'+light+'"/><path d="M0 105Q64 48 136 90T266 82T440 70V175H0" fill="'+hills+'"/><path d="M0 104q80 34 142 5t130 -2 168 -8v78H0" fill="'+low+'"/>'+
  (planet==='earth'?house(36,115,.72,'#a9704f')+house(84,114,.54,'#736950'):'')+
  '<path d="M0 132q77 -18 174 1t266 -12v80H0" fill="'+ground+'"/><path d="M0 160q174 -30 440 -6" stroke="'+light+'" stroke-width="9" fill="none"/>'+
