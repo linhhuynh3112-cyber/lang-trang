@@ -1,3 +1,4 @@
+import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
 import {offlinePanel,connectOffline} from './pwa.js';
 import {dock,villageMenu,fitPanels,navigateDock,submitField} from './navigation.js';
 import {canReplay,report,replayCard} from './production.js';
@@ -294,6 +295,14 @@ function enterGame(){
   <div class="map-actions" aria-label="Điều khiển bản đồ"><span class="map-scale" aria-label="Tỷ lệ bản đồ"></span>
    ${round('zoom-in','plus','Phóng to')}${round('zoom-out','minus','Thu nhỏ')}${round('overview','expand','Đổi góc nhìn làng')}${round('centre','center','Về xóm đầu tiên')}${round('fullscreen','fullscreen','Toàn màn hình')}
   </div>
+  <section class="mam-actions" aria-label="Giúp Mầm">
+   <p id="mam-tip" role="status" hidden>Giỏ của Mầm bị thủng. Chọn “Giúp Mầm” để nhặt cà rốt và xếp giỏ lên xe.</p>
+   <div>
+    ${button('mam-back','Trở lại','mam-back')}
+    ${button('mam-start',icon('leaf')+' Giúp Mầm','mam-start')}
+    <button type="button" data-act="mam-help" aria-expanded="false" aria-controls="mam-tip">Gợi ý</button>
+   </div>
+  </section>
   <div class="map-panels"><div id="build-callout"></div></div><div id="reveal" aria-live="polite"></div>
   <dialog class="panel" aria-labelledby="panel-title"></dialog>
   <div class="toast" role="status"></div>
@@ -327,12 +336,16 @@ function enterGame(){
   const notice=document.querySelector('#life-notice');if(!notice)return;
   notice.innerHTML=event?button('join-event',icon('spark')+'<span><strong>'+event.words[0]+'</strong><small>'+event.words[1]+'</small></span>','event-button'):'';
  };
- scene.onManualPan=()=>{if(scene.visit){stopWorkVisit();renderCallout();}};
+ scene.onManualPan=()=>{releaseCamera(scene);if(scene.visit){stopWorkVisit();renderCallout();}};
  scene.openMayor=()=>show('journal');
- scene.openCart=()=>openCart();
+ scene.openCart=()=>approachMam(scene.canvas);
  scene.openLetter=()=>{if(!dialog?.open)travel(objective());};
  const canvas=scene.canvas;
  canvas.addEventListener('keydown',e=>{
+  if(scene.mamFocus){
+   if(e.key==='Escape'){e.preventDefault();leaveMam(scene);return;}
+   if(e.key==='Enter'){e.preventDefault();openCart();return;}
+  }
   const moves={ArrowUp:[-1,-1],ArrowDown:[1,1],ArrowLeft:[-1,1],ArrowRight:[1,-1]};
   if(e.key==='Enter'){
    e.preventDefault();if(scene.watch){inspectTrace();return;}tileClick({x:Math.round(scene.cx),y:Math.round(scene.cy)});return;
@@ -355,6 +368,7 @@ function enterGame(){
  dialog.addEventListener('keydown',submitField);
  dialog.addEventListener('close',()=>{
   if(dialog.open)return;
+  leaveMam(scene);
   if(scene.mamScene?.answerOnClose){
    scene.mamScene.answerOnClose=false;
    if(!scene.reduce)scene.mamScene.replyUntil=scene.mamScene.now+1100;
@@ -382,6 +396,8 @@ function villageName(v){return v.planet===state.origin?{valley:'Làng Bên Suố
 function syncGame(reset){
  if(mode!=='game')return;
  const v=activeVillage(state),race=RACES[state.race];
+ if(reset||scene.v?.planet!==v.planet||scene.v?.seed!==v.seed)leaveMam(scene,true);
+ else if(scene.mamFocus&&!dialog.open)leaveMam(scene);
  const stage=currentStage(state);
  scene.use(v,state.race,reset,state.era,stage.period,stage.motif);motion();scene.fieldwork=field(state);scene.fieldColours=scene.fieldwork.beds.map(i=>flowers[i][2]);
  scene.returnedMail=state.active===state.origin&&Object.values(state.worlds).some(w=>w.cartTrip?.card);
@@ -428,6 +444,10 @@ function highlightDock(){
  document.querySelectorAll('.dock-button').forEach(el=>el.classList.toggle('current',el.dataset.act===layer||(el.dataset.act==='build'&&!!plan)));
 }
 function show(name){
+ if(scene?.mamFocus){
+  if(name==='cart')releaseCamera(scene);
+  else leaveMam(scene);
+ }
  if(name!=='room')roomVisit=null;
  if(!dialog.open)panelOpener=document.activeElement;
  backToVillage=layer==='village'&&name!=='village';
@@ -643,6 +663,10 @@ function assistSpeaker(token){
  });
 }
 let cartSelected=-1;
+function approachMam(opener){
+ if(!dialog.open&&!plan&&state.active==='earth'&&trip(state).stage==='intro'&&focusMam(scene,opener))return;
+ openCart();
+}
 function openCart(){
  if(scene?.mamScene&&state.active==='earth'&&trip(state).stage==='intro'){
   scene.mamScene.answered=true;
@@ -1476,7 +1500,14 @@ const menuActions={
  },
  build:()=>{filter='all';show('build');},learn:()=>{const pend=state.pending;if(pend){resumeLesson(pend);}else learn.subject='';show('learn');},
  economy:()=>show('economy'),
- 'cart-open':openCart,
+ 'cart-open':()=>approachMam(document.querySelector('#goal [data-act=cart-open]')),
+ 'mam-start':openCart,
+ 'mam-back':()=>leaveMam(scene),
+ 'mam-help':()=>{
+  const tip=document.querySelector('#mam-tip');
+  tip.hidden=!tip.hidden;
+  document.querySelector('[data-act=mam-help]').setAttribute('aria-expanded',String(!tip.hidden));
+ },
  'cart-work':task=>{
   const t=trip(state);openCart();
   if(!t.task)actOnCart([state.active,t.rev,'activity',task].join('|'));
@@ -1743,6 +1774,7 @@ app.addEventListener('input',e=>{
  }
 });
 app.addEventListener('keydown',e=>{
+ if(scene?.mamFocus&&!dialog.open&&e.key==='Escape'){e.preventDefault();leaveMam(scene);return;}
  if((plan||scene.watch)&&!dialog.open&&e.key==='Escape'){e.preventDefault();cancelPlan();}
 });
 app.addEventListener('change',async e=>{

@@ -39,6 +39,7 @@ try{
  await tab.bringToFront();await tab.goto(url);await tab.waitForSelector('#scene');
  await page.bringToFront();
  await page.locator('#goal [data-act=cart-open]').press('Enter');
+ await page.locator('[data-act=mam-start]').press('Enter');
  await page.waitForSelector('.cart-panel');
  await page.keyboard.press('Escape');
  await wait('reply');await unchanged();
@@ -47,6 +48,7 @@ try{
  await page.reload();await wait('wait');
  assert.deepEqual(await page.evaluate(()=>window.phases),['wait']);
  await page.touchscreen.tap(...await page.evaluate(()=>window.mamTap));
+ await page.locator('[data-act=mam-start]').tap();
  await page.waitForSelector('.cart-panel');
  await page.keyboard.press('Escape');await unchanged();
  assert.deepEqual(errors,[]);

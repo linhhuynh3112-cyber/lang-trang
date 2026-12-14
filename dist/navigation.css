@@ -194,3 +194,27 @@ html:not(.expanded-map) #goal{display:flex;gap:6px;align-items:center}
 .world-3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .guest-map{position:relative;isolation:isolate;border-radius:12px;overflow:hidden}
 .guest-map .over-world{position:relative;background:transparent}
+
+/* Keep the map interactive while Mầm has the floor. */
+.mam-actions,.game.with-mam :is(.hud,.dock,.map-panels,#life-notice,#reveal),
+.game.with-mam .map-actions>:not([data-act=turn-world]),
+.game.with-mam .map-actions:not(:has([data-act=turn-world])){display:none}
+.game.with-mam .map-actions{top:max(12px,env(safe-area-inset-top));bottom:auto;transform:none}
+.game.with-mam .mam-actions{
+ display:grid;position:absolute;z-index:2;left:50%;transform:translateX(-50%);
+ bottom:max(14px,env(safe-area-inset-bottom));width:min(94%,400px);gap:8px;
+}
+.mam-actions>div,.mam-actions p{
+ background:var(--lake);color:var(--parchment);border:1px solid var(--honey);
+ border-radius:20px;padding:6px;box-shadow:var(--shade);margin:0
+}
+.mam-actions>div{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:4px}
+.mam-actions p{padding:12px 18px;font-size:1rem;line-height:1.45}
+.mam-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:50px;
+ min-width:44px;padding:5px 3px;color:var(--parchment);background:transparent;
+ border:0;border-radius:14px;font-size:.94rem;font-weight:700}
+.mam-actions button:hover,.mam-actions button[aria-expanded=true]{background:#ffffff25}
+.mam-actions .mam-start,.mam-actions .mam-start:hover{background:var(--honey);color:#382312;font-size:1rem}
+.mam-actions .icon{width:21px;height:21px}
+.mam-actions button:focus-visible{outline:3px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #0b6996}
+@media(max-height:480px){.game.with-mam .mam-actions{bottom:max(6px,env(safe-area-inset-bottom))}}

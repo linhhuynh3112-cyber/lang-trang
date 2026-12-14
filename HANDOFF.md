@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · Mục 43** · Sau [#51](https://github.com/linhhuynh3112-cyber/lang-trang/pull/51), kiểm tra PR `codex/43-may-quay` và [kết quả 18 lượt](PROGRESS.md#tien-do-39-46). Nếu đã hợp nhất, chạy lại `node tools/focus-smoke.mjs` trên main, xác minh [LT-007](AUDIT_BACKLOG.md#lt-007) rồi cập nhật PR audit. Tiếp theo [Mục 44](docs/39-46/44.md), ưu tiên LT-002 khi xếp giỏ và thử túi hàng của khách. LT-001 thuộc 45. Chưa thử 10 phút trên iPhone và Android.
+
 **14/12/2026 · 10 giờ 28** · Đọc [LT-007](AUDIT_BACKLOG.md#lt-007) và đối chiếu [phiếu 43](docs/39-46/43.md). Chỉ đóng sau khi kiểm tra lại trên main.
 
 **14/12/2026** · [Mục 42](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) đã vào main, [LT-006](AUDIT_BACKLOG.md#lt-006) đã xác minh. Tiếp theo kiểm tra PR của [Mục 43](docs/39-46/43.md), thử xoay, chụm, chọn Mầm và trở về sân ở cả hai khổ. Theo dõi 2D ở 390 px. Giữ LT-001 và LT-002 cho đúng phiếu.

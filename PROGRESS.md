@@ -19,12 +19,45 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [40 · Ba công trình dễ nhận ra](docs/39-46/40.md) | Đã hợp nhất | [#44](https://github.com/linhhuynh3112-cyber/lang-trang/pull/44) · `codex/40-ba-cong-trinh` | [Ba dáng không nhãn](docs/39-46/ba-cong-trinh/khong-nhan.jpg) · [So sánh 270%](docs/39-46/ba-cong-trinh/270.jpg) · 270/270. WebGL tốn thêm thời gian vẽ. Chưa thử máy thật hoặc với trẻ. |
 | [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Đã hợp nhất | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
 | [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã hợp nhất | [#49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) · `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
-| [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Chưa triển khai | — | — |
+| [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã thử trên nhánh | `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chưa triển khai | — | — |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
 | [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
 
 ## Nhật ký giai đoạn 39–46
+
+### Mục 43 · Máy quay và nút điều khiển · 14/12/2026
+
+Nhánh `codex/43-may-quay` từ `5911656` sau [#51](https://github.com/linhhuynh3112-cyber/lang-trang/pull/51). [LT-007](AUDIT_BACKLOG.md#lt-007) chờ xác minh trên main. Ở 106%, chạm Mầm bên mái lều xanh trước đây mở bảng che cả giỏ lẫn củ vừa rơi. Bây giờ máy quay đưa Mầm vào giữa sân, giữ củ bên phải và chỉ mở bảng khi chọn **Giúp Mầm**. Chạm **Gợi ý** để xem việc cần làm hoặc **Trở lại** để về đúng chỗ. Tự kéo, xoay hoặc chụm sẽ ngắt chuyển động. Chế độ giảm chuyển động đến thẳng đích.
+
+- [Đối chiếu](docs/39-46/may-quay/doi-chieu.jpg) theo hàng 390 × 844 và 768 × 1024. Từ trái sang phải là sân gốc, chạm trên bản gốc, chạm trên nhánh mới, trở lại. Gốc `eb8c405` có cùng dist với `5911656`. Lời mời sự kiện có thể xuất hiện lại sau khi thoát. [Đoạn 390](docs/39-46/may-quay/390.mp4) và [768 giảm chuyển động](docs/39-46/may-quay/768.mp4) dùng khung hình trình duyệt thu nhỏ, trình bày trong 6 giây. Cuối đoạn 390 dùng ảnh trở về của lượt lặp cùng góc. Thời lượng đã chỉnh để xem thao tác.
+- [Vùng chạm](docs/39-46/may-quay/nut.jpg) theo thứ tự Trở lại, Giúp Mầm, Gợi ý. Rộng 94,4 / 155,8 / 94,4 px ở 390 và 103,5 / 170,9 / 103,5 px ở 768, cao 50 px CSS. Nút ở cạnh dưới để dễ với một tay. Chưa đo tầm với thực tế.
+- [Kịch bản](tools/focus-smoke.mjs) ngoại tuyến, Chromium 158 Linux, cảm ứng mô phỏng, chuột, bàn phím, tắt tiếng. Người, Trái Đất, thung lũng 82, sáng nắng, DPR 1. Ở mỗi khổ và mỗi mức phóng, thử cả ba dòng dưới đây. Khớp chính xác 18/18 lượt, kể cả tiêu điểm nút mục tiêu. Thử thêm chạm đôi, sát thanh công cụ, Tab, Enter, Escape, kéo ngang, chụm, xoay, đổi ngang dọc, theo chân rồi trở lại, đóng sớm, 2D và mất WebGL. Kiểm thử hàm cho ô đã chọn và hủy khi đổi làng.
+
+| Tâm và góc lúc vào | Khi ra | Mức phóng trước → sau |
+|---|---|---|
+| (−1,04, −2,02) · 0° | (−1,04, −2,02) · 0° | 52 → 52%, 106 → 106%, 270 → 270% |
+| (−1,04, −2,02) · 90° | (−1,04, −2,02) · 90° | 52 → 52%, 106 → 106%, 270 → 270% |
+| (8, −8) · 180° | (8, −8) · 180° | 52 → 52%, 106 → 106%, 270 → 270% |
+
+Node 22.24.0 đạt 282/282, gồm bản lưu cũ và chống thưởng lặp. Navigation, world-3d và mam-focus đạt 16/16. Các kịch bản navigation-smoke, world-smoke, mam-smoke, mam-visit và focus-smoke đạt. Kiểm tra bốn hướng ở 52/106/144/270%, hai thẻ, tải lại ngoại tuyến, bản lưu không đổi khi chỉ xem. Chơi lại tuyến biển tới lớp ở 768. Thử xe trống, lệch, thoát, tải lại, sửa cân, hẹn Vừng, lắp bàn, thay bờ ao bằng cây bàng. Hai bản đều ghi `sign=1`, một kiện rau và ví 28/20/8. [LT-002 và LT-001](AUDIT_BACKLOG.md) vẫn tái hiện, lần lượt thuộc 44 và 45. Không đổi luật học, ví, kho hay chuyến xe.
+
+[Đo thời gian vẽ](tools/world-benchmark.mjs) bằng SwiftShader và Canvas, 135%, đồng bộ đọc điểm ảnh, trung vị 9 lần sau 4 lần làm nóng. Đo riêng lần lượt hai bản trên cùng máy, đơn vị ms.
+
+| Màn hình · CPU | WebGL gốc → mới | 2D gốc → mới |
+|---|---|---|
+| 390 × 844 | 66,1 → 68,7 | 60,6 → 62,5 |
+| 768 × 1024 | 108,1 → 118,3 | 126,0 → 129,6 |
+| 390 × 844 · chậm 4 lần | 73,2 → 75,0 | 78,3 → 77,0 |
+
+WebGL tăng nhiều nhất 10,2 ms ở 768. Kịch bản đo lúc kéo ngoài cảnh Mầm, khi đó chỉ kiểm tra trạng thái tập trung. Chưa tách được chi phí mã khỏi tải máy. Khi chạy nhiều trình duyệt đồng thời, riêng 2D 768 dao động từ 174,3 đến 409,5 ms. Không suy ra FPS thiết bị từ các phép đo này.
+
+| Máy | Trình duyệt | Cảnh, thời lượng, số mẫu | Tỷ lệ ≤ 33 ms | Giới hạn |
+|---|---|---|---|---|
+| iPhone | Chưa thử | 0 mẫu | Chưa đo | Thiếu thiết bị |
+| Android tầm trung | Chưa thử | 0 mẫu | Chưa đo | Thiếu thiết bị |
+
+Sau khi xác nhận hợp nhất, [thử 10 phút mỗi máy](QUALITY_STANDARDS.md#thiet-bi) ở sân 82. Lặp kéo, xoay, phóng, chọn Mầm, trở về, theo chân. Ghi máy, hệ điều hành, trình duyệt, SHA, đếm khoảng giữa hai khung requestAnimationFrame liên tiếp khi thao tác, tính tỷ lệ ≤ 33 ms và đối chiếu mốc 95%. Ghi lỗi chạm, lúc khựng và nhiệt nếu đo được. Chưa đo pin hoặc quan sát học sinh. Xác minh LT-007 trên main trước khi đóng và chuyển sang [Mục 44](docs/39-46/44.md).
 
 ### Mục 42 · Mầm biết kể chuyện · 14/12/2026
 
