@@ -4,12 +4,13 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Sửa LT-008, LT-009 hay phát triển thêm cần duyệt phạm vi.
+Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Sửa LT-008, LT-009 hoặc triển khai đề xuất LT-010 cần duyệt phạm vi.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
+| P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
@@ -17,7 +18,7 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 ## Bằng chứng và cách nghiệm thu
 
-LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 và LT-010 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-003
 
@@ -39,6 +40,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 3. Mong đợi Mầm và củ vẫn nhìn thấy, hai hành động có vùng riêng. [Ảnh trước và khi lời mời hiện](docs/audit/2026-12-14/su-kien.jpg). Đối chiếu bản trước #52 (dist trùng `5911656`), cùng tọa độ bị “Hứng chiếc bánh” che và nhận chạm.
 4. Có thể kiểm tra tiếp bằng cách ghi phần tử dưới điểm chạm trước khi nhấn. Cần duyệt thay đổi vị trí lời mời trên bản đồ ngoài phạm vi đã hợp nhất của #52. Thử dời nút khi giao vùng với nhân vật. Nghiệm thu trên cả hai khổ, khi có và không có sự kiện, chạm Mầm và củ vào đúng cận cảnh, chạm nút vẫn tham gia sự kiện đúng một lần. Không cho chạm xuyên nút.
 
+**Thử lại 14/12/2026 trên main `52da3fa`**, cùng cấu hình 390 × 844. [Trước, khi hiện lời mời, sau chạm và khi dùng phím](docs/audit/2026-12-14/dan-vit.jpg). Lần này “Giơ cờ cho đàn vịt” phủ x=10–225, y=329–388. Chạm (171, 365) vào sự kiện và phóng lên 150%. Dùng Enter trên mục tiêu vẫn đến được Mầm, Escape quay lại. Lỗi còn ở nhiều loại sự kiện.
+
 ### LT-009
 
 **Lỗi phản hồi · P2 · Phát hiện và kiểm tra ngày 14/12/2026 lúc 11 giờ 23.** [Main 354ae1a](https://github.com/linhhuynh3112-cyber/lang-trang/commit/354ae1ad936273762c71117933c14a4d96eb8ccf), Chromium 158 Linux, WebGL phần mềm, ngoại tuyến trên hai khổ màn hình. Ở bước sửa sai, lời kể mâu thuẫn với trạng thái túi. Trẻ vẫn có thể tự bỏ cốc.
@@ -46,6 +49,17 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 1. Giao rau, hẹn Vừng, chơi lại, lắp bàn, mở “Chuẩn bị túi cho khách”. Khi khách xin ba cốc nhỏ, thêm một cốc lớn rồi chọn “Thử xem”.
 2. Khách nói “Small, please.” Lời kể cho biết khách đã nhấc cốc lớn ra, nhưng [ảnh 390 × 844](docs/audit/2026-12-14/coc-lon.jpg) vẫn có cốc lớn và bản lưu ghi `pieces=[1]`. Phải bấm “Bỏ vật cuối” trước khi thêm cốc nhỏ. Cũng tái hiện trong bản lưu ở 768 × 1024.
 3. Mong đợi lời thoại khớp hành động. Đề xuất để khách chỉ vào cốc lớn và nhờ đổi, giữ quyền tự sửa cho trẻ. Kiểm tra cốc lớn ở đầu, giữa và cuối túi, thoát, vào lại, sửa đủ số cốc và xác nhận đúng một lần. Không thêm kiện hoặc đổi ví. Phụ thuộc hoạt động order trong [cart-journey.js](dist/cart-journey.js), ngoài phiếu 44, cần duyệt riêng.
+
+**Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
+
+### LT-010
+
+**Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 14/12/2026.** [Main 52da3fa](https://github.com/linhhuynh3112-cyber/lang-trang/commit/52da3fab29fe7330f58050dfab2eeaee20739653), Chromium 158 Linux, cảm ứng mô phỏng ngoại tuyến. Trẻ mới học số đếm vẫn có thể thử tiếp nhưng thiếu cách nối từ tiếng Anh với số lượng ngay khi xin giúp.
+
+1. Ở 390 × 844, sau khi giao rau và hẹn lắp bàn, mở túi rồi chọn “Nhờ một tay” khi khách xin “two small cups”. Giao đủ hai cốc, chơi lại với bộ giỏ khác, giữ bàn và xin giúp ở đơn “three small cups”.
+2. [Hai gợi ý, thử thiếu và tự sửa](docs/audit/2026-12-14/goi-y-coc.jpg). Cả hai lần đều kể khách chỉ cốc nhỏ rồi giơ từng ngón tay. Hình vẫn là xe chở giỏ, không có ngón tay để đếm. Trong từng đơn, SVG trước và 1,2 giây sau khi xin giúp giống nhau, nhãn vẫn là “Sân chung bên bếp của Vừng.” Có thể bấm nút thêm đầu tiên hai lần, nếu thiếu thì bấm thêm một lần. Chưa biết trẻ thật có dùng mẹo này. Khác LT-009, xảy ra cả khi túi trống.
+3. Mong đợi gợi ý giúp liên hệ “two”, “three” và “small” với đồ vật. Đề xuất hiện hai hoặc ba hình cốc nhỏ rỗng có thể đếm, kèm mô tả tương đương, để trẻ tự xếp. Phụ thuộc [cảnh túi](dist/cart-view.js) và [gợi ý](dist/cart-journey.js). Ngoài 39–46 sau [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61), chờ duyệt.
+4. Nghiệm thu ở hai khổ, tắt âm và giảm chuyển động. Trước khi xin giúp không lộ đáp án. Sau khi xin, phân biệt được hai đơn bằng hình và bằng mô tả, túi không tự đổi. Thử sai cỡ, thiếu và thừa, tự sửa, mở lại không nhân thưởng. Đổi thứ tự đơn để quan sát trẻ giải thích và làm lại không cần gợi ý.
 
 ### LT-005
 
@@ -175,3 +189,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Đã xác minh [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61) trên [main 95038c9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/95038c9528df2d8bfc3fd6a1c9180df2067f7ac3) sau #60. Đối chiếu `06373d4` với `e7204eb` ở cả hai khổ, thử lại trên main với bản cũ Người 82 ở 390 × 844. Từ xe đang xếp, vào bếp rồi chọn bộ mới, dự đoán, mở hai thẻ, nhấn lặp, tải lại và tạo mốc. Cách xếp cũ lệch 12 kg. Sau khi sửa, báo cáo ghi hai lần thử và không dùng gợi ý. Chơi lại độc lập, cùng bộ đó đúng ngay khi bấm lần đầu. Bộ 1, 5, 4 kg dùng gợi ý mức 3 được ghi riêng. Khôi phục chỉ còn giỏ đầu bên trái và 0 lần thử. Một kiện rau, ví và lịch học không đổi. LT-004 chuyển sang đã giải quyết. 303/303 đạt.
 - Hết kế hoạch 39–46. Trẻ có thể chỉnh theo độ nghiêng trước khi bấm, cần kiểm tra khả năng giải thích bằng [phiếu hai buổi](docs/39-46/bo-gio/quan-sat.md). Chưa thử máy thật, hiệu năng dài hạn hoặc trình đọc màn hình. Cảnh xe và bếp còn tách khỏi đường trên bản đồ. Chưa có căn cứ kết luận đạt AAA. Lượt tới ưu tiên tái kiểm tra LT-008 ở 390 × 844 và LT-009 qua đơn cốc ở 768 × 1024. Chờ duyệt trước khi sửa.
+
+### 15 giờ 30 · 14/12/2026 · Giờ Việt Nam
+
+- Main `52da3fa` sau #62, hồ sơ thử Người 82, Chromium 158 Linux WebGL phần mềm ngoại tuyến, chuột, phím và chạm mô phỏng. Từ Mầm đến bếp Vừng, nấu canh, hẹn lắp bàn rồi giao hai và ba cốc. Ở 768 × 1024, xếp như bộ 1, 2, 3 với bộ 10, 6, 4 bị lệch 12 kg, chuyển 6 kg sang phải thì cân. LT-004 vẫn đạt. Một kiện thực phẩm, ví giữ 28/20/8. Các nút túi cao 44 px. LT-008 và LT-009 còn tái hiện. Thêm LT-010 sau khi đối chiếu hai gợi ý ở 390 × 844.
+- [Thư viện](dist/questions.js) có cộng trừ tự nhiên mức khởi động M1 (Toán 4 Kết nối tri thức, tập 1). Đơn cốc luyện đọc số lượng và cỡ, gần “How many” mức 1 E1 (A1 Movers). Chưa có ánh xạ bài cụ thể của bộ lớp 4. Cảnh làng cho thấy xe và nhân vật, nhưng chuyển sang túi vẫn nhìn giỏ kg khi cần đếm cốc. Chưa đo hiệu năng dài hạn, nghe âm thanh, thử máy thật, trình đọc màn hình hay quan sát học sinh.
