@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 16 giờ 35** · Main `c7fa895` sau #64. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm ở kệ, xếp xe vẫn đạt. [LT-011](AUDIT_BACKLOG.md#lt-011) còn tái hiện. [LT-012](AUDIT_BACKLOG.md#lt-012) đề xuất cho trẻ nhìn và đo khe dưới chân kệ. Lượt tới thử “Dẫn nước vào luống”, đối chiếu hai nút mở van bằng bàn phím và tên truy cập, thử thừa, thiếu, tự sửa và tải lại. Chờ duyệt trước khi sửa game.
+
 **14/12/2026 · 16 giờ 27** · Main `f4ea9d9` sau #63. [LT-011](AUDIT_BACKLOG.md#lt-011) hỏi lại mốc đã đúng khi lời chỉ đường chưa đủ, cần duyệt sửa. [LT-005](AUDIT_BACKLOG.md#lt-005) vẫn chờ thử trình đọc màn hình. Lượt tới thử “Chêm chân kệ của Mực”, so thước với hình và lời nhắc khi miếng chêm quá dày, quá mỏng và vừa đủ. Chỉ tiếp tục audit trong khi chờ duyệt kế hoạch mới.
 
 **14/12/2026 · 15 giờ 30** · Main `52da3fa` sau #62. [LT-008](AUDIT_BACKLOG.md#lt-008) và [LT-009](AUDIT_BACKLOG.md#lt-009) còn tái hiện. [LT-010](AUDIT_BACKLOG.md#lt-010) đề xuất giúp trẻ đếm cốc khi xin gợi ý, chờ duyệt. Lượt tới đổi sang “Gửi lời chỉ đường” ở sân chung, thử sai, xin giúp, tự sửa và tải lại. Chỉ audit cho đến khi có kế hoạch mới được duyệt.

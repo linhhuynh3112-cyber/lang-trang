@@ -4,13 +4,15 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Sửa LT-008, LT-009, LT-011 hoặc triển khai đề xuất LT-010 cần duyệt phạm vi.
+Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Các việc sửa và đề xuất trong bảng cần duyệt phạm vi trước khi triển khai.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
+| P2 | [LT-002](#lt-002) | Mất tiêu điểm mỗi lần chọn miếng chêm hoặc thử sai | Lỗi tái hiện ở kệ, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-011](#lt-011) | Chọn đúng cây bàng vẫn bị hỏi nhà cạnh gì khi câu chưa đủ | Lỗi phản hồi, cần duyệt | Gửi lời chỉ đường |
+| P2 | [LT-012](#lt-012) | Gợi ý yêu cầu nhìn khe dưới chân kệ nhưng hình chỉ có mặt kệ | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
 | P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -19,7 +21,7 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 ## Bằng chứng và cách nghiệm thu
 
-LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 và LT-010 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010 và LT-012 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-003
 
@@ -43,6 +45,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 **Thử lại 14/12/2026 trên main `52da3fa`**, cùng cấu hình 390 × 844. [Trước, khi hiện lời mời, sau chạm và khi dùng phím](docs/audit/2026-12-14/dan-vit.jpg). Lần này “Giơ cờ cho đàn vịt” phủ x=10–225, y=329–388. Chạm (171, 365) vào sự kiện và phóng lên 150%. Dùng Enter trên mục tiêu vẫn đến được Mầm, Escape quay lại. Lỗi còn ở nhiều loại sự kiện.
 
+### LT-002
+
+**Mở lại cho bước chêm kệ · P2 · Phát hiện và thử lại 14/12/2026.** [Main c7fa895](https://github.com/linhhuynh3112-cyber/lang-trang/commit/c7fa895f45ec0256371a57268ef90fa575de3f05), Chromium 158 Linux ngoại tuyến, Người 82, bàn phím, 390 × 844 và 768 × 1024 mô phỏng. Mất dấu sau từng lựa chọn, vẫn hoàn thành được bằng Tab. [Bước xếp giỏ đã sửa ở #55](#lt-002-xep-gio) vẫn giữ viền khi đặt 1 kg bên trái.
+
+1. Giao rau, chọn canh, mở “Chêm chân kệ của Mực”. Tab tới “1 cm”, nhấn Enter. [Đối chiếu viền khi đặt giỏ, trước và sau Enter, rồi Tab](docs/audit/2026-12-14/phim-ke.jpg). Cả hai khổ đều chuyển từ nút sang `BODY`. Tab đầu tới “Đóng”, qua năm cỡ và “Bỏ vật cuối”, lần thứ tám mới tới “Thử xem”.
+2. Nhấn Enter thử sai, chọn lại 3 cm bằng phím. Cả hai lần đều mất tiêu điểm. Thử đúng chuyển tới tiêu đề món, Escape đóng được bảng.
+3. Giữ tiêu điểm ở nút có cùng hành động và giá trị sau khi vẽ lại. Kiểm tra cách [app.js](dist/app.js) so khóa nút có chứa số phiên bản chuyến xe. Giữ nguyên kiểm tra phiên bản khi ghi. Ngoài phạm vi #55, chờ duyệt.
+4. Nghiệm thu ở cả hai khổ bằng Tab, Shift+Tab và Enter. Sau chọn, thử sai, bỏ và xin giúp phải thấy viền trong bảng, tới lui theo thứ tự lân cận. Thử đúng chuyển về tiêu đề, Escape đóng được, đặt giỏ vẫn giữ viền, không lặp thưởng.
+
 ### LT-009
 
 **Lỗi phản hồi · P2 · Phát hiện và kiểm tra ngày 14/12/2026 lúc 11 giờ 23.** [Main 354ae1a](https://github.com/linhhuynh3112-cyber/lang-trang/commit/354ae1ad936273762c71117933c14a4d96eb8ccf), Chromium 158 Linux, WebGL phần mềm, ngoại tuyến trên hai khổ màn hình. Ở bước sửa sai, lời kể mâu thuẫn với trạng thái túi. Trẻ vẫn có thể tự bỏ cốc.
@@ -61,6 +72,17 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. [Thử riêng bốn mảnh ở 390 × 844](docs/audit/2026-12-14/bon-manh.jpg). Câu hỏi giống nhau dù người giao thư đứng giữa, cạnh ao hay cạnh cây. [Ở 768 × 1024](docs/audit/2026-12-14/gui-thu.jpg), từ trái sang phải là mốc đúng đứng riêng, câu đủ nhưng sai mốc sau tải lại, đổi mốc và kết quả. Với câu đủ, game chỉ rõ đã tới ao và cần tìm cây bàng.
 3. Mong đợi phản hồi phân biệt thiếu lời dẫn và sai địa điểm. Ví dụ khi đã có mốc đúng, “Em đã tìm đúng cây bàng. Hãy bắt đầu bằng lời yêu cầu rồi tả mái nhà. Đặt mốc này cuối câu nhé.” Để trẻ tự ghép. Kiểm tra [phản hồi và gợi ý](dist/cart-journey.js), [vị trí người giao thư](dist/cart-art.js) và tên truy cập của hình. Ngoài 39–46, cần duyệt trước khi sửa.
 4. Nghiệm thu trên hai khổ với từng mảnh riêng, câu thiếu mốc, sai mốc và đúng. Lời nhắc và mô tả hình phải khớp với lựa chọn, không hỏi lại mốc đã đúng. Thoát và mở lại giữ câu dang dở, tự sửa và thử lại chỉ có một dấu hoàn tất, không tăng ví hoặc số kiện.
+
+**Thử lại 14/12/2026 trên main `c7fa895`** · Ở cả hai khổ sau khi chêm kệ, chọn riêng “cạnh cây bàng” vẫn bị hỏi nhà cạnh gì. Bỏ và ghép đủ câu thì tìm đúng Mực. LT-011 còn mở.
+
+### LT-012
+
+**Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 14/12/2026.** Main `c7fa895`, Chromium 158 Linux WebGL phần mềm ngoại tuyến. Trẻ có thể ghép hai số giống nhau mà chưa cần đọc thước. Phản hồi nghiêng và kết quả đúng, nhưng gợi ý thiếu hình để làm theo.
+
+1. Sau khi giao rau, mở kệ, thử 1 cm rồi 5 cm, thoát, tải lại, xin “Nhờ một tay”. [Khe 3 cm, Người 82, 390 × 844](docs/audit/2026-12-14/ke-ba.jpg). Lời nhắc bảo nhìn khoảng trống dưới chân ngắn. Hình chỉ xoay thanh đỡ và sách. Không thấy chân, miếng chêm hoặc vạch thước. Đề và dòng đo đều ghi sẵn 3 cm.
+2. [Khe 4 cm, Người 83, 768 × 1024](docs/audit/2026-12-14/ke-bon.jpg). Chọn 1 cm, 5 cm, rồi dùng lại 3 cm của hồ sơ trước vẫn nghiêng. Chọn 4 cm thì ngang. Trong từng hồ sơ, chơi lại vẫn cùng số đo và vị trí nút đúng.
+3. Đề xuất vẽ chân kệ, mặt đất, miếng chêm và thước có vạch cùng tỉ lệ. Gắn gợi ý vào mốc 0 và đầu khe. Giữ mô tả số đo tương đương cho người không nhìn hình. Phụ thuộc [cảnh kệ](dist/cart-view.js) và [số đo, gợi ý](dist/cart-journey.js). Ngoài 39–46, chờ duyệt.
+4. Nghiệm thu ở cả hai khổ với khe 2, 3, 4 cm. Tắt âm và giảm chuyển động vẫn nhận ra thiếu, thừa và vừa đủ. Hình và số khớp sau tải lại. Đổi khe để quan sát trẻ chỉ hai đầu đoạn đo và giải thích lựa chọn. Không nhân kiện hay ghi nhận thành thạo chỉ vì chọn đúng.
 
 ### LT-010
 
@@ -111,7 +133,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - **Đã giải quyết ngày 14/12/2026 · [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5).** Trước khi sửa, hai lời nhắc đều buộc giao thêm chuyến. Trên main, mở lại ngoại tuyến lúc 4 kg ở khay phải, nhấn Enter để đan quai hoặc lắp bàn ngay tại bến. Mỗi hồ sơ nhận đúng một kỷ vật, hết lời hẹn, giữ `slots=[1,0,0]`, tên Súp nắng đầu mùa và số kiện. [Đối chiếu](docs/39-46/bua-com/truoc-sau.jpg) · [Cả hai lời hẹn](docs/39-46/bua-com/hen.jpg). Đã thử đổi làng rồi về.
 
-### LT-002
+<a id="lt-002-xep-gio"></a>
+### LT-002 · Xếp giỏ
 
 **Cả hai kích thước.** Đưa tiêu điểm tới giỏ 1 kg, nhấn Enter, đưa tiêu điểm tới “Trái · 0 kg”, nhấn Enter. Giỏ sang trái nhưng `document.activeElement.tagName` đổi từ `BUTTON` sang `BODY` ở cả hai lượt. Người chơi mất dấu vị trí điều khiển mỗi lần đặt.
 
@@ -211,3 +234,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main `f4ea9d9` sau #63, hồ sơ riêng Người 82, ngoại tuyến, chuột, phím và cảm ứng mô phỏng, giảm chuyển động ở 768 × 1024. Từ sân tuyết 106%, cân 1 + 2 = 3 kg, giao rau, chọn canh và hẹn lắp bàn. Thử lời nhắn thiếu và sai mốc, Escape, tải lại giữ “Hãy đến nhà mái xanh bên bờ ao”. Xin giúp, bỏ mảnh cuối, đổi sang cây bàng thì tìm được Mực. Gửi lại rồi sửa biển tới lớp từ ao sang cây bàng. Sau tải lại mỗi việc có một dấu, một kiện thực phẩm, ví 28/20/8. Nút ghép câu cao 44 px. Thêm LT-011 và kiểm tra nhãn LT-005.
 - Trẻ luyện đọc tìm địa điểm và sắp lời chỉ dẫn, gần [Tiếng Việt 4 Kết nối tri thức tập 2, Đọc hiểu thông tin](dist/questions.js) (`vi-reading`, mức 1). Chưa xác minh bài cụ thể hay độ khó tương đương. Biển đổi vị trí nút nhưng vẫn dùng cùng mốc, nên chưa chứng minh trẻ vận dụng được với đích mới. Cảnh 3D chuyển sang sơ đồ phẳng, vị trí người giao thư đổi theo mảnh, hình xe phía trên vẫn chiếm chỗ khi đọc. Chưa thử máy thật, trình đọc màn hình, hiệu năng dài hạn hoặc quan sát trẻ.
+
+### 16 giờ 35 · 14/12/2026 · Giờ Việt Nam
+
+- Main `c7fa895` sau #64. Chromium 158 Linux, ngoại tuyến, chuột, phím, chạm mô phỏng, giảm chuyển động trên khổ lớn. Từ sân 106%, xếp 1 + 2 = 3 kg, giao rau, chọn canh, thử kệ trống, quá mỏng và quá dày. Tải lại giữ 5 cm, xin giúp, bỏ rồi sửa đúng. Chơi lại và gửi lời chỉ đường, tải lại còn hai dấu hoàn tất, một kiện thực phẩm, ví 28/20/8. LT-002 tái hiện ở kệ, LT-011 còn mở, thêm LT-012.
+- Xe 3D thể hiện hai khay. Sang kệ, xe vẫn chiếm phần trên, chỉ có thanh sách nghiêng phía dưới. Nút cao 44 px. Kỹ năng so độ dài cùng đơn vị đơn giản hơn [Toán 4 Kết nối tri thức tập 1, Đổi đơn vị đo](dist/questions.js) (`m-unit`, mức 1). Chưa gắn được với bài cụ thể, chưa kiểm tra khả năng đổi đơn vị. Chưa thử thiết bị thật, trình đọc màn hình, hiệu năng dài hạn hay quan sát học sinh.
