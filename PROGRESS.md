@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**15/12/2026 · 00 giờ 28** · [Audit Mục 47](AUDIT_BACKLOG.md#kiem-tra-47) trên main `35fa2a6` và bản thử `codex/ui-47`. LT-008 còn trên 0.2.1, chờ xác minh sau khi 0.3.0 vào main. Đổi giỏ 10, 6, 4 kg, tự sửa và giao lại không nhân thưởng. Kiểm tra PR Mục 47 trước khi tiếp tục. Chưa chuyển sang 48.
+
 ## Audit mở đầu Mục 47 · 14/12/2026 · 21 giờ 04
 
 Đã duyệt lộ trình 0.3.0–0.8.0 sau Mục 46. [Audit trên main 787c070](AUDIT_BACKLOG.md#21-giờ-04--14122026--giờ-việt-nam) tái hiện LT-008 và LT-017 ở 390 × 844. Node 22 đạt 307/307, danh sách ngoại tuyến khớp. Chưa thử máy thật. Kiểm tra nhánh `codex/ui-47` và PR trước khi tiếp tục Mục 47 về giao diện sân làng và LT-008. Giữ LT-017 cho phần học tập. Bản game hiện tại vẫn là 0.2.1.
