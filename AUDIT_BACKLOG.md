@@ -11,7 +11,6 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | P1 | [LT-001](#lt-001) | Hẹn với Mầm hoặc Vừng nhưng nút mục tiêu đưa về bến xe | Đã tái hiện | [45](docs/39-46/45.md) |
 | P1 | [LT-002](#lt-002) | Mất tiêu điểm bàn phím sau khi đặt giỏ | Đã tái hiện | [44](docs/39-46/44.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh bằng cảm ứng không đặt được giỏ | Cần thử máy thật | [44](docs/39-46/44.md) |
-| P2 | [LT-006](#lt-006) | Hai nhân vật cùng đại diện cho Mầm | Chờ xác minh trên main | [42](docs/39-46/42.md) |
 | P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đã có trong kế hoạch | [46](docs/39-46/46.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình báo xe đang đi ngay khi còn xếp hàng | Đã xác minh nhãn | [44](docs/39-46/44.md) |
 
@@ -19,7 +18,7 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 ## Bằng chứng và cách nghiệm thu
 
-LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001, LT-002 và LT-006 kiểm tra gần nhất ngày 14/12/2026 ở lượt 09 giờ trên `d714d11`. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001 và LT-002 tái hiện trên `d714d11` và bản thử #49 ngày 14/12/2026. Xem thêm [LT-006 đã giải quyết](#lt-006). LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-001
 
@@ -47,13 +46,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ![Sau kéo nhanh, sau đặt bằng bàn phím, xe lệch 1 và 5 kg, xe cân 3 và 3 kg](docs/audit/2026-12-14/xep-xe.jpg)
 
-### LT-006
-
-**Phát hiện ngày 14/12/2026 trên d714d11.** Tạo làng mẫu 82, chưa nhận chuyến, trời nắng ở 106%, Chromium WebGL 390 × 844. Lọc nhân vật hiện trên màn hình theo `p.id === 0 || p.cartIcon`. Có hai đối tượng, người làm vườn và người mang dấu chuyến xe. Khó biết nên chọn ai, dù nút mục tiêu vẫn hoạt động.
-
-- Dùng lại đúng cư dân Mầm cho cảnh rơi cà rốt. Kiểm tra một đối tượng duy nhất ở sáu tư thế, bốn hướng, khi tải lại và khi hẹn sửa giỏ. Không để Mầm thay Vừng ở lời hẹn làm bàn.
-- Có thể xử lý ngay trong Mục 42. Kịch bản cảnh trên nhánh `codex/42-mam-san-lang` ghi một đối tượng ở cả sáu tư thế. Chờ thử lại sau hợp nhất.
-
 ### LT-004
 
 **Cả hai kích thước.** Đặt hai giỏ đầu bên trái, giỏ cuối bên phải. Lượt đầu 1 + 2 = 3, lượt chơi lại 4 + 6 = 10. Cả hai đều qua với cùng chuỗi vị trí. Hàm `weights` trong [cart-journey.js](dist/cart-journey.js) luôn trả về hai số rồi đến tổng. Kết quả đúng chưa đủ để kết luận trẻ biết so sánh khối lượng.
@@ -67,6 +59,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Tách mô tả bến xe, đường đi và sân chung. Tại bến, nêu bên nặng hoặc xe đã cân, phân biệt còn giỏ dưới đất.
 - Kiểm tra tên truy cập của `.cart-scene` ở ba bước rồi nghe lại bằng trình đọc màn hình. Không đọc cột đường khi xe chưa xuất phát.
+
+## Đã giải quyết
+
+### LT-006
+
+**Phát hiện ngày 14/12/2026 trên d714d11.** Tạo làng mẫu 82, chưa nhận chuyến, trời nắng ở 106%, Chromium WebGL 390 × 844. Lọc nhân vật hiện trên màn hình theo `p.id === 0 || p.cartIcon`. Có hai đối tượng, người làm vườn và người mang dấu chuyến xe. Khó biết nên chọn ai, dù nút mục tiêu vẫn hoạt động.
+
+- Dùng lại đúng cư dân Mầm cho cảnh rơi cà rốt. Kiểm tra một đối tượng duy nhất ở sáu tư thế, bốn hướng, khi tải lại và khi hẹn sửa giỏ. Không để Mầm thay Vừng ở lời hẹn làm bàn.
+- **Xác minh ngày 14/12/2026** · [Mục 42, PR #49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) đã hợp nhất. Trên [main dea861f](https://github.com/linhhuynh3112-cyber/lang-trang/commit/dea861fc83bc98f7397f164065fd11f8960269ac), cùng hồ sơ và môi trường, `tools/mam-smoke.mjs` xác nhận chỉ một đối tượng trong [sáu tư thế](docs/39-46/mam/dien.jpg) và [bốn hướng](docs/39-46/mam/xoay.jpg). `tools/mam-visit.mjs` kiểm tra hai thẻ, tải lại và chạm Mầm. Bản lưu giữ nguyên. Kiểm thử hàm phân biệt hai lời hẹn. Mở lại cùng mã nếu xuất hiện hai Mầm.
 
 <a id="lan-dau"></a>
 ## Nhật ký ngày 14/12/2026
@@ -83,3 +84,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Sau [#47](https://github.com/linhhuynh3112-cyber/lang-trang/pull/47), main `d714d11` đạt 275/275. Chromium 158, Linux, WebGL phần mềm, 768 × 1024 giảm chuyển động, chuột và phím, hồ sơ 82 ngoại tuyến. LT-002 còn xảy ra khi chọn giỏ 1 kg, Tab ba lần và Enter đặt trái. Tiêu điểm về BODY.
 - Thử lệch, tải lại, sửa cân và giao rau. LT-001 tái hiện với Vừng sau khi hẹn làm bàn và xếp lại xe. Mục tiêu ghi “Vừng đợi bên bàn ăn” nhưng mở bước xếp 4, 6, 10 kg. Hoàn thành chuyến thứ hai, lắp bàn, thử đường bờ ao rồi thay bằng cây bàng. Giao thư thành công, một kiện rau, ví 28/20/8. Phản hồi sai chỉ rõ mốc cần thay, chưa quan sát trẻ.
 - Thêm LT-006. Kiểm tra tiếp nhận diện và thao tác chạm khi xoay, rồi chuyển sang tuyến chêm kệ. Không mở rộng Mục 42 sang lỗi xếp xe. Chưa thử máy thật.
+
+### 09 giờ 43 · 14/12/2026 · Giờ Việt Nam
+
+- Trên main `dea861f`, Chromium 158 mô phỏng 390 × 844, cảm ứng, WebGL, hồ sơ 82 riêng, âm thanh tắt. Đã thử xe trống, lệch, xin gợi ý, tải lại ngoại tuyến, sửa cân và giao rau. Ở kệ của Mực, miếng 1 cm khiến kệ vẫn nghiêng. Thay bằng 3 cm theo thước, kệ đứng thẳng và bản lưu ghi `done=["shelf"]`. Một kiện rau, ví 28/20/8.
+- Đã xác minh LT-006 trên main. Không phát hiện lỗi mới ở tuyến này. Chưa thử máy thật hoặc với trẻ. Phiên sau ưu tiên camera và điều khiển ở Mục 43, đổi tuyến sang biển chỉ đường.

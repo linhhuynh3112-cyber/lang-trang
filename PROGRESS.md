@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**Sau #49 · 14/12/2026** · Mục 42 đã hợp nhất tại `dea861f`. [GitHub Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49200134966) thành công. Chạy lại hai kịch bản Mầm và kiểm tra ngoại tuyến trên main, [LT-006](AUDIT_BACKLOG.md#lt-006) đã giải quyết trong làng mẫu. Chưa thử máy thật. Phiên tiếp theo kiểm tra Mục 43.
+
 **14/12/2026 · 09 giờ 31** · Sau [#47](https://github.com/linhhuynh3112-cyber/lang-trang/pull/47), đã kiểm tra ngoại tuyến tuyến Vừng và Mực trên `d714d11`, đạt 275/275. [LT-001, LT-002 và LT-006](AUDIT_BACKLOG.md) còn mở. Chưa thử máy thật. Tiếp theo là Mục 42.
 
 **Audit ngày 14/12/2026** · [Kết quả và ưu tiên](AUDIT_BACKLOG.md) trên `ce63acf` sau khi [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) hợp nhất. Nhánh `codex/audit-lang-trang-20261214` chỉ cập nhật tài liệu và ảnh. Đã thử chuyến xe ngoại tuyến ở hai kích thước, 275/275 bài kiểm thử đạt. Chưa thử máy thật. [#46](https://github.com/linhhuynh3112-cyber/lang-trang/pull/46) đã đóng khi chưa hợp nhất. Kiểm tra lại Mục 42 trước khi tiếp tục.
@@ -14,7 +16,7 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [39 · Sân làng bên suối](docs/39-46/39.md) | Đã hợp nhất | [#43](https://github.com/linhhuynh3112-cyber/lang-trang/pull/43) · `codex/39-san-lang` | [So sánh 106%](docs/39-46/san-lang/106.jpg) · 263/263. Chi phí 3D tăng ở màn hình nhỏ. Chưa thử máy thật. |
 | [40 · Ba công trình dễ nhận ra](docs/39-46/40.md) | Đã hợp nhất | [#44](https://github.com/linhhuynh3112-cyber/lang-trang/pull/44) · `codex/40-ba-cong-trinh` | [Ba dáng không nhãn](docs/39-46/ba-cong-trinh/khong-nhan.jpg) · [So sánh 270%](docs/39-46/ba-cong-trinh/270.jpg) · 270/270. WebGL tốn thêm thời gian vẽ. Chưa thử máy thật hoặc với trẻ. |
 | [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Đã hợp nhất | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
-| [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã triển khai trên nhánh | `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
+| [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã hợp nhất | [#49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) · `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Chưa triển khai | — | — |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chưa triển khai | — | — |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
