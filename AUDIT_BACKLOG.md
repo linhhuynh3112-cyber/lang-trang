@@ -12,6 +12,7 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | P1 | [LT-002](#lt-002) | Mất tiêu điểm bàn phím sau khi đặt giỏ | Đã tái hiện | [44](docs/39-46/44.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh bằng cảm ứng không đặt được giỏ | Cần thử máy thật | [44](docs/39-46/44.md) |
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
+| P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đã có trong kế hoạch | [46](docs/39-46/46.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình báo xe đang đi ngay khi còn xếp hàng | Đã xác minh nhãn | [44](docs/39-46/44.md) |
 
@@ -19,7 +20,7 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 ## Bằng chứng và cách nghiệm thu
 
-LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 kiểm tra gần nhất ở lượt đầu. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` và gần nhất trên `b544728` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
+LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và gần nhất trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-001
 
@@ -55,6 +56,14 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. Vị trí (171, 365) trên Mầm ban đầu thuộc bản đồ. Khi lời mời hiện, nút “Thu dây diều” phủ từ x=10 đến 240, y=329 đến 388. Chạm điểm cũ tham gia sự kiện, chuyển sang 150%. Có thể vào cảnh Mầm từ nút “Theo củ cà rốt lăn”.
 3. Mong đợi Mầm và củ vẫn nhìn thấy, hai hành động có vùng riêng. [Ảnh trước và khi lời mời hiện](docs/audit/2026-12-14/su-kien.jpg). Đối chiếu bản trước #52 (dist trùng `5911656`), cùng tọa độ bị “Hứng chiếc bánh” che và nhận chạm.
 4. Có thể kiểm tra tiếp bằng cách ghi phần tử dưới điểm chạm trước khi nhấn. Cần duyệt thay đổi vị trí lời mời trên bản đồ ngoài phạm vi đã hợp nhất của #52. Thử dời nút khi giao vùng với nhân vật. Nghiệm thu trên cả hai khổ, khi có và không có sự kiện, chạm Mầm và củ vào đúng cận cảnh, chạm nút vẫn tham gia sự kiện đúng một lần. Không cho chạm xuyên nút.
+
+### LT-009
+
+**Lỗi phản hồi · P2 · Phát hiện và kiểm tra ngày 14/12/2026 lúc 11 giờ 23.** [Main 354ae1a](https://github.com/linhhuynh3112-cyber/lang-trang/commit/354ae1ad936273762c71117933c14a4d96eb8ccf), Chromium 158 Linux, WebGL phần mềm, ngoại tuyến trên hai khổ màn hình. Ở bước sửa sai, lời kể mâu thuẫn với trạng thái túi. Trẻ vẫn có thể tự bỏ cốc.
+
+1. Giao rau, hẹn Vừng, chơi lại, lắp bàn, mở “Chuẩn bị túi cho khách”. Khi khách xin ba cốc nhỏ, thêm một cốc lớn rồi chọn “Thử xem”.
+2. Khách nói “Small, please.” Lời kể cho biết khách đã nhấc cốc lớn ra, nhưng [ảnh 390 × 844](docs/audit/2026-12-14/coc-lon.jpg) vẫn có cốc lớn và bản lưu ghi `pieces=[1]`. Phải bấm “Bỏ vật cuối” trước khi thêm cốc nhỏ. Cũng tái hiện trong bản lưu ở 768 × 1024.
+3. Mong đợi lời thoại khớp hành động. Đề xuất để khách chỉ vào cốc lớn và nhờ đổi, giữ quyền tự sửa cho trẻ. Kiểm tra cốc lớn ở đầu, giữa và cuối túi, thoát, vào lại, sửa đủ số cốc và xác nhận đúng một lần. Không thêm kiện hoặc đổi ví. Phụ thuộc hoạt động order trong [cart-journey.js](dist/cart-journey.js), ngoài phiếu 44, cần duyệt riêng.
 
 ### LT-004
 
@@ -120,3 +129,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Sau [#51](https://github.com/linhhuynh3112-cyber/lang-trang/pull/51) và [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52), thử lại trên main `b544728`. Chromium 158 Linux, WebGL phần mềm và 2D, hồ sơ 82 riêng. Chạm Mầm, xem gợi ý, xoay, kéo, chụm, đổi hướng, trở về sân. LT-007 đã xác minh. Node 22 đạt 282/282. Chưa thử máy thật hoặc quan sát trẻ.
 - 768 × 1024, chuột và bàn phím, giảm chuyển động, ngoại tuyến. Xe trống, xếp lệch, gợi ý, thoát, tải lại rồi cân đúng. LT-002 vẫn đưa tiêu điểm về BODY sau khi đặt giỏ. LT-001 vẫn mở màn xếp xe từ lời hẹn Vừng. Lắp bàn, sửa mốc bờ ao thành cây bàng. Khách đến lớp, một kiện rau, ví 28/20/8 như trên nhánh. Ghi LT-008 khi thử riêng lời mời. Một lần chạy focus-smoke đã hết 90 giây chờ sau chạm đôi ở 390. Lần chạy lại có ảnh đạt cả hai khổ. Chưa đủ bằng chứng quy nguyên nhân lần hết giờ cho lời mời.
 - Tiếp theo kiểm tra PR Mục 44 và LT-002. Thử LT-003 nếu có thiết bị. Đổi sang túi hàng của khách. Giữ LT-001 cho Mục 45.
+
+### 11 giờ 23 · 14/12/2026 · Giờ Việt Nam
+
+- Sau [#53](https://github.com/linhhuynh3112-cyber/lang-trang/pull/53), main `354ae1a`, 282/282, ngoại tuyến đạt. Hồ sơ mới thung lũng 82, Chromium 158 Linux, WebGL phần mềm. Vào cận cảnh Mầm, giúp nhặt củ, thử xe trống rồi lệch 1 và 5 kg, gợi ý, thoát, tải lại, chuyển 2 kg, giao hàng. Lặp lại với 4, 6, 10 kg, lắp bàn, đổi cốc lớn thành nhỏ, sửa thiếu số lượng đến khi khách cảm ơn. Một kiện rau, ví 28/20/8.
+- 390 × 844 chạm mô phỏng và phím, 768 × 1024 chuột và phím với giảm chuyển động. LT-002 về BODY và LT-005 đọc cột 0 khi còn ở sân trên cả hai. LT-003 kéo nhanh ở 390 giữ nguyên ba số 0. LT-001 vẫn đưa về xếp xe sau lời hẹn Vừng. LT-009 mới. Xe vẽ phẳng nhỏ, khó tách từng khay. Ưu tiên LT-002, LT-003, LT-005 ở [44](docs/39-46/44.md).
+- Toán 4 Kết nối tri thức tập 1, [thư viện](dist/questions.js) có cộng, trừ và tổng hiệu. Chuyển 2 kg làm chênh lệch giảm 4 kg, mức khởi động dễ hơn bài tìm hai số. LT-004 vẫn qua với cùng chuỗi vị trí, chưa chứng minh biết vận dụng. Cốc nhỏ luyện số lượng và kích cỡ, gần mục how-many của A1 Movers. Chưa có căn cứ gắn đơn hàng với bài SGK cụ thể. Chưa thử thiết bị thật, trình đọc màn hình hay học sinh.
