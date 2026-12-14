@@ -1,8 +1,12 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · 05 giờ 38 · 0.6.0** · [#83](https://github.com/linhhuynh3112-cyber/lang-trang/pull/83) đã hợp nhất Mục 50. Chơi lại trên main `8bb6acc` xác minh [LT-019](AUDIT_BACKLOG.md#lt-019) ở cả hai thứ tự và hai lời nhắn đổi mốc, 318/318 đạt. Đọc nhánh [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) trước khi ghi nếu còn mở. Phiên sau đối chiếu [phiếu 51](docs/47-52/phieu.md#51) và LT-018 ở làng đông xây qua giao diện.
+
 **15/12/2026 · 05 giờ 30** · Main `5a03e21` sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). [LT-002](AUDIT_BACKLOG.md#lt-002) đạt thêm ở van và bát. [LT-019](AUDIT_BACKLOG.md#lt-019) còn trên main 0.5.0. Tiếp tục đúng nhánh `codex/hen-50`, kiểm tra PR trước khi làm tiếp.
 
 **15/12/2026 · 03 giờ 24** · [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) đã hợp nhất Mục 49, main `fbece3d`. LT-011 đạt, LT-002 và LT-017 còn kiểm tra thêm. Xem [LT-019](AUDIT_BACKLOG.md#lt-019) và nhánh `codex/hen-50` trước khi tiếp tục [Mục 50](docs/47-52/phieu.md#50).
+
+**15/12/2026 · Mục 50 · 0.6.0** · Xem [Phần cơm của Mực, ảnh và giới hạn](PROGRESS.md#tien-do-50) trên `codex/hen-50`, nền `5a03e21` sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). Kiểm tra PR trước khi tiếp tục. Nếu đã hợp nhất, chạy lại `tools/promise-smoke.mjs` trên main và cập nhật [LT-019](AUDIT_BACKLOG.md#lt-019) trong [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) nếu còn mở, nếu không hãy đọc lại main và đối chiếu PR trước khi ghi. Đối chiếu hai thứ tự sửa đồ, lời nhắn làng 83 và ví trước khi chọn [Mục 51](docs/47-52/phieu.md#51). Luân phiên kiểm tra làng xây qua giao diện cho LT-018. LT-016 chờ iOS thật.
 
 **15/12/2026 · Mục 49 · 0.5.0** · Nhánh `codex/thu-49` trên `504827d` sau [#79](https://github.com/linhhuynh3112-cyber/lang-trang/pull/79). Đọc [tiến độ, ảnh và giới hạn](PROGRESS.md#tien-do-49), kiểm tra PR trước khi làm tiếp. Sau hợp nhất, chạy lại `tools/mail-smoke.mjs` trên main để cập nhật [LT-011](AUDIT_BACKLOG.md#lt-011), LT-017 và phần sân chung của LT-002 trong PR audit. Kiểm tra thêm tiêu điểm khi xem lời giải và LT-018 ở làng chơi thực. Phiên sau mới chuyển sang [Mục 50](docs/47-52/phieu.md#50) nếu 49 đã hợp nhất.
 

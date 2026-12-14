@@ -1,9 +1,40 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+**15/12/2026 · 05 giờ 38 · 0.6.0** · [#83](https://github.com/linhhuynh3112-cyber/lang-trang/pull/83) đã hợp nhất Mục 50. Chơi lại trên main `8bb6acc` xác minh [LT-019](AUDIT_BACKLOG.md#lt-019) ở cả hai thứ tự và hai lời nhắn đổi mốc, 318/318 đạt. Đọc nhánh [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) trước khi ghi nếu còn mở. Phiên sau đối chiếu [phiếu 51](docs/47-52/phieu.md#51) và LT-018 ở làng đông xây qua giao diện.
+
 **15/12/2026 · 05 giờ 30** · Main `5a03e21` sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). [LT-002](AUDIT_BACKLOG.md#lt-002) đạt thêm ở van và bát. [LT-019](AUDIT_BACKLOG.md#lt-019) còn trên main 0.5.0. Tiếp tục đúng nhánh `codex/hen-50`, kiểm tra PR trước khi làm tiếp.
 
 **15/12/2026 · 03 giờ 24** · [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) đã hợp nhất Mục 49, main `fbece3d`. LT-011 đạt, LT-002 và LT-017 còn kiểm tra thêm. Xem [LT-019](AUDIT_BACKLOG.md#lt-019) và nhánh `codex/hen-50` trước khi tiếp tục [Mục 50](docs/47-52/phieu.md#50).
+
+<a id="tien-do-50"></a>
+## [Mục 50](docs/47-52/phieu.md#50) · Phần cơm của Mực · 0.6.0
+
+15/12/2026 · Nhánh `codex/hen-50` từ `fbece3d`, đã đồng bộ `5a03e21` sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). Xem trạng thái hợp nhất trên GitHub. [LT-019](AUDIT_BACKLOG.md#lt-019) chờ xác minh trên main. Không thay cách tính điểm quan hệ, kinh tế hay lịch ôn.
+
+**Trong 60 giây đầu tại bếp** · Chọn Súp nắng đầu mùa. Trước đây, phải tìm lời hẹn dưới các tên món. Sửa xong hai đồ vật, cảnh cuối giống nhau. Nay em thấy Mực bận xếp sách và hai cách để bạn có phần cơm. Hẹn Mầm, đan quai rồi đọc xem Mực đang ở đâu. Nếu ra ao lúc bạn còn ở gốc bàng, lời gợi ý giúp em phân biệt hiện tại với buổi chiều. Đổi nơi đến, thấy quà Mực gửi. Nếu làm bàn với Vừng trước thì cần đọc xem bạn rảnh trước hay sau tiếng trống.
+
+![390 × 844, hàng trên 0.5.0, dưới 0.6.0. Từ trái sang phải là chọn món, sửa giỏ và làm xong cả hai](docs/47-52/50-gio.jpg)
+
+[768 × 1024, trước và sau khi hẹn Vừng trước](docs/47-52/50-ban.jpg) · [Nhầm nơi, sửa, sổ và Mầm](docs/47-52/50-hen.jpg) · [Nhầm giờ, sửa, sổ và Vừng](docs/47-52/50-trong.jpg). Cùng hồ sơ thử Người 82, thung lũng, Trái Đất sau giao rau, có Mặt Trăng để thử đổi làng. Chromium Linux, DPR 1, WebGL phần mềm, giảm chuyển động ở 768. Kết quả mới có thêm bước đọc tin sau khi sửa đồ. Cảnh bếp dùng góc cố định.
+
+- **Mỹ thuật.** Sửa giỏ trước thì thuyền giấy buồm đỏ xuất hiện cạnh xe. Lắp bàn trước thì Mực áo xanh đến bên bát và đũa. Dùng lưới 3D của game, giữ nhận diện nhân vật bên cảnh thư. Đã sửa trường hợp mất mặt buồm khi xem ở góc bếp. Hiện kết quả ở cuối cảnh, chưa diễn hành trình mang cơm. Đối chứng `art-frames.mjs` khớp từng byte ở 52%, 106%, 144%, 270% trên sân nắng đầu game. [LT-018](AUDIT_BACKLOG.md#lt-018) vẫn gặp ở làng đông dựng sẵn.
+- **UI.** Ba bước hẹn, cùng sửa, đọc lời nhắn. Mục tiêu ngoài sân dẫn về bếp. Bảng nhắc còn sau khi thoát, bấm sai giữ tiêu điểm trong phần gợi ý. Thử nút từ 44 × 44 px, chuột, Enter, Escape, chạm mô phỏng, tắt âm. Sổ thị trưởng ghi thứ tự, đồ và kết quả.
+- **Gameplay.** Làm lại từ cùng mốc với thứ tự đảo ngược. Chọn sai, mở lại ngoại tuyến, sửa ở thẻ thứ hai. Đổi qua Mặt Trăng rồi trở về, làm nốt việc còn lại, tải lại. Xem lại ở khổ nhỏ. Ví 28 vàng, 20 năng lượng, 8 ngoại giao, kho giữ nguyên, sổ giao một kiện. Thao tác lặp và thẻ cũ không phát thêm thưởng.
+- **Truyện.** Khi gặp lại, Mầm nhắc chiếc giỏ và thuyền, Vừng nhớ Mực đến ăn. Mực đáp ngay trong cảnh bếp. Danh sách cư dân của hồ sơ này có Giấy và Bìa, không có Mực để gặp riêng. Bản lưu cũ dùng thứ tự sửa đã có để tiếp tục, không tự nhận đã đưa cơm. Không có hạn giờ hay phạt nghỉ.
+- **Học tập.** [Lời nhắn tự soạn](dist/supper-lesson.js) tách khỏi [luật chơi](dist/supper.js). Đối chiếu [thư viện](dist/questions.js) Tiếng Việt 4 Kết nối tri thức với cuộc sống, tập 2 V2, `vi-place` và `vi-time`, mức 1. Đọc trạng ngữ nơi chốn hoặc thời gian để chọn hành động. Làng 83 trên Canvas đảo dữ kiện, lặp đúng vị trí nút của làng 82 đều sai và sửa được. Trong cùng làng, hai lựa chọn vẫn cho phép thử lần lượt. Chưa xác minh số bài trong SGK hay hiệu quả với trẻ thật.
+
+**Kiểm tra** · Node 22, `npm test` 313 → 318, chỉ mục ngoại tuyến, diff trước và sau khi đưa vào vùng chờ. Theo [hướng dẫn](QUALITY_STANDARDS.md#trinh-duyet), chạy `node tools/promise-smoke.mjs` với `SHOTS` trỏ đến thư mục ảnh. Khi phục vụ 0.5.0, đặt thêm `BASELINE=1`. Chạy lại trên nền sau #81. Hồi quy trong tools gồm `meal-smoke`, `mail-smoke`, `hud-smoke`, `world-smoke`, `offline-smoke` (chuyển bản mô phỏng). [LT-011](AUDIT_BACKLOG.md#lt-011) không tái phát. [Audit #82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) trên `5a03e21` xác nhận LT-002 giữ đúng nút ở cả hai van và hai bàn. Còn kiểm tra phần xem lời giải và các trường hợp khác của LT-017. Phiên kiểm tra lại chơi cả hai nhánh, thử sai rồi sửa qua thẻ thứ hai và thử đảo dữ kiện trên Canvas ở làng 83.
+
+**Đo bản đồ** · `world-benchmark.mjs` zoom 135%, DPR 1, trung vị 9 mẫu sau 4 lần làm nóng, đọc điểm ảnh đồng bộ. Đơn vị ms, trước → sau.
+
+| Khổ · CPU mô phỏng | Chi tiết | Tiết kiệm |
+|---|---|---|
+| 390 × 844 · 1× | 51,0 → 47,9 | 57,1 → 58,9 |
+| 768 × 1024 · 1× | 90,0 → 86,0 | 112,6 → 127,8 |
+| 390 × 844 · chậm 4× | 61,9 → 60,6 | 81,1 → 83,0 |
+
+Phép đo không mở bếp. Đo thêm một lần theo thứ tự ngược (chạy bản thử trước). Theo ba hàng trên, cặp số 0.5.0 → 0.6.0 lần lượt là 49,6 → 54,0 và 64,7 → 64,0, rồi 86,3 → 92,0 và 123,8 → 112,0, cuối cùng 66,5 → 61,0 và 66,0 → 65,8. Chênh lệch ở chế độ tiết kiệm khổ lớn đảo chiều, chưa thấy xu hướng ổn định. Không suy ra FPS trên máy thật. Chưa thử iPhone, Android, ứng dụng iOS, trình đọc màn hình hoặc học sinh thật. Giữ [quy trình 10 phút](QUALITY_STANDARDS.md#thiet-bi) và [phiếu quan sát](QUALITY_STANDARDS.md#quan-sat). Phiên sau kiểm tra LT-019 trên main trước khi chuyển sang [51](docs/47-52/phieu.md#51) nếu 50 đã hợp nhất.
 
 <a id="tien-do-49"></a>
 ## [Mục 49](docs/47-52/phieu.md#49) · Thư trong làng · 0.5.0

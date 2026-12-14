@@ -4,7 +4,7 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã hợp nhất Mục 49, xác minh LT-011. Tiếp theo là Mục 50, xem LT-019. Việc ngoài phiếu vẫn cần duyệt.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Phiên sau xem [Mục 51](docs/47-52/phieu.md#51). Việc ngoài phiếu vẫn cần duyệt.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
@@ -15,7 +15,6 @@ Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-018](#lt-018) | Cư dân đứng trùng nhau khi làng đông | Tái hiện trong cảnh dựng, cần đối chiếu làng chơi thật | 48, 51 |
-| P2 | [LT-019](#lt-019) | Sổ không kể lại em đã giúp ai trước và vì sao | Đề xuất đã duyệt, chờ xác minh trên main sau 50 | [50](docs/47-52/phieu.md#50) |
 | P2 | [LT-014](#lt-014) | Phải bỏ cả phần đúng để sửa một gáo thừa | Đề xuất, cần duyệt | Dẫn nước vào luống |
 | P2 | [LT-012](#lt-012) | Gợi ý yêu cầu nhìn khe dưới chân kệ nhưng hình chỉ có mặt kệ | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
 | P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
@@ -119,15 +118,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. Mong đợi từng người có chỗ đứng. Thực tế hai người 30 và 33 cùng (−0,89, −3,30), nhiều người khác chen ở sân. Đây là phép thử tải, chưa xác nhận cùng mật độ qua xây dựng thông thường.
 3. Mục 48 đối chiếu lớp che và theo chân. Thử tiếp bằng làng phát triển qua giao diện. Nếu cần đổi cách phân chỗ làm việc, trình duyệt phạm vi trước khi sửa lịch cư dân. Nghiệm thu với bốn góc quay, không xếp trùng điểm làm việc, giữ lối đi và sản lượng khi trở lại, đối chiếu Mục 51.
 
-### LT-019
-
-**15/12/2026 · 05 giờ 30** · Main `5a03e21` vẫn thiếu dòng kể lại ở cả hai thứ tự. Bản thử `codex/hen-50` (cây Git `3948019` trước đồng bộ tài liệu) có lời nhắn cho Mực, hai kết quả khác nhau và sổ ghi thứ tự. Chờ kiểm tra trên main sau khi hợp nhất. Giới hạn kể chuyện còn lại là cảnh bếp chỉ hiện kết quả, chưa thấy Mầm trên đường đưa cơm. Hai nút có thể được thử lần lượt. Chưa có quan sát học sinh, cần duyệt trước khi mở rộng phạm vi.
-
-**Đề xuất kể chuyện · P2 · 15/12/2026, phát hiện và kiểm tra trên main `fbece3d`** · Mỗi lượt đến bếp đều gặp, vẫn làm xong việc. Chromium Linux, Người 82, mô phỏng chạm 390 × 844 và giảm chuyển động 768 × 1024, chuột và phím, ngoại tuyến.
-
-1. Sau chuyến rau chọn Súp nắng đầu mùa. Hẹn Mầm, thoát và mở lại, đan quai, xem Sổ thị trưởng rồi làm bàn. Đảo thứ tự ở khổ lớn. Vật trong bếp thay đổi đúng nhưng sổ chỉ ghi “Chuyến xe của Mầm”. Làm xong cả hai thì cảnh giống nhau, không còn thấy lựa chọn nào đã giúp ai trước.
-2. Trong [phiếu 50](docs/47-52/phieu.md#50), nối hai việc với nhu cầu của một người bạn. Để lời hẹn đầu quyết định cách giúp, có thể trở lại sau khi nghỉ. Nghiệm thu khi hai thứ tự để lại hai kết quả phân biệt trong cảnh, lời cư dân và sổ khớp với đồ đã làm sau tải lại, xem lại và đổi hành tinh. Không cộng thêm kiện hay tiền. Phụ thuộc bếp sau chuyến rau, không mở rộng kinh tế.
-
 ### LT-014
 
 **Đề xuất sửa thao tác · P2 · Phát hiện và thử 14/12/2026.** Main `67fff3f`, Chromium 158 Linux ngoại tuyến, cảm ứng mô phỏng trên cả hai khổ. Một lỗi đếm có thể buộc trẻ làm lại cả luống đã đúng. Vẫn sửa được và kết quả chấm đúng.
@@ -169,6 +159,17 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-019
+
+**15/12/2026 · 05 giờ 38 · Đã xác minh trên main** · 0.6.0 `8bb6acc` sau [#83](https://github.com/linhhuynh3112-cyber/lang-trang/pull/83). Chơi lại [hai thứ tự](tools/promise-smoke.mjs) với cùng thiết lập Người 82. Trong phút đầu sau khi đặt tên món, em thấy Mực còn xếp sách và chọn giúp Mầm hay Vừng trước. [Giỏ trước](docs/47-52/50-gio.jpg) có thuyền giấy, [bàn trước](docs/47-52/50-ban.jpg) có Mực cùng ăn. Lời bạn và sổ khớp sau khi làm nốt việc kia, mở lại ngoại tuyến và đổi hành tinh. Một kiện, ví 28/20/8. Đạt phiếu 50. Làng 83 đổi lời nhắn, chọn vị trí cũ bị báo sai ở cả hai nhánh. Vẫn có thể đoán lần hai, chưa đo được việc tự vận dụng của trẻ.
+
+**15/12/2026 · 05 giờ 30** · Main `5a03e21` vẫn thiếu dòng kể lại ở cả hai thứ tự. Bản thử `codex/hen-50` (cây Git `3948019` trước đồng bộ tài liệu) có lời nhắn cho Mực, hai kết quả khác nhau và sổ ghi thứ tự. Chờ kiểm tra trên main sau khi hợp nhất. Giới hạn kể chuyện còn lại là cảnh bếp chỉ hiện kết quả, chưa thấy Mầm trên đường đưa cơm. Hai nút có thể được thử lần lượt. Chưa có quan sát học sinh, cần duyệt trước khi mở rộng phạm vi.
+
+**Đề xuất kể chuyện · P2 · 15/12/2026, phát hiện và kiểm tra trên main `fbece3d`** · Mỗi lượt đến bếp đều gặp, vẫn làm xong việc. Chromium Linux, Người 82, mô phỏng chạm 390 × 844 và giảm chuyển động 768 × 1024, chuột và phím, ngoại tuyến.
+
+1. Sau chuyến rau chọn Súp nắng đầu mùa. Hẹn Mầm, thoát và mở lại, đan quai, xem Sổ thị trưởng rồi làm bàn. Đảo thứ tự ở khổ lớn. Vật trong bếp thay đổi đúng nhưng sổ chỉ ghi “Chuyến xe của Mầm”. Làm xong cả hai thì cảnh giống nhau, không còn thấy lựa chọn nào đã giúp ai trước.
+2. Trong [phiếu 50](docs/47-52/phieu.md#50), nối hai việc với nhu cầu của một người bạn. Để lời hẹn đầu quyết định cách giúp, có thể trở lại sau khi nghỉ. Nghiệm thu khi hai thứ tự để lại hai kết quả phân biệt trong cảnh, lời cư dân và sổ khớp với đồ đã làm sau tải lại, xem lại và đổi hành tinh. Không cộng thêm kiện hay tiền. Phụ thuộc bếp sau chuyến rau, không mở rộng kinh tế.
 
 ### LT-011
 
@@ -405,3 +406,7 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main `5a03e21`, 0.5.0 sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). Chromium Linux, Người 82, 390 × 844 và 768 × 1024 mô phỏng, hồ sơ riêng, chuột, chạm và phím. Đặt tên Súp nắng đầu mùa, hẹn, tải lại ngoại tuyến, sửa giỏ và lắp bàn theo hai thứ tự. WebGL phần mềm hiển thị đúng vật đã sửa nhưng sổ chỉ có Chuyến xe của Mầm. LT-019 còn trên main. Chia bữa và tưới luống bằng phím trên Canvas không tái hiện mất tiêu điểm LT-002, ví 28/20/8. Đây là luyện đếm và phân phối theo yêu cầu, chưa có căn cứ gán cho bài lớp 4 cụ thể.
 - Trên bản thử 0.6.0, đọc tin của Mực, nhầm ao rồi đổi sang gốc bàng sau khi mở lại, Mầm kể về thuyền giấy. Nhánh bàn cần phân biệt trước và sau tiếng trống. Đối chiếu Tiếng Việt 4 Kết nối tri thức V2, vi-place và vi-time mức 1, câu tự soạn. Node 22 đạt 313/313 trên main và 318/318 trên bản thử. Không thêm mã mới. Chưa thử máy thật, trình đọc màn hình và học sinh.
+
+### 15/12/2026 · 05 giờ 38 · Sau khi hợp nhất Mục 50
+
+- 0.6.0 `8bb6acc`, Chromium Linux mô phỏng 390 × 844 và 768 × 1024, WebGL phần mềm và Canvas. Đọc tin của Mực, thử sai, thoát, sửa, xem hậu quả và đối chiếu sổ. LT-019 chuyển sang đã giải quyết. Luyện nhận biết nơi chốn và thời gian, Tiếng Việt 4 V2 mức 1, chưa xác minh số bài SGK. Node 22 đạt 318/318, chỉ mục ngoại tuyến đạt, Pages triển khai thành công. Chưa thử máy thật, trình đọc màn hình hoặc học sinh.

@@ -1,5 +1,5 @@
 import {mailPanel} from './mail-view.js';
-import {appointment,mealView} from './meal-view.js';
+import {appointment,mealView,supperPanel} from './meal-view.js';
 import {loadingHere,loadPanel} from './cart-load.js';
 import {trip,weights,tilt,planets,dishes,loads,activities,targetDepth,orderSize,shelter,signTexts} from './cart-journey.js';
 import {cartArt,messengerArt} from './cart-art.js';
@@ -53,8 +53,9 @@ export function cartPanel(s,selected=-1){
   content+=btn('hint','Quan sát cùng Mầm');
  }else{
   const cards=Object.values(s.worlds).filter(v=>v.cartTrip?.card);
-  content='<h3>'+((t.dish<0)?'Vừng mời em đặt tên món':dishes[t.dish])+'</h3><p>“Nhìn củ cà rốt cong này! Đúng là rau Mầm trồng.”</p>'+dishes.map((name,i)=>btn('dish',name,i,t.dish===i)).join('')+
-   (reminder?'':'<h3>Hẹn buổi sau</h3>'+(t.promise?'<p>'+(t.promise==='basket'?'Mầm đang chờ em đan lại đáy giỏ.':'Vừng để sẵn mặt bàn và chân gỗ.')+'</p>'+btn('keep',t.promise==='basket'?'Đan quai vào đáy giỏ':'Lắp chân bàn',t.promise):['basket','table'].filter(k=>!t.keepsakes.includes(k)).map(k=>btn('promise',k==='basket'?'Hẹn sửa giỏ với Mầm':'Hẹn làm bàn với Vừng',k)).join('')))+
+  const supper=earth?supperPanel(s,t,btn):'';
+  content=(t.dish>=0?supper:'')+'<h3>'+((t.dish<0)?'Vừng mời em đặt tên món':dishes[t.dish])+'</h3><p>“Nhìn củ cà rốt cong này! Đúng là rau Mầm trồng.”</p>'+dishes.map((name,i)=>btn('dish',name,i,t.dish===i)).join('')+
+   (earth?(t.dish<0?supper:''):reminder?'':'<h3>Hẹn buổi sau</h3>'+(t.promise?'<p>'+(t.promise==='basket'?'Mầm đang chờ em đan lại đáy giỏ.':'Vừng để sẵn mặt bàn và chân gỗ.')+'</p>'+btn('keep',t.promise==='basket'?'Đan quai vào đáy giỏ':'Lắp chân bàn',t.promise):['basket','table'].filter(k=>!t.keepsakes.includes(k)).map(k=>btn('promise',k==='basket'?'Hẹn sửa giỏ với Mầm':'Hẹn làm bàn với Vừng',k)).join('')))+
    '<h3>Việc quanh sân</h3>'+activities.map(k=>btn('activity',(t.done.includes(k)?'✓ ':'')+names[k],k)).join('')+
    (s.active===s.origin&&Object.values(s.worlds).some(v=>v.planet!==s.origin&&!v.cartTrip?.card)?'<h3>Kiện quà tới làng mới</h3>'+Object.entries(loads).map(([k,n])=>btn('dispatch','Gửi 1 kiện '+n,k)).join(''):'')+
    (cards.length?'<h3>Bưu thiếp treo ở nhà</h3><div class="cart-postcards">'+cards.map(v=>'<span>'+({food:'🥕',books:'📚',craft:'🛠'})[v.cartTrip.card]+'<br>'+planets[v.planet]+' · '+loads[v.cartTrip.card]+'</span>').join('')+'</div>':'')+
