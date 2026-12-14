@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 12 giờ 22** · [LT-001 và LT-005](AUDIT_BACKLOG.md#lt-001) còn tái hiện trên cả hai khổ ở `a5c7c1d`. Kiểm tra nhánh `codex/45-bua-com` trước khi làm tiếp. Thử giữ lời hẹn khi đã xếp một giỏ, kiểm tra cả sổ giao lẫn kho.
+
 **14/12/2026 · Sau [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55)** · Đã kiểm tra Mục 44 trên [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059). [LT-002 đã giải quyết](AUDIT_BACKLOG.md#lt-002). LT-003 đạt trên mô phỏng, còn thử máy thật. Phiên sau đối chiếu PR và [tiến độ](PROGRESS.md#tien-do-39-46) rồi làm [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md). Ưu tiên LT-001, thử lời hẹn của cả Mầm và Vừng sau tải lại và so nhãn LT-005 khi đã đến sân. Kiểm tra hồi quy với `node tools/cart-load-smoke.mjs`. Chưa phát triển 45 trong phiên này.
 
 **14/12/2026 · [Mục 44](docs/39-46/44.md)** · Kiểm tra PR của `codex/44-xep-gio` từ `0130124`, [ảnh và số đo](PROGRESS.md#tien-do-39-46). Trên nhánh đã sửa LT-002, LT-003 và mô tả bến của LT-005. Chờ xác minh trên main bằng `node tools/cart-load-smoke.mjs` và bàn phím từ bản lưu cũ. LT-005 còn lời mô tả ở sân nhận hàng. Chỉ bắt đầu [45](docs/39-46/45.md) ở phiên sau khi 44 đã hợp nhất. Khi đó thử [LT-001](AUDIT_BACKLOG.md#lt-001) sau hẹn bàn và đan giỏ. Giữ LT-004 cho 46, LT-008 và LT-009 chờ duyệt.
