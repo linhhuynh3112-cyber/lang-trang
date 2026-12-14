@@ -4,13 +4,12 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Mục kế tiếp vẫn theo lộ trình đã duyệt.
+Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Sửa LT-008, LT-009 hay phát triển thêm cần duyệt phạm vi.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
-| P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đề xuất sư phạm đã có trong kế hoạch | [46](docs/39-46/46.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
@@ -48,17 +47,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. Khách nói “Small, please.” Lời kể cho biết khách đã nhấc cốc lớn ra, nhưng [ảnh 390 × 844](docs/audit/2026-12-14/coc-lon.jpg) vẫn có cốc lớn và bản lưu ghi `pieces=[1]`. Phải bấm “Bỏ vật cuối” trước khi thêm cốc nhỏ. Cũng tái hiện trong bản lưu ở 768 × 1024.
 3. Mong đợi lời thoại khớp hành động. Đề xuất để khách chỉ vào cốc lớn và nhờ đổi, giữ quyền tự sửa cho trẻ. Kiểm tra cốc lớn ở đầu, giữa và cuối túi, thoát, vào lại, sửa đủ số cốc và xác nhận đúng một lần. Không thêm kiện hoặc đổi ví. Phụ thuộc hoạt động order trong [cart-journey.js](dist/cart-journey.js), ngoài phiếu 44, cần duyệt riêng.
 
-### LT-004
-
-**Cả hai kích thước.** Đặt hai giỏ đầu bên trái, giỏ cuối bên phải. Lượt đầu 1 + 2 = 3, lượt chơi lại 4 + 6 = 10. Cả hai đều qua với cùng chuỗi vị trí. Hàm `weights` trong [cart-journey.js](dist/cart-journey.js) luôn trả về hai số rồi đến tổng. Kết quả đúng chưa đủ để kết luận trẻ biết so sánh khối lượng.
-
-- Sau Mục 45, dùng phiếu 46 để đổi thứ tự và lưu dự đoán trước khi thử. Giữ tương thích với vị trí giỏ đã lưu giữa lượt.
-- Thử nhiều bộ có giỏ lớn ở từng vị trí. Lặp nguyên chuỗi thao tác không được luôn đúng. Cả hai cách xếp đối xứng vẫn hợp lệ, có phân biệt tự làm và dùng gợi ý.
-
-- **14/12/2026 · 390 × 844 và 768 × 1024, `12c1982` và nhánh `e91811e`.** Trên bản trước và sau, lặp trái, trái, phải vẫn cân cả hai bộ. Ưu tiên LT-004 trong 46. Đối chiếu thư viện M1 Toán 4 Kết nối tri thức, tập 1. Cộng, trừ và so sánh khối lượng ở mức khởi động, chưa gắn số bài SGK. Thử đổi chỗ giỏ lớn để phân biệt suy luận với nhớ vị trí.
-
-- **14/12/2026 · 14 giờ 30** · [Kiểm tra lại trên main 06373d4](#14-giờ-30--14122026--giờ-việt-nam). Vẫn qua được cả hai bộ bằng cùng vị trí. Tiếp tục trong 46.
-
 ### LT-005
 
 **Màn xếp xe ở cả hai kích thước, kiểm tra bổ sung bằng mã nguồn.** So cảnh 1 kg đối diện 5 kg với cảnh 3 kg mỗi bên. [cart-art.js](dist/cart-art.js) đặt cùng nhãn “Xe chở rau trên đường, ở cột 0 trên 3” cho hình ở cả hai trạng thái. Các nút vẫn ghi tổng từng bên nên còn cách đọc số.
@@ -71,6 +59,19 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5).** Chromium 158, cả hai khổ. Bến báo xe đã cân, đường báo tuyến và mốc, sân báo “Vừng đã nhận rau bên bếp” rồi tên món khi mở lại. Không còn đọc mốc 3 như đang đi. Còn kiểm tra thứ tự đọc, tiếng Việt và chuyển tiêu điểm với VoiceOver hoặc TalkBack trước khi đóng LT-005.
 
 ## Đã giải quyết
+
+### LT-004
+
+**Cả hai kích thước.** Đặt hai giỏ đầu bên trái, giỏ cuối bên phải. Lượt đầu 1 + 2 = 3, lượt chơi lại 4 + 6 = 10. Cả hai đều qua với cùng chuỗi vị trí. Hàm `weights` trong [cart-journey.js](dist/cart-journey.js) luôn trả về hai số rồi đến tổng. Kết quả đúng chưa đủ để kết luận trẻ biết so sánh khối lượng.
+
+- Sau Mục 45, dùng phiếu 46 để đổi thứ tự và lưu dự đoán trước khi thử. Giữ tương thích với vị trí giỏ đã lưu giữa lượt.
+- Thử nhiều bộ có giỏ lớn ở từng vị trí. Lặp nguyên chuỗi thao tác không được luôn đúng. Cả hai cách xếp đối xứng vẫn hợp lệ, có phân biệt tự làm và dùng gợi ý.
+
+- **14/12/2026 · 390 × 844 và 768 × 1024, `12c1982` và nhánh `e91811e`.** Trên bản trước và sau, lặp trái, trái, phải vẫn cân cả hai bộ. Ưu tiên LT-004 trong 46. Đối chiếu thư viện M1 Toán 4 Kết nối tri thức, tập 1. Cộng, trừ và so sánh khối lượng ở mức khởi động, chưa gắn số bài SGK. Thử đổi chỗ giỏ lớn để phân biệt suy luận với nhớ vị trí.
+
+- **14/12/2026 · 14 giờ 30** · [Kiểm tra lại trên main 06373d4](#14-giờ-30--14122026--giờ-việt-nam). Vẫn qua được cả hai bộ bằng cùng vị trí. Tiếp tục trong 46.
+
+- **Đã giải quyết phần cơ chế ngày 14/12/2026 · Mục 46, [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61) trên [main 95038c9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/95038c9528df2d8bfc3fd6a1c9180df2067f7ac3).** Chromium 158 Linux, 390 × 844, ngoại tuyến, phím, chuột và chạm mô phỏng. [Trước và sau](docs/39-46/bo-gio/doi-chieu.jpg) · [Lặp vị trí rồi sửa](docs/39-46/bo-gio/tu-sua.jpg) · [Hai kết quả](docs/39-46/bo-gio/ket-qua.jpg). Cùng chuỗi trái, trái, phải bị chặn ở 10, 6, 4 kg. Đổi 6 kg sang phải thì đi được. Trên main đã thử lại cả khi đúng ngay và sau gợi ý. Bốn hạt giống, mỗi hạt 18 lượt trong kiểm thử, giỏ lớn thay đổi vị trí, nhận cả hai phía cân. Cần quan sát riêng để biết trẻ có giải thích được hay không.
 
 ### LT-001
 
@@ -169,3 +170,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main `06373d4` sau #59, 295/295. Hồ sơ thử riêng Người 82, 106%, Chromium 158 Linux, WebGL phần mềm, ngoại tuyến. 768 × 1024 chuột và phím giảm chuyển động rồi 390 × 844 chạm và phím. Nhận việc từ Mầm, thử thiếu giỏ, lệch 1 với 5 kg, xin gợi ý, thoát và tải lại, chuyển 2 kg sang trái, xe cân 3 với 3. Men suối rồi qua cầu tới Vừng. Chọn Súp nắng đầu mùa. Mở lại khi xếp dở, làm bàn hoặc sửa giỏ ngay ở bến. LT-001 không tái phát.
 - LT-004 tái hiện trên cả hai khổ. Lặp trái, trái, phải với 4, 6, 10 kg vẫn đi được. Sổ dự án giữ một kiện, ví 28/20/8. Trục xe nghiêng, các nút cho biết bên nặng nhưng lời nhắc khi thử sai chưa nói lệch bao nhiêu. Chưa có căn cứ phân biệt tự làm và làm sau gợi ý. Trong 46 kiểm tra dự đoán, hai hướng cân và báo cáo riêng. Liên hệ cộng và trừ số tự nhiên M1 Toán 4 tập 1 mức khởi động, chưa xác định bài SGK. Chưa thử máy thật, trình đọc màn hình hay quan sát học sinh.
+
+### 14 giờ 41 · 14/12/2026 · Giờ Việt Nam
+
+- Đã xác minh [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61) trên [main 95038c9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/95038c9528df2d8bfc3fd6a1c9180df2067f7ac3) sau #60. Đối chiếu `06373d4` với `e7204eb` ở cả hai khổ, thử lại trên main với bản cũ Người 82 ở 390 × 844. Từ xe đang xếp, vào bếp rồi chọn bộ mới, dự đoán, mở hai thẻ, nhấn lặp, tải lại và tạo mốc. Cách xếp cũ lệch 12 kg. Sau khi sửa, báo cáo ghi hai lần thử và không dùng gợi ý. Chơi lại độc lập, cùng bộ đó đúng ngay khi bấm lần đầu. Bộ 1, 5, 4 kg dùng gợi ý mức 3 được ghi riêng. Khôi phục chỉ còn giỏ đầu bên trái và 0 lần thử. Một kiện rau, ví và lịch học không đổi. LT-004 chuyển sang đã giải quyết. 303/303 đạt.
+- Hết kế hoạch 39–46. Trẻ có thể chỉnh theo độ nghiêng trước khi bấm, cần kiểm tra khả năng giải thích bằng [phiếu hai buổi](docs/39-46/bo-gio/quan-sat.md). Chưa thử máy thật, hiệu năng dài hạn hoặc trình đọc màn hình. Cảnh xe và bếp còn tách khỏi đường trên bản đồ. Chưa có căn cứ kết luận đạt AAA. Lượt tới ưu tiên tái kiểm tra LT-008 ở 390 × 844 và LT-009 qua đơn cốc ở 768 × 1024. Chờ duyệt trước khi sửa.
