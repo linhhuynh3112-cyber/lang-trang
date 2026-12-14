@@ -104,6 +104,7 @@ function cart(mesh,x,y,z,d){
  const {box,quad,contact}=mesh.part({},0,0,0);
  contact(x,y,z+.015,1,.71,.52);
  box(x-.47,y,z+.62,2.46,.12,.11,wood);
+ box(x-.94,y,z+.658,.11,.88,.112,honey);
  box(x,y,z+.69,1.75,.94,.13,honey);
  for(const k of [-1,1]){
   const cy=y+k*.4;
@@ -130,11 +131,11 @@ function produce(mesh,x,y,z){
   }
  }
 }
-function person(mesh,x,y,z,turn,step,reach,hand,chef,race){
- const {box,round,contact}=mesh.part({},x,y,z,turn);
+function person(mesh,x,y,z,turn,step,reach,hand,chef,race,smile,squat=0){
+ const {box,round,contact}=mesh.part({},x,y,z-squat,turn);
  const skin=SKIN+rgb(RACES[race].skin),hair=rgb(RACES[race].hair);
  const shirt=CLOTH+(chef?0xae3420:0x207363);
- contact(0,0,.012,.52,.36,.5);
+ contact(0,0,.012+squat,.52,.36,.5);
  box(0,0,.49,.69,.46,.67,shirt,.56,.44);
  box(0,0,.69,.68,.48,.1,CLOTH+(chef?0xffbe34:0xe54825));
  box(0,0,1.1,.79,.68,.62,skin);
@@ -144,14 +145,23 @@ function person(mesh,x,y,z,turn,step,reach,hand,chef,race){
   box(0,0,1.67,.89,.75,.102,CLOTH+0xffcc48);
  }else box(-.22,.31,1.48,.26,.11,.24,hair,.22,.1,.42);
  for(const k of [-1,1]){
+  if(!chef){
+   round(k*.38,-.16,1.57,.176,.224,.204,hair);
+   round(k*.38,-.16,1.774,.224,.132,.148,hair);
+   round(k*.38,-.16,1.73,.23,.23,.074,CLOTH+0xd85236);
+  }
   box(k*.17,.34,1.35,.166,.04,.171,0xfff1de);
   box(k*.17,.369,1.375,.088,.03,.108,0x382635);
+  box(k*.17-.023,.389,1.44,.034,.014,.035,0xfff9df);
+  if(smile>0)box(k*.085,.352,1.23,.049,.03,.061*smile,0x873a24);
   box(k*.39,-.07,1.14,.109,.45,.56,hair);
-  box(k*.16,0,.12,.23,.24,.46,0x39374d,.23,.23,k*step);
-  box(k*.16,.46*Math.sin(k*step)+.046,.46*(1-Math.cos(step)),.25,.36,.14,wood);
-  const dy=reach,dz=.994-hand,len=Math.hypot(dy,dz);
+  const stride=.46*Math.sin(k*step);
+  const foot=squat+.14*Math.max(0,k*step),leg=Math.hypot(.58-foot,stride);
+  box(k*.16,0,.58-leg,.23,.24,leg,0x39374d,.23,.23,Math.atan2(stride,.58-foot));
+  box(k*.16,stride+.046,foot,.25,.36,.14,wood);
+  const dy=reach,dz=.994-hand-squat,len=Math.hypot(dy,dz);
   box(k*.324,0,.994-len,.17,.16,len,shirt,.21,.21,Math.atan2(dy,dz));
-  box(k*.324,dy,hand-.09,.19,.19,.193,skin);
+  box(k*.324,dy,hand+squat-.09,.19,.19,.193,skin);
  }
  box(0,.351,1.222,.148,.031,.047,0x873a24);
 }
@@ -172,15 +182,19 @@ function actors(t,p,race){
  const bridge=!t.path?Math.min(ease((s-.23)*8),ease((1.77-s)*8))*.093:0;
  const stride=p.phase==='roll'?.51*Math.sin(d*6.1):0;
  cart(mesh,x,y,bridge,d);
- person(mesh,x-1.42,y,bridge,-1.1+.69*meet,stride,.48-.27*meet,.72-.22*meet,false,race);
+ // Release the crossbar before turning to watch Vừng unload the tray.
+ person(mesh,x-1.42,y,bridge,-pi/2+meet,stride,.48-.27*meet,.72-.22*meet,false,race,meet);
  const cx=4.48-2.5*meet+2.5*carry;
  const lift=ease((time-920)/380);
  const trayZ=mix(.82+bridge+.22*lift,.06,lower);
  produce(mesh,x+2.5*carry,y+.25*carry,trayZ);
  const walk=meet-carry;
- person(mesh,cx,.2+serve*.51,0,1.39*walk+.97*lift*(1-walk)-.98*lower,
-  Math.sin(walk*pi*5)*.44,.21+.48*meet-.34*lower+.38*serve,
-  .52+(.42*meet+.15*lift-.72*lower)+.27*serve,true,race);
+ // Hold the two edges until the tray reaches the mat. Only then let
+ // go and face the players. The wrist and tray share the same lift curve.
+ const grip=meet*(1-ease((time-2830)/160));
+ person(mesh,cx,mix(.2+.51*serve,y+.25*carry,grip),0,pi*.5*grip,
+  Math.sin(walk*pi*5)*.44,mix(.21+.38*serve,.34,grip),
+  mix(.52+.27*serve,trayZ+.04,grip),true,race,lower,.36*lower*grip);
  const {round,box}=mesh.part({},0,0,0);
  const table=t.keepsakes.includes('table');
  if(t.promise==='table'){

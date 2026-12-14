@@ -60,20 +60,29 @@ function shelter(part,lift,lite){
  box(0,.376,.438,.413,.08,.066,wood);
  box(0,.379,.47,.385,.105,.065,cord);
  box(0,0,h-.06,.087,.936,.096,bark);
+ // Thick tied ridge, curved at each end. A woven diamond over the entrance.
+ for(let i=-2;i<=2;i++){
+  round(0,i*.18,h+.006+.012*i*i,.113,.069,.071,i%2?honey:reed,6);
+ }
+ const diamond=(r,y,col)=>{
+  const a=part.point(0,y,.711-r),b=part.point(0,y,.711+r);
+  part.quad(a,part.point(-r,y,.711),b,part.point(r,y,.711),col);
+ };
+ diamond(.139,.355,0xa33722);diamond(.083,.362,reed);diamond(.039,.369,bark);
  for(const k of sides){
   post(part,.16*k,.369,.49,lite);
   rafters(part,0,k*.375,h,lite);
   // Overlapping courses with separate straw ends at close range.
   for(let row=0;row<3;row++){
-   const x=.48-row*.15,inner=row===2?0:x-.194;
+   const x=[.49,.31,.197][row],inner=row===2?0:x-.204;
    const low=.175+row*(h-.175)/3,high=.175+(row+1)*(h-.175)/3;
    const n=lite?4:9;
    for(let i=0;i<n;i++){
     const y=-.412+i*.824/n,end=y+.824/n;
-    const z=low-(i%3)*.025;
+    const z=low-(i%3)*.016+.122*(y+end)**2;
     const corners=[[inner*k,y,high],[x*k,y,z],[x*k,end,z],[inner*k,end,high]];
     panel(part,k>0?corners:corners.reverse(),.088,
-     ROOF+[0xffbf44,0xffd674,0xf4a132,0xffcf63][(i+row)%4],0xd7882a,0x905025);
+     ROOF+[0xf7ae3e,0xffdc83,0xe9982c,0xffcb62][(i+row)%4],0xd7882a,0x905025);
    }
   }
   if(!lite){
@@ -186,6 +195,14 @@ function stories(part,lift,lite,track){
   box(0,y,h-.397,.85,.066,.064,wood);
   rafters(part,-.15,y,h+.008,lite);
   for(const k of sides)post(part,.407*k,y,h+(k<0?-.335:-.265),lite);
+ }
+ // Scalloped woven fringe along the open side of the storytelling tent.
+ for(let i=1;i<profile.length;i++){
+  const [x,a]=profile[i-1],[u,b]=profile[i];
+  const left=part.point(x,.28,h+a-.028),right=part.point(u,.28,h+b-.028);
+  const tip=part.point((x+u)/2,.284,h+(a+b)/2-.155);
+  part.triangle(left,tip,right,i%2?cord:0xd25037);
+  part.triangle(right,tip,left,i%2?cord:0xd25037);
  }
  // A trail print recalls the storyteller's lesson about animal tracks.
  // The motif follows the plane of the long roof panel.

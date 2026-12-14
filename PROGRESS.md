@@ -1,6 +1,35 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tien-do-48"></a>
+## [Mục 48](docs/47-52/phieu.md#48) · Theo dấu Mầm bên suối · 0.4.0
+
+15/12/2026 · Nhánh `codex/art-48` từ `9af3a8a`, đã đồng bộ và thử lại trên `4164389` sau [PR audit #77](https://github.com/linhhuynh3112-cyber/lang-trang/pull/77). Kiểm tra trạng thái PR trên GitHub trước khi chuyển mục.
+
+**60 giây đầu** · Ở 106%, nhìn từ bếp dọc đường đất sáng ra lều có dây đan. Mầm có hai búi tóc, giỏ đan và khăn đỏ. Khi cà rốt rơi, Mầm cúi nhìn rồi đưa tay chỉ. Chạm Mầm hoặc củ cà rốt để mở việc giúp bạn. Bản cũ có cùng nhiệm vụ, đầu vuông và khó đọc bàn tay ở vành giỏ. Ở 52% nhận ra sân và đường về, chưa phân biệt được củ cà rốt từ xa.
+
+![Từ trái qua phải 52%, 106%, 144%, 270%. Hàng trên 0.3.0, hàng dưới 0.4.0](docs/47-52/48-tam.jpg)
+
+**Cách đối chiếu** · Hàng trên 0.3.0, dưới 0.4.0. Chạy máy chủ cổng 8000 với từng bản dist, đặt CHROMIUM, dùng `SHOTS=/tmp/canh48 node tools/art-frames.mjs` với thư mục riêng cho mỗi bản. WebGL, 390 × 844, DPR 1, tắt lớp chữ của Scene để kiểm tra dáng. Người, thung lũng 82, nắng, cùng tâm và thời điểm cho mỗi cặp. [Bốn hướng ban đêm](docs/47-52/48-dem.jpg) ở 144% giảm chuyển động. [Bờ suối, sáu nhà cấp 2, Mặt Trăng, Sao Hỏa](docs/47-52/48-lang.jpg) dùng thêm cao nguyên 44 cho hai hành tinh. Cảnh đông là dữ liệu dựng.
+
+- **Mỹ thuật** · Bờ xanh có sen, dòng nước bắt sáng, tán chia cụm, lối đất viền sẫm, mái lá có dây buộc và mái ngói giai đoạn sau có đầu nóc cong. Nhìn ra đường tới bếp và cửa lều khi ẩn chữ. [Mầm mang, rơi, chỉ và chờ](docs/47-52/48-mam.jpg) ở 400, 1150, 2280 và 3700 ms. Ở 270% thấy bàn tay bám vành, chân trụ đổi bên, ánh mắt hướng xuống. [Vừng đón, dỡ rau và đặt món](docs/47-52/48-bep.jpg) chụp từ giao diện tuyến cầu theo thứ tự diễn biến, thời điểm trong từng động tác có sai khác. Còn [LT-018](AUDIT_BACKLOG.md#lt-018) ở 144% khi hai người cùng điểm làm việc. Giữ nguyên lịch cư dân.
+- **UI** · [LT-008](AUDIT_BACKLOG.md#lt-008) vẫn đạt hai khổ. Lời mời ở dưới, chạm được Mầm và cà rốt. Xoay, chụm, kéo, theo chân, chọn mái trường, về sân và mở lại sau mất WebGL đều dùng được. Không thay HUD hay vùng chọn.
+- **Cách chơi** · Thử bằng chuột, phím và chạm mô phỏng. Xếp 1 đối diện 2 + 3, nhận báo phải nặng hơn 4 kg. Escape, tải lại ngoại tuyến rồi sửa thành 1 + 2 = 3. Kiểm tra cả đường đúng ngay lần đầu, giao Vừng, đặt tên món và xem lại. Bốn tuyến cầu, bờ, dọc suối và kho đầy, kể cả hai thẻ. Không đổi luật chọn đường, xây hay thưởng.
+- **Truyện** · Vừng hạ món xuống chiếu, Mầm quay về phía bạn. Nhìn thấy rau đã đến bếp trước khi đặt tên món. Lời hẹn và kết quả cũ được giữ nguyên, chưa thêm nhánh truyện.
+- **Học tập** · [Toán 4 M1](dist/basket-lesson.js), mức 0, cộng trừ và so sánh khối lượng, đối chiếu [thư viện](dist/questions.js) Kết nối tri thức với cuộc sống tập 1. Chưa xác định số bài SGK. Trên cả hai bản, chơi lại với 10, 6, 4 kg theo vị trí cũ bị lệch trái 12 kg. Thoát, mở lại ngoại tuyến, đổi thành 10 = 6 + 4. Ví 28/20/8, một chuyến, kho không tăng khi chơi lại. Thử ở 768 × 1024, 2D giảm chuyển động. Chưa có bằng chứng trẻ hiểu phép tính sau lượt chơi. Không sửa học liệu.
+
+**Đo thời gian vẽ** · Chromium 158 Linux, SwiftShader và Canvas, `node tools/world-benchmark.mjs`, 135%, mỗi lượt 13 khung bỏ 4 đầu, trung vị 9 khung có đọc điểm ảnh. Hai lượt mỗi bản, đơn vị ms.
+
+| Khổ và CPU | 3D trước | 3D sau | 2D trước | 2D sau |
+|---|---|---|---|---|
+| 390 × 844 thường | 48,4 / 51,1 | 56,5 / 55,5 | 55,9 / 59,3 | 90,1 / 72,0 |
+| 768 × 1024 thường | 83,4 / 84,0 | 98,2 / 99,8 | 116,0 / 130,9 | 135,5 / 141,6 |
+| 390 × 844 chậm 4 lần | 53,6 / 57,1 | 66,0 / 63,7 | 72,0 / 75,8 | 90,9 / 71,4 |
+
+3D chậm hơn trong cả ba cấu hình. Vật liệu mặt đất, gợn nước và chi tiết hình khối tăng việc vẽ dù đã bỏ các mặt kín giữa tầng tán. 2D cũng dao động khi không đổi bộ vẽ, chưa tách được ảnh hưởng tải máy. **Chưa thử** máy thật, trình đọc màn hình, học sinh. Dùng [quy trình 10 phút](QUALITY_STANDARDS.md#thiet-bi) trên iPhone và Android tầm trung trước khi kết luận về độ mượt.
+
+**Kiểm tra** · Node 22, `npm test` 307 → 309 đạt, tái tạo và kiểm tra chỉ mục ngoại tuyến. Chạy các tệp `tools/*-smoke.mjs` gồm mam, lighting, riverside (48 khung không hở), meal, world, hud, focus và offline. Đã kiểm tra bản lưu cũ, chuyển 3D sang 2D rồi khôi phục, đổi hành tinh, lịch sử phiên bản và chuyển bản mô phỏng. Xem CI theo SHA trên PR.
+
 **15/12/2026 · 01 giờ 23** · [#76](https://github.com/linhhuynh3112-cyber/lang-trang/pull/76) đã hợp nhất. Main `9af3a8a`, 0.3.0, xác minh [LT-008](AUDIT_BACKLOG.md#lt-008) đạt cả hai khổ. [LT-018](AUDIT_BACKLOG.md#lt-018) cần đối chiếu thêm ở làng đông. Kiểm tra nhánh `codex/art-48` và PR trước khi tiếp tục [Mục 48](docs/47-52/phieu.md#48).
 
 **15/12/2026 · [Mục 47](docs/47-52/phieu.md#47) · 0.3.0** · Nhánh `codex/ui-47`, cập nhật từ `35fa2a6` lên `9b9c1e6` sau [#75](https://github.com/linhhuynh3112-cyber/lang-trang/pull/75) chỉ thay tài liệu. Đối chiếu PR và [LT-008](AUDIT_BACKLOG.md#kiem-tra-47) trên main trước khi đóng lỗi. [48–52](ROADMAP.md#ke-hoach-47-52) đã duyệt, chưa triển khai trong lượt này.

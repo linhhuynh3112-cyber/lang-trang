@@ -4,12 +4,12 @@ import {bridgeEnds} from './bridge.js';
 import {camp,isCamp,campLite} from './camp.js';
 import {building,construction} from './model.js';
 import {Mesh,rise,WATER,GRASS,LAMP,rgb} from './world-geometry.js';
-import {groundZ,meadow,grove,bamboo,trail,hearth,fireCentre} from './riverside.js';
+import {groundZ,meadow,grove,bamboo,lotus,trail,hearth,fireCentre} from './riverside.js';
 import {streamPaint} from './earth-light.js';
 
 const wood=0x915339,gold=0xffbf55,cream=0xffedc6,slate=0x355268,red=0xe74e35;
 const surfaces={
- earth:[[0x95be50,0x96c051,0x97c151,0x94bf4e],0x199fa8,0xa77646],
+ earth:[[0x80ba58,0x84bd59,0x86bf55,0x80ba56],0x199fa8,0xa77646],
  moon:[[0xb6add8,0xc4b8e2,0xcabce8,0xb4abd2],0x419fce,0x826998],
  mars:[[0xe68553,0xea925e,0xd97e57,0xed9d68],0x327ba9,0x944a38]
 };
@@ -108,6 +108,20 @@ export function architecture(part,b,s,progress=1,lite=campLite(s)){
  if(low&&type==='plaza'&&b.starter&&s.v.planet==='earth')hearth(part);
  else building(draw,b,s.period,{shade:0x739c56},type==='pond');
  if(!['garden','path','plaza','dock','pond'].includes(type)){
+  // Curved ridge caps on tiled roofs, after the thatch period.
+  if(!low&&!high&&s.v.planet==='earth'&&s.race==='human'){
+   const eave=.8+.27*(level-1);
+   for(const side of [-1,1]){
+    for(let j=0;j<3;j++){
+     const x=side*(.317+j*.059);
+     box(x,0,eave+.364+j*j*.016,.08,.097,.089,0x884129);
+     box(x,0,eave+.44+j*j*.016,.075,.10,.024,gold);
+    }
+    box(side*.319,.344,eave-.216,.067,.071,.213,0x913622);
+    box(side*.319,.344,eave-.076,.096,.093,.046,gold);
+    for(let j=-1;j<=1;j++)box(side*.376,j*.096,.178,.018,.018,.174,0xe2ac66);
+   }
+  }
   // Structural trim, shutters, glazed clerestory or a thatch binding.
   for(const k of [-1,1]){
    box(k*.352,0,.2,.024,.24,.095,LAMP+0xffcf70);
@@ -238,7 +252,11 @@ export function landMesh(s,tiles,lite,previous){
   const kind=!street&&!wild&&planet==='earth'&&s.decoration(t);
   const range={start,foliage:t.vegetation||kind==='bamboo'};
   ranges.set(k,range);
-  if(street&&!wet){
+  if(wet&&planet==='earth'&&!lite&&!snow&&d>.72&&!approaches.has(k)&&
+   !street&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>!s.tile(x+a,y+b).wet)){
+   if(season!==3)lotus(part,t);
+   range.foliage=true;
+  }else if(street&&!wet){
    if(planet==='earth')trail(part,t,street,lite);
    else{
     box(0,0,.009,.39,.39,0,0xe0b575);
@@ -256,14 +274,21 @@ export function landMesh(s,tiles,lite,previous){
    else if(kind)farmland(part,kind,d);
    else if(!wet&&!snow&&d<.41){
     const u=d-.19;
-    box(u,u,.005,.05,.04,.125,0x589642);
-    box(u+.08,u,.005,.054,.04,.075,0x84b349);
-    if(d<.16)box(u,u,.12,.09,.085,.069,d<.07?cream:gold);
+    if(d<.12){
+     for(let j=0;j<3;j++){
+      const x=u+.124*j,y=u+.117*(j%2);
+      part.round(x,y,0,.09,.012,.13,0x4c903a,5);
+      part.round(x,y,.098,.055,.068,.044,j===1?0xffce47:cream,6);
+     }
+    }else{
+     box(u,u,.005,.05,.04,.125,0x589642);
+     box(u+.08,u,.005,.054,.04,.075,0x84b349);
+    }
    }
   }
   range.end=mesh.used;
   // A plain surface, with no cliff or fine vegetation at either LOD.
-  range.simple=!street&&!t.vegetation&&!kind&&(wet||snow||d>=.41)&&range.end-start<=4*21;
+  range.simple=!wet&&!street&&!t.vegetation&&!kind&&(snow||d>=.41)&&range.end-start<=4*21;
  }
  return Object.assign(mesh,{indexes,lights,ranges,lite,season,snow});
 }

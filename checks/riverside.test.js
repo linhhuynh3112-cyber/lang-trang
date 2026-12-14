@@ -122,3 +122,17 @@ test('A compact legacy village and a second terrain keep routes and placement af
   assert.deepEqual(snapshot(),before);
  }
 });
+
+test('A lotus belongs to the water tile and drops out in winter or at overview',()=>{
+ const s=scene(game().worlds.earth),t={...cell(s,5,1),detail:.87};
+ assert.ok(t.wet);
+ const far=landMesh(s,[t],true),near=landMesh(s,[t],false,far);
+ assert.ok(near.used>far.used);
+ for(let i=far.used;i<near.used;i+=7){
+  const [x,y,,,,,id]=near.buffer.subarray(i,i+7);
+  assert.equal(id,near.indexes.get('5,1'));
+  assert.ok(Math.abs(x-5)<.5&&Math.abs(y-1)<.5);
+ }
+ s.weather.season=3;
+ assert.deepEqual(landMesh(s,[t],false,near).vertices,far.vertices);
+});
