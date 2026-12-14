@@ -140,7 +140,7 @@ function moving(slots,delta,race,old,lift){
 
 // The Canvas fallback depth-tests the same triangles. Remove material tags
 // and shade faces on CPU when no fragment shader is available.
-function software(fixed,mobile){
+export function software(fixed,mobile){
  const out=new Float32Array(fixed.used+mobile.used);
  out.set(fixed.vertices);out.set(mobile.vertices,fixed.used);
  for(let i=0;i<out.length;i+=21){

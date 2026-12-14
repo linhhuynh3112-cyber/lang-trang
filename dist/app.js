@@ -1,3 +1,5 @@
+import {appointment} from './meal-view.js';
+import {mountMeal} from './meal-scene.js';
 import {loadingHere,mountLoad} from './cart-load.js';
 import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
 import {offlinePanel,connectOffline} from './pwa.js';
@@ -413,12 +415,13 @@ function syncGame(reset){
  const job=fieldJob(state);
  if(job)document.querySelector('#goal').innerHTML=button('field-go','<img alt="" src="./assets/field-'+job.art+'.webp"><span><small>'+job.who+' đang chờ em</small><strong>'+job.title+'</strong></span>','map-letter',job.place);
  const cart=v.cartTrip;
- if(!cart?.delivered||cart.promise||cart.stage!=='arrived'){
-  const goal=cart?.promise?(cart.promise==='basket'?'Mầm đợi bên chiếc giỏ':'Vừng đợi bên bàn ăn'):cart&&cart.stage!=='intro'?'Tiếp tục chuyến xe':'Theo củ cà rốt lăn';
-  document.querySelector('#goal').innerHTML=button('cart-open',icon('leaf')+'<span><small>Chuyến xe của Mầm</small><strong>'+goal+'</strong></span>','map-letter');
+ const awaitingDish=state.active==='earth'&&cart?.stage==='arrived'&&cart.delivered&&cart.dish<0&&!cart.task;
+ if(!cart?.delivered||cart.promise||cart.stage!=='arrived'||awaitingDish){
+  const goal=cart?.promise?(cart.promise==='basket'?'Mầm đợi bên chiếc giỏ':'Vừng đợi bên bàn ăn'):awaitingDish?'Đặt tên món với Vừng':cart&&cart.stage!=='intro'?'Tiếp tục chuyến xe':'Theo củ cà rốt lăn';
+  document.querySelector('#goal').innerHTML=button('cart-open',icon('leaf')+'<span><small>'+(state.active==='earth'&&cart?.promise&&cart.dish>=0?dishes[cart.dish]:'Chuyến xe của Mầm')+'</small><strong>'+goal+'</strong></span>','map-letter');
  }
  const appointment=v.buildings[v.promise];
- if(appointment){
+ if(appointment&&!(state.active==='earth'&&cart?.promise)){
   const goal=appointment.type==='school'?(appointment.level===1?'Mở góc đọc':'Mở lớp thực hành'):'Nâng '+getBuildName(appointment.type,state.race);
   document.querySelector('#goal').innerHTML=button('advice-plot','<span><small>Việc em đã hẹn</small><strong>'+goal+'</strong></span>','map-letter',v.promise);
  }
@@ -444,7 +447,7 @@ function syncGame(reset){
 function highlightDock(){
  document.querySelectorAll('.dock-button').forEach(el=>el.classList.toggle('current',el.dataset.act===layer||(el.dataset.act==='build'&&!!plan)));
 }
-function show(name){
+function show(name,fromStep){
  if(scene?.mamFocus){
   if(name==='cart')releaseCamera(scene);
   else leaveMam(scene);
@@ -459,7 +462,7 @@ function show(name){
  if(scene?.visit&&!(name==='resident'&&scene.visit.follow&&scene.visit.walker.id===conversation?.id)){stopWorkVisit();renderCallout();}
  document.querySelector('#reveal')?.replaceChildren();
  layer=name;
- renderDialog();
+ renderDialog(fromStep);
  if(!dialog.open)dialog.showModal();
  dialog.querySelector('.panel-body').scrollTop=0;
  attachPad(dialog,learn);
@@ -503,8 +506,12 @@ function seasonalView(){
  scheduleFair(current);
  return seasonPanel(state,button,current,fairDraft);
 }
-function renderDialog(){
- if(layer==='cart'&&loadingYard&&loadingHere(state)){loadingYard.update(state);return;}
+function renderDialog(fromStep){
+ if(layer==='cart'&&loadingYard&&loadingHere(state)&&!!dialog.querySelector('.meal-promise')===!!trip(state).promise){
+  const reminder=dialog.querySelector('.meal-promise');
+  if(reminder)reminder.outerHTML=appointment(trip(state));
+  loadingYard.update(state);return;
+ }
  neighbourScene?.dispose();neighbourScene=null;
  disposeViewer?.();disposeViewer=null;
  audio.stopVoice();
@@ -554,6 +561,11 @@ function renderDialog(){
  if(layer==='cart'&&loadingHere(state)){
   loadingYard=mountLoad(dialog,state,scene.budget.mode==='eco'||!scene.world,scene.reduce,actOnCart);
   disposeViewer=()=>{loadingYard.dispose();loadingYard=null;};
+ }
+ if(layer==='cart'&&dialog.querySelector('.meal-view')){
+  const t=trip(state);
+  disposeViewer=mountMeal(dialog.querySelector('.meal-view'),t,state.race,scene.budget.mode==='eco'||!scene.world,scene.reduce,
+   Number.isInteger(fromStep)?fromStep:t.steps,sound);
  }
  if(layer==='room'&&scene.world)disposeViewer=openRoom3D(dialog,roomVisit,roomPlot(state,roomVisit)?.ornament);
  if(layer==='model')disposeViewer=openModel(dialog,activeVillage(state),periodIndex(state),
@@ -689,7 +701,14 @@ function actOnCart(encoded){
   if(layer!=='cart')return;
   const after=trip(state);
   if(op==='place'||op==='replay')cartSelected=-1;
-  if(after.stage!==before.stage||after.task!==before.task)show('cart');else renderDialog();
+  const travelling=planet==='earth'&&op==='push'&&after.steps>before.steps;
+  if(travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
+  else renderDialog();
+  if(travelling)return;
+  if(planet==='earth'&&['promise','keep','dish'].includes(op)){
+   dialog.querySelector('.panel-body').scrollTop=0;
+   (dialog.querySelector('.meal-promise button')||dialog.querySelector('h2'))?.focus({preventScroll:true});
+  }
   if(op==='place'){
    const level=after.slots.every(Boolean)&&tilt(state,after)===0;
    sound(planet==='earth'?(level?'wood-level':'wood'):(level?'balanced':'basket'));
