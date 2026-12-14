@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · Kết thúc 39–46** · Đã hợp nhất [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61) trên [main 95038c9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/95038c9528df2d8bfc3fd6a1c9180df2067f7ac3). [LT-004 đã xác minh](AUDIT_BACKLOG.md#lt-004). 303/303 đạt. Từ sân làng và Mầm đến giao rau, đặt tên món, đổi bộ giỏ và xem báo cáo đã chơi được trên trình duyệt mô phỏng. [Phiếu hai buổi](docs/39-46/bo-gio/quan-sat.md) vẫn trống. Chưa thử thiết bị thật. Tiếp tục audit theo [danh sách](AUDIT_BACKLOG.md), thử LT-008 và LT-009. Không tự mở giai đoạn mới khi chưa được duyệt.
+
 **14/12/2026 · Mục 46** · Nhánh `codex/46-bo-gio` sau [#60](https://github.com/linhhuynh3112-cyber/lang-trang/pull/60). [LT-004](AUDIT_BACKLOG.md#lt-004) chờ xác minh trên main. Chạy `node tools/basket-smoke.mjs`, kiểm tra dự đoán, tự sửa và báo cáo sau khôi phục. [Phiếu quan sát trống](docs/39-46/bo-gio/quan-sat.md). Đây là mục cuối, tiếp tục audit và chờ duyệt kế hoạch mới.
 
 **14/12/2026 · Sau [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5)** · Mục 45 đã hợp nhất. 295/295 đạt, bốn hồ sơ giao rau ngoại tuyến đúng số kiện. [LT-001 đã giải quyết](AUDIT_BACKLOG.md#lt-001). [LT-005](AUDIT_BACKLOG.md#lt-005) chờ trình đọc màn hình. Phiên kế tiếp đối chiếu PR và [nhật ký](AUDIT_BACKLOG.md), làm [46](docs/39-46/46.md) với [LT-004](AUDIT_BACKLOG.md#lt-004) nếu chưa có phiên khác. Giữ vị trí giỏ đang xếp ở bản lưu cũ. LT-008 và LT-009 cần duyệt phạm vi.
@@ -34,7 +36,7 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã hợp nhất | [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52) · `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Đã hợp nhất | [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55) · `codex/44-xep-gio` | [Xe lệch và cân](docs/39-46/xep-gio/doi-chieu.jpg) |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Đã hợp nhất | [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) · `codex/45-bua-com` | [Giao rau](docs/39-46/bua-com/giao.jpg) |
-| [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chờ kiểm tra PR | `codex/46-bo-gio` | [Hai kết quả](docs/39-46/bo-gio/ket-qua.jpg) |
+| [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Đã hợp nhất | [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61) · `codex/46-bo-gio` | [Hai kết quả](docs/39-46/bo-gio/ket-qua.jpg) |
 
 ## Nhật ký giai đoạn 39–46
 
