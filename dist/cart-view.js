@@ -1,3 +1,4 @@
+import {loadingHere,loadPanel} from './cart-load.js';
 import {trip,weights,tilt,planets,dishes,loads,activities,targetDepth,orderSize,shelter,signTexts} from './cart-journey.js';
 import {cartArt,messengerArt} from './cart-art.js';
 
@@ -33,6 +34,7 @@ function workbench(s,t,btn){
  return '<h3>'+names[t.task]+'</h3><p>'+text+'</p>'+body+'<div class="cart-actions">'+btn('undo','Bỏ vật cuối')+btn('check',t.task==='message'?'Cho người giao thư đi thử':'Thử xem')+btn('hint','Nhờ một tay')+btn('back','Về sân chung')+'</div>';
 }
 export function cartPanel(s,selected=-1){
+ if(loadingHere(s))return loadPanel(s);
  const t=trip(s),btn=toolsFor(s,t),kg=weights(s,t),tilted=tilt(s,t);
  let content='';
  if(t.task)content=workbench(s,t,btn);

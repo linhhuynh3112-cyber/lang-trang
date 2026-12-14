@@ -155,6 +155,12 @@ export function villageSound(current,changed){
   if(!wake())return;
   stop('feedback');
   const tone=buses.feedback.at(ctx.currentTime),oops=kind==='oops';
+  if(kind==='wood'||kind==='wood-level'){
+   tone(335,175,0,.112,.10,'triangle');
+   tone(835,531,0,.058,.046);
+   if(kind==='wood-level'){tone(392,392,.09,.18,.065);tone(523,523,.18,.28,.06);}
+   return;
+  }
   (effects[kind]||[440]).forEach((f,i)=>{
    tone(f,oops?f*(i===2?1.22:.79):f,i*.065,.2,oops ? .042 : .09,oops?'triangle':'sine');
   });

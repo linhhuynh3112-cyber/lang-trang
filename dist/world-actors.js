@@ -22,7 +22,7 @@ function animal({box},walk){
 }
 
 // The shoes stay planted; body mass shifts forward from the hips.
-function mamMesh({box,round,contact},p,skin,hair){
+export function mamMesh({box,round,contact},p,skin,hair){
  const m=p.mam,coat=CLOTH+0x2b7963,scarf=CLOTH+0xd85236;
  const bend=m.lean,y=.035+bend*.7,z=.43-bend*.55;
  contact(0,0,0,.23,.19,.52);
@@ -44,6 +44,16 @@ function mamMesh({box,round,contact},p,skin,hair){
   box(k*.076,y+.15,z+.188,.06,.021,.018,ink);
  }
  box(.014,y+.154,z+.065,m.phase==='drop'?.035:.061,.019,m.phase==='drop'?.038:.018,0x6b3731);
+ // In the courtyard Mầm braces the axle instead of carrying a basket.
+ if(m.brace){
+  for(const k of [-1,1]){
+   const hand=m.brace(k),shoulder=.392-bend*.32;
+   const dy=hand.y-y*.48,dz=shoulder-hand.z,len=Math.hypot(dy,dz);
+   box(k*.15,y*.48,shoulder-len,.085,.085,len,coat,.10,.10,Math.atan2(dy,dz));
+   box(k*.15,hand.y,hand.z-.037,.084,.088,.084,skin);
+  }
+  return;
+ }
  const rim=.325-bend*.22,front=.219+bend*.29;
  box(-.04,front,rim-.133,.26,.173,.116,WOOD+0x88512a,.316,.217);
  for(const k of [-1,1])box(-.04+k*.147,front,rim-.025,.025,.244,.036,WOOD+0xb47843);

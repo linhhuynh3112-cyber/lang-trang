@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · [Mục 44](docs/39-46/44.md)** · Kiểm tra PR của `codex/44-xep-gio` từ `0130124`, [ảnh và số đo](PROGRESS.md#tien-do-39-46). Trên nhánh đã sửa LT-002, LT-003 và mô tả bến của LT-005. Chờ xác minh trên main bằng `node tools/cart-load-smoke.mjs` và bàn phím từ bản lưu cũ. LT-005 còn lời mô tả ở sân nhận hàng. Chỉ bắt đầu [45](docs/39-46/45.md) ở phiên sau khi 44 đã hợp nhất. Khi đó thử [LT-001](AUDIT_BACKLOG.md#lt-001) sau hẹn bàn và đan giỏ. Giữ LT-004 cho 46, LT-008 và LT-009 chờ duyệt.
+
 **14/12/2026 · 11 giờ 23** · [Audit tuyến túi hàng](AUDIT_BACKLOG.md#lt-009) trên `354ae1a`. Kiểm tra nhánh `codex/44-xep-gio` trước khi bắt đầu. LT-009 ở bước sau giao rau cần duyệt riêng.
 
 **14/12/2026 · Sau [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52)** · Mục 43 đã vào main tại `b544728`. [LT-007](AUDIT_BACKLOG.md#lt-007) đã xác minh ở hai khổ. Đọc nhật ký cuối tệp và kiểm tra PR [Mục 44](docs/39-46/44.md) trước khi bắt đầu. Ưu tiên [LT-002](AUDIT_BACKLOG.md#lt-002) khi xếp giỏ, kiểm tra LT-003, LT-005 và thử túi hàng của khách. Giữ LT-001 cho 45. [LT-008](AUDIT_BACKLOG.md#lt-008) cần duyệt riêng. Khi thử chạm Mầm, ghi lại cả lời mời sự kiện và phần tử dưới điểm chạm. [Thử 10 phút](QUALITY_STANDARDS.md#thiet-bi) trên iPhone và Android vẫn chờ thiết bị.
