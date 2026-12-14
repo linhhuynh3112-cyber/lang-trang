@@ -4,14 +4,14 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Các việc khác cần duyệt phạm vi trước khi triển khai.
+Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Ưu tiên LT-008 trong Mục 47 (giao diện sân làng). Việc ngoài phiếu vẫn cần duyệt.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
+| P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Tái hiện, đã duyệt trong Mục 47 | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
-| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Lỗi mới, cần duyệt phạm vi | Luyện tập Tiếng Anh · 29, 35 |
+| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Tái hiện cả hai khổ, chờ phiếu học tập | Luyện tập Tiếng Anh · 29, 35 |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
 | P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
@@ -51,6 +51,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-017
 
+**21 giờ 04 · 14/12/2026** · Tái hiện ở 390 × 844 trên main 787c070, cả khi tải lại ngoại tuyến. Giữ mã cũ. Mục 47 chỉ thay lối vào, không thay bản lưu câu hỏi.
+
 **Lỗi duy trì lượt · P2 · Phát hiện và kiểm tra ngày 14/12/2026.** Main `b7301cd`, game 0.2.1, Chromium 158 Linux, 768 × 1024, giảm chuyển động, WebGL phần mềm, chạm mô phỏng, chuột và phím. Trẻ vẫn hoàn thành được bài và không mất điểm, nhưng bị mất ngữ cảnh của lần sai sau khi vô tình đóng bảng hoặc chuyển về làng.
 
 1. Tạo làng Người mới, mở **Luyện tập → Tiếng Anh → Hiện tại đơn**. Nghe `Jack ____ to the village every morning.`, đổi sang trắc nghiệm, chọn sai `cycling`, nhấn **Kiểm tra**, nghe lại rồi mở gợi ý. [Trước khi thoát](docs/audit/2026-12-14/tieng-anh-truoc.jpg), game còn đáp án B, câu đã điền, phản hồi sai và gợi ý.
@@ -59,6 +61,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
 
 ### LT-008
+
+**21 giờ 04 · 14/12/2026** · Đã duyệt trong Mục 47. [Kiểm tra lại trên main 787c070](docs/audit/2026-12-14/dieu-390.jpg) với tình huống diều cố định. Điểm (171, 365) vẫn kích hoạt lời mời. Kiểm tra trên nhánh rồi xác minh lại trên main trước khi đóng.
 
 **Lỗi giao diện · Phát hiện và kiểm tra ngày 14/12/2026 · P2.** [Main b544728](https://github.com/linhhuynh3112-cyber/lang-trang/commit/b5447288dcb612ba236c0c5be15e30f083cd5ffd), Chromium 158 Linux, WebGL phần mềm, cảm ứng mô phỏng 390 × 844, ngoại tuyến. Lỗi xảy ra trước khi vào cận cảnh, khác LT-007. Trẻ có thể vào nhầm hoạt động nhưng còn đường qua nút mục tiêu.
 
@@ -331,3 +335,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - 0.2.1 · Main `b7301cd`, hồ sơ Người mới trên bản GitHub Pages và máy chủ cục bộ riêng. Chơi trọn bài **Hiện tại đơn** bằng chuột, phím và chạm mô phỏng ở 768 × 1024, giảm chuyển động. Nghe câu có tốc độ 0,84, chọn sai `cycling`, nghe lại, mở gợi ý, thoát, mở lại ngoại tuyến rồi sửa thành `cycles`. Phản hồi giải thích dấu hiệu `every morning` và chủ ngữ số ít. Điểm ngoại giao 8 → 8 → 16, giữ 16 sau tải lại; vàng 28 và năng lượng 20 không đổi, không thấy lỗi console.
 - Thêm [LT-017](#lt-017). Trước khi thoát còn đáp án, phản hồi sai và gợi ý; sau khi quay lại chỉ gợi ý được bảo toàn, bảng tự đổi về ráp chữ trống. Ảnh ở 768 × 1024 là trình duyệt mô phỏng. Bản chạy công khai được chơi bằng trình duyệt đám mây với hồ sơ tách biệt; bản cục bộ dùng bộ đọc giả lập để kiểm tra chính xác câu, ngôn ngữ `en-GB` và tốc độ. Không coi đây là xác minh chất lượng âm thanh loa thật.
 - Kỹ năng đối chiếu nguồn `E1` trong [questions.js](dist/questions.js), Cambridge English A1 Movers; không thuộc bộ Kết nối tri thức lớp 4 và chưa có căn cứ tương ứng bài cụ thể trong sách giáo khoa. Bài yêu cầu vận dụng dấu hiệu thời gian và chia động từ, không thể chỉ nhớ vị trí vì đáp án được đổi thứ tự. Giao diện phủ gần hết cảnh 3D và câu chuyện chỉ dừng ở “Góc đón khách”, nên hệ quả lên làng còn yếu so với mục tiêu AAA. Tác vụ dài trên WebGL phần mềm có các khoảng 126–314 ms, chỉ ghi làm giới hạn mô phỏng, không suy ra FPS hay hiệu năng thiết bị thật. Chưa thử iOS, Android, trình đọc màn hình, giọng hệ thống thật hoặc quan sát học sinh.
+
+### 21 giờ 04 · 14/12/2026 · giờ Việt Nam
+
+- Main `787c070`, 0.2.1, Chromium 158 Linux mô phỏng, hồ sơ riêng, chạm, chuột và phím. [LT-008](#lt-008) ở 390 × 844, WebGL phần mềm, Người 82 sáng nắng 106%. Khi lời mời che Mầm, chạm đã vào sự kiện. Dùng mục tiêu để giúp Mầm, xếp 1 so với 2 + 3 kg, xe báo lệch 4 kg. Thoát, tải lại ngoại tuyến, chuyển giỏ 2 kg sang trái rồi đi tiếp. Ví giữ 28/20/8. Rèn cộng và so sánh khối lượng, chưa có mã bài Kết nối tri thức cho chuyến xe.
+- [LT-017](#lt-017) ở 390 × 844, giảm chuyển động, đọc tiếng mô phỏng. A1 Movers cơ bản, `en-present` ở [thư viện](dist/advanced-en.js), chưa xác định bài SGK tương ứng. Với “Peter ____ to the village every morning”, thử running, xem gợi ý, thoát rồi vào lại. Mất lựa chọn và phản hồi, phải mở lại trắc nghiệm. Sửa thành runs sau khi tải lại ngoại tuyến, ngoại giao 8 → 16 đúng một lần. Chưa chứng minh vận dụng sang câu khác.
+- Cảnh 3D bị che ngay lúc cần nhận ra nhân vật. Độ nghiêng và lời báo chênh lệch giúp sửa, nhưng trẻ có thể thuộc vị trí. Mở lời mời nhầm làm đứt mạch giúp Mầm. Ở 768 × 1024, chạm (351, 441) vẫn vào được Mầm khi có diều, sửa xe và đi tiếp ngoại tuyến. Kịch bản focus-smoke hết 90 giây khi chạm đôi ở 390, chưa kết luận nguyên nhân. Chưa thử học sinh, trình đọc màn hình, iOS hay hiệu năng máy thật. Không phát sinh mã mới. Tiếp theo kiểm tra cả hai đích chạm và điều hướng Mục 47.
