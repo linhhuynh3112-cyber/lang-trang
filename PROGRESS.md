@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · Sau [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55)** · Mục 44 đã hợp nhất tại [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059). [Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49213715481) thành công. Trên main đạt 286/286, kiểm tra ngoại tuyến, ba lượt xếp xe và hai lượt bàn phím từ bản lưu cũ đến Vừng. [Đã xác minh LT-002](AUDIT_BACKLOG.md#lt-002). LT-003 chờ máy thật. Tiếp theo là Mục 45 với LT-001 và phần sân nhận rau của LT-005.
+
 **14/12/2026 · Mục 44** · Xếp xe 3D tại bến Trái Đất. LT-002, LT-003 và phần bến của LT-005 chờ xác minh trên main. [Ảnh và thao tác](docs/39-46/xep-gio/thao-tac.jpg) · [Audit #54](https://github.com/linhhuynh3112-cyber/lang-trang/pull/54). Chưa chuyển sang 45.
 
 **14/12/2026 · Sau [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52)** · Mục 43 đã hợp nhất tại `b544728`. [Actions và Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49206782431) thành công. Trên main kiểm tra lại 18/18 lượt máy quay, chạm củ, tuyến biển chỉ đường và 282/282 bài kiểm thử. [LT-007 đã giải quyết](AUDIT_BACKLOG.md#lt-007). LT-002 và LT-001 còn mở. Thêm [LT-008](AUDIT_BACKLOG.md#lt-008) về lời mời che Mầm trên cả hai bản. Tiếp theo là Mục 44.
@@ -24,7 +26,7 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [41 · Ánh sáng và chất liệu](docs/39-46/41.md) | Đã hợp nhất | [#45](https://github.com/linhhuynh3112-cyber/lang-trang/pull/45) · `codex/41-anh-sang-chat-lieu` | [Bốn buổi](docs/39-46/anh-sang/bon-buoi.jpg) · [Ba cặp ảnh cận](docs/39-46/anh-sang/doi-chieu.jpg) · 275/275. Chi phí WebGL tăng. Chưa thử máy thật. |
 | [42 · Mầm biết kể chuyện](docs/39-46/42.md) | Đã hợp nhất | [#49](https://github.com/linhhuynh3112-cyber/lang-trang/pull/49) · `codex/42-mam-san-lang` | [Đoạn diễn](docs/39-46/mam/mam.mp4) · [Sáu tư thế](docs/39-46/mam/dien.jpg) · [Bốn góc](docs/39-46/mam/xoay.jpg) · [So sánh](docs/39-46/mam/doi-chieu.jpg) |
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã hợp nhất | [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52) · `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
-| [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Chờ kiểm tra PR | `codex/44-xep-gio` | [Xe lệch và cân](docs/39-46/xep-gio/doi-chieu.jpg) |
+| [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Đã hợp nhất | [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55) · `codex/44-xep-gio` | [Xe lệch và cân](docs/39-46/xep-gio/doi-chieu.jpg) |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Chưa triển khai | — | — |
 | [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
 
