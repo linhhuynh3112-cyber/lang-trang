@@ -7,6 +7,10 @@ import {mealPose} from '../dist/meal-scene.js';
 import {encodeSave,usable} from '../dist/store.js';
 
 const move=(s,op,arg='')=>assert.equal(cartMove(s,'earth',trip(s).rev,op,arg),'');
+function balance(s){
+ const {kg}=trip(s).balance.at(-1);
+ kg.forEach((v,i)=>move(s,'place',i+','+(v===Math.max(...kg)?-1:1)));
+}
 function journey(full,path){
  const s=newGame('earth','valley','human','female',82);
  if(full)s.worlds.earth.shipments={1:{food:6}};
@@ -32,14 +36,14 @@ for(const full of [false,true])for(const [route,steps] of [['bridge',[2,3]],['ba
   }
   const after=count();
   for(const k of ['basket','table']){
-   move(s,'dish',2);move(s,'promise',k);move(s,'replay');move(s,'place','0,1');
+   move(s,'dish',2);move(s,'promise',k);move(s,'replay');move(s,'guess','1');move(s,'place','0,1');
    const saved=JSON.parse(encodeSave(s));
    assert(cartPanel(saved).body.includes(dishes[2]));
    assert(cartPanel(saved).body.includes('|keep|'+k));
    const slots=trip(s).slots.slice();move(s,'keep',k);
    assert.deepEqual(trip(s).slots,slots);
    assert.ok(cartMove(s,'earth',trip(s).rev,'keep',k));
-   move(s,'place','1,1');move(s,'place','2,-1');move(s,'depart');move(s,'push','along');
+   balance(s);move(s,'depart');move(s,'push','along');
    assert.deepEqual(count(),after);
   }
   assert.deepEqual(trip(s).keepsakes,['basket','table']);
@@ -63,10 +67,10 @@ test('motion follows distance then unloads and serves without writing a save',()
 
 test('old delivered trips and a pending appointment need no new trip or migration',()=>{
  const s=journey(false,1);move(s,'push','along');
- delete trip(s).feedback;
+ delete trip(s).feedback;delete trip(s).balance;
  assert(usable(s));assert.match(cartPanel(s).body,/Vừng mời em đặt tên/);
- move(s,'promise','table');move(s,'replay');
- move(s,'place','0,1');move(s,'place','1,1');move(s,'place','2,-1');
+ move(s,'promise','table');move(s,'replay');move(s,'guess','1');
+ balance(s);
  move(s,'depart');move(s,'path',1);move(s,'push');
  assert.match(cartPanel(s).body,/Lắp chân bàn/);
  move(s,'keep','table');assert.equal(trip(s).steps,1);

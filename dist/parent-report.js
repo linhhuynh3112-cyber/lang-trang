@@ -1,3 +1,4 @@
+import {balanceReport} from './basket-record.js';
 import {historyLimit,practiceReport} from './practice-history.js';
 import {SUBJECTS,SKILLS,generate} from './questions.js';
 import {reviewQueue} from './skill-reviews.js';
@@ -68,7 +69,8 @@ export function reportView(s,{days=7,subject=''},button,escape,now=new Date()){
   <small>${s.historyTrimmed?'Đã lược bớt câu cũ. ':''}Bản lưu giữ tối đa ${historyLimit} câu gần nhất của cả ba môn. Dữ liệu cũ chỉ có kết quả cuối theo kỹ năng.</small>
   ${rows.length?`<label class="family-print"><input type="checkbox" ${rows.length<=20?'checked':''}> In kèm nhật ký ${rows.length} câu</label>`:''}
   ${button('report-print','In hoặc lưu PDF','button secondary')}
- </section>`;
+ </section>
+ ${balanceReport(s)}`;
 }
 
 export function lastResults(s){

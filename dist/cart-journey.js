@@ -1,3 +1,5 @@
+import {original} from './basket-lesson.js';
+import {beginSet,clue,current,explain,pending,validRecords} from './basket-record.js';
 // Each accepted move carries the village and trip revision drawn on screen.
 export const dishes=['Canh cà rốt cong','Súp nắng đầu mùa','Canh vườn của Mầm'];
 export const activities=['portions','water','shelf','message','sign','order'];
@@ -10,14 +12,14 @@ export function initialTrip(){return {rev:0,round:0,stage:'intro',slots:[0,0,0],
 export function trip(s){return s.worlds[s.active].cartTrip??initialTrip();}
 export function validTrip(t){
  if(t===undefined)return true;
- return !!t&&natural(t.rev)&&natural(t.round)&&stages.includes(t.stage)&&Array.isArray(t.slots)&&t.slots.length===3&&t.slots.every(n=>[-1,0,1].includes(n))&&
+ return !!t&&natural(t.rev)&&natural(t.round)&&stages.includes(t.stage)&&Array.isArray(t.slots)&&t.slots.length===3&&t.slots.every(n=>[-1,0,1].includes(n))&&validRecords(t)&&
  [1,2,3].includes(t.force)&&[1,2,3].includes(t.catcher)&&[0,1].includes(t.sail)&&[0,1].includes(t.path)&&natural(t.steps)&&t.steps<=3&&typeof t.delivered==='boolean'&&
  (t.task===''||activities.includes(t.task))&&Array.isArray(t.pieces)&&t.pieces.length<=12&&t.pieces.every(n=>natural(n)&&n<8)&&
  Array.isArray(t.done)&&t.done.length<=activities.length&&new Set(t.done).size===t.done.length&&t.done.every(n=>activities.includes(n))&&
  [-1,0,1,2].includes(t.dish)&&['','basket','table'].includes(t.promise)&&Array.isArray(t.keepsakes)&&t.keepsakes.length<=2&&new Set(t.keepsakes).size===t.keepsakes.length&&t.keepsakes.every(n=>['basket','table'].includes(n))&&Object.hasOwn(loads,t.cargo)&&
  (t.sign===undefined||[1,2].includes(t.sign))&&(t.card===undefined||Object.hasOwn(loads,t.card))&&(t.feedback===undefined||typeof t.feedback==='string'&&t.feedback.length<260);
 }
-export function weights(s,t){const a=t.round?1+(s.seed+t.round)%4:1,b=t.round?a+1+t.round%3:2;return [a,b,a+b];}
+export function weights(s,t){return current(t)?.kg??original(s.seed,t.round);}
 export function tilt(s,t){return weights(s,t).reduce((sum,n,i)=>sum+n*t.slots[i],0);}
 export function landing(t){return t.force;}
 export function shelter(s){
@@ -69,15 +71,32 @@ export function cartMove(s,planet,revision,op,value){
  const n=Number(value),v=s.worlds[planet];
  if(t.task&&!['back','undo','piece','check','hint'].includes(op))return 'Em hãy cất đồ trên bàn trước.';
  let feedback='';
- if(op==='start'&&t.stage==='intro')t.stage='load';
+ const row=planet==='earth'?current(t):null;
+ if(pending(row)&&['place','depart','hint'].includes(op))return 'Em dự đoán trước khi thử nhé.';
+ if(op==='start'&&t.stage==='intro'){
+  t.stage='load';
+  if(planet==='earth')beginSet(t,s.seed);
+ }
+ else if(op==='guess'&&t.stage==='load'&&pending(row)&&['-1','0','1'].includes(value)){
+  row.guess=n;
+  feedback='Đã giữ dự đoán đầu tiên. Giờ em xếp ba giỏ cho xe cân nhé.';
+ }
  else if(op==='place'&&t.stage==='load'&&!t.task){
   const [i,side]=String(value).split(',').map(Number);
   if(![0,1,2].includes(i)||![-1,0,1].includes(side))return 'Hãy chọn giỏ và một bên xe.';
   t.slots[i]=side;
  }else if(op==='depart'&&t.stage==='load'){
   if(t.slots.includes(0))feedback='Còn giỏ dưới đất. Mầm giữ xe cho em xếp tiếp.';
-  else if(tilt(s,t))feedback='Dây buộc chùng một bên. Em có thể chuyển ngay một giỏ.';
-  else t.stage='road';
+  else{
+   if(row)row.tries++;
+   const delta=tilt(s,t);
+   if(delta)feedback=row?'Dây buộc chùng một bên. '+(delta>0?'Phải nặng hơn trái':'Trái nặng hơn phải')+
+    ' '+Math.abs(delta)+' kg. Thử chuyển một giỏ nhé.':'Dây buộc chùng một bên. Em có thể chuyển ngay một giỏ.';
+   else{
+    t.stage='road';
+    if(row){row.done=true;feedback=explain(row);}
+   }
+  }
  }else if(t.stage==='road'&&['force','catcher','sail','path'].includes(op)){
   const settings={earth:['path'],moon:['force','catcher'],mars:['sail','path']};
   if(!settings[planet].includes(op))return 'Dụng cụ này thuộc tuyến khác.';
@@ -97,6 +116,7 @@ export function cartMove(s,planet,revision,op,value){
   }
  }else if(op==='replay'&&t.stage==='arrived'&&!t.task){
   Object.assign(t,{round:t.round+1,stage:'load',steps:0,slots:[0,0,0],force:1,catcher:1,sail:0,path:0});
+  if(planet==='earth')beginSet(t,s.seed);
  }else if(op==='dish'&&t.delivered&&[0,1,2].includes(n))t.dish=n;
  else if(op==='promise'&&t.delivered&&['basket','table'].includes(value)&&!t.keepsakes.includes(value))t.promise=value;
  else if(op==='keep'&&t.promise&&value===t.promise){
@@ -123,6 +143,9 @@ export function cartMove(s,planet,revision,op,value){
   if(!(s.supplies?.[value]>0))return 'Kho chưa có kiện hàng này.';
   s.supplies[value]--;const remote=dest.cartTrip??=initialTrip();remote.card=value;remote.rev++;t.cargo=value;
   feedback='Neo mang một kiện '+loads[value]+' đến '+planets[dest.planet]+'. Bưu thiếp đã treo tại nhà.';
+ }else if(op==='hint'&&row&&!t.task&&t.stage==='load'){
+  row.help=Math.min(3,row.help+1);
+  feedback=clue(row,t.slots);
  }else if(op==='hint')feedback=hint(s,t);
  else return 'Việc này chưa sẵn sàng.';
  if(op!=='push'||t.stage!=='arrived')t.feedback=feedback;

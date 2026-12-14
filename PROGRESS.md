@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · Mục 46** · Nhánh `codex/46-bo-gio` sau [#60](https://github.com/linhhuynh3112-cyber/lang-trang/pull/60). [LT-004](AUDIT_BACKLOG.md#lt-004) chờ xác minh trên main. Chạy `node tools/basket-smoke.mjs`, kiểm tra dự đoán, tự sửa và báo cáo sau khôi phục. [Phiếu quan sát trống](docs/39-46/bo-gio/quan-sat.md). Đây là mục cuối, tiếp tục audit và chờ duyệt kế hoạch mới.
+
 **14/12/2026 · Sau [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5)** · Mục 45 đã hợp nhất. 295/295 đạt, bốn hồ sơ giao rau ngoại tuyến đúng số kiện. [LT-001 đã giải quyết](AUDIT_BACKLOG.md#lt-001). [LT-005](AUDIT_BACKLOG.md#lt-005) chờ trình đọc màn hình. Phiên kế tiếp đối chiếu PR và [nhật ký](AUDIT_BACKLOG.md), làm [46](docs/39-46/46.md) với [LT-004](AUDIT_BACKLOG.md#lt-004) nếu chưa có phiên khác. Giữ vị trí giỏ đang xếp ở bản lưu cũ. LT-008 và LT-009 cần duyệt phạm vi.
 
 **14/12/2026 · Mục 45** · Nhánh `codex/45-bua-com` trên `12c1982` sau [#57](https://github.com/linhhuynh3112-cyber/lang-trang/pull/57). [Giao rau đến lời hẹn](docs/39-46/bua-com/giao.jpg). [LT-001 và LT-005](AUDIT_BACKLOG.md#lt-001) chờ kiểm tra lại trên main. Chạy `node tools/meal-smoke.mjs`, đối chiếu số kiện, tên món và lời hẹn khi xếp dở. Kiểm tra PR trước khi tiếp tục. [LT-004](AUDIT_BACKLOG.md#lt-004) dành cho 46.
@@ -32,9 +34,32 @@ Bắt đầu ở hàng đầu tiên chưa hợp nhất, sau khi đối chiếu [
 | [43 · Máy quay và nút điều khiển](docs/39-46/43.md) | Đã hợp nhất | [#52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/52) · `codex/43-may-quay` | [Ảnh cùng góc](docs/39-46/may-quay/doi-chieu.jpg) · [390](docs/39-46/may-quay/390.mp4) · [768](docs/39-46/may-quay/768.mp4) · 282/282. Chưa thử máy thật. |
 | [44 · Xếp giỏ lên xe 3D](docs/39-46/44.md) | Đã hợp nhất | [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55) · `codex/44-xep-gio` | [Xe lệch và cân](docs/39-46/xep-gio/doi-chieu.jpg) |
 | [45 · Từ chiếc xe đến bữa cơm](docs/39-46/45.md) | Đã hợp nhất | [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) · `codex/45-bua-com` | [Giao rau](docs/39-46/bua-com/giao.jpg) |
-| [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chưa triển khai | — | — |
+| [46 · Bộ giỏ mới và lần tự làm](docs/39-46/46.md) | Chờ kiểm tra PR | `codex/46-bo-gio` | [Hai kết quả](docs/39-46/bo-gio/ket-qua.jpg) |
 
 ## Nhật ký giai đoạn 39–46
+
+### Mục 46 · Bộ giỏ mới và lần tự làm · 14/12/2026
+
+[Phiếu 46](docs/39-46/46.md) · [LT-004](AUDIT_BACKLOG.md#lt-004) · [Audit #60](https://github.com/linhhuynh3112-cyber/lang-trang/pull/60). Nhánh `codex/46-bo-gio`, gốc `d3fe6d1`. Chỉ cân xe ở Trái Đất. Lượt đầu giữ 1, 2, 3 kg để làm quen với xe 3D. Khi chơi lại, Mầm đề nghị một cách chia giỏ trên giấy. Trẻ dự đoán trái, phải hoặc cân bằng rồi tự xếp theo cách của mình. Dự đoán đầu được lưu riêng. Xe cho biết chênh lệch, cho đổi bên và giải thích hai tổng khi lên đường. Ba mức hỗ trợ lần lượt nhắc nhìn trục, so tổng rồi cho xem cách xếp.
+
+[Trước và sau](docs/39-46/bo-gio/doi-chieu.jpg) · Cột trái là `06373d4` cùng mã game với `d3fe6d1`, bên phải là bản 46. Cùng hồ sơ Người 82, thung lũng sáng nắng, 106%, DPR 1, 390 × 844. Hàng đầu là bản đồ, kế đến là lúc thử lệch rồi mở bộ mới. [Dự đoán, lặp vị trí và tự sửa](docs/39-46/bo-gio/tu-sua.jpg) · [Đúng ngay và xem cách xếp](docs/39-46/bo-gio/ket-qua.jpg).
+
+| Hồ sơ | Bộ giỏ theo thứ tự, kg | Dự đoán đầu | Lần thử đủ giỏ | Góc phụ huynh |
+|---|---|---|---|---|
+| A, 390 và 768 | 1, 2, 3 | Làm quen | 2, không tính bấm thử trống | Đúng sau gợi ý 1 |
+| A, 390 và 768 | 10, 6, 4 | Phải ở 390, trái ở 768. Phải nặng hơn | 2, chuyển 6 sang phải sau khi lệch 16 với 4 | Tự sửa đúng |
+| B, 390, bản cũ | 1, 2, 3 | Chưa biết | Không suy ra | Chưa có dữ liệu |
+| B, 390, hai thẻ | 10, 6, 4 | Cân bằng, chưa đúng | 1, giỏ 10 ở trái | Đúng ngay khi thử xe |
+| B, 390 | 1, 5, 4 | Phải, chưa đúng | 1, giỏ 5 ở phải | Đúng sau khi xem cách xếp |
+| B sau khôi phục | 10, 6, 4 | Cân bằng | 0, mới đặt giỏ đầu | Đang xếp |
+
+A và B ở bảng trên là hồ sơ Chromium 158 Linux mô phỏng. Đã thử chuột, chạm, kéo, phím, giảm chuyển động, WebGL phần mềm và Canvas. Từ mục tiêu của Mầm, thử thiếu và lệch, thoát, mở lại ngoại tuyến, tự sửa, giao rau, đặt tên, hẹn, xếp dở, tải lại, làm lời hẹn và cân bộ mới. Lặp trái, trái, phải ở lượt hai từng đi được. Nay xe dừng và báo trái nặng hơn phải 12 kg. Sau khi sửa, sổ dự án vẫn một kiện, ví 28/20/8. Đã kiểm tra nhấn lặp, mốc thủ công và khôi phục. Không đổi luật thưởng, câu hỏi, lịch ôn 45 kỹ năng hay tiến độ lớp 4.
+
+[Học liệu](dist/basket-lesson.js) tách khỏi [nhật ký](dist/basket-record.js) và lệnh xe. Liên hệ [Toán 4 Kết nối tri thức tập 1](dist/questions.js) M1, cộng và trừ số tự nhiên `m-add`, `m-subtract`, mức khởi động. So sánh khối lượng bằng kg. Chưa gắn số bài SGK, chưa có nội dung lớp 5. Không cộng minh chứng thành thạo. Lưu tại chỗ tối đa 12 bộ, gồm cả bộ đang xếp. Không thu tên, ảnh hay giọng nói. Phiếu luyện tập in riêng, báo cáo cân xe nằm ngoài bộ lọc luyện tập.
+
+Node 22.24.0, 295 → 303 kiểm thử đạt. Riêng game, parent-report và save-history đạt 80/80. [Kiểm thử bộ giỏ](checks/basket-record.test.js) chạy 18 lượt chơi lại cho từng hạt giống 82, 15, 102 và 1337, kiểm tra hai phía, giới hạn nhật ký và bản lưu lỗi. [Kịch bản cân xe](tools/basket-smoke.mjs) dùng máy chủ :8000 và CHROMIUM, đặt SHOTS nếu cần ảnh. Đã thử parent-report-smoke, offline-smoke, cart-load-smoke và meal-smoke. Không sửa trình vẽ. Chưa đo hiệu năng trên máy thật. [Quy trình thử 10 phút mỗi máy](QUALITY_STANDARDS.md#thiet-bi).
+
+**Kết thúc phạm vi 39–46 khi PR này hợp nhất.** Từ sân, ba công trình và ánh sáng đến Mầm, máy quay, xe và bếp, đã có một hành trình kiểm tra được trên trình duyệt. Trẻ vẫn có thể chỉnh theo độ nghiêng trước khi bấm. Số lần thử chưa cho biết trẻ có tự giải thích được phép cộng. Không suy ra hiệu quả học hay mức AAA. Chưa quan sát học sinh, nghe trình đọc màn hình hoặc thử iPhone và Android thật. Dùng [phiếu trống hai buổi](docs/39-46/bo-gio/quan-sat.md) và [chuẩn sáu mã](QUALITY_STANDARDS.md#quan-sat). Tiếp tục audit, chờ duyệt trước khi làm thêm.
 
 ### Mục 45 · Từ chiếc xe đến bữa cơm · 14/12/2026
 

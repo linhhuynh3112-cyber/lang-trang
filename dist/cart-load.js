@@ -1,3 +1,4 @@
+import {current,forecast,pending} from './basket-record.js';
 import {tilt,trip,weights} from './cart-journey.js';
 import {openYard} from './cart-yard.js';
 
@@ -18,7 +19,7 @@ export function loadPanel(s){
   '<canvas class="cart-scene" width="1008" height="728" role="img" aria-label="'+label+'"></canvas>'+
   kg.map((n,i)=>'<span data-label="'+i+'" aria-hidden="true">'+n+' kg</span>').join('')+
   '</div>'+
-  '<div class="yard-controls"><button type="button" class="yard-turn" aria-label="Đổi góc nhìn xe">↻</button><p class="yard-goal">Cân hai khay với cả 3 giỏ.</p>'+
+  '<div class="basket-question" hidden></div><div class="yard-controls"><button type="button" class="yard-turn" aria-label="Đổi góc nhìn xe">↻</button><p class="yard-goal">Cân hai khay với cả 3 giỏ.</p>'+
   '<p class="yard-guide">Kéo giỏ lên khay hoặc chọn giỏ rồi chọn bên.</p>'+
   '<div class="cart-baskets">'+kg.map((n,i)=>'<button type="button" data-cart-basket="'+i+'" class="cart-basket"><b>'+n+' kg</b><small></small></button>').join('')+'</div>'+
   '<div class="yard-sides">'+[-1,1].map(k=>'<button type="button" data-cart-side="'+k+'"></button>').join('')+'</div>'+
@@ -60,6 +61,17 @@ export function mountLoad(dialog,s,eco,reduce,commit){
   const t=trip(state);
   cancel();rev=t.rev;info=overview(state);
   const {kg,slots,delta,left,right,missing,direction,label}=info;
+  const row=current(t),ask=pending(row);
+  const card=root.querySelector('.basket-question');
+  card.hidden=!ask;
+  root.querySelector('.yard-controls').hidden=ask;
+  view.inert=ask;
+  if(ask){
+   card.innerHTML=forecast(row);
+   for(const b of card.querySelectorAll('[data-guess]'))b.dataset.value='earth|'+rev+'|guess|'+b.dataset.guess;
+  }else card.replaceChildren();
+  const hint=root.querySelector('[data-op=hint]');
+  hint.textContent=row?['Gợi ý 1','Gợi ý 2','Xem cách xếp','Xem lại'][row.help]:'Gợi ý';
   select(-1);
   boxes.forEach((b,i)=>{
    b.querySelector('b').textContent=labels[i].textContent=kg[i]+' kg';

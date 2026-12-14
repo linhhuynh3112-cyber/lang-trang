@@ -705,6 +705,7 @@ function actOnCart(encoded){
   if(travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
   else renderDialog();
   if(travelling)return;
+  if(op==='guess')dialog.querySelector('[data-cart-basket]')?.focus();
   if(planet==='earth'&&['promise','keep','dish'].includes(op)){
    dialog.querySelector('.panel-body').scrollTop=0;
    (dialog.querySelector('.meal-promise button')||dialog.querySelector('h2'))?.focus({preventScroll:true});

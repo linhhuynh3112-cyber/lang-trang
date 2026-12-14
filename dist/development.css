@@ -457,3 +457,15 @@ canvas.room-scene:active{cursor:grabbing}
 .meal-promise button{max-width:45%;background:#194a42;color:#fff}
 .meal-skip:focus-visible,.meal-promise button:focus-visible{outline:3px solid #ce6f00;outline-offset:2px}
 .meal-route span:last-child{flex:1.6}
+
+.basket-question{padding:14px 16px 6px}
+.basket-question p{margin:.6rem 0}
+.basket-plan,.basket-vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.basket-plan{margin-top:12px;background:#efddae;border-radius:12px;padding:8px}
+.basket-plan span{background:#fffaf0;color:#5a361b;border-radius:8px;padding:8px 2px}
+.basket-plan b{display:block;font-size:1.08rem;margin-top:4px}
+.basket-vote{grid-template-columns:1fr 1.4fr 1fr}
+.basket-vote button{background:#205746;color:white;border-radius:12px;border:0}
+.balance-report ol{padding-left:1.4rem}
+.balance-report li{padding:10px 0;border-top:1px solid #cabe9c}
+.balance-report li p{margin:4px 0}
