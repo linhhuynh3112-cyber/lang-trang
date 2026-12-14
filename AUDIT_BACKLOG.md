@@ -1,21 +1,21 @@
 # Làng Trạng · Nhật ký chơi thử và ưu tiên nâng cấp
 
-[Quy trình bàn giao](HANDOFF.md) · [Tiến độ](PROGRESS.md) · [Lộ trình](ROADMAP.md#ke-hoach-39-46)
+[Quy trình bàn giao](HANDOFF.md) · [Tiến độ](PROGRESS.md) · [Lộ trình](ROADMAP.md#ke-hoach-47-52)
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Ưu tiên LT-008 trong Mục 47 (giao diện sân làng). Việc ngoài phiếu vẫn cần duyệt.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Tiếp theo là Mục 48, mỹ thuật 3D. Việc ngoài phiếu vẫn cần duyệt.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Chờ xác minh trên main sau Mục 47 | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Tái hiện cả hai khổ, chờ phiếu học tập | Luyện tập Tiếng Anh · 29, 35 |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
 | P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-011](#lt-011) | Chọn đúng cây bàng vẫn bị hỏi nhà cạnh gì khi câu chưa đủ | Lỗi phản hồi, cần duyệt | Gửi lời chỉ đường |
+| P2 | [LT-018](#lt-018) | Cư dân đứng trùng nhau khi làng đông | Tái hiện trong cảnh dựng, cần đối chiếu làng chơi thật | 48, 51 |
 | P2 | [LT-014](#lt-014) | Phải bỏ cả phần đúng để sửa một gáo thừa | Đề xuất, cần duyệt | Dẫn nước vào luống |
 | P2 | [LT-012](#lt-012) | Gợi ý yêu cầu nhìn khe dưới chân kệ nhưng hình chỉ có mặt kệ | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
 | P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
@@ -59,21 +59,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. Nhấn Escape rồi mở **Luyện tập · Tiếp tục Tiếng Anh**. [Sau khi quay lại](docs/audit/2026-12-14/tieng-anh-sau.jpg), gợi ý và nhật ký `retry` vẫn còn, nhưng đáp án đã chọn, phản hồi **Chưa đúng** và chế độ trắc nghiệm đều mất. Bảng trở về ráp chữ trống. Tải lại khi ngoại tuyến cho cùng kết quả.
 3. Mong đợi lượt đang làm trở lại cùng kiểu nhập, đáp án sai và phản hồi, để trẻ tiếp tục từ đúng điểm dừng. Cần lưu phần lựa chọn theo mã câu, từ chối dữ liệu cũ khi câu đã đổi và không biến một lần thử thành hai lần.
 4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
-
-### LT-008
-
-**15/12/2026 · 00 giờ 28** · Main `35fa2a6` vẫn nhận nhầm chạm ở 390 × 844. Tại (171, 365), lời mời phủ y = 329–388. Bản thử 0.3.0 trên `codex/ui-47` cùng gốc đặt nút ở y = 687–741. Tại 768 × 1024, Mầm ở (351, 441) vẫn nhận chạm trên cả hai bản. [Hồ sơ đối chiếu](#kiem-tra-47). Sau hợp nhất, chạy lại cả hai khổ có và không có sự kiện trước khi đóng.
-
-**21 giờ 04 · 14/12/2026** · Đã duyệt trong Mục 47. [Kiểm tra lại trên main 787c070](docs/audit/2026-12-14/dieu-390.jpg) với tình huống diều cố định. Điểm (171, 365) vẫn kích hoạt lời mời. Kiểm tra trên nhánh rồi xác minh lại trên main trước khi đóng.
-
-**Lỗi giao diện · Phát hiện và kiểm tra ngày 14/12/2026 · P2.** [Main b544728](https://github.com/linhhuynh3112-cyber/lang-trang/commit/b5447288dcb612ba236c0c5be15e30f083cd5ffd), Chromium 158 Linux, WebGL phần mềm, cảm ứng mô phỏng 390 × 844, ngoại tuyến. Lỗi xảy ra trước khi vào cận cảnh, khác LT-007. Trẻ có thể vào nhầm hoạt động nhưng còn đường qua nút mục tiêu.
-
-1. Vào sân Người, thung lũng 82, sáng nắng, tâm (−1,04, −2,02), góc 0°, 106%. Đợi lời mời “Diều đòi làm học sinh”. Loại sự kiện thay đổi theo lượt.
-2. Vị trí (171, 365) trên Mầm ban đầu thuộc bản đồ. Khi lời mời hiện, nút “Thu dây diều” phủ từ x=10 đến 240, y=329 đến 388. Chạm điểm cũ tham gia sự kiện, chuyển sang 150%. Có thể vào cảnh Mầm từ nút “Theo củ cà rốt lăn”.
-3. Mong đợi Mầm và củ vẫn nhìn thấy, hai hành động có vùng riêng. [Ảnh trước và khi lời mời hiện](docs/audit/2026-12-14/su-kien.jpg). Đối chiếu bản trước #52 (dist trùng `5911656`), cùng tọa độ bị “Hứng chiếc bánh” che và nhận chạm.
-4. Có thể kiểm tra tiếp bằng cách ghi phần tử dưới điểm chạm trước khi nhấn. Cần duyệt thay đổi vị trí lời mời trên bản đồ ngoài phạm vi đã hợp nhất của #52. Thử dời nút khi giao vùng với nhân vật. Nghiệm thu trên cả hai khổ, khi có và không có sự kiện, chạm Mầm và củ vào đúng cận cảnh, chạm nút vẫn tham gia sự kiện đúng một lần. Không cho chạm xuyên nút.
-
-**Thử lại 14/12/2026 trên main `52da3fa`**, cùng cấu hình 390 × 844. [Trước, khi hiện lời mời, sau chạm và khi dùng phím](docs/audit/2026-12-14/dan-vit.jpg). Lần này “Giơ cờ cho đàn vịt” phủ x=10–225, y=329–388. Chạm (171, 365) vào sự kiện và phóng lên 150%. Dùng Enter trên mục tiêu vẫn đến được Mầm, Escape quay lại. Lỗi còn ở nhiều loại sự kiện.
 
 ### LT-002
 
@@ -127,6 +112,14 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 **Thử lại 14/12/2026 trên main `c7fa895`** · Ở cả hai khổ sau khi chêm kệ, chọn riêng “cạnh cây bàng” vẫn bị hỏi nhà cạnh gì. Bỏ và ghép đủ câu thì tìm đúng Mực. LT-011 còn mở.
 
+### LT-018
+
+**Lỗi hiển thị · P2 · phát hiện và kiểm tra 15/12/2026.** Main `9af3a8a`, Chromium 158 Linux, WebGL phần mềm 390 × 844. Khó phân biệt người làm việc và đồ đang cầm. Chưa thấy chặn chơi.
+
+1. Dùng Scene với Người 82 thung lũng, chỉ số thời kỳ 3, thêm nhà cấp 2 ở x từ −4 đến 1, y = 2 trong hồ sơ dựng. Tắt nhãn, sáng nắng, tâm (−1, 0), 144%, khung 4 giây. [Ảnh](docs/audit/2026-12-15/dong.jpg).
+2. Mong đợi từng người có chỗ đứng. Thực tế hai người 30 và 33 cùng (−0,89, −3,30), nhiều người khác chen ở sân. Đây là phép thử tải, chưa xác nhận cùng mật độ qua xây dựng thông thường.
+3. Mục 48 đối chiếu lớp che và theo chân. Thử tiếp bằng làng phát triển qua giao diện. Nếu cần đổi cách phân chỗ làm việc, trình duyệt phạm vi trước khi sửa lịch cư dân. Nghiệm thu với bốn góc quay, không xếp trùng điểm làm việc, giữ lối đi và sản lượng khi trở lại, đối chiếu Mục 51.
+
 ### LT-014
 
 **Đề xuất sửa thao tác · P2 · Phát hiện và thử 14/12/2026.** Main `67fff3f`, Chromium 158 Linux ngoại tuyến, cảm ứng mô phỏng trên cả hai khổ. Một lỗi đếm có thể buộc trẻ làm lại cả luống đã đúng. Vẫn sửa được và kết quả chấm đúng.
@@ -168,6 +161,23 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-008
+
+**Đã xác minh ngày 15/12/2026 lúc 01 giờ 23** · [#76](https://github.com/linhhuynh3112-cyber/lang-trang/pull/76), main `9af3a8a`. Chromium 158 Linux, 390 × 844 và 768 × 1024, ngoại tuyến. [Kịch bản](tools/hud-smoke.mjs) chạm riêng Mầm và củ cà rốt, có và không có diều, đều mở cận cảnh. Lời mời chỉ nhận một lần khi chọn riêng. [Ảnh so sánh](PROGRESS.md#tien-do-47-52).
+
+**15/12/2026 · 00 giờ 28** · Main `35fa2a6` vẫn nhận nhầm chạm ở 390 × 844. Tại (171, 365), lời mời phủ y = 329–388. Bản thử 0.3.0 trên `codex/ui-47` cùng gốc đặt nút ở y = 687–741. Tại 768 × 1024, Mầm ở (351, 441) vẫn nhận chạm trên cả hai bản. [Hồ sơ đối chiếu](#kiem-tra-47). Sau hợp nhất, chạy lại cả hai khổ có và không có sự kiện trước khi đóng.
+
+**21 giờ 04 · 14/12/2026** · Đã duyệt trong Mục 47. [Kiểm tra lại trên main 787c070](docs/audit/2026-12-14/dieu-390.jpg) với tình huống diều cố định. Điểm (171, 365) vẫn kích hoạt lời mời. Kiểm tra trên nhánh rồi xác minh lại trên main trước khi đóng.
+
+**Lỗi giao diện · Phát hiện và kiểm tra ngày 14/12/2026 · P2.** [Main b544728](https://github.com/linhhuynh3112-cyber/lang-trang/commit/b5447288dcb612ba236c0c5be15e30f083cd5ffd), Chromium 158 Linux, WebGL phần mềm, cảm ứng mô phỏng 390 × 844, ngoại tuyến. Lỗi xảy ra trước khi vào cận cảnh, khác LT-007. Trẻ có thể vào nhầm hoạt động nhưng còn đường qua nút mục tiêu.
+
+1. Vào sân Người, thung lũng 82, sáng nắng, tâm (−1,04, −2,02), góc 0°, 106%. Đợi lời mời “Diều đòi làm học sinh”. Loại sự kiện thay đổi theo lượt.
+2. Vị trí (171, 365) trên Mầm ban đầu thuộc bản đồ. Khi lời mời hiện, nút “Thu dây diều” phủ từ x=10 đến 240, y=329 đến 388. Chạm điểm cũ tham gia sự kiện, chuyển sang 150%. Có thể vào cảnh Mầm từ nút “Theo củ cà rốt lăn”.
+3. Mong đợi Mầm và củ vẫn nhìn thấy, hai hành động có vùng riêng. [Ảnh trước và khi lời mời hiện](docs/audit/2026-12-14/su-kien.jpg). Đối chiếu bản trước #52 (dist trùng `5911656`), cùng tọa độ bị “Hứng chiếc bánh” che và nhận chạm.
+4. Có thể kiểm tra tiếp bằng cách ghi phần tử dưới điểm chạm trước khi nhấn. Cần duyệt thay đổi vị trí lời mời trên bản đồ ngoài phạm vi đã hợp nhất của #52. Thử dời nút khi giao vùng với nhân vật. Nghiệm thu trên cả hai khổ, khi có và không có sự kiện, chạm Mầm và củ vào đúng cận cảnh, chạm nút vẫn tham gia sự kiện đúng một lần. Không cho chạm xuyên nút.
+
+**Thử lại 14/12/2026 trên main `52da3fa`**, cùng cấu hình 390 × 844. [Trước, khi hiện lời mời, sau chạm và khi dùng phím](docs/audit/2026-12-14/dan-vit.jpg). Lần này “Giơ cờ cho đàn vịt” phủ x=10–225, y=329–388. Chạm (171, 365) vào sự kiện và phóng lên 150%. Dùng Enter trên mục tiêu vẫn đến được Mầm, Escape quay lại. Lỗi còn ở nhiều loại sự kiện.
 
 ### LT-004
 
@@ -352,3 +362,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Main `35fa2a6` (0.2.1) và bản thử Mục 47 (0.3.0, cùng gốc). Chromium 158 Linux, hồ sơ riêng, chuột, phím, chạm mô phỏng, ngoại tuyến. Người 82, sáng nắng 106%, WebGL phần mềm, 390 × 844 và 768 × 1024. Tái hiện [LT-008](#lt-008) với lời mời diều cố định. Bản thử cho chạm Mầm lẫn củ cà rốt vào cận cảnh, lời mời riêng vẫn hoạt động. Từ mục tiêu đến lúc xe lên đường, thử 1 đối diện 2 + 3, thoát, tải lại, chuyển 2 sang trái được 3 = 3. Ví 28/20/8.
 - Thử vận dụng ở 768 × 1024, Canvas 2D, giảm chuyển động. Xếp 1 + 2 = 3, giao rau cho Vừng, đổi sang bộ 10, 6, 4. Lặp vị trí cũ bị báo bên trái nặng hơn 12 kg. Thoát, mở lại và sửa thành 10 = 6 + 4. Hai bản cùng ghi hai lần thử bộ mới, một kiện ở sổ giao, không cộng thêm vào kho hay ví. [Học liệu](dist/basket-lesson.js) ghi Toán 4, M1, mức 0, cộng và trừ số tự nhiên. [Thư viện](dist/questions.js) đối chiếu được tập 1 Kết nối tri thức với cuộc sống, chưa xác định số bài cụ thể.
 - Trong phút đầu trên bản thử, bảng gỗ và la bàn thu gọn để lộ sân, mục tiêu gắn củ cà rốt. Mô hình và diễn xuất giữ nguyên. Chạm nhầm ít có cơ hội cắt ngang lời nhờ của Mầm ở góc mẫu. Bếp vẫn ở màn riêng. Đổi vị trí giỏ buộc thay cách xếp, chưa chứng minh học sinh hiểu vì sao. Cần tiếp tục theo dõi LT-016 trên iOS và LT-017 ở phần học tập. Điều hướng trong mô phỏng 3D từng quá hạn 6 giây trên cả hai bản khi chạy đồng thời, kiểm tra 2D đạt cả hai khổ. Chưa đo máy thật, trình đọc màn hình hoặc học sinh. Không thêm mã mới.
+
+### 01 giờ 23 · 15/12/2026 · giờ Việt Nam
+
+- Main `9af3a8a` · 0.3.0 sau #76. Đóng LT-008. Trong phút đầu có thể chọn Mầm khi có diều. Cân sai 1 đối diện 2 + 3 kg, thoát, tải lại ngoại tuyến và chuyển 2 sang trái, xe cân và đi tiếp. Ở 768 × 1024 dự phòng 2D, giao rau cho Vừng, đổi bộ giỏ. Xếp theo vị trí cũ lệch 12 kg, quay lại sửa 10 = 6 + 4, sổ vẫn một kiện và ví 28/20/8. Toán 4 tập 1 Kết nối tri thức, cộng trừ M1 mức 0 theo basket-lesson.js và questions.js, chưa rõ số bài.
+- Chromium 158 Linux, chuột, phím và chạm mô phỏng, WebGL phần mềm hai khổ. Tắt nhãn thấy tay người mang giỏ khó phân biệt, cây lặp dáng và bờ thẳng, còn khoảng cách với tranh định hướng. Ghi LT-018 ở cảnh đông. Chưa thử iOS, Android, trình đọc màn hình hay học sinh thật. Ưu tiên đối chiếu Mục 48, giữ LT-016 và LT-017.
