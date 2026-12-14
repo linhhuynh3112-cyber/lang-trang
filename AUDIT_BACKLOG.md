@@ -4,12 +4,13 @@
 
 ## Việc còn mở
 
-Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Sửa LT-008, LT-009 hoặc triển khai đề xuất LT-010 cần duyệt phạm vi.
+Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Sửa LT-008, LT-009, LT-011 hoặc triển khai đề xuất LT-010 cần duyệt phạm vi.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
+| P2 | [LT-011](#lt-011) | Chọn đúng cây bàng vẫn bị hỏi nhà cạnh gì khi câu chưa đủ | Lỗi phản hồi, cần duyệt | Gửi lời chỉ đường |
 | P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -52,6 +53,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 **Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
 
+### LT-011
+
+**Lỗi phản hồi · P2 · Phát hiện và kiểm tra 14/12/2026.** [Main f4ea9d9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/f4ea9d99cf3de0ab526f4debde854a2dbe4470d3), Chromium 158 Linux ngoại tuyến, WebGL phần mềm, 390 × 844 và 768 × 1024 mô phỏng. Dễ khiến trẻ bỏ mốc đã tìm đúng khi cần sửa cấu trúc câu. Vẫn tự sửa được, chưa thấy sai thưởng.
+
+1. Giao rau cho Vừng, vào “Gửi lời chỉ đường”. Mực đợi ở nhà mái xanh cạnh cây bàng. Chọn riêng “cạnh cây bàng” rồi “Cho người giao thư đi thử”. Hình cho thấy người đưa thư cạnh nhà bên cây bàng, nhưng game hỏi “Bên cạnh nhà cần có gì nữa?”. Xin giúp vẫn hỏi chi tiết phân biệt hai nhà.
+2. [Thử riêng bốn mảnh ở 390 × 844](docs/audit/2026-12-14/bon-manh.jpg). Câu hỏi giống nhau dù người giao thư đứng giữa, cạnh ao hay cạnh cây. [Ở 768 × 1024](docs/audit/2026-12-14/gui-thu.jpg), từ trái sang phải là mốc đúng đứng riêng, câu đủ nhưng sai mốc sau tải lại, đổi mốc và kết quả. Với câu đủ, game chỉ rõ đã tới ao và cần tìm cây bàng.
+3. Mong đợi phản hồi phân biệt thiếu lời dẫn và sai địa điểm. Ví dụ khi đã có mốc đúng, “Em đã tìm đúng cây bàng. Hãy bắt đầu bằng lời yêu cầu rồi tả mái nhà. Đặt mốc này cuối câu nhé.” Để trẻ tự ghép. Kiểm tra [phản hồi và gợi ý](dist/cart-journey.js), [vị trí người giao thư](dist/cart-art.js) và tên truy cập của hình. Ngoài 39–46, cần duyệt trước khi sửa.
+4. Nghiệm thu trên hai khổ với từng mảnh riêng, câu thiếu mốc, sai mốc và đúng. Lời nhắc và mô tả hình phải khớp với lựa chọn, không hỏi lại mốc đã đúng. Thoát và mở lại giữ câu dang dở, tự sửa và thử lại chỉ có một dấu hoàn tất, không tăng ví hoặc số kiện.
+
 ### LT-010
 
 **Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 14/12/2026.** [Main 52da3fa](https://github.com/linhhuynh3112-cyber/lang-trang/commit/52da3fab29fe7330f58050dfab2eeaee20739653), Chromium 158 Linux, cảm ứng mô phỏng ngoại tuyến. Trẻ mới học số đếm vẫn có thể thử tiếp nhưng thiếu cách nối từ tiếng Anh với số lượng ngay khi xin giúp.
@@ -71,6 +81,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · Ở cả hai khổ Chromium, nhãn bến đọc số giỏ còn lại, “Phải nặng hơn” khi 1 và 5 kg rồi “Xe đã cân” khi mỗi bên 3 kg. Lên đường đọc cột 0 trên 3. Đi cùng Mầm tới Vừng vẫn đọc “Xe chở rau trên đường, ở cột 3 trên 3”. Khi dựng sân chung ở 45, cho biết đã đến nơi và ai nhận rau. Chưa nghe trên trình đọc màn hình.
 
 - **14/12/2026 · [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5).** Chromium 158, cả hai khổ. Bến báo xe đã cân, đường báo tuyến và mốc, sân báo “Vừng đã nhận rau bên bếp” rồi tên món khi mở lại. Không còn đọc mốc 3 như đang đi. Còn kiểm tra thứ tự đọc, tiếng Việt và chuyển tiêu điểm với VoiceOver hoặc TalkBack trước khi đóng LT-005.
+
+- **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
 
@@ -194,3 +206,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main `52da3fa` sau #62, hồ sơ thử Người 82, Chromium 158 Linux WebGL phần mềm ngoại tuyến, chuột, phím và chạm mô phỏng. Từ Mầm đến bếp Vừng, nấu canh, hẹn lắp bàn rồi giao hai và ba cốc. Ở 768 × 1024, xếp như bộ 1, 2, 3 với bộ 10, 6, 4 bị lệch 12 kg, chuyển 6 kg sang phải thì cân. LT-004 vẫn đạt. Một kiện thực phẩm, ví giữ 28/20/8. Các nút túi cao 44 px. LT-008 và LT-009 còn tái hiện. Thêm LT-010 sau khi đối chiếu hai gợi ý ở 390 × 844.
 - [Thư viện](dist/questions.js) có cộng trừ tự nhiên mức khởi động M1 (Toán 4 Kết nối tri thức, tập 1). Đơn cốc luyện đọc số lượng và cỡ, gần “How many” mức 1 E1 (A1 Movers). Chưa có ánh xạ bài cụ thể của bộ lớp 4. Cảnh làng cho thấy xe và nhân vật, nhưng chuyển sang túi vẫn nhìn giỏ kg khi cần đếm cốc. Chưa đo hiệu năng dài hạn, nghe âm thanh, thử máy thật, trình đọc màn hình hay quan sát học sinh.
+
+### 16 giờ 27 · 14/12/2026 · Giờ Việt Nam
+
+- Main `f4ea9d9` sau #63, hồ sơ riêng Người 82, ngoại tuyến, chuột, phím và cảm ứng mô phỏng, giảm chuyển động ở 768 × 1024. Từ sân tuyết 106%, cân 1 + 2 = 3 kg, giao rau, chọn canh và hẹn lắp bàn. Thử lời nhắn thiếu và sai mốc, Escape, tải lại giữ “Hãy đến nhà mái xanh bên bờ ao”. Xin giúp, bỏ mảnh cuối, đổi sang cây bàng thì tìm được Mực. Gửi lại rồi sửa biển tới lớp từ ao sang cây bàng. Sau tải lại mỗi việc có một dấu, một kiện thực phẩm, ví 28/20/8. Nút ghép câu cao 44 px. Thêm LT-011 và kiểm tra nhãn LT-005.
+- Trẻ luyện đọc tìm địa điểm và sắp lời chỉ dẫn, gần [Tiếng Việt 4 Kết nối tri thức tập 2, Đọc hiểu thông tin](dist/questions.js) (`vi-reading`, mức 1). Chưa xác minh bài cụ thể hay độ khó tương đương. Biển đổi vị trí nút nhưng vẫn dùng cùng mốc, nên chưa chứng minh trẻ vận dụng được với đích mới. Cảnh 3D chuyển sang sơ đồ phẳng, vị trí người giao thư đổi theo mảnh, hình xe phía trên vẫn chiếm chỗ khi đọc. Chưa thử máy thật, trình đọc màn hình, hiệu năng dài hạn hoặc quan sát trẻ.
