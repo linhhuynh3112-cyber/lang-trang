@@ -73,6 +73,7 @@ import {moveBread} from './bread-routes.js';
 import {invitation,makeKite} from './kite.js';
 import {kitePanel,paintKitePanel,updateCord} from './kite-view.js';
 import {seedPanel,openSeed} from './seed-story.js';
+import {grove,grovePanel,groveInvite} from './grove.js';
 import {observe} from './wildlife.js';
 import {notebook,paintNotebook,watchCard} from './wildlife-view.js';
 import {greeting,household,changeVillage,villageBook} from './commons.js';
@@ -479,7 +480,7 @@ function show(name,fromStep){
  if(!dialog.open)panelOpener=document.activeElement;
  backToVillage=layer==='village'&&name!=='village';
  if(scene?.watch)cancelPlan();
- if(name==='economy')shiftChoice={};
+ if(name==='economy')shiftChoice=fromStep==='reserve'?{one:true,kind:'food'}:{};
  if(scene?.production?.replay)renderCallout();
  if(plan&&name!=='coordinates')cancelPlan();
  if(scene?.visit&&!(name==='resident'&&scene.visit.follow&&scene.visit.walker.id===conversation?.id)){stopWorkVisit();renderCallout();}
@@ -558,6 +559,7 @@ function renderDialog(fromStep){
   'bread-routes':()=>breadPanel(state,button),
   cart:()=>cartPanel(state,cartSelected),
   villagers:residentList,resident:residentPanel,
+  grove:()=>grovePanel(state,getBuildName('garden',state.race),button),
   development:()=>developmentPanel(state,villageName(activeVillage(state))),flowerFair:()=>fairPanel(state,button),parent:parentPanel,duo:duoPanel,adviser:adviserPanel,trail:trailPanel,economy:economyPanel,cake:()=>kitchen(state),garden:()=>garden(state,valveDraft()),archive:archivePanel,neighbours:scorePanel,neighbour:neighbourPanel,journal:journalPanel,visit:visitPanel,tailor:tailorPanel,build:buildPanel,learn:learningPanel,quest:questPanel,world:worldPanel,settle:settlementPanel,
   settings:settingsPanel,reset:resetPanel,coordinates:coordinatesPanel,about:aboutPanel
  };
@@ -809,6 +811,7 @@ function buildPanel(){
  const options=Object.entries(BUILDINGS).filter(([,b])=>filter==='all'||(filter==='ready'?b.era<=state.era:b.role===filter));
  const categories=[['all','Tất cả'],['ready','Đã mở'],['Học tập','Học tập'],['Đi lại','Đi lại'],['Trồng trọt','Trồng trọt']];
  return {title:'Xây dựng',caption:'Em hãy chọn một công trình, sau đó chọn vị trí trên bản đồ.',glyph:'hammer',style:'wide',body:`
+  ${groveInvite(state,button)}
   ${projectAdvice()?'<section class="shift-status"><strong>Công trình đã ghim</strong><p>'+projectAdvice()[0]+'</p>'+button(projectAdvice()[2],projectAdvice()[1],'button primary',projectAdvice()[3])+'</section>':''}<div class="shift-link">${button('economy',icon('market')+' Sinh hoạt & kinh tế','button secondary')}</div>
   <div class="filters">${categories.map(([k,v])=>`<button type="button" data-act="filter" data-value="${k}" class="choice filter${filter===k?' active':''}"${selected(filter===k)}>${v}</button>`).join('')}</div>
   <div class="build-grid">${options.map(([k,b])=>{
@@ -892,6 +895,7 @@ function renderCallout(){
   const b=BUILDINGS[existing.type],cap=capacity(existing,state.race),available=upgrades(existing);
   el.innerHTML=`<section class="build-inspector"><header><span class="tile-icon ${existing.type}">${icon(b.icon)}</span><div><h2>${getBuildName(existing.type,state.race)}</h2><p>Cấp ${existing.level}${existing.ornament&&existing.ornament!=='none'?' · '+ornaments[existing.ornament]:''}</p></div>${round('cancel-build','close','Đóng chi tiết')}</header>
    ${buildProgress(existing)<1?`<section class="site-clock"><strong>Nhật trình thi công</strong><progress max="100" value="${Math.round(buildProgress(existing)*100)}" data-build-clock="${key(existing.x,existing.y)}"></progress><small>Đang chuẩn bị</small></section>`:''}
+   ${existing.type==='garden'&&!existing.starter?button('grove','So sánh phần ăn','button primary'):''}
    ${!b.infra?button('room','Vào trong','button secondary'):''}
    ${!b.infra?button('plan-edit',existing.starter?'Xoay và trang trí':'Di chuyển, xoay và trang trí','button secondary',key(existing.x,existing.y)):''}
    ${existing.starter&&['school','garden','plaza'].includes(existing.type)?button('kite','Diều đón bạn','button secondary'):''}
@@ -932,7 +936,7 @@ function renderPlan(el,v){
     ${type==='plaza'?button('plan-flip','Đổi hướng','plan-turn'):`<label>Xoay lối vào<select id="plan-gate"><option value="">Tự động</option>${gates.map((side,i)=>`<option value="${i}" ${gate===i?'selected':''}>${side}</option>`).join('')}</select></label>`}
     <label>Trang trí<select id="plan-ornament">${Object.entries(ornaments).map(([id,name])=>`<option value="${id}" ${ornament===id?'selected':''}>${name}</option>`).join('')}</select></label>
    </div>`}
-  <p class="plan-status ${picked&&draft.error?'blocked':''}" role="status">${enough?status:walletGap(state,buy)}</p>
+  <p class="plan-status ${picked&&draft.error?'blocked':''}" role="status">${enough?status:walletGap(state,buy)}${!old&&type==='garden'&&enough&&!draft.error?' · Còn '+(state.wallet.math-buy.math)+' vàng và '+(state.wallet.vi-buy.vi)+' năng lượng':''}</p>
   <div class="plan-row">${button('cancel-build','Hủy','button secondary')}
    ${enough?`<button type="button" class="button primary" data-act="commit-build" ${draft.error||draft.unchanged?'disabled':''}>${action}</button>`:button('learn','Luyện tập','button primary')}
   </div>
@@ -1543,6 +1547,26 @@ const menuActions={
   focusStage(timeline(state).findIndex(row=>row.period===Number(v)));
   toast('Làng đã hoàn thành hoạt động cộng đồng.','success');
  }),
+ grove:()=>show('grove'),
+ 'grove-serve':()=>show('economy','reserve'),
+ 'grove-activity':()=>{
+  show('development');
+  focusStage(timeline(state).findIndex(t=>t.period===periodIndex(state)));
+ },
+ 'grove-find':()=>followTrace(grove(state).index),
+ 'grove-visit':()=>{
+  const garden=grove(state).existing;
+  if(garden)goToTile(garden);
+ },
+ 'grove-plan':()=>{
+  const {tile}=grove(state);
+  if(!tile||busy)return;
+  compactPlot=false;
+  plan=startPlan(state,'garden');
+  goToTile(tile);
+  // Leave the suggested site and its path above the phone's confirmation panel.
+  if(scene.width<580&&scene.height>640)scene.step(2,2);
+ },
  development:()=>show('development'),
  'stage-jump':v=>focusStage(Number(v)),
  'development-study':subject=>{

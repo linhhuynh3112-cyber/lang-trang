@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · 06 giờ 48** · [#84](https://github.com/linhhuynh3112-cyber/lang-trang/pull/84) đã hợp nhất Mục 51. Main `faf9464`, 0.7.0, [LT-020](AUDIT_BACKLOG.md#lt-020) đã xác minh. [LT-018](AUDIT_BACKLOG.md#lt-018) gặp ngay khi tạo làng, ưu tiên đầu P2, cần duyệt riêng. Đọc [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) khi còn mở, chưa thử lại hợp nhất PR này nếu chưa được chủ dự án tái xác nhận riêng. Kiểm tra nhánh, PR và lượt đang chạy trước [Mục 52](docs/47-52/phieu.md#52).
+
 **15/12/2026 · 06 giờ 33** · Main `8bb6acc` sau #83. [LT-018](AUDIT_BACKLOG.md#lt-018) gặp lại với năm nhà mới, cần duyệt sửa lịch. [LT-020](AUDIT_BACKLOG.md#lt-020) thuộc [Mục 51](docs/47-52/phieu.md#51). Kiểm tra PR của `codex/nga-re-51` trước khi tiếp tục. Đọc nhánh [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) nếu còn mở.
 
 **15/12/2026 · 05 giờ 38 · 0.6.0** · [#83](https://github.com/linhhuynh3112-cyber/lang-trang/pull/83) đã hợp nhất Mục 50. Chơi lại trên main `8bb6acc` xác minh [LT-019](AUDIT_BACKLOG.md#lt-019) ở cả hai thứ tự và hai lời nhắn đổi mốc, 318/318 đạt. Đọc nhánh [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) trước khi ghi nếu còn mở. Phiên sau đối chiếu [phiếu 51](docs/47-52/phieu.md#51) và LT-018 ở làng đông xây qua giao diện.
@@ -7,6 +9,8 @@
 **15/12/2026 · 05 giờ 30** · Main `5a03e21` sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). [LT-002](AUDIT_BACKLOG.md#lt-002) đạt thêm ở van và bát. [LT-019](AUDIT_BACKLOG.md#lt-019) còn trên main 0.5.0. Tiếp tục đúng nhánh `codex/hen-50`, kiểm tra PR trước khi làm tiếp.
 
 **15/12/2026 · 03 giờ 24** · [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) đã hợp nhất Mục 49, main `fbece3d`. LT-011 đạt, LT-002 và LT-017 còn kiểm tra thêm. Xem [LT-019](AUDIT_BACKLOG.md#lt-019) và nhánh `codex/hen-50` trước khi tiếp tục [Mục 50](docs/47-52/phieu.md#50).
+
+**15/12/2026 · Mục 51 · 0.7.0** · [Bên cánh bướm, số dư và ảnh](PROGRESS.md#tien-do-51) trên `codex/nga-re-51` từ `8bb6acc`. Đọc [nhật ký mới nhất](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md) trong [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) nếu còn mở và đối chiếu main. Hệ thống chặn hợp nhất #82, cần chủ dự án xác nhận lại riêng trước khi thử lại. Kiểm tra PR tính năng trước khi làm tiếp. Sau hợp nhất, chạy lại `tools/grove-smoke.mjs` trên main cho LT-020, xem LT-018 ngay khi tạo làng và ở làng năm nhà. Phiên kế tiếp mới chuyển [Mục 52](docs/47-52/phieu.md#52) nếu 51 đã hợp nhất.
 
 **15/12/2026 · Mục 50 · 0.6.0** · Xem [Phần cơm của Mực, ảnh và giới hạn](PROGRESS.md#tien-do-50) trên `codex/hen-50`, nền `5a03e21` sau [#81](https://github.com/linhhuynh3112-cyber/lang-trang/pull/81). Kiểm tra PR trước khi tiếp tục. Nếu đã hợp nhất, chạy lại `tools/promise-smoke.mjs` trên main và cập nhật [LT-019](AUDIT_BACKLOG.md#lt-019) trong [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) nếu còn mở, nếu không hãy đọc lại main và đối chiếu PR trước khi ghi. Đối chiếu hai thứ tự sửa đồ, lời nhắn làng 83 và ví trước khi chọn [Mục 51](docs/47-52/phieu.md#51). Luân phiên kiểm tra làng xây qua giao diện cho LT-018. LT-016 chờ iOS thật.
 
