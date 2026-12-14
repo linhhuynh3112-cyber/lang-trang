@@ -8,28 +8,17 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
-| P1 | [LT-001](#lt-001) | Hẹn với Mầm hoặc Vừng nhưng nút mục tiêu đưa về bến xe | Đã tái hiện | [45](docs/39-46/45.md) |
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-004](#lt-004) | Nhớ vị trí là đủ để cân bộ giỏ mới | Đề xuất sư phạm đã có trong kế hoạch | [46](docs/39-46/46.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
-| P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đã sửa ở bến, còn sân nhận | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
+| P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
 P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghiêm trọng hoặc kẹt luồng chính. P1 gây trở ngại lớn cho mục tiêu hoặc phương thức điều khiển. P2 làm giảm trải nghiệm nhưng còn cách thay thế. P3 là điểm cần làm rõ với tác động hiện biết nhỏ. Giữ nguyên mã qua các phiên, xếp theo mức rồi theo ảnh hưởng. Khi sửa, ghi PR và chuyển sang chờ kiểm tra. Chỉ đưa vào lịch sử đã xử lý khi có SHA trên main và kết quả thử lại.
 
 ## Bằng chứng và cách nghiệm thu
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
-
-### LT-001
-
-**768 × 1024 và 390 × 844.** Giao rau, chọn Súp nắng đầu mùa, hẹn sửa giỏ với Mầm. Chọn “Xếp lại xe với giỏ mới”, đóng bảng, tải lại ngoại tuyến và nhấn “Mầm đợi bên chiếc giỏ”.
-
-- Lời hẹn vẫn lưu nhưng bảng mở ở bộ 4, 6, 10 kg. Nút “Đan quai vào đáy giỏ” chỉ xuất hiện lại khi về sân chung. Người chơi phải đi thêm một chuyến để làm việc được nhắc.
-- Đối chiếu mục tiêu trong [app.js](dist/app.js) với các bước trong [cart-view.js](dist/cart-view.js). Cho phép trở về lời hẹn mà vẫn giữ cách xếp dở, hoặc chỉ dẫn rõ bước cần hoàn thành trước.
-- Kiểm tra cả hẹn làm bàn với Vừng, trước và sau tải lại. Nút phải dẫn đúng việc được ghi, kỷ vật chỉ nhận một lần và kiện rau không tăng.
-
-![Nút đan quai ở sân chung, lời nhắc trên bản đồ và màn xếp xe sau khi nhấn lời nhắc](docs/audit/2026-12-14/loi-hen.jpg)
 
 ### LT-003
 
@@ -66,6 +55,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Sau Mục 45, dùng phiếu 46 để đổi thứ tự và lưu dự đoán trước khi thử. Giữ tương thích với vị trí giỏ đã lưu giữa lượt.
 - Thử nhiều bộ có giỏ lớn ở từng vị trí. Lặp nguyên chuỗi thao tác không được luôn đúng. Cả hai cách xếp đối xứng vẫn hợp lệ, có phân biệt tự làm và dùng gợi ý.
 
+- **14/12/2026 · 390 × 844 và 768 × 1024, `12c1982` và nhánh `e91811e`.** Trên bản trước và sau, lặp trái, trái, phải vẫn cân cả hai bộ. Ưu tiên LT-004 trong 46. Đối chiếu thư viện M1 Toán 4 Kết nối tri thức, tập 1. Cộng, trừ và so sánh khối lượng ở mức khởi động, chưa gắn số bài SGK. Thử đổi chỗ giỏ lớn để phân biệt suy luận với nhớ vị trí.
+
 ### LT-005
 
 **Màn xếp xe ở cả hai kích thước, kiểm tra bổ sung bằng mã nguồn.** So cảnh 1 kg đối diện 5 kg với cảnh 3 kg mỗi bên. [cart-art.js](dist/cart-art.js) đặt cùng nhãn “Xe chở rau trên đường, ở cột 0 trên 3” cho hình ở cả hai trạng thái. Các nút vẫn ghi tổng từng bên nên còn cách đọc số.
@@ -75,7 +66,21 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · Ở cả hai khổ Chromium, nhãn bến đọc số giỏ còn lại, “Phải nặng hơn” khi 1 và 5 kg rồi “Xe đã cân” khi mỗi bên 3 kg. Lên đường đọc cột 0 trên 3. Đi cùng Mầm tới Vừng vẫn đọc “Xe chở rau trên đường, ở cột 3 trên 3”. Khi dựng sân chung ở 45, cho biết đã đến nơi và ai nhận rau. Chưa nghe trên trình đọc màn hình.
 
+- **14/12/2026 · [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5).** Chromium 158, cả hai khổ. Bến báo xe đã cân, đường báo tuyến và mốc, sân báo “Vừng đã nhận rau bên bếp” rồi tên món khi mở lại. Không còn đọc mốc 3 như đang đi. Còn kiểm tra thứ tự đọc, tiếng Việt và chuyển tiêu điểm với VoiceOver hoặc TalkBack trước khi đóng LT-005.
+
 ## Đã giải quyết
+
+### LT-001
+
+**768 × 1024 và 390 × 844.** Giao rau, chọn Súp nắng đầu mùa, hẹn sửa giỏ với Mầm. Chọn “Xếp lại xe với giỏ mới”, đóng bảng, tải lại ngoại tuyến và nhấn “Mầm đợi bên chiếc giỏ”.
+
+- Lời hẹn vẫn lưu nhưng bảng mở ở bộ 4, 6, 10 kg. Nút “Đan quai vào đáy giỏ” chỉ xuất hiện lại khi về sân chung. Người chơi phải đi thêm một chuyến để làm việc được nhắc.
+- Đối chiếu mục tiêu trong [app.js](dist/app.js) với các bước trong [cart-view.js](dist/cart-view.js). Cho phép trở về lời hẹn mà vẫn giữ cách xếp dở, hoặc chỉ dẫn rõ bước cần hoàn thành trước.
+- Kiểm tra cả hẹn làm bàn với Vừng, trước và sau tải lại. Nút phải dẫn đúng việc được ghi, kỷ vật chỉ nhận một lần và kiện rau không tăng.
+
+![Nút đan quai ở sân chung, lời nhắc trên bản đồ và màn xếp xe sau khi nhấn lời nhắc](docs/audit/2026-12-14/loi-hen.jpg)
+
+- **Đã giải quyết ngày 14/12/2026 · [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5).** Trước khi sửa, hai lời nhắc đều buộc giao thêm chuyến. Trên main, mở lại ngoại tuyến lúc 4 kg ở khay phải, nhấn Enter để đan quai hoặc lắp bàn ngay tại bến. Mỗi hồ sơ nhận đúng một kỷ vật, hết lời hẹn, giữ `slots=[1,0,0]`, tên Súp nắng đầu mùa và số kiện. [Đối chiếu](docs/39-46/bua-com/truoc-sau.jpg) · [Cả hai lời hẹn](docs/39-46/bua-com/hen.jpg). Đã thử đổi làng rồi về.
 
 ### LT-002
 
@@ -151,3 +156,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Main `a5c7c1d` sau #56, 286/286. Chromium 158 Linux, WebGL phần mềm, ngoại tuyến, hồ sơ Người 82 riêng. 390 × 844 chạm và phím, 768 × 1024 chuột và phím giảm chuyển động. Lấy củ, thử thiếu rồi lệch, nhờ gợi ý, thoát, quay lại, đổi 2 kg để cân, men suối tới 1 rồi qua cầu tới 3. Chọn Súp nắng đầu mùa, hẹn giỏ ở 390 và bàn ở 768.
 - LT-001 vẫn P1. Xếp lại, đặt 4 kg sang phải, tải lại. Cả hai lời nhắc mở đúng bản lưu `rev=17`, `slots=[1,0,0]` nhưng không có nút thực hiện lời hẹn. Phải cân lại và đi cùng Mầm mới làm được. Mỗi hồ sơ có một kỷ vật, một kiện ở sổ dự án 1 và ví 28/20/8. LT-005 vẫn đọc cột 3 khi đã đến. Kiểm tra lại cả hai trong 45, giữ nguyên vị trí giỏ khi làm việc đã hẹn.
 - Phép cộng, trừ và so sánh khối lượng liên hệ M1 Toán 4 tập 1, mức khởi động, chưa gắn bài cụ thể. LT-004 còn đúng với 4 + 6 = 10. Xe chuyển từ mô hình 3D sang hình phẳng và không diễn tả dỡ hàng. Chưa thử máy thật hay quan sát trẻ.
+
+### 13 giờ 40 · 14/12/2026 · Giờ Việt Nam
+
+- Đối chiếu `a5c7c1d` (cùng mã game với `12c1982` sau #57) với `e91811e` và [#58](https://github.com/linhhuynh3112-cyber/lang-trang/pull/58) trên [main 1216603](https://github.com/linhhuynh3112-cyber/lang-trang/commit/1216603fa0d3c0beb8a5397d5c5df53cfbf3a4c5). Chromium 158 Linux, SwiftShader và Canvas, 390 × 844 và 768 × 1024, hồ sơ Người 82 riêng, ngoại tuyến. Chạm, kéo, chuột và phím. Thử thiếu giỏ, lệch 1 với 5, gợi ý, thoát và sửa thành 3 với 3. Men suối tới 1 rồi chuyển qua cầu tới 3, đặt tên và hẹn. Đã xác minh LT-001. LT-005 còn kiểm tra bằng âm thanh. LT-004 vẫn mở.
+- Chơi lại trên main với bốn hồ sơ đã cân xe. Dùng [kịch bản giao](tools/meal-smoke.mjs). Cầu 2 → 3, men suối 1 → 2 → 3, cùng Mầm tới 3. Mỗi hồ sơ ghi một kiện cho dự án 1. Khi đã mở Mặt Trăng, kho 2 → 3, sổ dự án không tăng. Tải lại giữa lúc dỡ, bỏ qua, xem lại, hai thẻ và nhấn lặp đều giữ số kiện, ví không đổi. 295/295 đạt.
+- [Khung hình](docs/39-46/bua-com/giao.jpg) cho thấy rau từ xe tới bếp và món đã dọn. Trẻ có thể giữ lời hẹn dù đã xếp dở chuyến khác. Cảnh cận vẫn tách khỏi đường thực trên bản đồ. Chưa đo độ liền mạch trên máy thật. [Phép đo bản đồ](PROGRESS.md#tien-do-39-46) cho thấy trung vị 2D khi CPU chậm 4 lần tăng 74,2 → 83,4 ms. Cần lặp trước khi kết luận. Chưa thử loa, iPhone, Android hay quan sát học sinh. Chưa thêm việc ngoài kế hoạch.
