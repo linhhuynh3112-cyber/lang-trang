@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 18 giờ 45** · Main `24f33e3` sau #67. [Đọc hiểu Tiếng Việt](AUDIT_BACKLOG.md#18-giờ-45--14122026--giờ-việt-nam) qua hai khổ mô phỏng ngoại tuyến. Lặp B không được thưởng, tự sửa D thành công. 303/303 đạt. Chưa thử trên máy thật. Kiểm tra PR lịch sử phiên bản trong Cài đặt trước khi làm tiếp. Lượt audit sau thử nghe Tiếng Anh và điểm ngoại giao.
+
 **14/12/2026 · 18 giờ 26** · Main `90c7050` sau #66. [LT-015](AUDIT_BACKLOG.md#lt-015) đổi khung đèn thành chậu cây khi xem mẫu Toán cơ bản. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm khi mở lời giải. Lượt tới đổi sang đọc hiểu Tiếng Việt, thử chọn nhầm, mở gợi ý, kiểm tra tiêu điểm, năng lượng và báo cáo sau khi tải lại ngoại tuyến. Chờ duyệt kế hoạch sau 46.
 
 **14/12/2026 · 17 giờ 28** · Main `67fff3f` sau #65. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm ở van và bát. [LT-013](AUDIT_BACKLOG.md#lt-013) trùng tên nút trong cây trợ năng. [LT-014](AUDIT_BACKLOG.md#lt-014) đề xuất sửa riêng từng luống. Lượt tới đổi sang Luyện tập Toán trong thư viện, đối chiếu gợi ý, tự sửa, vàng và lịch học sau khi tải lại. Chờ duyệt trước khi sửa game.
