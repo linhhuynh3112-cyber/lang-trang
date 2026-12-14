@@ -95,11 +95,11 @@ try{
   await map.press('q');await paint();await tap('cancel-build');await map.press('e');
   assert.equal(await get(),raw);
   console.log(width,'turn and pinch');
-  await tap('turn-world');await paint();
+  await p.locator('.map-compass').tap();await tap('turn-world');await paint();
   const scale=()=>p.locator('.map-scale').textContent();
   const was=await scale();
   await pinch(map);assert.ok(parseInt(await scale())>parseInt(was));
-  await drag(map);await map.press('ArrowLeft');await tap('centre');
+  await drag(map);await map.press('ArrowLeft');await p.locator('.map-compass').tap();await tap('centre');
   await tap('village');await tap('villagers');await tap('talk-resident');await tap('resident-follow');
   await p.selectOption('#day-preview','sun');await paint();
   await p.selectOption('#day-preview','night');await paint();

@@ -99,7 +99,7 @@ try{
   assert.equal(await p.locator('.build-inspector h2').textContent(),width===390?'Lều kể chuyện':'Trường làng');
   await tap('room');await key('Escape');await tap('cancel-build');
   await drag(p.locator('#scene'));await pinch(p.locator('#scene'));
-  await p.locator('#scene').press('ArrowRight');await tap('centre');
+  await p.locator('#scene').press('ArrowRight');await p.locator('.map-compass').tap();await tap('centre');
   await tap('village');await tap('villagers');await tap('talk-resident');await tap('resident-follow');
   await p.selectOption('#day-preview','sun');await paint();
   await p.selectOption('#day-preview','night');await paint();

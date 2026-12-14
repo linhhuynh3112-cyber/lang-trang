@@ -50,7 +50,11 @@ try{
    await tap('village');await tap('model');await p.selectOption('.model-find',id);
    for(let i=0;i<4;i++)await p.locator('.model-stage').press('=');
    await shot(type+'-model');await tap('go-model');await tap('cancel-build');
-   if(type==='school')for(let i=0;i<6;i++)await tap('zoom-in');
+   if(type==='school'){
+    await p.locator('.map-compass').tap();
+    for(let i=0;i<6;i++)await tap('zoom-in');
+    await p.locator('.map-compass').tap();
+   }
    await paint();
    const u=(width<580?70:88)*2.7,cy=height*.49-.2*u*terrainAt(s.worlds.earth,x,y).height;
    const name=periodBuildingName(type,0);

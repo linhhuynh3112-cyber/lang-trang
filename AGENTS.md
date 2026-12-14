@@ -9,9 +9,11 @@ Khi sửa bản đồ, kiểm tra cả chuột, bàn phím và cảm ứng, ở 
 
 Đọc [Bàn giao](HANDOFF.md), [Tiến độ](PROGRESS.md), [Lộ trình](ROADMAP.md) và [Thiết kế game](GAME_DESIGN.md) trước khi sửa. Đối chiếu với nhánh `main` và các PR đang mở trên GitHub.
 
+Từ [Mục 47–52](ROADMAP.md#ke-hoach-47-52), đọc [nhật ký audit](AUDIT_BACKLOG.md) cả trên nhánh PR audit đang mở, [tiêu chuẩn trải nghiệm](QUALITY_STANDARDS.md#trai-nghiem) và [phiếu của mục](docs/47-52/phieu.md). Dùng [tiến độ hiện hành](PROGRESS.md#tien-do-47-52). Khi hết lộ trình, tổng kết và đề xuất đợt tiếp theo để duyệt, tiếp tục audit.
+
 Với [Mục 39–46](ROADMAP.md#ke-hoach-39-46), đọc thêm [tiêu chuẩn chất lượng](QUALITY_STANDARDS.md), xem [tranh định hướng và ảnh game](GAME_DESIGN.md#san-lang) và mở phiếu của đúng mục trong bảng lộ trình. Phiên mới phải có thể làm việc chỉ từ kho mã.
 
-- Chọn mục đầu tiên chưa hợp nhất theo [bảng tiến độ](PROGRESS.md#tien-do-39-46) sau khi xác minh GitHub. Nếu đã có PR đang mở cho mục đó, xem phản hồi và CI, tiếp tục trong cùng PR khi cần sửa. Không nhảy sang mục kế tiếp khi đang chờ duyệt.
+- Chọn mục đầu tiên chưa hợp nhất theo [bảng tiến độ](PROGRESS.md#tien-do-47-52) sau khi xác minh GitHub. Nếu đã có PR đang mở cho mục đó, xem phản hồi và CI, tiếp tục trong cùng PR khi cần sửa. Không nhảy sang mục kế tiếp khi đang chờ duyệt.
 - So sánh cùng cảnh trước và sau, tự duyệt từng tiêu chí bằng [phiếu nghiệm thu](QUALITY_STANDARDS.md#phieu-duyet). Sửa lỗi trong phạm vi và kiểm thử lại. Không hạ tiêu chí, dùng tranh ý tưởng làm bằng chứng chạy game hoặc ghi nhận thử nghiệm chưa diễn ra.
 
 - Khi người phụ trách nhắn “Làm tiếp”, thực hiện một mục kế tiếp theo thứ tự lộ trình. Mỗi mục có một PR riêng để người phụ trách duyệt và tự hợp nhất. Dừng sau khi báo kết quả PR. Sau mục cuối, tổng kết và chờ kế hoạch mới.

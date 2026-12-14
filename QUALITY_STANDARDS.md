@@ -1,8 +1,15 @@
 # Tiêu chuẩn chất lượng Làng Trạng
 
-[Chọn mục](ROADMAP.md#ke-hoach-39-46) · [Hình ảnh định hướng](GAME_DESIGN.md#san-lang) · [Tiến độ](PROGRESS.md#tien-do-39-46) · [Lệnh kiểm thử](HANDOFF.md#kiem-thu) · [Phiếu duyệt](#phieu-duyet)
+[Chọn mục](ROADMAP.md#ke-hoach-47-52) · [Hình ảnh định hướng](GAME_DESIGN.md#san-lang) · [Tiến độ](PROGRESS.md#tien-do-47-52) · [Lệnh kiểm thử](HANDOFF.md#kiem-thu) · [Phiếu duyệt](#phieu-duyet)
 
 Mục tiêu là độ chỉn chu của một game giáo dục Nintendo với mỹ thuật Việt nguyên bản. Đây là tiêu chí riêng của Làng Trạng. Trẻ lớp 4 cần nhìn ra ai đang cần giúp, biết thử cách khác khi sai và thấy việc mình làm thay đổi ngôi làng ra sao.
+
+<a id="trai-nghiem"></a>
+## Nghiệm thu trải nghiệm từ Mục 47
+
+- Đọc [phiếu tương ứng](docs/47-52/phieu.md). Đặt ảnh hoặc clip từ hai bản chạy thật cạnh nhau theo cùng điều kiện ở phần 2. Ghi việc người chơi có thể nhận ra trong 60 giây đầu của tình huống, kèm thao tác và kết quả quan sát được. Không suy đoán hành vi của trẻ từ mô phỏng.
+- Chấm riêng mỹ thuật, giao diện, cách chơi, cốt truyện và hiệu quả học tập trong phiếu PR. Với phần không thay đổi, nêu phạm vi và rủi ro hồi quy. Đưa khoảng cách còn lại vào nhật ký theo mã, không nhân đôi việc đã có. CI xanh không thay thế chơi thử.
+- Đối chiếu lớp, môn, bài, kỹ năng, độ khó với thư viện. Ghi rõ khi chưa có căn cứ đối chiếu sách. Thử dữ kiện khác để phân biệt vận dụng với nhớ vị trí. Giữ dữ liệu học tách khỏi cơ chế chơi và bảo toàn tiến độ lớp 4.
 
 ## 1. Chốt phạm vi trước khi sửa
 
@@ -109,4 +116,4 @@ Dùng tiêu đề **Mục N · Tên thay đổi**. Ghi commit gốc, nhánh, com
 
 Trả lời câu hỏi duyệt của mục. Đính kèm ảnh chụp game trước và sau cùng góc. Với chuyển động, dùng clip hoặc chuỗi khung hình. Sửa và kiểm tra lại trong cùng PR nếu còn lỗi. Nếu bị chặn ở tiêu chí cốt lõi, ghi chưa đạt và để PR nháp. Không tự hạ chuẩn hay tuyên bố đã thử trên môi trường chưa có.
 
-Cập nhật [tiến độ](PROGRESS.md#tien-do-39-46) cùng nhánh. Gửi liên kết PR, kết quả và điểm chưa kiểm chứng cho người phụ trách. Dừng sau một mục, không tự hợp nhất.
+Cập nhật [tiến độ](PROGRESS.md#tien-do-47-52) cùng nhánh. Gửi liên kết PR, kết quả và điểm chưa kiểm chứng cho người phụ trách. Dừng sau một mục, không tự hợp nhất.

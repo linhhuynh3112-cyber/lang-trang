@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · Mục 47 · 0.3.0** · Xem [ảnh và kết quả](PROGRESS.md#tien-do-47-52) trên `codex/ui-47` sau [#75](https://github.com/linhhuynh3112-cyber/lang-trang/pull/75). Kiểm tra trạng thái PR trước khi làm tiếp. Sau hợp nhất, chạy lại `tools/hud-smoke.mjs` trên main ở cả hai khổ để xác minh [LT-008](AUDIT_BACKLOG.md#lt-008). Phiên kế tiếp mới chuyển sang [48](docs/47-52/phieu.md#48) nếu 47 đã hợp nhất. Lưu ý giới hạn iOS của LT-016 và giữ LT-017 cho 52.
+
 **15/12/2026 · 00 giờ 28** · [Audit Mục 47](AUDIT_BACKLOG.md#kiem-tra-47) trên main `35fa2a6` và bản thử `codex/ui-47`. LT-008 còn trên 0.2.1, chờ xác minh sau khi 0.3.0 vào main. Đổi giỏ 10, 6, 4 kg, tự sửa và giao lại không nhân thưởng. Kiểm tra PR Mục 47 trước khi tiếp tục. Chưa chuyển sang 48.
 
 **14/12/2026 · 21 giờ 04** Đã duyệt lộ trình 0.3.0–0.8.0 sau Mục 46. [Audit trên main 787c070](AUDIT_BACKLOG.md#21-giờ-04--14122026--giờ-việt-nam) tái hiện LT-008 và LT-017 ở 390 × 844. Node 22 đạt 307/307, danh sách ngoại tuyến khớp. Chưa thử máy thật. Kiểm tra nhánh `codex/ui-47` và PR trước khi tiếp tục Mục 47 về giao diện sân làng và LT-008. Giữ LT-017 cho phần học tập. Bản game hiện tại vẫn là 0.2.1.
@@ -70,7 +72,7 @@ Nếu muốn chỉ định mục, thay “một mục kế tiếp” bằng “M
 2. Kiểm tra `git status --short`, `git fetch origin main` và `git log --first-parent -10 --oneline origin/main`. Đối chiếu tiêu đề, mô tả và kết quả hợp nhất trên GitHub. Với bản sao nông, xem danh sách PR đã hợp nhất để bù lịch sử thiếu.
 3. Nếu PR trước còn mở, kiểm tra phản hồi và CI. Báo phần còn chờ duyệt, tránh mở PR trùng hoặc phát triển chồng lên thay đổi chưa hợp nhất. Nếu PR đóng mà chưa hợp nhất, xác minh phần nào thực sự đã có trong main.
 4. Khi PR trước đã hợp nhất, chọn mục kế tiếp theo số trong lộ trình. Tạo nhánh từ `origin/main`. Ví dụ cho Mục 39 dùng `git switch -c codex/39-san-lang origin/main` trong thư mục làm việc sạch. Giữ nguyên mọi thay đổi đang có của người khác.
-5. Mở phiếu `docs/39-46/N.md` theo [lộ trình](ROADMAP.md#ke-hoach-39-46). Phiếu đầu tiên là [39 · Sân làng bên suối](docs/39-46/39.md). PR #41 là bảo trì biểu tượng, khác Mục 41 về ánh sáng. Nếu đã hết 46, báo kết quả và phần chưa thử, không tự khởi động một hạng mục mới.
+5. Với [47–52](ROADMAP.md#ke-hoach-47-52), mở [phiếu tương ứng](docs/47-52/phieu.md) và [chuẩn trải nghiệm](QUALITY_STANDARDS.md#trai-nghiem). Mục 39–46 đã kết thúc. Sau 52, đề xuất kế hoạch mới để duyệt rồi tiếp tục audit.
 6. Đọc mã và kiểm thử hiện có. Ghi rõ phần bản thử đã làm được, khoảng trống cần xử lý và tình huống người chơi dùng để nghiệm thu.
 
 <a id="kiem-thu"></a>

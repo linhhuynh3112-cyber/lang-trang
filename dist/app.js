@@ -4,7 +4,7 @@ import {loadingHere,mountLoad} from './cart-load.js';
 import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
 import {releases} from './releases.js';
 import {offlinePanel,connectOffline} from './pwa.js';
-import {dock,villageMenu,fitPanels,navigateDock,submitField} from './navigation.js';
+import {dock,sign,villageMenu,fitPanels,navigateDock,submitField} from './navigation.js';
 import {canReplay,report,replayCard} from './production.js';
 import {inspect,archive,exclusive,commit,replaceSave,message as storageMessage,stale} from './save-history.js';
 import {openSaves,download} from './save-panel.js';
@@ -296,8 +296,11 @@ function enterGame(){
   ${dock(button)}
   <header class="hud"><div class="village-head"></div><div class="hud-right"><div id="wallet"></div>${round('settings','settings','Cài đặt')}</div><section id="goal" aria-label="Việc cần làm"></section></header>
   <aside id="life-notice" aria-live="polite"></aside>
-  <div class="map-actions" aria-label="Điều khiển bản đồ"><span class="map-scale" aria-label="Tỷ lệ bản đồ"></span>
+  <div class="map-actions" role="group" aria-label="Điều khiển bản đồ">
+   <button type="button" class="map-compass" aria-label="Góc nhìn bản đồ" aria-describedby="map-percent" title="Góc nhìn bản đồ" aria-expanded="false" aria-controls="camera-options">${sign('compass')}<span class="map-scale" id="map-percent"></span></button>
+   <div id="camera-options">
    ${round('zoom-in','plus','Phóng to')}${round('zoom-out','minus','Thu nhỏ')}${round('overview','expand','Đổi góc nhìn làng')}${round('centre','center','Về xóm đầu tiên')}${round('fullscreen','fullscreen','Toàn màn hình')}
+   </div>
   </div>
   <section class="mam-actions" aria-label="Giúp Mầm">
    <p id="mam-tip" role="status" hidden>Giỏ của Mầm bị thủng. Chọn “Giúp Mầm” để nhặt cà rốt và xếp giỏ lên xe.</p>
@@ -312,6 +315,17 @@ function enterGame(){
   <div class="toast" role="status"></div>
  </main>`;
  scene=new Scene(document.querySelector('#scene'),tileClick,preferences.getItem('lang-map-mode'));
+ const camera=document.querySelector('.map-actions');
+ const compass=camera.querySelector('.map-compass');
+ const collapse=()=>compass.setAttribute('aria-expanded','false');
+ compass.onclick=()=>compass.setAttribute('aria-expanded',String(compass.getAttribute('aria-expanded')!=='true'));
+ camera.onkeydown=e=>{
+  if(e.key==='Escape'&&compass.getAttribute('aria-expanded')==='true'){
+   e.preventDefault();e.stopPropagation();collapse();compass.focus();
+  }
+ };
+ camera.onfocusout=e=>{if(e.relatedTarget&&!camera.contains(e.relatedTarget))collapse();};
+ camera.parentElement.addEventListener('pointerdown',e=>{if(!camera.contains(e.target))collapse();});
  scene.onGraphics=active=>{
   const controls=document.querySelector('.map-actions');
   controls.querySelector('[data-act=turn-world]')?.remove();
@@ -338,6 +352,7 @@ function enterGame(){
  scene.visitGuide=i=>{visiting=i;if(!i)travel('cake');else show('visit');};
  scene.eventChanged=event=>{
   const notice=document.querySelector('#life-notice');if(!notice)return;
+  if(notice.contains(document.activeElement))scene.canvas.focus({preventScroll:true});
   notice.innerHTML=event?button('join-event',icon('spark')+'<span><strong>'+event.words[0]+'</strong><small>'+event.words[1]+'</small></span>','event-button'):'';
  };
  scene.onManualPan=()=>{releaseCamera(scene);if(scene.visit){stopWorkVisit();renderCallout();}};
@@ -419,7 +434,7 @@ function syncGame(reset){
  const awaitingDish=state.active==='earth'&&cart?.stage==='arrived'&&cart.delivered&&cart.dish<0&&!cart.task;
  if(!cart?.delivered||cart.promise||cart.stage!=='arrived'||awaitingDish){
   const goal=cart?.promise?(cart.promise==='basket'?'Mầm đợi bên chiếc giỏ':'Vừng đợi bên bàn ăn'):awaitingDish?'Đặt tên món với Vừng':cart&&cart.stage!=='intro'?'Tiếp tục chuyến xe':'Theo củ cà rốt lăn';
-  document.querySelector('#goal').innerHTML=button('cart-open',icon('leaf')+'<span><small>'+(state.active==='earth'&&cart?.promise&&cart.dish>=0?dishes[cart.dish]:'Chuyến xe của Mầm')+'</small><strong>'+goal+'</strong></span>','map-letter');
+  document.querySelector('#goal').innerHTML=button('cart-open',sign('carrot')+'<span><small>'+(state.active==='earth'&&cart?.promise&&cart.dish>=0?dishes[cart.dish]:'Chuyến xe của Mầm')+'</small><strong>'+goal+'</strong></span>','map-letter');
  }
  const appointment=v.buildings[v.promise];
  if(appointment&&!(state.active==='earth'&&cart?.promise)){
@@ -432,7 +447,8 @@ function syncGame(reset){
  scene.fairColour=state.active===state.origin&&state.flowerFair?.step===3?flowers[field(state).beds[state.flowerFair.bed]][2]:null;scene.festivalSeed=state.seed;scene.festivalLights=state.active===state.origin?(state.puzzleStage||0):0;
  const study=document.querySelector('.dock-button[data-act="learn"]');
  study.classList.toggle('pending',!!state.pending);
- study.setAttribute('aria-label',state.pending?'Luyện tập · Tiếp tục '+SUBJECTS[state.pending.subject].name:'Luyện tập');
+ study.querySelector('span').textContent=state.pending?'Học tiếp':'Luyện tập';
+ study.setAttribute('aria-label',state.pending?'Học tiếp · '+SUBJECTS[state.pending.subject].name:'Luyện tập');
  if(reset){
   plan=null;picked=null;scene.watch=null;scene.placement=false;scene.preview=null;
   const promised=v.buildings[v.promise];
@@ -1761,7 +1777,7 @@ const menuActions={
   goToTile({x,y});
  },
  'square-show':()=>{close();startSquareShow(scene);},
- 'join-event':()=>{const e=scene.event;if(!joinEvent(scene))return;document.querySelector('#life-notice').replaceChildren();sound('good');toast(e.words[2],'success');},
+ 'join-event':()=>{const e=scene.event;if(!joinEvent(scene))return;scene.eventChanged(null);sound('good');toast(e.words[2],'success');},
  'locate-mayor':()=>{close();scene.locateMayor();},
  fullscreen:()=>toggleFullscreen(),
  mute:()=>audio.update('muted','on',!audio.mix.muted),
