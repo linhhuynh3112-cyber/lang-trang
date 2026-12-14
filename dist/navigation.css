@@ -230,3 +230,19 @@ html:not(.expanded-map) #goal{display:flex;gap:6px;align-items:center}
 .mam-actions .icon{width:21px;height:21px}
 .mam-actions button:focus-visible{outline:3px solid white;outline-offset:-4px;box-shadow:inset 0 0 0 6px #0b6996}
 @media(max-height:480px){.game.with-mam .mam-actions{bottom:max(6px,env(safe-area-inset-bottom))}}
+
+/* Short release notes, usable from both the village and the settings dialog. */
+.game-update{width:min(26rem,94vw);max-height:86dvh;padding:0;overflow:auto;border:2px solid #b89a60;border-radius:20px;color:var(--ink);background:var(--parchment);box-shadow:var(--shadow)}
+.game-update::backdrop{background:#0b292bc4}
+.game-update header{display:flex;gap:.7rem;align-items:center;padding:1rem;background:var(--lake);color:white}
+.game-update header .icon{color:var(--honey);width:28px;height:28px}
+.game-update h2{font-size:1.16rem}
+.update-body{padding:1rem}
+.update-body details{margin:.7rem 0 1rem;border:1px solid var(--edge);background:#fffcf4;border-radius:12px;padding:0 .8rem}
+.update-body summary{min-height:46px;align-content:center;color:var(--pine);font-weight:750;cursor:pointer}
+.update-body h3{font-size:1rem}
+.update-body ul{padding-left:1.15rem;line-height:1.5;margin:.4rem 0 .9rem}
+.update-body li+li{margin-top:.4rem}
+.update-body li::marker{color:var(--gold)}
+.update-body footer{display:flex;flex-wrap:wrap;gap:.65rem}
+.update-body .primary{flex:1 1 auto}

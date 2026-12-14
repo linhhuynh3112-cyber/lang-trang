@@ -1,3 +1,4 @@
+import {onResume,gameUpdates} from './game-update.js';
 import {icon} from './icons.js';
 
 export function offlinePanel(){
@@ -7,6 +8,7 @@ export function offlinePanel(){
   <div class="offline-body">
    <p data-info aria-live="polite"></p>
    <button type="button" class="button secondary" data-act="check-update">Kiểm tra cập nhật</button>
+   <button type="button" class="button primary" data-act="open-update" hidden>Xem bản mới</button>
    <h3>Làng Trạng trên máy này</h3>
    <p data-install></p>
    <button type="button" class="button primary" data-act="install-game" hidden>Cài Làng Trạng</button>
@@ -17,7 +19,7 @@ export function offlinePanel(){
 
 export function offlineStatus({supported,online,ready,waiting,loading,error,checked}){
  if(!supported)return ['Cần trình duyệt hỗ trợ','Mở game bằng HTTPS trong trình duyệt hỗ trợ chơi ngoại tuyến.'];
- if(waiting)return ['Đã tải bản mới','Hoàn tất thao tác đang làm, đóng tất cả thẻ và cửa sổ Làng Trạng rồi mở lại. Làng đã lưu sẽ được giữ nguyên.'];
+ if(waiting)return ['Đã tải bản mới','Xem thay đổi và chọn khi nào mở lại game. Nếu chơi ở nhiều nơi, hãy đóng các thẻ Làng Trạng khác trước.'];
  if(!ready){
   if(!online)return ['Chưa tải đủ trò chơi','Giữ trang này mở. Khi có mạng, game sẽ thử lại.'];
   if(error)return ['Chưa tải đủ trò chơi','Kiểm tra kết nối và dung lượng trống rồi thử lại. Đừng xóa dữ liệu trang vì làng được lưu tại đây.'];
@@ -41,7 +43,8 @@ function inspect(worker,repair){
  });
 }
 
-export function connectOffline(notify){
+export function connectOffline(notify,canRestart,hasVillage){
+ const updates=gameUpdates(canRestart,hasVillage);
  const supported='serviceWorker' in navigator;
  const standalone=matchMedia('(display-mode: standalone)');
  let installed=standalone.matches||navigator.standalone,installEvent,registration;
@@ -52,6 +55,7 @@ export function connectOffline(notify){
   const online=navigator.onLine;
   const [title,info]=offlineStatus({supported,online,ready,waiting,loading,error,checked});
   const panel=document.querySelector('.offline-panel');
+  updates.pending(waiting?registration.waiting:null);
   if(waiting&&!announced){
    announced=true;
    if(!panel&&!document.querySelector('dialog[open]'))notify('Đã tải bản mới. Xem Cài đặt → Chơi ngoại tuyến.');
@@ -61,6 +65,7 @@ export function connectOffline(notify){
   panel.querySelector('[data-status]').textContent=title;
   panel.querySelector('[data-info]').textContent=info;
   const check=panel.querySelector('[data-act="check-update"]');
+  panel.querySelector('[data-act="open-update"]').hidden=!waiting;
   check.hidden=!supported||waiting;
   check.disabled=!online||loading||(!ready&&!error);
   check.textContent=!online?'Cần mạng để cập nhật':loading?'Đang tải…':ready?'Kiểm tra cập nhật':'Thử tải lại';
@@ -100,7 +105,8 @@ export function connectOffline(notify){
      next.addEventListener('updatefound',()=>watch(next.installing));
      watch(next.installing);
     }
-   }else{
+   }
+   if(registration.active&&navigator.onLine&&!registration.installing&&!registration.waiting){
     await registration.update();
     checked=true;
    }
@@ -115,9 +121,15 @@ export function connectOffline(notify){
  window.addEventListener('appinstalled',()=>{installed=true;installEvent=null;refresh();});
  window.addEventListener('offline',()=>{refresh();verify();});
  window.addEventListener('online',()=>{refresh();check();});
- if(supported)navigator.serviceWorker.addEventListener('controllerchange',()=>verify());
+ if(supported){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{updates.changed();verify();});
+  onResume(()=>{
+   refresh();
+   if(navigator.onLine)check();
+  });
+ }
  check();
- return {refresh,check,async install(){
+ return {refresh,check,openUpdate:updates.open,presentNotes:updates.presentNotes,async install(){
   const event=installEvent;
   if(!event)return;
   installEvent=null;

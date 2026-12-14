@@ -137,6 +137,57 @@ test('network status alone never indicates readiness and failed updates preserve
  assert.match(offlineStatus({...base,online:false})[0],/Chưa tải đủ/);
  assert.match(offlineStatus({...base,ready:true,error:true})[1],/bản hiện tại/);
  assert.match(offlineStatus({...base,ready:true,online:false})[0],/không cần mạng/);
- assert.match(offlineStatus({...base,waiting:true})[1],/đóng tất cả/);
+ assert.match(offlineStatus({...base,waiting:true})[1],/đóng các thẻ Làng Trạng khác/);
  assert.match(offlineStatus({supported:false})[0],/trình duyệt/);
+});
+
+test('Only the last game window may activate a complete waiting version',async()=>{
+ const {self,stores,call}=worker();
+ const client={id:'village',url:scope+'?from=home'};
+ const windows=[client,{id:'lesson',url:scope+'index.html'},{id:'other',url:'https://example.org/elsewhere/'}];
+ self.clients.matchAll=async options=>{
+  assert.equal(options.includeUncontrolled,true);
+  assert.equal(options.type,'window');
+  return windows;
+ };
+ let switches=0;
+ self.skipWaiting=async()=>{switches++;};
+ const send=async(type,version,source=client)=>{
+  let reply;
+  await call('message',{source,data:{type,version},ports:[{postMessage:value=>reply=value}]});
+  return reply;
+ };
+ await call('install');
+ const {release}=await send('update-info');
+ assert.equal(release.version,JSON.parse(readFileSync('package.json')).version);
+ assert.ok(release.changes.length);
+ const apply=()=>send('apply-update',release.version);
+ assert.equal((await apply()).error,'changed');
+ self.registration.waiting={};
+ assert.equal((await send('apply-update',release.version,windows[2])).error,'scope');
+ assert.equal((await send('apply-update','obsolete')).error,'changed');
+ assert.equal((await apply()).error,'windows');
+ windows.splice(1,1);
+ assert.equal(switches,0);
+ assert.equal((await apply()).activating,true);
+ assert.equal(switches,1);
+ const cache=[...stores.values()][0];
+ cache.delete(scope+'app.js');
+ assert.equal((await apply()).error,'incomplete');
+ assert.equal(switches,1);
+});
+
+test('foreground, restored page and 30 minute checks skip a background app',async()=>{
+ const {onResume}=await import('../dist/game-update.js');
+ const page=new EventTarget(),host=new EventTarget();
+ let tick,checks=0;
+ host.setInterval=(callback,delay)=>{assert.equal(delay,1800000);tick=callback;};
+ onResume(()=>checks++,page,host);
+ const restored=Object.assign(new Event('pageshow'),{persisted:true});
+ host.dispatchEvent(new Event('pageshow'));
+ page.hidden=true;page.dispatchEvent(new Event('visibilitychange'));tick();
+ host.dispatchEvent(restored);assert.equal(checks,0);
+ page.hidden=false;page.dispatchEvent(new Event('visibilitychange'));assert.equal(checks,1);
+ host.dispatchEvent(restored);assert.equal(checks,2);
+ tick();assert.equal(checks,3);
 });

@@ -1,6 +1,14 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.2.1', date:'2026-12-14', title:'Cập nhật khi em nghỉ tay',
+  changes:[
+   'Làng tự tìm bản mới khi mở game, khi em quay lại, khi có mạng và mỗi 30 phút chơi.',
+   'Em có thể làm xong bài trước, xem thay đổi hoặc để sau. Khi em nghỉ ở sân làng, game sẽ báo trước khi tự mở lại.',
+   'Muốn cập nhật sớm hơn? Vào Cài đặt → Chơi ngoại tuyến sau khi làm xong việc.'
+  ]
+ },
+ {
   version:'0.2.0', date:'2026-12-14', title:'Có gì mới trong làng?',
   changes:[
    'Mở Cài đặt để xem phiên bản đang chơi và những thay đổi của từng bản, kể cả khi không có mạng.'

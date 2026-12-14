@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 0.2.1** · [LT-016](AUDIT_BACKLOG.md#lt-016) trên `codex/update-021` từ main `9a76617` sau [#70](https://github.com/linhhuynh3112-cyber/lang-trang/pull/70). Kiểm tra đầu PR, đối chiếu [bằng chứng và thử lại](PROGRESS.md#cap-nhat-021). Chờ xác minh trên main và iOS thật. Giữ bài dở khi thử, không xóa dữ liệu trang. Từ 0.2.0 có thể cần đóng mọi cửa sổ một lần, từ 0.2.1 mới có tự chuyển bản ở sân. Chưa duyệt lộ trình mới.
+
 **14/12/2026 · 19 giờ 13** · Đã hợp nhất [#69](https://github.com/linhhuynh3112-cyber/lang-trang/pull/69), main `6099cf2`, 305/305 đạt. [LT-016](AUDIT_BACKLOG.md#lt-016) tái hiện trên hai khổ mô phỏng. Đã duyệt cập nhật an toàn 0.2.1, kiểm tra nhánh `codex/update-021` và PR trước khi làm tiếp. Cần đối chứng trên iOS thật.
 
 **14/12/2026 · Lịch sử phiên bản** · Yêu cầu riêng sau Mục 46 trên `codex/lich-su-phien-ban`, từ main `153d529` sau [#68](https://github.com/linhhuynh3112-cyber/lang-trang/pull/68). Kiểm tra PR trước khi tiếp tục. Mở Cài đặt → Lịch sử phiên bản, kể cả khi không có mạng. [Ảnh và kiểm tra](PROGRESS.md#lich-su-phien-ban). Chờ duyệt lộ trình mới.
