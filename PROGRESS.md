@@ -1,6 +1,8 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+**15/12/2026 · 02 giờ 29** · [#78](https://github.com/linhhuynh3112-cyber/lang-trang/pull/78) đã hợp nhất Mục 48, main `ac9ae5d`. [Nhật ký](AUDIT_BACKLOG.md#lt-011) xác nhận LT-011, LT-002 và LT-017 còn mở. Kiểm tra nhánh `codex/thu-49` và PR trước khi tiếp tục [Mục 49](docs/47-52/phieu.md#49).
+
 <a id="tien-do-48"></a>
 ## [Mục 48](docs/47-52/phieu.md#48) · Theo dấu Mầm bên suối · 0.4.0
 
