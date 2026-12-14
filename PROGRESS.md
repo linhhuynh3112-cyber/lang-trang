@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · 16 giờ 27** · Main `f4ea9d9` sau #63. [LT-011](AUDIT_BACKLOG.md#lt-011) hỏi lại mốc đã đúng khi lời chỉ đường chưa đủ, cần duyệt sửa. [LT-005](AUDIT_BACKLOG.md#lt-005) vẫn chờ thử trình đọc màn hình. Đã thử ngoại tuyến ở hai khổ mô phỏng, sửa lời nhắn và biển tới lớp, tải lại không tăng số kiện. 303/303 đạt. Chưa thử trên máy thật hoặc với học sinh. Không mở thêm mục sau 46.
+
 **14/12/2026 · 15 giờ 30** · Main `52da3fa` sau #62. [LT-008](AUDIT_BACKLOG.md#lt-008) và [LT-009](AUDIT_BACKLOG.md#lt-009) còn tái hiện. [LT-010](AUDIT_BACKLOG.md#lt-010) đề xuất giúp trẻ đếm cốc khi xin gợi ý, chờ duyệt. Chơi ngoại tuyến từ Mầm đến bếp ở hai khổ mô phỏng. LT-004 vẫn đạt, 303/303 kiểm thử đạt. Chưa có quan sát học sinh hay thử máy thật. Kết thúc ở Mục 46.
 
 **14/12/2026 · Kết thúc 39–46** · Đã hợp nhất [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61) trên [main 95038c9](https://github.com/linhhuynh3112-cyber/lang-trang/commit/95038c9528df2d8bfc3fd6a1c9180df2067f7ac3). [LT-004 đã xác minh](AUDIT_BACKLOG.md#lt-004). 303/303 đạt. Từ sân làng và Mầm đến giao rau, đặt tên món, đổi bộ giỏ và xem báo cáo đã chơi được trên trình duyệt mô phỏng. [Phiếu hai buổi](docs/39-46/bo-gio/quan-sat.md) vẫn trống. Chưa thử thiết bị thật. Tiếp tục audit theo [danh sách](AUDIT_BACKLOG.md), thử LT-008 và LT-009. Không tự mở giai đoạn mới khi chưa được duyệt.
