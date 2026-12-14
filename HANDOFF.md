@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**14/12/2026 · 18 giờ 26** · Main `90c7050` sau #66. [LT-015](AUDIT_BACKLOG.md#lt-015) đổi khung đèn thành chậu cây khi xem mẫu Toán cơ bản. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm khi mở lời giải. Lượt tới đổi sang đọc hiểu Tiếng Việt, thử chọn nhầm, mở gợi ý, kiểm tra tiêu điểm, năng lượng và báo cáo sau khi tải lại ngoại tuyến. Chờ duyệt kế hoạch sau 46.
+
 **14/12/2026 · 17 giờ 28** · Main `67fff3f` sau #65. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm ở van và bát. [LT-013](AUDIT_BACKLOG.md#lt-013) trùng tên nút trong cây trợ năng. [LT-014](AUDIT_BACKLOG.md#lt-014) đề xuất sửa riêng từng luống. Lượt tới đổi sang Luyện tập Toán trong thư viện, đối chiếu gợi ý, tự sửa, vàng và lịch học sau khi tải lại. Chờ duyệt trước khi sửa game.
 
 **14/12/2026 · 16 giờ 35** · Main `c7fa895` sau #64. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm ở kệ, xếp xe vẫn đạt. [LT-011](AUDIT_BACKLOG.md#lt-011) còn tái hiện. [LT-012](AUDIT_BACKLOG.md#lt-012) đề xuất cho trẻ nhìn và đo khe dưới chân kệ. Lượt tới thử “Dẫn nước vào luống”, đối chiếu hai nút mở van bằng bàn phím và tên truy cập, thử thừa, thiếu, tự sửa và tải lại. Chờ duyệt trước khi sửa game.

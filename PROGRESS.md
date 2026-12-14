@@ -1,6 +1,8 @@
 <a id="tien-do-39-46"></a>
 # Tiến độ 39–46 · Từ sân làng đến bữa cơm
 
+**14/12/2026 · 18 giờ 26** · Main `90c7050` sau #66. [LT-015](AUDIT_BACKLOG.md#lt-015) đổi khung đèn thành chậu cây khi xem mẫu Toán cơ bản. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm khi mở lời giải. Hai khổ mô phỏng ngoại tuyến đều phân biệt đúng tự sửa và xem mẫu. Cơ bản nhận 24 vàng cho hai câu đúng, nâng cao nhận 18 cho một câu. 303/303 đạt. Chưa thử máy thật hay với học sinh. Kết thúc ở 46, chưa sửa game.
+
 **14/12/2026 · 17 giờ 28** · Main `67fff3f` sau #65. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm ở van và bát. [LT-013](AUDIT_BACKLOG.md#lt-013) trùng tên nút trong cây trợ năng. [LT-014](AUDIT_BACKLOG.md#lt-014) đề xuất sửa riêng từng luống. Đã chơi ngoại tuyến ở hai khổ mô phỏng, đổi cách chia từ 2–3 sang 3–2, không nhân kiện. 303/303 đạt. Chưa thử máy thật hay quan sát trẻ. Lộ trình dừng ở 46.
 
 **14/12/2026 · 16 giờ 35** · Main `c7fa895` sau #64. [LT-002](AUDIT_BACKLOG.md#lt-002) mất tiêu điểm ở kệ, xếp xe vẫn đạt. [LT-011](AUDIT_BACKLOG.md#lt-011) còn tái hiện. [LT-012](AUDIT_BACKLOG.md#lt-012) đề xuất cho trẻ nhìn và đo khe dưới chân kệ. Đã tự sửa khe 3 và 4 cm trên hai khổ mô phỏng ngoại tuyến, không tăng kiện. 303/303 đạt. Chưa thử máy thật hoặc với học sinh. Lộ trình kết thúc ở 46.

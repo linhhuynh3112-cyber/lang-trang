@@ -9,8 +9,9 @@ Ngày 14/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P2 | [LT-008](#lt-008) | Lời mời sự kiện che Mầm ngay trước khi chạm | Lỗi đã tái hiện, cần duyệt phạm vi | Bản đồ, liên quan [43](docs/39-46/43.md) |
-| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van và đặt bát | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
+| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lỗi tái hiện, xếp giỏ vẫn đạt | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
+| P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-011](#lt-011) | Chọn đúng cây bàng vẫn bị hỏi nhà cạnh gì khi câu chưa đủ | Lỗi phản hồi, cần duyệt | Gửi lời chỉ đường |
 | P2 | [LT-014](#lt-014) | Phải bỏ cả phần đúng để sửa một gáo thừa | Đề xuất, cần duyệt | Dẫn nước vào luống |
@@ -58,6 +59,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 **Thử lại 14/12/2026 trên main `67fff3f`** · Ở cả hai khổ, từ tiêu đề hoạt động, Tab qua “Đóng” tới nút bên trái, Enter. [Viền trước và sau khi mở van, đặt bát](docs/audit/2026-12-14/van-va-bat.jpg) biến mất. Sau 450 ms, tiêu điểm ở `BODY` trong cả bốn lần. Mở rộng kiểm tra LT-002 sang cả hai cột của hai hoạt động. Khi khôi phục tiêu điểm cần xác định đúng cột, không chỉ dựa vào tên nút.
 
+**14/12/2026 · Main `90c7050` · Luyện tập Toán** · Cùng môi trường với [LT-015](#lt-015). Ở nút “Xem lời giải và đổi câu nhận thưởng”, nhấn Enter. [Sau 350 ms tiêu điểm từ nút rơi về `BODY`, Tab tới Đóng](docs/audit/2026-12-14/phim-loi-giai.jpg) ở cả hai khổ. Đóng rồi tải lại và mở Luyện tập thì tiêu điểm ở tiêu đề. Khi duyệt sửa, kiểm tra riêng chuyển bảng lời giải ở Mục 29. Cần đưa tiêu điểm vào tiêu đề ngay lần đầu, Tab được tới “Làm câu cùng kỹ năng”, Enter chuyển tới đáp án, Escape vẫn thoát. Chưa xác định chung nguyên nhân với sân.
+
 ### LT-013
 
 **Lỗi trợ năng · P2 · Phát hiện và thử 14/12/2026.** [Main 67fff3f](https://github.com/linhhuynh3112-cyber/lang-trang/commit/67fff3f61e29a46cb419e3f1667e5aa224fd8d88), Chromium 158 Linux, ngoại tuyến, 390 × 844 và 768 × 1024 mô phỏng. Khó xác định đích mỗi lần chọn bằng danh sách nút. Vẫn có thể đọc tiêu đề liền trước. Chưa nghe trên trình đọc màn hình.
@@ -66,6 +69,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. Cả hai tên đều là “Mở van” hoặc đều là “Đặt bát”. Số luống và số bàn nằm ở phần chữ riêng. Khác LT-002, ngay cả trước khi điều khiển, tên nút đã trùng.
 3. Đề xuất [cart-view.js](dist/cart-view.js) đặt tên như “Mở van luống 1” và “Đặt bát bàn 2”, mô tả số đã có và số cần bằng chữ. Giữ nhãn nhìn thấy trong tên. Liên quan LT-002, ngoài 39–46, chờ duyệt.
 4. Kiểm tra riêng danh sách nút và đi bằng Tab trước và sau thao tác, khi bỏ và tải lại. Phân biệt được đích và số phần cả khi không thấy biểu tượng. Kiểm tra với VoiceOver hoặc TalkBack trước khi kết luận về trải nghiệm nghe.
+
+### LT-015
+
+**Lỗi P2 · Phát hiện và kiểm tra 14/12/2026** · [Main 90c7050](https://github.com/linhhuynh3112-cyber/lang-trang/commit/90c70500acde4b8f7b2c1bd119c06948637094c1) sau #66. Chromium 158 Linux ngoại tuyến, 390 × 844 và 768 × 1024 mô phỏng, Người · Trái Đất · thung lũng · hạt 82. Cả hai khổ đều đổi vật đếm đúng lúc trẻ cần đối chiếu bài mình vừa làm với lời giải. Phép tính và vàng vẫn đúng.
+
+1. Vào Luyện tập → Toán → Giàn đèn trước sân. Trong “Môn, mức bài và kỹ năng”, chọn “Cộng số tự nhiên”, giữ Tự động · Cơ bản. Nhập 80 cho 37 + 44, Escape, tải lại, mở Luyện tập, sửa thành 81. Luyện thêm, mở gợi ý, cùng làm bước đầu, chọn Trừ rồi Cộng.
+2. Với 33 và 41 khung đèn, chọn “Xem lời giải và đổi câu nhận thưởng”. Mong vẫn thấy đề khung đèn đến khi chủ động đổi câu. [Thực tế trước, sau, tải lại và đổi câu](docs/audit/2026-12-14/de-va-mau.jpg) cho thấy cùng câu số 3 thành 33 và 41 **chậu cây** ở nhà văn hóa, vẫn tính 74. Sau Escape và tải lại vẫn là chậu cây. Câu kế tiếp lại là khung đèn.
+3. [Đối chứng nâng cao](docs/audit/2026-12-14/cong-nang-cao.jpg) giữ nguyên tấm thẻ. Trong [app.js](dist/app.js), đề Toán trong truyện dùng [workshopPrompt](dist/stories.js) còn bảng mẫu đọc `q.prompt`. Đề nghị dùng chung cách hiển thị theo chương, giữ nguyên dữ liệu câu, mã kỹ năng, bản lưu và quy tắc thưởng.
+4. Có thể thử tiếp các chương khác. Cần duyệt phạm vi ngoài lộ trình trước khi sửa, liên quan Mục 29 và 35. Nghiệm thu cả hai mức, trong và ngoài truyện ở hai khổ. Trước, sau xem mẫu và khi mở lại phải khớp vật, đơn vị, số và phép tính. Xem mẫu ghi đúng một lượt mẫu, không tăng vàng hay số câu đúng. Chỉ đổi dữ kiện khi chọn câu mới và chỉ thưởng một lần khi làm đúng.
 
 ### LT-009
 
@@ -267,3 +279,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Main `67fff3f` sau #65, hồ sơ riêng Người 82, Chromium 158 Linux WebGL phần mềm, ngoại tuyến, chuột, phím và chạm mô phỏng, giảm chuyển động ở 768 × 1024. Từ sân 106% cân xe, giao rau cho Vừng, chọn canh. [Tưới rồi chia bữa](docs/audit/2026-12-14/tuoi-va-chia.jpg). Thử thiếu, xin giúp, thừa, tải lại và sửa. Tưới 2–3 thành công. Lặp cách đó khi chia bát thì bàn 1 thiếu, chuyển một bát từ phải sang trái thành 3–2 mới đủ. Chơi lại, tải lại vẫn có hai dấu hoàn tất, một kiện thực phẩm, ví 28/20/8.
 - Kiểm tra lại nghi vấn [lượt đầu](#lan-dau). Chạm liên tiếp năm lần rồi “Thử xem” nhận đủ sáu sự kiện bấm ở cả hai khổ khi nút đã ở trong tầm nhìn. Chưa kiểm tra nút chơi lại xe trong chuỗi nhanh. Nút van 84 × 44 px. Xe 3D chuyển sang bảng biểu tượng dưới hình xe, tác động lên cây và người ăn chủ yếu được kể bằng chữ. LT-002 còn tái hiện, thêm LT-013 và LT-014.
 - Luyện đếm và bù phần thiếu trong phạm vi 5, đơn giản hơn [cộng trừ tự nhiên Toán 4 Kết nối tri thức tập 1](dist/questions.js) (`m-add`, `m-subtract`, mức 0). Chưa có căn cứ gắn bài cụ thể hay kết luận trẻ hiểu cách phân chia. Chưa thử máy thật, trình đọc màn hình, hiệu năng dài hạn hoặc quan sát học sinh.
+
+### 18 giờ 26 · 14/12/2026 · Giờ Việt Nam
+
+- Main `90c7050` sau #66. Hồ sơ riêng như LT-015, WebGL phần mềm, chuột, phím và chạm mô phỏng, giảm chuyển động ở 768 × 1024. Đổi chéo hai mức ở cả hai khổ. Bảng bài che phần lớn làng 3D, tiến độ giàn đèn thể hiện qua ô đánh dấu và lời báo. Chưa thấy tràn ngang hay lỗi trang trong bốn lượt. Thêm LT-015, mở rộng LT-002.
+- [Toán 4 Kết nối tri thức với cuộc sống, tập 1](dist/questions.js) · `m-add`, mức 0, cộng số tự nhiên. Tự sửa 80 thành 81 sau khi tải lại, xem mẫu 33 + 41, làm đúng 72 + 18. Vàng 28 → 40 → 40 → 52. Góc phụ huynh ghi một tự sửa, một mẫu, một đúng ngay. [Nâng cao](dist/advanced-math.js) cần tìm số buổi chiều rồi tính cả ngày. Nhập 117, xem mẫu 53 + 65 = 118, đổi sang 65 + 79 = 144. Vàng 28 → 28 → 46. Cả hai lịch ôn còn một ngày sau tải lại ngoại tuyến.
+- Gợi ý nâng cao chỉ rõ cần tính buổi chiều trước, phản hồi sai ban đầu còn chung chung. Bước nhỏ chỉ đòi chọn phép cộng. Hai câu thay thế đều đúng ở A với hạt này nên chưa loại trừ đoán theo vị trí. Chưa có căn cứ gắn số bài cụ thể hoặc kết luận trẻ vận dụng được. Chưa thử máy thật, trình đọc màn hình, hiệu năng dài hạn hay quan sát học sinh.
