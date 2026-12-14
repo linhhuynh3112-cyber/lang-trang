@@ -3,6 +3,27 @@
 
 **15/12/2026 · 03 giờ 24** · [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) đã hợp nhất Mục 49, main `fbece3d`. LT-011 đạt, LT-002 và LT-017 còn kiểm tra thêm. Xem [LT-019](AUDIT_BACKLOG.md#lt-019) và nhánh `codex/hen-50` trước khi tiếp tục [Mục 50](docs/47-52/phieu.md#50).
 
+<a id="tien-do-51"></a>
+## [Mục 51](docs/47-52/phieu.md#51) · Bên cánh bướm · 0.7.0
+
+15/12/2026 · `codex/nga-re-51` từ `8bb6acc` sau [#83](https://github.com/linhhuynh3112-cyber/lang-trang/pull/83). [LT-020](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-020) chờ xác minh trên main. Không thêm tiền, thay bản lưu hay sửa cách tính thưởng.
+
+**60 giây đầu.** Mở Xây dựng. Trước đây phải tự tìm dấu trong Nhiệm vụ rồi nhớ vị trí khi sang quy hoạch. Nay chạm Bên cánh bướm, nhìn hai kết quả kho, đi theo dấu hoặc xem đường vào vườn trước khi chi. Cùng hồ sơ Người 82 thung lũng buổi sáng nắng, hàng trên 0.6.0, hàng dưới 0.7.0. [Đặt vườn 390 × 844 ở 106%](docs/47-52/51-vuon.jpg) và [tìm bướm 768 × 1024](docs/47-52/51-buom.jpg).
+
+1. [Hai quyết định và phiếu giao](docs/47-52/51-kho.jpg). Tìm bướm (−4, 2) giữ ví 28/20/8. Xây (−4, 1) tốn 18 vàng và 6 năng lượng, còn 10/14/8. Giao một phần thì kho lần lượt còn 1 hoặc 3 giỏ, cùng 5 bộ học liệu và 0 kiện. [Góp hạt](docs/47-52/51-gop.jpg) cần 2 giỏ. Nhánh đầu thiếu 1, nhánh vườn góp xong còn 1 và ví 14/14/8. Thời đầu chia lửa chỉ tốn 1 và cộng 2 ngoại giao.
+2. [Qua mốc 3 → 4 bài](docs/47-52/51-mua.jpg). Canvas, từ hồ sơ thử có ba bài, làm bài thứ tư qua giao diện. Bãi hái quả thành Ruộng hạt giống, kể chuyện bên lửa chuyển sang giữ giống, làm gốm và trữ lúa. Cấp kỹ thuật vẫn 1/4. Xem Làng đổi thay để phân biệt thời kỳ với cấp và xem lợi ích phát minh khi có. Chưa chơi thủ công hết mọi thời kỳ.
+3. Thử ô nước (5, 1), hủy không trừ ví, đặt lại, chọn kiện rỗng rồi chuyển thực phẩm, nhấn đúp, hết lượt và mở lại ngoại tuyến. Hai thẻ cùng xây chỉ tính một lần. Hồ sơ thử 17 bài, 500 mỗi loại, thêm năm nhà rồi nâng cấp, chặn ô cắt đường, đổi sang Mặt Trăng rồi về, khôi phục qua Sổ lưu, còn 250/360/500. Sáu mô phỏng dài, mỗi lượt mô phỏng 360 bài và 18 ca, không phải trẻ chơi thật.
+
+**Đánh giá riêng**
+
+- Mỹ thuật. Biểu tượng bướm dẫn tới dấu trên địa hình. Cảnh 3D hiện hữu vẫn còn LT-018, cả khi vừa tạo làng. Chưa sửa lịch cư dân.
+- UI. Hiện số dư và đường vào ngay trên bản thử. Cần cuộn ở điện thoại để thấy việc chung.
+- Gameplay. Giữ vàng giúp dành tiền cho công trình khác, trồng thêm giúp đủ phần góp ngay ca đầu.
+- Truyện. Dấu bướm tìm mật gắn với vườn và việc chung, chưa có tuyến nhân vật mới.
+- Học. Luyện cộng trừ và dự trù số giỏ khi chuyển từ chia lửa sang góp hạt. Bảng hiện sẵn kết quả nên chọn đúng chưa chứng minh tự tính. Đối chiếu Toán 4 Kết nối tri thức tập 1, M1 `m-add` Cơ bản trong `dist/questions.js`. Nhập 59 cho 25 + 28 khung đèn, xem gợi ý, thoát và tải lại ngoại tuyến, sửa 53, vàng 28 → 40 đúng một lần. Bài tự soạn, chưa đối chiếu số bài SGK. Không đổi học liệu.
+
+**Tái kiểm tra.** Node 22, `npm test` 322/322, `node checks/offline.mjs --check`. Phục vụ dist cổng 8000, đặt CHROMIUM, chạy Node với `tools/grove-smoke.mjs` (thêm `BASELINE=1` nếu phục vụ 0.6.0, `FLAT=1` cho Canvas), `tools/offline-smoke.mjs`, `tools/world-smoke.mjs`. Chromium Linux, WebGL phần mềm, chuột, phím, cảm ứng mô phỏng và giảm chuyển động ở 768. Chưa đo FPS máy thật, thử iOS, Android, trình đọc màn hình hay quan sát học sinh. Kiểm tra CI đúng SHA trên PR.
+
 <a id="tien-do-50"></a>
 ## [Mục 50](docs/47-52/phieu.md#50) · Phần cơm của Mực · 0.6.0
 

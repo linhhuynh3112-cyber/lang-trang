@@ -26,6 +26,7 @@ export function watchCard(site,button,round,canReadSeed){
  '<p class="animal-note">Chạm vào dấu tròn hoặc nhấn Enter để ghi vào sổ.</p>'}
  <div class="wild-actions">${button('nature','Sổ tay','button secondary')}
  ${site.found?button('survey-centre','Về điểm xem','button secondary'):button('observe','Quan sát','button primary')}</div>
+ ${site.found&&site.kind==='butterfly'?button('grove','Tìm chỗ làm vườn','button secondary'):''}
  ${site.found&&canReadSeed?button('seeds', 'Đọc manh mối','button primary'):''}</section>`;
 }
 
