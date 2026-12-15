@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hl4"></a>
+## HL4 · Sổ khám phá · 0.8.3 · 15/12/2026
+
+Theo yêu cầu tích hợp ngay sau 54, [phiếu HL4 và ảnh](docs/hoc-lieu/README.md) từ `aa678fc`, nhánh `codex/hoc-lieu-mo-rong`. 100 câu trong 21 nhóm, gồm bốn việc phụ. Tự sửa, ôn riêng, lưu trên máy, giữ nguyên bài dở và kinh tế. 346/346, qua thử cập nhật ngoại tuyến, hai khổ, hai thẻ. LT-016 còn chờ iOS. Chưa xác minh trên main. Sau khi hợp nhất, kiểm tra lại rồi tiếp tục 55 về nêu căn cứ. Xem nhật ký trên đầu PR audit mới nhất.
+
 <a id="san-54"></a>
 ## 54 · Một gáo vừa đủ · 0.8.2 · 15/12/2026
 
