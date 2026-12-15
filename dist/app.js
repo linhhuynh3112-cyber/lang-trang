@@ -5,6 +5,8 @@ import {learningCoverage,learningSources,coverageGaps} from './learning-coverage
 import {supper,reply as supperReply} from './supper.js';
 import {currentLetter} from './mail.js';
 import {appointment} from './meal-view.js';
+import {mountBoard} from './sign-scene.js';
+import {guiding} from './sign-route.js';
 import {mountMail} from './mail-scene.js';
 import {mountMeal} from './meal-scene.js';
 import {loadingHere,mountLoad} from './cart-load.js';
@@ -542,7 +544,7 @@ function renderDialog(fromStep){
  }
  neighbourScene?.dispose();neighbourScene=null;
  const mail=layer==='cart'&&trip(state);
- const reuse=mail&&(mail.task==='message'||mail.mail?.receipt)&&disposeViewer?.letter===currentLetter(mail);
+ const reuse=mail&&(guiding(mail)?disposeViewer?.board:(mail.task==='message'||mail.mail?.receipt)&&disposeViewer?.letter===currentLetter(mail));
  if(!reuse){disposeViewer?.();disposeViewer=null;}
  audio.stopVoice();
  clearTimeout(fairTimer);
@@ -593,6 +595,11 @@ function renderDialog(fromStep){
  if(layer==='cart'&&loadingHere(state)){
   loadingYard=mountLoad(dialog,state,scene.budget.mode==='eco'||!scene.world,scene.reduce,actOnCart);
   disposeViewer=()=>{loadingYard.dispose();loadingYard=null;};
+ }
+ if(mail&&guiding(mail)){
+  const board=dialog.querySelector('.sign-map');
+  if(reuse)disposeViewer.update(board,mail,fromStep==='walk');
+  else if(scene.world&&scene.budget.mode!=='eco')disposeViewer=mountBoard(board,mail,state.race,scene.reduce);
  }
  if(layer==='cart'&&dialog.querySelector('.mail-stage')){
   const stage=dialog.querySelector('.mail-stage');
@@ -759,12 +766,12 @@ function actOnCart(encoded){
    return;
   }
   if(op==='mail-close'||travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
-  else renderDialog();
+  else renderDialog(op==='walk'?'walk':undefined);
   if(op==='walk'){
    dialog.querySelector('.sign-walk')?.classList.add('travelling');
    dialog.querySelector('.sign-note')?.focus();
   }
-  if(op==='guest')dialog.querySelector('.sign-letter')?.focus();
+  if(op==='guest'||op==='remap')dialog.querySelector('.sign-letter')?.focus();
   if(inWorkshop(after)){
    if(op==='new-pair')dialog.querySelector('.wood-picks button')?.focus();
    if(['saw','flip','recut'].includes(op))dialog.querySelector('.wood-result')?.focus();

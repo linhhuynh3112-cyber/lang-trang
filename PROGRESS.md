@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="sa-ban-60"></a>
+## 60 · Đặt biển trên sa bàn 3D · 0.8.9 · 16/12/2026
+
+Nhánh `codex/sa-ban-60` từ main `5bb4f48`. [LT-026](AUDIT_BACKLOG.md#lt-026) · [Phiếu và ảnh](docs/60/README.md). Đặt biển trên hai mốc, đi thử và tìm lại cùng nhà khi đổi bên. Giữ sơ đồ 2D dự phòng. Hai hạt, hai khổ, tải lại ngoại tuyến, giảm chuyển động và mất WebGL. Node 22 đạt 367/367. Chưa thử máy thật hay quan sát trẻ. Chờ xác minh trên main trước khi chuyển mục.
+
 <a id="bien-59"></a>
 ## 59 · Hai ngả đường làng · 0.8.8 · 16/12/2026
 

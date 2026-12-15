@@ -78,3 +78,47 @@ test('Chặn lệnh sai làng, lệnh thiếu dữ kiện và bản nháp hỏng
  assert.ok(cartMove(s,'moon',trip(s).rev,'fork','1'));
  assert.deepEqual(trip(s).route,[0,0,0,0]);
 });
+
+test('Đổi cảnh giữ lời nhờ và đảo cả hai mốc. Dùng lại vị trí cũ sẽ đi sai',()=>{
+ let s=village();
+ const before=structuredClone(s);
+ move(s,'guide');
+ for(let i=0;i<8;i++){
+  const {guest,flipped}=journey(trip(s));
+  assert.ok(cartMove(s,'earth',trip(s).rev,'remap',''));
+  move(s,'fork',guest.place);move(s,'roof',guest.roof);move(s,'walk');
+  const rev=trip(s).rev;
+  move(s,'remap');
+  assert.ok(cartMove(s,'earth',rev,'remap',''));
+  s=reload(s);
+  const j=journey(trip(s));
+  assert.equal(j.guest,guest);
+  assert.equal(j.flipped,!flipped);
+  assert.deepEqual(trip(s).route,[i,0,0,0]);
+  assert.doesNotMatch(cartPanel(s).body,/<mark>/);
+  move(s,'fork',3-guest.place);move(s,'roof',3-guest.roof);move(s,'walk');
+  assert.match(cartPanel(s).body,/Cả lối/);
+  move(s,'fork',guest.place);s=reload(s);
+  assert.equal(journey(trip(s)).roof,3-guest.roof);
+  move(s,'roof',guest.roof);move(s,'walk');
+  assert.ok(journey(trip(s)).arrived);
+  move(s,'guest');assert.equal(trip(s).mirror,undefined);
+ }
+ move(s,'back');
+ Object.assign(trip(before),{rev:trip(s).rev,feedback:''});
+ assert.deepEqual(s,before);
+});
+
+test('Từ chối bố cục hỏng, nhận hành trình cũ và dọn bố cục khi về sân',()=>{
+ const s=village();
+ trip(s).mirror=true;
+ assert.ok(validTrip(trip(s)));
+ move(s,'guide');
+ assert.equal(trip(s).mirror,undefined);
+ assert.equal(validTrip({...trip(s),mirror:'false'}),false);
+ move(s,'fork',1);move(s,'roof',1);move(s,'walk');move(s,'remap');
+ assert.match(cartPanel(s).body,/ao sen và cây bàng/);
+ move(s,'back');
+ assert.ok(validTrip(trip(s)));
+ assert.equal(trip(s).mirror,undefined);
+});

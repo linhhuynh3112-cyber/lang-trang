@@ -1,5 +1,5 @@
 import {signs} from './sign-lesson.js';
-import {journey} from './sign-route.js';
+import {journey,sideOf} from './sign-route.js';
 
 function cottage(x,red){
  const roof=red?'#ae3e29':'#206350',tile=red?'#ef834a':'#509c68';
@@ -78,6 +78,30 @@ function feedback({guest,place,roof,tried,way,home,arrived}){
  const here=guest.who+' tới nhà mái '+signs.roofs[roof-1]+' bên '+signs.places[place-1]+'. ';
  return here+(way?'Đúng lối rồi! Chỉ đổi màu mái nhé.':home?'Đúng mái rồi! Chỉ đổi lối đi nhé.':'Cả lối đi và màu mái đều khác lời nhờ.');
 }
+function board(j,btn){
+ const {place,roof,tried,guest,arrived,flipped}=j;
+ const order=flipped?[2,1]:[1,2];
+ function target(op,n,label,x,selected,group=''){
+  const name=group?'Nhà mái '+signs.roofs[n-1]+' bên '+signs.places[group-1]:label;
+  const extra='aria-label="'+name+'" data-house="board'+group+'" style="left:'+x+'%" data-target="'+op+'"';
+  return btn(op,'<span>'+label+'</span>',n,selected,extra+(selected?'':' aria-pressed="false"'));
+ }
+ const forks=order.map(n=>target('fork',n,n===1?'Cây bàng':'Ao sen',50+sideOf(n,flipped)*36,n===place)).join('');
+ const homes=order.map(k=>order.map(n=>{
+  const label=n===1?'Đỏ':'Xanh',x=50+24*sideOf(k,flipped)+12*sideOf(n,flipped);
+  if(k!==place)return '<span class="roof-tag" style="left:'+x+'%">'+label+'</span>';
+  return target('roof',n,label,x,n===roof,k);
+ }).join('')).join('');
+ const where=tried?' qua '+signs.places[place-1]+', tới nhà mái '+signs.roofs[roof-1]:' ở đầu đường';
+ return `<div class="sign-board">
+  <div class="sign-land">
+   <canvas width="800" height="600" role="img" aria-label="${guest.who+where}. Từ trái sang phải là ${order.map(n=>signs.places[n-1]).join(' và ')}. Mỗi lối có mái ${order.map(n=>signs.roofs[n-1]).join(' rồi mái ')}."></canvas>
+   ${arrived?'':forks+homes}
+  </div>
+  ${arrived?`<div class="sign-path" aria-hidden="true">Qua ${signs.places[place-1]} → Nhà mái ${signs.roofs[roof-1]}</div>`:''}
+  ${arrived?btn('remap','Đổi cảnh · tìm lại nhà'):''}
+ </div>`;
+}
 export function signPanel(t,btn,esc,reminder){
  const j=journey(t),{guest,place,roof,arrived}=j;
  const choices=(op,list,prefix,selected)=>list.map((word,i)=>btn(op,prefix+word,i+1,selected===i+1,
@@ -88,6 +112,7 @@ export function signPanel(t,btn,esc,reminder){
   ${map(j,esc)}
   ${arrived?'':`<div class="sign-options" role="group" aria-label="Dòng 1, chọn lối đi">${choices('fork',signs.places,'Qua ',place)}</div>
   <div class="sign-options" role="group" aria-label="Dòng 2, chọn nhà">${choices('roof',signs.roofs,'Nhà mái ',roof)}</div>`}
+  ${board(j,btn)}
   <p role="status" class="cart-feedback sign-note" tabindex="-1">${esc(t.feedback||feedback(j))}</p>
   <div class="yard-tools">${arrived?btn('guest','Khách tiếp theo'):btn('walk','Đi thử','',false,place&&roof?'':'disabled')+btn('hint','Gợi ý')}${reminder?'':btn('back','Về sân')}</div>
  </article>`};
