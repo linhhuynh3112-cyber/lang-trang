@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hoi-62"></a>
+## 62 · Hỏi khách trước khi dẫn đường · 0.8.11 · 16/12/2026
+
+Nhánh `codex/hoi-khach-62` từ main `4175edc`. [LT-028](AUDIT_BACKLOG.md#lt-028) · [Phiếu và ảnh](docs/62/README.md). Sáu lời cần hỏi để thu hai nhà về một, hai lời đã đủ. Thử Mây thiếu màu mái, Mực thiếu lối, đổi khách và vị trí. Hai khổ WebGL và 2D, ngoại tuyến, hai thẻ, nâng từ 0.8.10, Node 22 đạt 370/370. Chưa thử máy thật hoặc quan sát học sinh. Chờ xác minh trên main.
+
 <a id="kiem-bien-61"></a>
 ## 61 · Kiểm tra biển cho bạn · 0.8.10 · 16/12/2026
 

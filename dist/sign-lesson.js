@@ -33,3 +33,15 @@ export const signs={
    note:'Đừng đi qua cây bàng nhé! Hãy men theo ao sen tới nhà mái xanh để đổi hạt giống.',place:2,roof:2,end:'Mầm đổi được hạt bí để trồng bên giàn.'}
  ]
 };
+
+// A second telling of each visit. Keep the missing detail out of the opening line.
+export const dialogues=[
+ {line:'Bà chờ tớ ở nhà mái đỏ sau cây bàng. Tớ mang hạt tới gieo.',need:'ready'},
+ {line:'Tớ mang súp qua chỗ hoa sen nở trên mặt nước.',need:'roof',reply:'Ông ở nhà lợp ngói đỏ.'},
+ {line:'Tớ đem sách trả cho cô ở nhà mái xanh.',need:'place',reply:'Đi men theo ao sen nhé!'},
+ {line:'Tớ đem diều đến nhà bạn. Đi qua cây bàng nhé!',need:'roof',reply:'Mái nhà cùng màu với lá cây.'},
+ {line:'Tớ trả vở cho bạn ở nhà mái đỏ.',need:'place',reply:'Đừng đi qua ao sen. Đi lối cây bàng nhé!'},
+ {line:'Bác thợ vá diều ở nhà mái đỏ bên ao sen.',need:'ready'},
+ {line:'Tớ mang chè qua cây bàng ông trồng.',need:'roof',reply:'Tìm nhà mái xanh nhé!'},
+ {line:'Tớ đến nhà mái xanh để đổi hạt bí.',need:'place',reply:'Lối có hoa sen nở trên mặt nước đấy.'}
+];

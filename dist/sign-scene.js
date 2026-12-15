@@ -1,7 +1,7 @@
 import {Mesh,WOOD,LEAF,WATER,ROOF} from './world-geometry.js';
 import {createWorldGL} from './world-gl.js';
 import {person} from './mail-scene.js';
-import {journey,sideOf} from './sign-route.js';
+import {journey,sideOf,houseId} from './sign-route.js';
 
 const timber=WOOD+0x8b4929,amber=0xffb42c;
 const view={width:800,height:600,right:[64,0,0,400],down:[0,42,-48,300],
@@ -45,7 +45,7 @@ function landmark(m,side,tree){
   }
  }
 }
-function makeBoard({place,roof,flipped,roofFlipped}){
+function makeBoard({place,roof,flipped,roofFlipped,talk}){
  const m=new Mesh();m.lights=[];
  const {box,round}=m.part({},0,0,0);
  box(0,0,-.31,20,24,.23,0x82b95d);
@@ -72,12 +72,15 @@ function makeBoard({place,roof,flipped,roofFlipped}){
   for(let i=0;i<3;i++)box(x+direction*(.13+i*.08),y+.1,.78+i*.04,.09,.06,.33-i*.08,0xffdb52);
  }
  for(const side of [-1,1]){
-  const fork=side*3,chosen=place&&sideOf(place,flipped)===side;
+  const fork=side*3,k=side===sideOf(1,flipped)?1:2;
+  const marked=n=>talk?.marked.includes(houseId(k,n));
+  const chosen=talk?marked(1)||marked(2):place===k;
   landmark(m,side,side===sideOf(1,flipped));
   path(0,5.7,fork,1.24,chosen);
   if(chosen)flag(fork-side*1.02,1.7,side);
   for(const branch of [-1,1]){
-   const x=fork+branch*1.5,selected=chosen&&roof&&sideOf(roof,roofFlipped)===branch;
+   const x=fork+branch*1.5,n=branch===sideOf(1,roofFlipped)?1:2;
+   const selected=talk?marked(n):chosen&&roof===n;
    cottage(m,x,branch===sideOf(1,roofFlipped));
    path(fork,1.24,x,-2.86,selected);
    if(selected)flag(x-branch*1.05,-.39,branch);
@@ -146,7 +149,7 @@ export function mountBoard(root,t,race,reduce){
   const j=journey(trip),fixed=makeBoard(j),start=performance.now();
   const note=root.querySelector('.sign-note'),result=note.textContent;
   restore=()=>{note.textContent=result;};
-  if(!j.tried&&!trip.feedback&&!trip.signCheck){
+  if(!j.tried&&!trip.feedback&&!trip.signCheck&&!trip.talk){
    const message=!j.place?'Chọn cây bàng hoặc ao sen trên sa bàn.':
     !j.roof?'Chọn một mái nhà ở lối vừa đặt biển.':'Theo dấu đỏ, kiểm tra hai biển rồi đi thử.';
    note.textContent=message;
