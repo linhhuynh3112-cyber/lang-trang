@@ -1,3 +1,4 @@
+import {bookReference} from '../dist/grade4-pages.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createQuestionBank} from '../dist/question-bank.js';
@@ -13,7 +14,16 @@ test('coverage enumerates each actual skill, no unnamed groups and no unverified
   assert.deepEqual(rows.map(r=>r.id),skills.map(r=>r.id));
   for(const r of rows){
    assert.notEqual(r.group,'Chưa phân nhóm');
-   assert.equal(r.lesson,null);
+   if(subject==='en'||r.id==='vi-reading'){
+    assert.equal(r.lesson,null);
+    assert.equal(r.reference,null);
+   }else{
+    const {volume,page,lesson,scope}=r.reference;
+    assert.ok(volume===1||volume===2);
+    assert.ok(Number.isInteger(page)&&page>0&&page<147);
+    assert.ok(Number.isInteger(lesson)&&lesson>0&&scope.trim());
+    assert.equal(r.lesson,lesson);
+   }
    assert.deepEqual(r.difficulties,['Cơ bản','Nâng cao']);
    for(const difficulty of ['standard','advanced']){
     const q=generate(subject,82,17,2,r.id,difficulty);
@@ -149,4 +159,33 @@ test('LT-022 old fraction choices survive a reload and new wrong choices survive
   startPractice(copy,'math',q.skill,true,'advanced');
   assert.equal(copy.pending.fractionChoices,2);
  }
+});
+
+test('printed Grade 4 pages are keyed by skill, including partial matches and repeated lesson numbers',()=>{
+ const rows=[...learningCoverage('math'),...learningCoverage('vi')];
+ const ref=id=>rows.find(row=>row.id===id).reference;
+ assert.equal(rows.filter(r=>r.reference).length,33);
+ assert.equal(ref('m-fraction-add').label,'Tập 2 · Bài 60 · trang 74');
+ assert.equal(ref('m-fraction-multiply').label,'Tập 2 · Bài 63 · trang 86');
+ assert.match(ref('m-round').scope,/hàng chục/);
+ assert.equal(ref('vi-noun').page,9);
+ assert.equal(ref('vi-topic').page,10);
+ assert.equal(ref('vi-predicate').volume,2);
+});
+
+test('printed references follow actual units and omit unverified variants',()=>{
+ const seen=new Set();
+ for(const level of ['standard','advanced'])for(let seed=1;seed<=120;seed++){
+  for(const id of ['m-round','m-unit']){
+   const q=generate('math',seed,1,2,id,level);
+   const ref=bookReference(id,q.prompt);
+   const page=id==='m-round'?(q.prompt.includes('hàng chục')?21:null):
+    q.prompt.includes('m²')?61:q.prompt.includes('giây')?66:q.prompt.includes('giờ')?113:
+    /yến|tạ/.test(q.prompt)?56:q.prompt.includes('kg')?125:null;
+   assert.equal(ref?.page??null,page,q.prompt);
+   seen.add(page);
+  }
+ }
+ assert.equal(seen.size,7);
+ assert.equal(bookReference('grade5:m-add'),null);
 });

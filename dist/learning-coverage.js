@@ -1,3 +1,4 @@
+import {bookReference} from './grade4-pages.js';
 import {SKILLS} from './questions.js';
 
 // M1/M2/V1/V2 are historical grouping keys, never evidence of a textbook page.
@@ -13,15 +14,19 @@ const groupCodes={
  en:{'Từ vựng':'vocabulary meaning','Mẫu câu và ngữ pháp':'present continuous past comparative superlative how-many can before-after need'}
 };
 export const coverageGaps={
- math:'Chưa phủ đầy đủ hình học, thống kê và xác suất; chưa có bảng đối chiếu từng bài/tập đã xác minh.',
- vi:'Chưa có đủ viết đoạn, đọc nhiều thể loại, nói và nghe; chưa đối chiếu theo từng bài của bộ sách.',
+ math:'Còn thiếu một số dạng hình học, thống kê và xác suất. Phần phân số chưa có phép trừ và phép chia.',
+ vi:'Cần bổ sung viết đoạn, đọc nhiều thể loại, nói và nghe. Đọc hiểu dùng đoạn tự soạn, chưa gắn với một bài cụ thể.',
  en:'Tham khảo A1 Movers; chưa đối chiếu Tiếng Anh 4 theo bộ sách và chưa đủ nghe, nói, đọc, viết.'
 };
 export function learningCoverage(subject){
  const prefix=subject==='math'?'m':subject;
  const groups=groupCodes[subject];if(!groups)return [];
  const lookup=new Map(Object.entries(groups).flatMap(([group,ids])=>ids.split(' ').map(id=>[prefix+'-'+id,group])));
- return SKILLS[subject].map(({id,name,source,rank})=>({id,name,group:lookup.get(id)||'Chưa phân nhóm',
-  lesson:null,source,rank,difficulties:['Cơ bản','Nâng cao'],
-  evidence:subject==='en'?'A1 Movers · tham khảo':'Bài tự biên soạn · chưa đối chiếu bài/trang'}));
+ return SKILLS[subject].map(({id,name,source,rank})=>{
+  const reference=bookReference(id);
+  return {id,name,group:lookup.get(id)||'Chưa phân nhóm',reference,lesson:reference?.lesson??null,
+   source,rank,difficulties:['Cơ bản','Nâng cao'],
+   evidence:reference?'Đã đối chiếu kỹ năng · '+reference.label:
+    subject==='en'?'A1 Movers · tham khảo':'Bài tự biên soạn · chưa đối chiếu bài/trang'};
+ });
 }

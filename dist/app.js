@@ -1,3 +1,4 @@
+import {bookReference} from './grade4-pages.js';
 import {learningCoverage,learningSources,coverageGaps} from './learning-coverage.js';
 import {supper,reply as supperReply} from './supper.js';
 import {currentLetter} from './mail.js';
@@ -1040,6 +1041,7 @@ function learningPanel(){
  const difficulty=q.difficulty??'standard';
  const automatic=!state.difficultyBySubject?.[subject];
  const payout=done?learn.result.amount:rewardQuote(state,subject,answerReward(sub.award,difficulty)).amount;
+ const reference=bookReference(q.skill,q.prompt);
  const levelPicker=`<label class="skill-control"><span>Mức bài</span><select id="study-difficulty"><option value="adaptive">Tự động</option><option value="standard"${!automatic&&difficulty==='standard'?' selected':''}>Cơ bản</option><option value="advanced"${!automatic&&difficulty==='advanced'?' selected':''}>Nâng cao</option></select></label>`;
  const skills=`<label class="skill-control"><span>Kỹ năng</span><select id="study-skill"><option value="">Luân phiên theo tiến trình</option>${SKILLS[subject].map(s=>`<option value="${s.id}"${s.id===learn.skill?' selected':''}>${escape(s.name)}</option>`).join('')}</select></label>`;
  let passage=q.passage?escape(q.passage):'';
@@ -1086,6 +1088,7 @@ function learningPanel(){
  ${learn.guide!==undefined?artBand(chapter,guideName(state.race,learn.guide)+' · '+sub.name,guides[learn.guide].title,true):artBand(chapter,chapter.who+' · '+(inStory?story.book.title:sub.name),chapter.activity,true)}
  <div class="lesson-content">${state.cup&&state.cup.marks.length<rounds&&!done?`<div class="cup-ribbon">${icon('flag')} Hội làng · Lượt ${state.cup.marks.length+1}/5 <b>${state.cup.marks.reduce((sum,n)=>sum+n,0)} điểm</b></div>`:''}${inStory?storyTrack(story):''}
  <details class="study-settings" ${learn.settingsOpen?'open':''}><summary>${icon('settings')} Môn, mức bài và kỹ năng</summary><div class="learn-toolbar">${button('choose-subject','Đổi môn','text-button')}${levelPicker}${skills}</div>
+ ${reference?`<p class="book-page">Bài liên quan · ${escape(reference.label)}<br>${escape(reference.scope)}</p>`:''}
  <p>${automatic?'Đúng ngay hai lần liền cùng kỹ năng, em sẽ lên mức Nâng cao. Nếu em thử sai hoặc cần gợi ý, câu sau của kỹ năng đó sẽ ở mức Cơ bản.':'Em đang chọn một mức cho cả môn. Chọn Tự động để thay đổi mức theo từng kỹ năng.'}</p></details>
  <div class="lesson-bounty">${automatic?'Tự động · ':''}${difficulty==='advanced'?'Nâng cao (+50%)':'Cơ bản'} ${price({[subject]:payout})} · Làng +${bonusRates(state)[subject]}%</div>
  <div class="question"><span class="question-skill">${icon(sub.icon)} ${escape(q.skillName)}</span>
@@ -1356,12 +1359,12 @@ function aboutPanel(){
   const rows=learningCoverage(key);
   const groups={};for(const row of rows)(groups[row.group]??=[]).push(row);
   return `<details class="learn-coverage" name="curriculum-list"><summary>${label} · ${rows.length} kỹ năng</summary>
-  ${Object.entries(groups).map(([name,skills])=>`<h3>${name}</h3><ul>${skills.map(row=>`<li>${escape(row.name)}</li>`).join('')}</ul>`).join('')}
+  ${Object.entries(groups).map(([name,skills])=>`<h3>${name}</h3><ul>${skills.map(row=>`<li><span>${escape(row.name)}</span>${row.reference?`<small>${escape(row.reference.label)}<br>${escape(row.reference.scope)}</small>`:''}</li>`).join('')}</ul>`).join('')}
   <p class="muted">${coverageGaps[key]}</p></details>`;
  }).join('');
- return {title:'Học liệu và nguồn',glyph:'book',body:`<p>Bài do Làng Trạng biên soạn. Mỗi kỹ năng có mức cơ bản và nâng cao. Đây không phải đề chép từ sách hay danh sách phủ toàn bộ chương trình.</p>
+ return {title:'Học liệu và nguồn',glyph:'book',body:`<p>Bài do Làng Trạng biên soạn. Mỗi kỹ năng có mức cơ bản và nâng cao. Số trang giúp em tìm lại kỹ năng trong bộ Kết nối tri thức với cuộc sống. Đề và độ khó trong game có thể khác sách.</p>
  ${details}
- <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Chưa đối chiếu bài và trang của bộ Kết nối tri thức với cuộc sống.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li></ul>
+ <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
 function resetPanel(){

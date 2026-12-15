@@ -3,6 +3,17 @@
 
 ## Mục 52 · Học liệu và nguồn · 0.8.0 (bản nháp)
 
+**15/12/2026 · 12 giờ 04 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) · Tra bài trong sách** · Nền main `faf9464`, nháp trước `602becc`. [LT-022 trong #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-022). Chưa nghiệm thu.
+
+Trong 60 giây đầu của bài nhân, mở **Môn, mức bài và kỹ năng** để thấy Tập 2 · Bài 63 · trang 86 ngay bên dưới lựa chọn. [Trước trên main](docs/47-52/52-page-main.jpg) · [Sau trên nhánh](docs/47-52/52-page-pr.jpg). Trong **Cài đặt → Xem học liệu**, so [danh sách cũ của #85](docs/47-52/52-index-old.jpg) với [danh sách có địa chỉ](docs/47-52/52-index-pr.jpg).
+
+- **Mỹ thuật** · Giữ tranh Giàn đèn trước sân. Chữ nhỏ màu xanh đậm trên nền kem phân biệt thông tin tra cứu với đề bài. LT-018 còn che người trong sân.
+- **Giao diện** · Đã dùng chạm, chuột, Enter, Escape. Bảng không tràn ngang, cần cuộn thêm ở khổ 390 khi mở tuỳ chọn. Đóng tuỳ chọn để trở về đề. Chưa thử trình đọc màn hình.
+- **Cách chơi** · Hồ sơ hạt 53 và 56, đặt thời kỳ 2, học mẫu không có thưởng → đổi bài → sai → thoát → quay lại ngoại tuyến → tự sửa → ôn → xem ba dòng nhật ký. Ví 28 → 40 → 52, hai câu tính điểm. Không thay thuật toán chấm, lưu hay thưởng.
+- **Cốt truyện** · Nhiệm vụ đèn tiếp tục sau khi trở lại. Địa chỉ sách chỉ giúp tra cứu, chưa thêm hệ quả trong làng.
+- **Học tập** · LT-022, nhân hai phân số cơ bản. Ở hạt 53 vị trí B lặp lại (10/80 rồi 2/56). Hạt 56 từ A (6/48) sang B (12/50), bấm lại A không được thưởng. Chưa chứng minh trẻ hiểu quy tắc. [Bảng nguồn](docs/47-52/52-bao-phu.md) và [dữ liệu riêng lớp 4](dist/grade4-pages.js) ghi 33 kỹ năng có liên hệ, gồm cả khớp một phần. Không lưu bản sách trong kho.
+- **Kiểm tra** · Node 22.16.0, main 322/322, nhánh 331/331, chỉ mục ngoại tuyến khớp. [Kịch bản thử](tools/book-review-smoke.mjs) chạy ở cổng 8000, dùng `BASELINE=1` cho main, Chromium 131 Linux Canvas 390 × 844 và 768 × 1024. Đặt đồng hồ mô phỏng qua hạn. Chưa đo hiệu năng máy thật hay quan sát học sinh. Cần rà tiếp từng biến thể trước khi nghiệm thu.
+
 **15/12/2026 · 10 giờ 59 · LT-022 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · Main `faf9464` và nháp `fa6ef4a` cho phép chọn theo thứ tự tử số. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-022). Chưa nghiệm thu.
 
 | 60 giây đầu sau khi mở bài, hạt 3 | Trước trên main | Sau trên nhánh |

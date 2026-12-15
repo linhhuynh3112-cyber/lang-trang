@@ -581,3 +581,7 @@ a{color:var(--forest-dark);text-underline-offset:.17em}
 .learn-coverage[open] summary{border-bottom:1px solid #d9c9a8}
 .learn-coverage h3,.learn-coverage p{margin:.7rem .85rem .35rem}
 .learn-coverage ul{margin:.25rem .85rem .8rem;padding-inline-start:1.3rem}
+
+.learn-coverage li {margin-block:.6rem}
+.learn-coverage li span {font-weight:700}
+.learn-coverage li small,.study-settings .book-page {display:block;color:#345549;line-height:1.45;font-size:.92rem}
