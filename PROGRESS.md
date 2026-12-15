@@ -1,6 +1,17 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="san-chung-080"></a>
+## 15/12/2026 · 15 giờ 03 · Audit sân chung 0.8.0
+
+Main `10ff816` · [#86](https://github.com/linhhuynh3112-cyber/lang-trang/pull/86) chỉ cập nhật tài liệu và [bằng chứng](AUDIT_BACKLOG.md#kiem-tra-san). 333/333 kiểm thử đạt, chỉ mục và thử cập nhật ngoại tuyến đạt trong mô phỏng. Chưa có máy thật hoặc học sinh tham gia. [Đề xuất 53–55](#sau-52) vẫn chờ duyệt.
+
+- **Mỹ thuật** · Trong cảnh mưa, khó phân biệt từng người dưới nón ở sân đông. LT-018 có chen gần ở làng mới và trùng tọa độ ở cảnh đông cố định.
+- **Giao diện** · Trong phút đầu, lời hẹn giúp nhớ việc của Mầm nhưng giảm chỗ hiển thị. Nút thử kệ khuất sau phản hồi sai trên điện thoại (LT-002). Tên nút van và bát thiếu đích (LT-013).
+- **Cách chơi** · Đúng một gáo thừa nhưng cần 7 hoặc 1 thao tác tùy thứ tự tưới (LT-014). Thoát, mở lại và làm lại giữ phần đã đặt, không tăng ví.
+- **Câu chuyện** · Mực dùng được kệ, Mầm khóa van, Vừng mời khách. Phản hồi gắn kết quả với người nhờ. Chưa kiểm tra hệ quả dài hạn.
+- **Học tập** · So khớp cm và đếm từng phần. Đổi khe từ 3 sang 4 cm loại được cách lặp nguyên đáp án, vẫn có thể dò. LT-012 thiếu khe để nhìn. Chưa xác định bài hay mức khó lớp 4 cho ba việc. Trong [bảng đối chiếu](docs/47-52/52-bao-phu.md), `m-unit` ở Toán tập 1 bài 17 trang 56 luyện đổi yến, tạ sang ki-lô-gam. Chêm kệ chưa chứng minh được kỹ năng đó.
+
 <a id="sau-52"></a>
 ## Tổng kết 47–52 · 15/12/2026 · 14 giờ 07
 
