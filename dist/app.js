@@ -1450,6 +1450,14 @@ const menuActions={
   if(layer!=='explore')return;
   book.action(v);
   renderDialog();
+  if(dialog.querySelector('.proof-work')){
+   const pick=[...dialog.querySelectorAll('.proof-pair')].find(el=>el.dataset.value===v);
+   if(pick){
+    pick.focus({preventScroll:true});
+    (v.includes('-reason-')?dialog.querySelector('.proof-work').lastElementChild:pick).scrollIntoView({block:'nearest'});
+    return;
+   }
+  }
   dialog.querySelector('.panel-body').scrollTop=0;
   const target=dialog.querySelector('.hl-note')||dialog.querySelector('h3, .hl-tabs .primary');
   if(target){if(target.tagName!=='BUTTON')target.tabIndex=-1;target.focus({preventScroll:true});}

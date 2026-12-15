@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.4',date:'2026-12-15',title:'Vì sao em biết?',
+  changes:[
+   'Trong Sổ khám phá, làm bài Đọc và tìm bằng chứng hoặc So sánh phân số rồi thử một cảnh mới. Chọn chi tiết hay dải chia phần và giải thích lựa chọn.',
+   'Sửa riêng phần chưa khớp. Xem số cảnh tự làm đúng ngay và số cảnh đã dùng gợi ý.'
+  ]
+ },
+ {
   version:'0.8.3',date:'2026-12-15',title:'Sổ khám phá',
   changes:[
    'Mở Luyện tập để chọn trong 100 câu mới, xem gợi ý và ôn riêng các câu em vừa sửa.',
