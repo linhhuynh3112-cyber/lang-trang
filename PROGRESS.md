@@ -4,7 +4,10 @@
 <a id="kiem-bien-61"></a>
 ## 61 · Kiểm tra biển cho bạn · 0.8.10 · 16/12/2026
 
-Nhánh `codex/kiem-bien-61` từ main `bc87ea6`. [LT-027](AUDIT_BACKLOG.md#lt-027) · [Phiếu và ảnh](docs/61/README.md). Chọn hai chi tiết, kiểm tra đường bạn đã đặt, giữ hoặc sửa từng chặng rồi thử lời mới. Mẹo đảo bên từ 8/8 xuống 2/8 khi đã chọn đúng căn cứ, 0/8 nếu bỏ qua. WebGL, 2D, hai khổ, ngoại tuyến, hai thẻ, Node 22 đạt 368/368. Chưa quan sát học sinh hoặc thử thiết bị thật. Chờ xác minh trên main.
+Nhánh `codex/kiem-bien-61` từ main `bc87ea6`. [LT-027](AUDIT_BACKLOG.md#lt-027) · [Phiếu và ảnh](docs/61/README.md). Chọn hai chi tiết, kiểm tra đường bạn đã đặt, giữ hoặc sửa từng chặng rồi thử lời mới. Mẹo đảo bên từ 8/8 xuống 2/8 khi đã chọn đúng căn cứ, 0/8 nếu bỏ qua. WebGL, 2D, hai khổ, ngoại tuyến, hai thẻ, Node 22 đạt 368/368. Chưa quan sát học sinh hoặc thử thiết bị thật. [#105](https://github.com/linhhuynh3112-cyber/lang-trang/pull/105) đã vào main `815af41`. [Đã chơi lại](AUDIT_BACKLOG.md#kiem-bien-0810). Lượt sau lấy main mới rồi xem [LT-028](AUDIT_BACKLOG.md#lt-028).
+
+<a id="sau-61"></a>
+**Sau 61** · Qua 59–61, trẻ đã dẫn khách, đặt biển trên sa bàn và kiểm tra từng chặng theo căn cứ. [LT-028](AUDIT_BACKLOG.md#lt-028) gợi ý Mục 62 cho trẻ quyết định có cần hỏi thêm và hỏi gì trước khi chỉ đường. So tình huống đủ thông tin với thiếu một trong hai chi tiết, đo số đích còn có thể đúng trước và sau hỏi. Lập phiếu trước khi sửa, chưa triển khai.
 
 <a id="sa-ban-60"></a>
 ## 60 · Đặt biển trên sa bàn 3D · 0.8.9 · 16/12/2026
