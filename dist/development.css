@@ -624,3 +624,22 @@ canvas.room-scene:active{cursor:grabbing}
 }
 
 .sign-letter mark{background:#ffe099;color:#462c17;font-weight:bold}
+
+.sign-board,.sign-map[data-renderer=webgl]>svg,.sign-map[data-renderer=webgl]>.sign-options{display:none}
+.sign-map[data-renderer=webgl] .sign-board{display:block}
+.sign-land{position:relative;max-width:34rem;margin:auto;border-radius:14px;overflow:hidden}
+.sign-land canvas{display:block;width:100%;height:auto}
+.sign-land .cart-btn,.sign-land .roof-tag{position:absolute;transform:translateX(-50%);top:2%;width:23%;height:20%;border:0;background:none;box-shadow:none;display:flex;justify-content:center;align-items:flex-start;padding:0}
+.sign-land .cart-btn[data-target=fork]{top:38%;height:32%;width:28%;align-items:flex-end}
+.sign-land .cart-btn span,.sign-land span.roof-tag{width:max-content;height:auto;padding:.14rem .28rem;font-size:.87rem;line-height:1.2;border-radius:.5rem;background:#1f382eeb;color:white;font-weight:700;white-space:nowrap}
+.sign-land .cart-btn[aria-pressed=true]::before{content:none}
+.sign-land .cart-btn[aria-pressed=true] span{background:#ffdc71;color:#48220f}
+.sign-land .cart-btn[aria-pressed=true] span::before{content:'✓ '}
+.sign-land .cart-btn:focus-visible,.sign-land .cart-btn:hover{outline:3px solid #ffed93;outline-offset:-3px;box-shadow:inset 0 0 0 5px #214936}
+.sign-board>.cart-btn{display:block;width:100%;margin-top:.42rem}
+.sign-map[data-phase=walking] .sign-letter mark{background:none;color:inherit}
+.sign-map[data-phase=walking] .sign-note{min-height:4.2rem}
+.sign-path,.sign-map[data-phase=walking] .sign-board>.cart-btn{display:none}
+.sign-map[data-phase=walking] .sign-path{display:grid;place-items:center;min-height:44px;margin-top:.42rem;background:#efe0b6;border-radius:.5rem;color:#55321e;font-weight:700}
+.sign-land .cart-btn[data-target=roof]:not(:hover):not(:focus-visible){box-shadow:inset 0 0 0 3px #ffe877}
+.sign-land .cart-btn[data-target=roof][aria-pressed=true]{background:linear-gradient(transparent 85%,#ffdc71 85%)}

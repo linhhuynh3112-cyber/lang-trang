@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.9',date:'2026-12-16',title:'Đặt biển trên sa bàn 3D',
+  changes:[
+   'Chạm cây bàng hay ao sen, chọn mái nhà rồi theo chân khách tới tận cửa.',
+   'Khi đã trao quà, thử Đổi cảnh để tìm nhà một lần nữa. Mốc và mái đổi bên nhưng lời nhờ vẫn như cũ. Chế độ nhẹ giữ sơ đồ hai chiều.'
+  ]
+ },
+ {
   version:'0.8.8',date:'2026-12-16',title:'Hai ngả đường làng',
   changes:[
    'Gắn biển tới lớp rồi giúp bốn người bạn tìm đúng nhà. Đọc lời nhờ, chọn lối đi và màu mái.',
