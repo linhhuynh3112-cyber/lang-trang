@@ -622,7 +622,7 @@ function renderDialog(fromStep){
   });
   if(match&&!match.disabled){
    match.focus({preventScroll:true});
-   if(match.closest('.yard-work'))match.scrollIntoView({block:'nearest',behavior:'instant'});
+   if(match.closest('.yard-work, .cup-shop'))match.scrollIntoView({block:'nearest',behavior:'instant'});
   }
   else if(layer==='learn'){
    const next=dialog.querySelector('.feedback:last-of-type, .answer:not(:disabled), .piece-bank button:not(:disabled), [data-act="check-answer"]:not(:disabled)');
@@ -759,6 +759,10 @@ function actOnCart(encoded){
   }
   if(op==='mail-close'||travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
   else renderDialog();
+  if(op==='remove'&&after.task==='order'){
+   const cups=dialog.querySelectorAll('.cup-bag [data-act]');
+   (cups[Number(value)*2]||cups[cups.length-2]||dialog.querySelector('.cup-pair button'))?.focus();
+  }
   if(op==='remove'&&after.task==='message')dialog.querySelector('.mail-bank button')?.focus();
   if(travelling)return;
   if(op==='guess')dialog.querySelector('[data-cart-basket]')?.focus();

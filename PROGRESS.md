@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tui-56"></a>
+## 56 · Soạn túi theo lời khách · 0.8.5 · 15/12/2026
+
+Nhánh `codex/tui-56` từ `1e39853`, chờ xác minh trên main. [Phiếu, ảnh và kết quả](docs/56/README.md). [LT-009](AUDIT_BACKLOG.md#lt-009) và [LT-010](AUDIT_BACKLOG.md#lt-010). Sửa cốc sai ở đầu hoặc giữa từ bốn thao tác còn một. Thử lại lời khách khi đổi số và đảo vị trí nút. Hai khổ mô phỏng, ngoại tuyến, hai thẻ, Node 22 đạt 353/353. Chưa thử máy thật, học sinh và giọng đọc. Sau khi hợp nhất, kiểm tra lại trên main rồi mới chọn việc tiếp theo từ nhật ký.
+
 <a id="sau-55"></a>
 ## Tổng kết 53–55 · 15/12/2026
 

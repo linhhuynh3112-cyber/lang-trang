@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.5',date:'2026-12-15',title:'Soạn túi theo lời khách',
+  changes:[
+   'Ở sân chung, nghe hoặc đọc lời khách rồi xếp cốc. Chạm vào từng chiếc để đổi cỡ hoặc lấy riêng cốc thừa ra.',
+   'Chọn Nhờ một tay để đếm cốc mẫu. Thử lại sau chuyến xe mới với số cốc khác.'
+  ]
+ },
+ {
   version:'0.8.4',date:'2026-12-15',title:'Vì sao em biết?',
   changes:[
    'Trong Sổ khám phá, làm bài Đọc và tìm bằng chứng hoặc So sánh phân số rồi thử một cảnh mới. Chọn chi tiết hay dải chia phần và giải thích lựa chọn.',

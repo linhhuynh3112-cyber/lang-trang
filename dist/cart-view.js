@@ -2,7 +2,7 @@ import {yardView} from './yard-view.js';
 import {mailPanel} from './mail-view.js';
 import {appointment,mealView,supperPanel} from './meal-view.js';
 import {loadingHere,loadPanel} from './cart-load.js';
-import {trip,weights,tilt,planets,dishes,loads,activities,yardTargets,targetDepth,orderSize,shelter,signTexts} from './cart-journey.js';
+import {hint,taskFeedback,trip,weights,tilt,planets,dishes,loads,activities,yardTargets,targetDepth,orderSize,shelter,signTexts} from './cart-journey.js';
 import {cartArt,messengerArt} from './cart-art.js';
 
 export const names={portions:'Chia bữa ở sân làng',water:'Dẫn nước vào luống',shelf:'Chêm chân kệ của Mực',message:'Gửi lời chỉ đường',sign:'Viết biển tới lớp',order:'Chuẩn bị túi cho khách'};
@@ -12,13 +12,54 @@ export {english};
 function toolsFor(s,t){
  return (op,label,value='',chosen=false,extra='')=>'<button type="button" class="cart-btn" data-act="cart-do" data-value="'+[s.active,t.rev,op,value].join('|')+'"'+(chosen?' aria-pressed="true"':'')+' '+extra+'>'+label+'</button>';
 }
+// Two sizes of the same glazed cup. Labels carry the meaning without colour.
+function cup(size){
+ return `<svg class="cup-art" width="${size?56:38}" height="${size?56:38}" viewBox="0 0 60 60" aria-hidden="true">
+  <ellipse cx="30" cy="54" rx="21" ry="4" fill="#653616" opacity=".24"/>
+  <g stroke="#594334" stroke-width="2" stroke-linejoin="round">
+   <path fill="#93b4a6" d="M16 46v6q14 6 28 0v-6Z"/>
+   <path fill="#fff7dd" d="M5 12l9 35q16 9 32 0l9-35Z"/>
+   <ellipse cx="30" cy="12" rx="25" ry="7" fill="#aecac0"/>
+  </g>
+  <path d="M10 13q19-10 40 0Q29 20 10 13" fill="#52746e"/>
+  <path d="M8 21q22 8 44 0M14 43q16 7 32 0" fill="none" stroke="#237571" stroke-width="3"/>
+  <path d="M30 42q-10-6 0-15 10 9 0 15M28 42q-9 0-11-10 9 0 11 10M32 42q9 0 11-10-9 0-11 10" fill="#b24c33"/>
+ </svg>`;
+}
+function cupCounter(s,t,btn,reminder){
+ const count=orderSize(s,t),bag=t.pieces,word=n=>n?'lớn':'nhỏ';
+ // Old saves may still narrate a removal or a hand gesture that never happened.
+ const help=t.feedback===hint(s,t)||t.feedback==='Khách chỉ vào chiếc cốc nhỏ, rồi giơ từng ngón tay.';
+ const message=t.feedback?.startsWith('Khách nhấc chiếc cốc lớn ra')?taskFeedback(s,t):t.feedback;
+ const sample=help?`<div class="cup-sample"><b lang="en">${count===2?'two':'three'} small cups</b>
+   ${cup(0).repeat(count)}<span>${count} cốc nhỏ</span></div>`:'';
+ const add=n=>btn('piece',cup(n)+'Thêm cốc '+word(n),n,false,bag.length>=12?'disabled':'');
+ const marked=!help&&message&&message===taskFeedback(s,t)?bag.findIndex(n=>n!==0):-1;
+ const slots=bag.map((size,i)=>{
+  const name='Cốc số '+(i+1)+' cỡ '+word(size);
+  const flag=i===marked?'<em aria-hidden="true">!</em>':'';
+  return '<div>'+btn('swap',flag+cup(size)+'<span>'+(i+1)+' · '+word(size)+'</span><b>Đổi cỡ</b>',i,false,
+   'aria-label="'+name+(flag?'. Khách muốn cốc nhỏ':'')+'. Đổi cỡ thành '+word(!size)+'"')+
+   btn('remove','Lấy ra',i,false,'aria-label="Lấy ra · '+name+'"')+'</div>';
+ }).join('');
+ return `<article class="cart-play cart-controls cup-shop">
+  <div class="cup-call"><strong lang="en">${english(s,t)}</strong>
+   <button type="button" data-act="cart-listen" class="cart-btn" aria-label="Nghe khách gọi món">♫ Nghe</button></div>
+  ${sample}
+  <div class="cup-pair">${(count===2?[0,1]:[1,0]).map(add).join('')}</div>
+  <section aria-label="Túi của em" aria-live="polite" aria-atomic="true">
+   <strong>Túi của em · ${bag.length} cốc</strong>
+   <div class="cup-bag">${slots||'<span>Chọn cốc để xếp vào túi.</span>'}</div>
+  </section>
+  <p role="status" class="cart-feedback">${esc(help?hint(s,t):message||'Đủ số lượng và đúng cỡ chưa?')}</p>
+  <div class="cup-pair">${btn('check','Thử xem')}${btn('hint','Nhờ một tay')}</div>
+  ${reminder?'':btn('back','Cất cốc và về sân')}
+ </article>`;
+}
 function workbench(s,t,btn){
  const p=t.pieces,add=(n,label)=>btn('piece',label,n);
  let text='',body='';
- if(t.task==='order'){
-  text='Khách đặt: “'+english(s,t)+'”';
-  body='<button type="button" data-act="cart-listen" class="cart-btn">♫ Nghe khách gọi món</button><div class="cart-tray">'+(p.map(i=>i?'🥤':'☕').join(' ')||'Túi đồ đang trống')+'</div>'+add(0,'☕ Thêm cốc nhỏ')+add(1,'🥤 Thêm cốc lớn');
- }else if(t.task==='sign'){
+ if(t.task==='sign'){
   text='Hai ngôi nhà có cùng màu mái. Viết biển dẫn khách đến lớp dưới tán bàng bằng hai mảnh chữ.';
   body=messengerArt(p.includes(2)?[3]:p.includes(1)?[2]:[])+'<div class="cart-tray">'+(p.map(i=>signTexts[i]).join(' · ')||'Biển gỗ chưa có chữ')+'</div>'+[2,0,1].map(i=>add(i,signTexts[i])).join('');
 
@@ -33,6 +74,7 @@ export function cartPanel(s,selected=-1){
   return panel;
  }
  const t=trip(s),btn=toolsFor(s,t),kg=weights(s,t),tilted=tilt(s,t);
+ if(t.task==='order')return {title:names.order,glyph:'leaf',style:'cart-panel',body:reminder+cupCounter(s,t,btn,reminder)};
  if(t.task==='message'||t.mail?.receipt)return mailPanel(t,btn,esc);
  if(t.task==='shelf'||yardTargets(t.task)){
   const yard=yardView(t,btn,targetDepth(s),yardTargets(t.task));
