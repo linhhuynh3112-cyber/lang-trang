@@ -4,7 +4,9 @@
 <a id="thuoc-57"></a>
 ## 57 · Hai vạch thước của Mực · 0.8.6 · 16/12/2026
 
-Nhánh `codex/thuoc-57` từ main `a95cfbf`. [Phiếu và ảnh](docs/57/README.md) · [LT-012](AUDIT_BACKLOG.md#lt-012) chờ xác minh trên main. Đọc hai vạch, dịch thước, kê lại một kệ có khe khác. Hạt 82, dùng 3 cm ở kệ thứ hai không còn đúng. Sáu tổ hợp khe và màn hình, kiểm tra ngoại tuyến, bản lưu cũ, hai thẻ và Node 22 đạt 357/357. Chưa quan sát học sinh giải thích phép trừ, chưa thử máy thật. Lượt sau đối chiếu main và nhật ký trước khi chọn việc tiếp theo.
+Nhánh `codex/thuoc-57` từ main `a95cfbf`. [Phiếu và ảnh](docs/57/README.md) · [#97](https://github.com/linhhuynh3112-cyber/lang-trang/pull/97) đã vào main `bbb545b`. [LT-012](AUDIT_BACKLOG.md#thuoc-086) đã xác minh cơ chế, chờ quan sát trẻ. Đọc hai vạch, dịch thước, kê lại một kệ có khe khác. Hạt 82, dùng 3 cm ở kệ thứ hai không còn đúng. Sáu tổ hợp khe và màn hình, kiểm tra ngoại tuyến, bản lưu cũ, hai thẻ và Node 22 đạt 357/357. Chưa quan sát học sinh giải thích phép trừ, chưa thử máy thật. Lượt sau đối chiếu main và nhật ký trước khi chọn việc tiếp theo.
+
+**Ứng viên 58 · Xưởng mộc của Mực** · Từ việc có thể dò từng miếng ở 57, thử một tình huống phải dự đoán trước khi kê. Hai kệ cần hai độ dày khác nhau. Chọn cách cắt một thanh gỗ dùng cho cả hai, nhìn kết quả trên từng kệ, giải thích bằng tổng và hiệu rồi thử cặp khe khác. Lập phiếu và so cùng cảnh trước khi sửa. Chưa triển khai, không thay kho, tiến độ học hoặc thưởng.
 
 <a id="tui-56"></a>
 ## 56 · Soạn túi theo lời khách · 0.8.5 · 15/12/2026
