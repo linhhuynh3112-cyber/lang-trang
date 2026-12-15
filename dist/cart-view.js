@@ -1,7 +1,8 @@
+import {yardView} from './yard-view.js';
 import {mailPanel} from './mail-view.js';
 import {appointment,mealView,supperPanel} from './meal-view.js';
 import {loadingHere,loadPanel} from './cart-load.js';
-import {trip,weights,tilt,planets,dishes,loads,activities,targetDepth,orderSize,shelter,signTexts} from './cart-journey.js';
+import {trip,weights,tilt,planets,dishes,loads,activities,yardTargets,targetDepth,orderSize,shelter,signTexts} from './cart-journey.js';
 import {cartArt,messengerArt} from './cart-art.js';
 
 export const names={portions:'Chia bữa ở sân làng',water:'Dẫn nước vào luống',shelf:'Chêm chân kệ của Mực',message:'Gửi lời chỉ đường',sign:'Viết biển tới lớp',order:'Chuẩn bị túi cho khách'};
@@ -20,14 +21,7 @@ function workbench(s,t,btn){
  }else if(t.task==='sign'){
   text='Hai ngôi nhà có cùng màu mái. Viết biển dẫn khách đến lớp dưới tán bàng bằng hai mảnh chữ.';
   body=messengerArt(p.includes(2)?[3]:p.includes(1)?[2]:[])+'<div class="cart-tray">'+(p.map(i=>signTexts[i]).join(' · ')||'Biển gỗ chưa có chữ')+'</div>'+[2,0,1].map(i=>add(i,signTexts[i])).join('');
- }else if(t.task==='shelf'){
-  const gap=targetDepth(s),n=p[0]||0;
-  text='Mực mang tập mẫu sang xưởng. Người thợ làm xong chiếc kệ nhưng sách cứ trượt sang một bên. Chân bên phải hụt '+gap+' cm. Em đo rồi đặt một miếng chêm để sách đứng thẳng.';
-  body='<div class="cart-shelf"><span style="transform:rotate('+((gap-n)*3)+'deg)">📚 📗 📖</span></div><p>Thước đo khe hở · '+gap+' cm. Miếng chêm · '+n+' cm.</p>'+[1,2,3,4,5].map(i=>add(i,i+' cm')).join('');
- }else{
-  const water=t.task==='water',targets=water?[2,3]:[3,2];
-  text=water?'Hai luống cần lần lượt 2 và 3 gáo. Mỗi lần em mở van, một gáo nước chảy vào luống.':'Bàn bên trái có ba khách. Bàn bên phải có hai khách. Mỗi người cần một phần ăn.';
-  body='<div class="cart-houses">'+targets.map((n,i)=>'<div><strong>'+(water?'Luống ':'Bàn ')+(i+1)+'</strong><small>'+(water?'🌱':'🪑').repeat(n)+'</small><small>'+((water?'💧':'🍚').repeat(p.filter(x=>x===i).length)||'—')+'</small>'+add(i,water?'Mở van':'Đặt bát')+'</div>').join('')+'</div>';
+
  }
  return '<h3>'+names[t.task]+'</h3><p>'+text+'</p>'+body+'<div class="cart-actions">'+btn('undo','Bỏ vật cuối')+btn('check','Thử xem')+btn('hint','Nhờ một tay')+btn('back','Về sân chung')+'</div>';
 }
@@ -40,6 +34,14 @@ export function cartPanel(s,selected=-1){
  }
  const t=trip(s),btn=toolsFor(s,t),kg=weights(s,t),tilted=tilt(s,t);
  if(t.task==='message'||t.mail?.receipt)return mailPanel(t,btn,esc);
+ if(t.task==='shelf'||yardTargets(t.task)){
+  const yard=yardView(t,btn,targetDepth(s),yardTargets(t.task));
+  return {title:names[t.task],glyph:'leaf',style:'cart-panel',
+   body:reminder+'<article class="cart-play cart-controls yard-work">'+yard+
+    '<p role="status" class="cart-feedback">'+esc(t.feedback||'Thử xem khi em đã sẵn sàng.')+'</p>'+
+    '<div class="yard-tools">'+btn('check','Thử xem')+btn('hint','Nhờ một tay')+
+    (reminder?'':btn('back','Về sân chung'))+'</div></article>'};
+ }
  let content='';
  if(t.task)content=workbench(s,t,btn);
  else if(t.stage==='intro')content='<h3>Củ cà rốt chạy mất rồi!</h3><p>Mầm ôm chiếc giỏ thủng. “Tớ cứ tưởng hôm nay hái được ít. Hóa ra rau về làng trước cả tớ!”</p>'+btn('start','Nhặt củ cà rốt')+btn('start','Theo Mầm về vườn');
