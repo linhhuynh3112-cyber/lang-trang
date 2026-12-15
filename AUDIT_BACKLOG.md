@@ -4,20 +4,15 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đang ở bản nháp, tiếp tục trên cùng nhánh. Việc ngoài phiếu vẫn cần duyệt.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. [Tổng kết và đề xuất 53–55](PROGRESS.md#sau-52) chờ duyệt. Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P1 | [LT-022](#lt-022) | Đoán đúng cộng và nhân phân số bằng cách xếp tử số, cả hai mức | Đã thử học mẫu, tự sửa và ôn trên #85, chờ main | [52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) · Toán |
-| P1 | [LT-023](#lt-023) | Ôn đọc hiểu nâng cao có thể chọn cùng một lí do để nhận thưởng | Đã sửa và thử trên #85, chờ main | [52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) · Tiếng Việt |
 | P2 | [LT-018](#lt-018) | Cư dân chen nhau ngay khi tạo làng, trùng chỗ khi làng đông | Lỗi dễ thấy ngay trong phút đầu, cần duyệt sửa | 48, 51 |
-| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lời giải đã sửa trên #85, chờ xác minh main | Sân chung sau [44](docs/39-46/44.md) |
-| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Đã thử khôi phục mốc trên #85, chờ main | Luyện tập Tiếng Anh · 29, 35 |
+| P2 | [LT-002](#lt-002) | Nút “Thử xem” khuất khi chêm kệ sai trên điện thoại | Giữ tiêu điểm nhưng mất dấu nhìn thấy, cần duyệt sửa | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
-| P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải và nhật ký đổi vật | Sửa cả hai trên #85, chờ main | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
-| P2 | [LT-021](#lt-021) | Ôn hiện tại đơn vẫn dùng lại đáp án cũ dù đổi tên nhân vật | Đề xuất sư phạm đã thực hiện trên #85, chờ main | Mục 52 · Tiếng Anh |
 | P2 | [LT-014](#lt-014) | Phải bỏ cả phần đúng để sửa một gáo thừa | Đề xuất, cần duyệt | Dẫn nước vào luống |
 | P2 | [LT-012](#lt-012) | Gợi ý yêu cầu nhìn khe dưới chân kệ nhưng hình chỉ có mặt kệ | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
 | P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
@@ -41,33 +36,11 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Kịch bản](tools/cart-load-smoke.mjs) trên Chromium 158 Linux, 390 × 844 và 768 × 1024. Kéo chuyển đúng một lần sang `[-1,0,0]`. Hủy, thả ngoài và ngón thứ hai chạm nền giữ nguyên bản lưu. Hai chạm và kéo chuột vẫn dùng được. [Xem trước và đổi góc](docs/39-46/xep-gio/thao-tac.jpg). Hạ thứ tự trong P2 vì chưa tái hiện sau sửa. Còn thử kéo nhanh, giữ và cuộn trên máy thật.
 
-### LT-023
-
-**Lỗi học liệu · P1 · Phát hiện và kiểm tra 15/12/2026 · 13 giờ 11, giờ Việt Nam.** Trên main `faf9464` (0.7.0) và nháp `8414740` (0.8.0), chỉ cần nhớ một câu để nhận thưởng cho cả kỹ năng nâng cao. Ảnh hưởng trực tiếp đến đánh giá khả năng suy luận của trẻ. Đã sửa trên [#85 · bad4001](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/PROGRESS.md#doc-hieu-52), chưa xác minh trên main.
-
-- **Tái hiện** · Chromium 131 Linux, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột và phím, Canvas ngoại tuyến. Hồ sơ riêng hạt 7, thời kỳ 1. Mở Luyện tập → Đọc hiểu thông tin, chọn sai, gợi ý, thoát, tải lại, sửa, đặt đồng hồ thử qua hạn rồi Ôn ngay. So hai mức bằng [kịch bản](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/tools/reading-smoke.mjs).
-- **Mong đợi** · Trẻ phải dùng chi tiết trong đoạn, tự sửa và vận dụng khi tình huống đổi. **Thực tế** · [Cơ bản](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-place-main.jpg) kể “Ngày mai” nhưng hỏi “đã mang”. [Nâng cao](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-purpose-main.jpg) và [ôn](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-review-main.jpg) chọn cùng câu bảo vệ tranh ở D rồi C, ví 20 → 36 → 52. Trong 1.000 hạt, 158 câu cơ bản lệch thời gian, nâng cao chỉ có một đáp án đúng duy nhất xuyên suốt.
-- **Cách sửa và thử lại** · [Đề mới](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-purpose-pr.jpg) dùng chữ kí để tìm tác giả. [Khi ôn](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-review-pr.jpg), mái dột khiến Lan dời giá tranh. Chọn D cũ hoặc câu chữ cũ ở B vẫn 36, chọn C mới lên 52. [Thử lại](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-retry.jpg) giữ ô sai sau tải lại. Cơ bản tìm nhà văn hóa rồi sân trường, ví 20 → 30 → 41. Nhật ký hiện đúng hai đoạn. Bài 3 Tiếng Việt 4 tập hai trang 17 liên quan về kỹ năng, đoạn tự viết, chưa xác minh tương đương độ khó.
-- **Nghiệm thu** · Sau khi Mục 52 lên main, thử lại cả hai khổ, bài dở cũ và mới, gợi ý đúng loại câu hỏi, không thưởng khi sai, chỉ thưởng một lần khi đúng, không đổi lịch sử. Bản sửa có 8 cảnh, 4 mục đích. Cùng mức, 1.000 cặp mỗi mức không lặp nội dung đáp án đúng liên tiếp nhưng vẫn trùng vị trí 263 lần cơ bản và 271 lần nâng cao. Chưa loại trừ học thuộc các cảnh. Đề xuất yêu cầu chỉ ra chi tiết làm bằng chứng cần duyệt riêng.
-
-### LT-022
-
-**15/12/2026 · 13 giờ 11** · Thử lại trên main `faf9464`, nháp `8414740` và [#85 · bad4001](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/PROGRESS.md#doc-hieu-52). Chromium 131 Linux, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột và phím, Canvas ngoại tuyến, hạt 3. Cộng và nhân phân số, thử sai, mở gợi ý, thoát, tải lại, tự sửa rồi tăng mức. Mẹo xếp tử số cũ đúng cả bốn mẫu trên main, sai cả bốn trên nhánh, vàng 28 → 40 → 59 khi tính đúng. Nhánh giữ ô sai khi quay lại, chờ main.
-
-**15/12/2026 · 12 giờ 06** · Main 0.7.0 `faf9464` và [#85 · 8414740](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/PROGRESS.md) 0.8.0 nháp. Chromium 131 Linux Canvas 390 × 844 và 768 × 1024, thời kỳ 2, ngoại tuyến. Mở bài nhân phân số cơ bản → Gợi ý → Cùng làm bước đầu → chọn cộng rồi sửa thành nhân → xem lời giải → đổi bài → sai → thoát và tải lại → sửa → đặt đồng hồ thử qua hạn → Ôn ngay. Nhật ký có ba dòng kể cả mẫu, chỉ hai lần thưởng, vàng 28 → 40 → 52.
-
-- Hạt 53, 10/80 rồi 2/56 cùng ở B. Hạt 56, 6/48 ở A, ôn 3/5 × 4/10, bấm A lần nữa vẫn 40 vàng. Chọn B (12/50) mới có 52. Hạt 56 trên nhánh giữ đáp án sai 4/48 khi quay lại. Với 1.000 hạt, câu 2 và 3 của cùng kỹ năng cơ bản trùng vị trí ở 259 ca nhân và 277 ca cộng. Có thể đoán trúng từng lần, chưa có bằng chứng trẻ tự vận dụng.
-- Đã xem trực tiếp Toán 4 tập hai trang in 74 và 86 về cộng cùng mẫu và nhân phân số. [Màn hình trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/docs/47-52/52-page-main.jpg) · [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/docs/47-52/52-page-pr.jpg) · [Bảng đối chiếu](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/docs/47-52/52-bao-phu.md). Chưa có mô hình chia ô như sách cho phép nhân. Chưa chấm đủ hai mức ở mọi biến thể. Chờ xác minh trên main, chưa đóng mã.
-
-
-**Lỗi học liệu · P1 · phát hiện và thử 15/12/2026 · 11 giờ 02** · Main 0.7.0 `faf9464`, nháp 0.8.0 `fa6ef4a` và [bản sửa 602becc](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/PROGRESS.md). Tác động lớn tới việc luyện hai kỹ năng ở cả hai mức vì có thể lĩnh thưởng đều mà không tính. Chưa thấy sai số tiền hay trao trùng.
-
-1. Chromium 131 Linux Canvas mô phỏng, 390 × 844 và 768 × 1024, mỗi phép một hồ sơ Người hạt 3 đặt thời kỳ 2. Vào Luyện tập Toán, thử sai, mở gợi ý, thoát, tải lại ngoại tuyến rồi thử chọn theo thứ tự tử số tăng dần. Chuyển từ cơ bản sang nâng cao qua Môn, mức bài và kỹ năng.
-2. Mong đợi trẻ cần cộng hoặc nhân, nhận ra bước tính khi sai. Trên main xếp từ nhỏ tới lớn rồi lấy tử số thứ 2 và 3 cho cộng, thứ 1 và 2 cho nhân ở mức cơ bản và nâng cao tương ứng. Mỗi quy luật đúng 1.000/1.000 hạt từ 1 đến 1.000, số thứ tự câu 1. Khi quay lại còn gợi ý nhưng mất lựa chọn sai. [Cộng trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-add-main.jpg) · [Nhân trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-product-main.jpg).
-3. Trên [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85), thay thứ hạng bằng cách tạo các tử số nhiễu khác nhau, giữ bốn phân số cùng mẫu. Câu đang làm từ bản cũ giữ bộ lựa chọn cũ. Khôi phục phương án đã nộp sai, đánh dấu “Thử lại” và nhắc phép tính. [Cộng sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-add-pr.jpg) · [Nhân sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-product-pr.jpg). Tỉ lệ đúng khi áp dụng mẹo cũ lần lượt 250, 237, 276, 259 trên 1.000 câu. Hạt 82 vẫn có thể tình cờ đoán trúng. Chưa kết luận trẻ đã hiểu.
-4. Đợi xác minh main với `tools/fraction-practice-smoke.mjs`, cả hai mức, bốn vị trí thứ hạng đều xuất hiện, bốn lựa chọn khác nhau và chỉ một đáp án đúng. Thử thêm ôn khi đến hạn, đổi bài sau mẫu, mở lại bản cũ, ví và lịch sử không tăng khi sai. Phụ thuộc bộ câu lớp 4 và lưu bài dở. Cần đối chiếu SGK, không gắn nhãn đã duyệt. Chưa mở rộng ngoài phiếu 52.
-
 ### LT-016
+
+**15/12/2026 · 15 giờ 03 · main 0.8.0 `10ff816`** · Kiểm tra nâng phiên bản mô phỏng lên 99.0.0 qua máy chủ thử. 390 × 844 còn câu 2 và 40 vàng. 768 × 1024 hoàn tất, 52 vàng, không còn câu dở. Không đổi trạng thái P1, cần iOS thật. [Môi trường và nhật ký](#kiem-tra-san).
+
+**15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816`** · Chạy [kịch bản cập nhật](tools/offline-smoke.mjs) với bản kế tiếp giả lập 99.0.0, hai cửa sổ và ngoại tuyến. Tại 390 giữ câu dở số 2 và 40 vàng. Tại 768 hoàn thành câu trước khi đổi bản, giữ 52 vàng. Chờ iOS thật, giữ P1.
 
 **P1 · Phát hiện và thử lại 14/12/2026** · Main `6099cf2` sau #69, game 0.2.0. Chromium 158 Linux, 390 × 844 và 768 × 1024 mô phỏng. Người chơi quay lại có thể bỏ lỡ cả bản sửa bài học nếu liên tục giữ thẻ hoặc ứng dụng cũ.
 
@@ -77,26 +50,13 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - **14/12/2026 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf`** · [Chuyển từ 0.2.0](docs/0.2.1/chuyen-ban.jpg) có thể cần đóng mọi cửa sổ một lần. Từ 0.2.1, [kiểm tra cập nhật](tools/offline-smoke.mjs) với [bản kế tiếp giả lập](docs/0.2.1/thu-nghiem.jpg) đạt ở hai khổ trên Chromium 158 Linux. Thiếu tệp thì giữ bộ cũ. Đủ tệp vẫn chờ thẻ thứ hai đóng. Thử lại khi ngoại tuyến thành công và tự chuyển ở sân sau khi nộp bài. Ghi chú chỉ hiện một lần. Chưa kết luận cho Safari hay ứng dụng Màn hình chính. Tiếp tục [quy trình trên máy thật](PROGRESS.md#cap-nhat-021) trước khi đóng mã.
 
-### LT-017
-
-**15/12/2026 · 10 giờ 09** · Main `faf9464` → #85 `fa6ef4a`, Chromium 131 Canvas, cả hai khổ, ngoại tuyến. Ráp run, kiểm tra sai, mở gợi ý, lưu mốc Anh 82, hoàn thành rồi khôi phục. Main hiện dấu … và mất phản hồi. Trên nhánh còn run và phản hồi, thêm s nhận đúng một lần thưởng, ví Anh 8 → 16. Ví, bài dở, lịch ôn và lịch sử khớp mốc đã lưu. Kiểm tra tiếp hai lần nộp đồng thời và xác minh trên main.
-
-**15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Hiện tại đơn en-present. Ráp run cho Anna ____ to the library every morning. Kiểm tra, gợi ý, Escape, tải lại, mở bài. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-rap-8000.jpg) mất cả chữ và phản hồi sai. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-rap-8001.jpg) giữ run, còn phản hồi sai khi cuộn. Thêm s, kiểm tra, ngoại giao 8 → 16 và giữ sau tải lại. Trên nhánh chỉ lưu thứ tự thẻ đã nộp. Chờ xác minh main, thử lại mốc sao lưu và hai thẻ trình duyệt.
-
-**15/12/2026 · 03 giờ 24** · Main `fbece3d`, cả hai khổ. Chọn running, xin gợi ý, Escape và tải lại ngoại tuyến còn trắc nghiệm và phản hồi sai. Sửa runs, ngoại giao 8 → 16. Giữ mở để thử ráp chữ, bước nhỏ, hai thẻ và khôi phục mốc với cùng câu.
-
-**15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. Câu Anna ____ to the library every morning. Chọn running, kiểm tra, gợi ý, Escape và tải lại ngoại tuyến. Mất cả nút đã chọn và phản hồi sai. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
-
-**21 giờ 04 · 14/12/2026** · Tái hiện ở 390 × 844 trên main 787c070, cả khi tải lại ngoại tuyến. Giữ mã cũ. Mục 47 chỉ thay lối vào, không thay bản lưu câu hỏi.
-
-**Lỗi duy trì lượt · P2 · Phát hiện và kiểm tra ngày 14/12/2026.** Main `b7301cd`, game 0.2.1, Chromium 158 Linux, 768 × 1024, giảm chuyển động, WebGL phần mềm, chạm mô phỏng, chuột và phím. Trẻ vẫn hoàn thành được bài và không mất điểm, nhưng bị mất ngữ cảnh của lần sai sau khi vô tình đóng bảng hoặc chuyển về làng.
-
-1. Tạo làng Người mới, mở **Luyện tập → Tiếng Anh → Hiện tại đơn**. Nghe `Jack ____ to the village every morning.`, đổi sang trắc nghiệm, chọn sai `cycling`, nhấn **Kiểm tra**, nghe lại rồi mở gợi ý. [Trước khi thoát](docs/audit/2026-12-14/tieng-anh-truoc.jpg), game còn đáp án B, câu đã điền, phản hồi sai và gợi ý.
-2. Nhấn Escape rồi mở **Luyện tập · Tiếp tục Tiếng Anh**. [Sau khi quay lại](docs/audit/2026-12-14/tieng-anh-sau.jpg), gợi ý và nhật ký `retry` vẫn còn, nhưng đáp án đã chọn, phản hồi **Chưa đúng** và chế độ trắc nghiệm đều mất. Bảng trở về ráp chữ trống. Tải lại khi ngoại tuyến cho cùng kết quả.
-3. Mong đợi lượt đang làm trở lại cùng kiểu nhập, đáp án sai và phản hồi, để trẻ tiếp tục từ đúng điểm dừng. Cần lưu phần lựa chọn theo mã câu, từ chối dữ liệu cũ khi câu đã đổi và không biến một lần thử thành hai lần.
-4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
-
 ### LT-002
+
+**15/12/2026 · 15 giờ 03 · main 0.8.0 `10ff816`** · Lỗi P2, còn mở. Ở “Chêm chân kệ của Mực”, giữ lời hẹn “Mầm đợi bên chiếc giỏ”. Dùng Tab và Enter chọn 1 cm cho khe 3 cm, đến “Thử xem” rồi nhấn Enter. Trên 390 × 844, [trước khi thử](docs/audit/2026-12-15/080-ke-truoc.jpg) nút nằm ở y = 768–812 px. [Sau khi báo kệ nghiêng](docs/audit/2026-12-15/080-ke-sau.jpg), nút nằm ở 833–877, dưới mép 824. Sau 0,5 giây bảng vẫn cuộn 23 px, nút vẫn nhận tiêu điểm và khớp `:focus-visible` nhưng khuất hoàn toàn. Tab rồi Shift+Tab đưa nút trở lại.
+
+Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn thấy ở 767–811. Trên 768 × 1024 có lời hẹn, nút ở 868–912, mép dưới bảng 947. Trong 24 lần kiểm tra thêm vật, thử, xin gợi ý và bỏ vật trên ba việc ở hai khổ, chỉ lần thử kệ sai ở khổ nhỏ bị khuất. Không thấy mất tiêu điểm về BODY. Hoàn thành đưa tiêu điểm về tiêu đề. Đề xuất 54 cần duyệt. Sau khi hiện phản hồi, chỉ cuộn vừa đủ nếu nút vượt khung. Nghiệm thu khi thấy cả viền, không nhảy trang, đi tới và lùi đúng thứ tự, kể cả sau mở lại. [Môi trường và nhật ký](#kiem-tra-san).
+
+**15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816`** · Hai khổ, Enter mở lời giải và đổi bài đều đưa tiêu điểm về tiêu đề bảng. Chưa kiểm tra lại kệ, van, bát lần này. Giữ mở.
 
 **15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Xem mẫu câu cộng đưa tiêu điểm về BODY trên bản cũ. Trên nhánh, nhấn Enter để xem mẫu và đổi bài đều đưa tiêu điểm đến tiêu đề hộp thoại. Chờ xác minh phần này trên main, chưa thử trình đọc màn hình.
 
@@ -119,25 +79,14 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-013
 
+**15/12/2026 · 15 giờ 03 · main 0.8.0 `10ff816`** · Trong cây trợ năng ở cả hai khổ, hai nút cùng tên “Mở van”, hai nút cùng tên “Đặt bát”. Tiêu đề cạnh nút có số nhưng tên nút vẫn trùng lúc đầu, sau thêm, sau bỏ và sau tải lại ngoại tuyến. Cần phân biệt đích ngay trong tên nút và thử với trình đọc màn hình. Giữ mở, đề xuất 54. [Môi trường và nhật ký](#kiem-tra-san).
+
 **Lỗi trợ năng · P2 · Phát hiện và thử 14/12/2026.** [Main 67fff3f](https://github.com/linhhuynh3112-cyber/lang-trang/commit/67fff3f61e29a46cb419e3f1667e5aa224fd8d88), Chromium 158 Linux, ngoại tuyến, 390 × 844 và 768 × 1024 mô phỏng. Khó xác định đích mỗi lần chọn bằng danh sách nút. Vẫn có thể đọc tiêu đề liền trước. Chưa nghe trên trình đọc màn hình.
 
 1. Sau khi giao rau, vào “Dẫn nước vào luống” rồi “Chia bữa ở sân làng”. Trong cây trợ năng của `.cart-houses`, đọc lần lượt tên hai nút lúc đầu và khi đã thêm một phần. [Ảnh hai cặp nút](docs/audit/2026-12-14/van-va-bat.jpg).
 2. Cả hai tên đều là “Mở van” hoặc đều là “Đặt bát”. Số luống và số bàn nằm ở phần chữ riêng. Khác LT-002, ngay cả trước khi điều khiển, tên nút đã trùng.
 3. Đề xuất [cart-view.js](dist/cart-view.js) đặt tên như “Mở van luống 1” và “Đặt bát bàn 2”, mô tả số đã có và số cần bằng chữ. Giữ nhãn nhìn thấy trong tên. Liên quan LT-002, ngoài 39–46, chờ duyệt.
 4. Kiểm tra riêng danh sách nút và đi bằng Tab trước và sau thao tác, khi bỏ và tải lại. Phân biệt được đích và số phần cả khi không thấy biểu tượng. Kiểm tra với VoiceOver hoặc TalkBack trước khi kết luận về trải nghiệm nghe.
-
-### LT-015
-
-**15/12/2026 · 10 giờ 09** · Mở rộng sang Góc phụ huynh. Main `faf9464` và nháp `4dbd81d`, hạt 82, cộng cơ bản ở xưởng đèn, tự sửa 25 + 28, ôn 37 + 44 rồi lọc nhật ký Toán. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-report-main.jpg) đổi khung đèn thành chậu cây và hộp bút. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-report-after.jpg) trên `fa6ef4a` giữ đúng hai đề bằng cách ghi bối cảnh xưởng. Bản cũ thiếu bối cảnh hiển thị đề gốc kèm cảnh báo. Đã thử đổi hồi và dữ liệu thiếu trường bằng kiểm thử. Xác minh lại trên main cả mẫu lẫn nhật ký, giữ kết quả, tiến độ và ví.
-
-**15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Nhập 59 ở 25 + 28, thoát và mở lại. Gợi ý → Cùng làm bước đầu → Trừ → Cộng → Xem lời giải. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-mau-8000.jpg) chuyển sang chậu cây. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-mau-8001.jpg) vẫn là khung đèn khi mở lại, vàng giữ 28. Chủ động đổi câu, [nhập 81 cho 37 + 44](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-van-dung.jpg) nhận 12 vàng, tải lại vẫn 40. Kiểm tra Mục 52 tiêu chí 1 và 3 với ba chương và ngoài truyện, hai mức. Chờ xác minh trên main.
-
-**Lỗi P2 · Phát hiện và kiểm tra 14/12/2026** · [Main 90c7050](https://github.com/linhhuynh3112-cyber/lang-trang/commit/90c70500acde4b8f7b2c1bd119c06948637094c1) sau #66. Chromium 158 Linux ngoại tuyến, 390 × 844 và 768 × 1024 mô phỏng, Người · Trái Đất · thung lũng · hạt 82. Cả hai khổ đều đổi vật đếm đúng lúc trẻ cần đối chiếu bài mình vừa làm với lời giải. Phép tính và vàng vẫn đúng.
-
-1. Vào Luyện tập → Toán → Giàn đèn trước sân. Trong “Môn, mức bài và kỹ năng”, chọn “Cộng số tự nhiên”, giữ Tự động · Cơ bản. Nhập 80 cho 37 + 44, Escape, tải lại, mở Luyện tập, sửa thành 81. Luyện thêm, mở gợi ý, cùng làm bước đầu, chọn Trừ rồi Cộng.
-2. Với 33 và 41 khung đèn, chọn “Xem lời giải và đổi câu nhận thưởng”. Mong vẫn thấy đề khung đèn đến khi chủ động đổi câu. [Thực tế trước, sau, tải lại và đổi câu](docs/audit/2026-12-14/de-va-mau.jpg) cho thấy cùng câu số 3 thành 33 và 41 **chậu cây** ở nhà văn hóa, vẫn tính 74. Sau Escape và tải lại vẫn là chậu cây. Câu kế tiếp lại là khung đèn.
-3. [Đối chứng nâng cao](docs/audit/2026-12-14/cong-nang-cao.jpg) giữ nguyên tấm thẻ. Trong [app.js](dist/app.js), đề Toán trong truyện dùng [workshopPrompt](dist/stories.js) còn bảng mẫu đọc `q.prompt`. Đề nghị dùng chung cách hiển thị theo chương, giữ nguyên dữ liệu câu, mã kỹ năng, bản lưu và quy tắc thưởng.
-4. Có thể thử tiếp các chương khác. Cần duyệt phạm vi ngoài lộ trình trước khi sửa, liên quan Mục 29 và 35. Nghiệm thu cả hai mức, trong và ngoài truyện ở hai khổ. Trước, sau xem mẫu và khi mở lại phải khớp vật, đơn vị, số và phép tính. Xem mẫu ghi đúng một lượt mẫu, không tăng vàng hay số câu đúng. Chỉ đổi dữ kiện khi chọn câu mới và chỉ thưởng một lần khi làm đúng.
 
 ### LT-009
 
@@ -150,6 +99,27 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 **Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
 
 ### LT-018
+
+**15/12/2026 · 15 giờ 03 · main 0.8.0 `10ff816`** · Hạ, chiều mưa, WebGL phần mềm, DPR 1, chỉ tính cư dân có ID không âm. Đo riêng hai tình huống, giữ đầu P2. Đề xuất 53 chờ duyệt.
+
+| Hồ sơ khi chạy khoảng 21 giây | 390 × 844 | 768 × 1024 | Cặp gần nhất |
+|---|---|---|---|
+| Tạo qua giao diện, chưa xây thêm, 8 người | 115 mẫu, 0,275 ô | 102 mẫu, 0,276 ô | 2 và 6 |
+| Hồ sơ thử 82, 5 nhà cấp 2, 33 người | 64 mẫu, 0,00448 ô | 60 mẫu, 0,00440 ô | 12 và 23 |
+
+Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc lập bằng cách giữ thời gian vẽ ở 4.000 ms từ đầu, tâm (−1, 0), 144%, xoay bốn hướng trên mỗi khổ. [Làng mới](docs/audit/2026-12-15/080-mua-moi.jpg) có cặp 2 và 6 cách 0,414 ô, không có cặp trùng. [Làng đông](docs/audit/2026-12-15/080-mua-dong.jpg) có 23 và 31 trùng chính xác tại x = 1,188 và y = −0,3 trong cả tám phép đo, giống cảnh nắng lượt trước. Nhà đặt ở hàng 2, cột −4, −3, −1, 0, 1. Ảnh hướng đầu chỉ minh họa độ che, tọa độ lấy từ cảnh. Chưa xác định thời lượng trùng khi chơi hay nguyên nhân chung. [Môi trường và nhật ký](#kiem-tra-san).
+
+**15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816`** · Chromium 131 Linux, WebGL phần mềm, sáng nắng, DPR 1. Hai phép đo độc lập, chỉ tính ID không âm. Không suy ra cùng nguyên nhân.
+
+| Hồ sơ | Khổ | Số mẫu vị trí trong khoảng 16 giây | Khoảng cách nhỏ nhất theo ô | Trùng đúng khi chạy |
+|---|---|---:|---|---|
+| Mới, 8 cư dân, hạt 550046660 | 390 × 844 | 122 | 2 và 6 cách 0,275 | Không thấy |
+| Mới, 8 cư dân, hạt 2640880160 | 768 × 1024 | 70 | 2 và 6 cách 0,304 | Không thấy |
+| Đông, 33 cư dân, hạt 82 | 390 × 844 | 88 | 12 và 23 cách 0,0044 | Không thấy |
+| Đông, 33 cư dân, hạt 82 | 768 × 1024 | 47 | 12 và 20 cách 0,0093 | Không thấy |
+
+- Làng mới qua Bắt đầu xây làng → Chọn thị trưởng → Tạo làng, chưa xây thêm. Làng đông dựng riêng từ Người, nữ, Trái Đất, thung lũng, 17 bài Toán, năm nhà cấp 2 tại x = −4, −3, −1, 0, 1 và y = 2. Quan sát mỗi lần Scene thay mảng residentPoses. Ở khổ lớn thu được ít mẫu hơn, không dùng số này làm FPS máy thật.
+- Đối chứng khác với chạy liên tục. Khởi tạo lại và cố định thời gian vẽ Scene ở 4000 ms ngay từ đầu, tâm (−1, 0), phóng 144%, bốn hướng cách nhau 90°. [Làng mới](docs/audit/2026-12-15/080-start.jpg) hạt 822498086 và 1735507537 theo thứ tự hai khổ, cặp 2 và 6 cách 0,414 ô, không thấy trùng. [Làng đông](docs/audit/2026-12-15/080-five.jpg) cặp 23 và 31 trùng đúng (1,188 ô theo x và −0,300 ô theo y) cả bốn hướng ở hai khổ. Đây là cảnh cố định, chưa chứng minh thời lượng trùng trong lúc đi. Đề nghị kiểm tra thêm đường tới điểm làm việc, giữ đầu P2 và chờ duyệt.
 
 **15/12/2026 · 13 giờ 11** · Main `faf9464`, Chromium 131 Linux, WebGL phần mềm, gió cố định, chạm mô phỏng. Lấy mẫu khoảng 12 giây sau khi có vị trí. [Làng mới](docs/audit/2026-12-15/gio-12s-moi.jpg) tạo qua giao diện, chưa xây thêm, 8 cư dân có ID không âm. Cặp 2 và 6 cách 0,275 ô ở 390 × 844 (hạt 4190163414), 0,288 ô ở 768 × 1024 (36002002). [Làng đông](docs/audit/2026-12-15/gio-12s-dong.jpg) dùng hồ sơ dựng hạt 82, 17 bài Toán và năm nhà cấp 2, 33 cư dân. Cặp đó cách 0,486 và 0,485 ô. Ở tầm chơi vẫn khó tách hình người quanh sân. Không ghi nhận hai ID trùng tọa độ ở bốn thời điểm lấy mẫu. Không bác bỏ lần trùng trước hoặc quy hai trường hợp về cùng nguyên nhân. Giữ đầu P2, chờ duyệt sửa.
 
@@ -177,15 +147,9 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. Mong đợi từng người có chỗ đứng. Thực tế hai người 30 và 33 cùng (−0,89, −3,30), nhiều người khác chen ở sân. Đây là phép thử tải, chưa xác nhận cùng mật độ qua xây dựng thông thường.
 3. Mục 48 đối chiếu lớp che và theo chân. Thử tiếp bằng làng phát triển qua giao diện. Nếu cần đổi cách phân chỗ làm việc, trình duyệt phạm vi trước khi sửa lịch cư dân. Nghiệm thu với bốn góc quay, không xếp trùng điểm làm việc, giữ lối đi và sản lượng khi trở lại, đối chiếu Mục 51.
 
-### LT-021
-
-**Đề xuất sư phạm · P2 · Phát hiện và thử 15/12/2026 · 10 giờ 09** · [Mục 52, tiêu chí 3](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85). Nguy cơ nhớ nguyên từ để nhận thưởng ở một kỹ năng ôn lặp lại. Chưa quan sát học sinh.
-
-1. Trên main `faf9464` và bản nháp `4dbd81d`, Chromium 131 Linux Canvas 390 × 844 và 768 × 1024, hạt 82. Chọn hiện tại đơn cơ bản, sửa Anna từ run thành runs, chuyển đồng hồ thử qua hạn rồi bấm Ôn ngay.
-2. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-review-main.jpg) đổi sang Lily nhưng vẫn chọn runs được điểm. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-review-after.jpg) trên `fa6ef4a` đổi sang Peter và cycles. Cần chia động từ khác, vẫn có thể đoán theo đuôi. Chỉ là bài tham khảo A1 Movers.
-3. Giữ cùng kỹ năng, đổi đáp án khi sinh câu kế, giữ câu đang làm và lịch ôn cũ. Kiểm thử 100 hạt ở mỗi mức, tải lại giữ nguyên câu. Chờ xác minh main với ôn đến hạn, tự chọn và chuyển độ khó. Phụ thuộc bộ tạo en-present. Chưa mở rộng sang kỹ năng khác.
-
 ### LT-014
+
+**15/12/2026 · 15 giờ 03 · main 0.8.0 `10ff816`** · Cùng đích 2–3, rót 3–3 rồi thử, thoát và mở lại ngoại tuyến. Game báo “Luống 1 đang nhận quá nhiều.” Bấm “Bỏ vật cuối” một lần sau khi [tưới trái trước](docs/audit/2026-12-15/080-tuoi-trai.jpg) cho 3–2, sau khi [tưới phải trước](docs/audit/2026-12-15/080-tuoi-phai.jpg) cho 2–3. Để đạt đích cần lần lượt 4 lần bỏ cộng 3 lần thêm hoặc 1 lần bỏ, chưa tính nút kiểm tra. Hai khổ cùng kết quả. Đối chứng chia bữa 3–3, đặt bên phải sau cùng, bỏ một bát đạt 3–2. Đề xuất 54 giữ nguyên phần đúng, cho sửa luống thừa trong một thao tác ở cả hai thứ tự. [Môi trường và nhật ký](#kiem-tra-san).
 
 **Đề xuất sửa thao tác · P2 · Phát hiện và thử 14/12/2026.** Main `67fff3f`, Chromium 158 Linux ngoại tuyến, cảm ứng mô phỏng trên cả hai khổ. Một lỗi đếm có thể buộc trẻ làm lại cả luống đã đúng. Vẫn sửa được và kết quả chấm đúng.
 
@@ -195,6 +159,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-012
+
+**15/12/2026 · 15 giờ 03 · main 0.8.0 `10ff816`** · Ở hạt 82, 1 cm làm kệ nghiêng, 3 cm giúp Mực đặt tập mẫu. Đổi hạt 83, chọn lại 3 cm vẫn nghiêng, 4 cm mới đạt. Cần đọc số mới nếu muốn đúng ngay. Hình chỉ có mặt kệ và sách, khó tự kiểm tra theo lời gợi ý nhìn khe. Chưa có bằng chứng trẻ biết đo từ hình. Giữ đề xuất cần duyệt. [Môi trường và nhật ký](#kiem-tra-san).
 
 **Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 14/12/2026.** Main `c7fa895`, Chromium 158 Linux WebGL phần mềm ngoại tuyến. Trẻ có thể ghép hai số giống nhau mà chưa cần đọc thước. Phản hồi nghiêng và kết quả đúng, nhưng gợi ý thiếu hình để làm theo.
 
@@ -226,6 +192,82 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-023
+
+**Đã xác minh · 15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816` sau [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · [Môi trường và giới hạn](#sau-85). [Đọc hiểu](tools/reading-smoke.mjs) · Hạt 7, Tiếng Việt 4 tập hai Bài 3 tr.17 liên quan đến tìm chi tiết và suy luận. Cơ bản tìm nhà văn hóa rồi sân trường, năng lượng 20 → 30 → 41. Nâng cao chọn sai, xin gợi ý, thoát và tải lại, đánh dấu từ, thử sai bước nhỏ rồi sửa. Từ việc kí tên để biết tác giả sang [dời tranh khỏi chỗ dột](docs/audit/2026-12-15/080-doc.jpg). Chọn ô D cũ và lí do cũ ở B đều giữ 36, chọn C mới lên 52. Báo cáo giữ hai đoạn. Trong 1.000 hạt mỗi mức, đề cơ bản mới không mở bằng “Ngày mai”, nâng cao có bốn mục đích. Bài dở 0.7.0 giữ nguyên cả câu cũ lệch thời gian để bảo toàn lịch sử. Chưa loại trừ nhớ tám cảnh.
+
+**Lỗi học liệu · P1 · Phát hiện và kiểm tra 15/12/2026 · 13 giờ 11, giờ Việt Nam.** Trên main `faf9464` (0.7.0) và nháp `8414740` (0.8.0), chỉ cần nhớ một câu để nhận thưởng cho cả kỹ năng nâng cao. Ảnh hưởng trực tiếp đến đánh giá khả năng suy luận của trẻ. Đã sửa trên [#85 · bad4001](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/PROGRESS.md#doc-hieu-52), chưa xác minh trên main.
+
+- **Tái hiện** · Chromium 131 Linux, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột và phím, Canvas ngoại tuyến. Hồ sơ riêng hạt 7, thời kỳ 1. Mở Luyện tập → Đọc hiểu thông tin, chọn sai, gợi ý, thoát, tải lại, sửa, đặt đồng hồ thử qua hạn rồi Ôn ngay. So hai mức bằng [kịch bản](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/tools/reading-smoke.mjs).
+- **Mong đợi** · Trẻ phải dùng chi tiết trong đoạn, tự sửa và vận dụng khi tình huống đổi. **Thực tế** · [Cơ bản](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-place-main.jpg) kể “Ngày mai” nhưng hỏi “đã mang”. [Nâng cao](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-purpose-main.jpg) và [ôn](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-review-main.jpg) chọn cùng câu bảo vệ tranh ở D rồi C, ví 20 → 36 → 52. Trong 1.000 hạt, 158 câu cơ bản lệch thời gian, nâng cao chỉ có một đáp án đúng duy nhất xuyên suốt.
+- **Cách sửa và thử lại** · [Đề mới](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-purpose-pr.jpg) dùng chữ kí để tìm tác giả. [Khi ôn](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-review-pr.jpg), mái dột khiến Lan dời giá tranh. Chọn D cũ hoặc câu chữ cũ ở B vẫn 36, chọn C mới lên 52. [Thử lại](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-reading-retry.jpg) giữ ô sai sau tải lại. Cơ bản tìm nhà văn hóa rồi sân trường, ví 20 → 30 → 41. Nhật ký hiện đúng hai đoạn. Bài 3 Tiếng Việt 4 tập hai trang 17 liên quan về kỹ năng, đoạn tự viết, chưa xác minh tương đương độ khó.
+- **Nghiệm thu** · Sau khi Mục 52 lên main, thử lại cả hai khổ, bài dở cũ và mới, gợi ý đúng loại câu hỏi, không thưởng khi sai, chỉ thưởng một lần khi đúng, không đổi lịch sử. Bản sửa có 8 cảnh, 4 mục đích. Cùng mức, 1.000 cặp mỗi mức không lặp nội dung đáp án đúng liên tiếp nhưng vẫn trùng vị trí 263 lần cơ bản và 271 lần nâng cao. Chưa loại trừ học thuộc các cảnh. Đề xuất yêu cầu chỉ ra chi tiết làm bằng chứng cần duyệt riêng.
+
+### LT-022
+
+**Đã xác minh · 15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816` sau [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · [Môi trường và giới hạn](#sau-85). [Phân số](tools/fraction-practice-smoke.mjs) · Cộng cùng mẫu và nhân, Toán 4 tập hai Bài 60 tr.74 và Bài 63 tr.86. Hạt 3, thử sai, gợi ý, Escape, tải lại ngoại tuyến, ô sai còn đánh dấu. Tính 5/20 + 5/20 rồi chuyển sang lượng sơn hai ngày 5/25 + 8/25. Nhân 3/9 × 3/11 rồi tìm diện tích trồng hoa 5/10 × 5/10. Mỗi hồ sơ tăng vàng 28 → 40 → 59. Cả bốn thứ hạng đều xuất hiện. Mẹo cũ chỉ đúng 250, 237, 276, 259 trên 1.000 hạt theo thứ tự cộng cơ bản, cộng nâng cao, nhân cơ bản, nhân nâng cao. Không có lựa chọn trùng trong mẫu. [Đổi bài sau lời giải](tools/book-review-smoke.mjs) và ôn đến hạn hạt 56, bấm lại A không tăng vàng, chọn B 12/50 mới lên 52. Bài dở từ 0.7.0 giữ đề, thứ tự đáp án và ví.
+
+**15/12/2026 · 13 giờ 11** · Thử lại trên main `faf9464`, nháp `8414740` và [#85 · bad4001](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/PROGRESS.md#doc-hieu-52). Chromium 131 Linux, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột và phím, Canvas ngoại tuyến, hạt 3. Cộng và nhân phân số, thử sai, mở gợi ý, thoát, tải lại, tự sửa rồi tăng mức. Mẹo xếp tử số cũ đúng cả bốn mẫu trên main, sai cả bốn trên nhánh, vàng 28 → 40 → 59 khi tính đúng. Nhánh giữ ô sai khi quay lại, chờ main.
+
+**15/12/2026 · 12 giờ 06** · Main 0.7.0 `faf9464` và [#85 · 8414740](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/PROGRESS.md) 0.8.0 nháp. Chromium 131 Linux Canvas 390 × 844 và 768 × 1024, thời kỳ 2, ngoại tuyến. Mở bài nhân phân số cơ bản → Gợi ý → Cùng làm bước đầu → chọn cộng rồi sửa thành nhân → xem lời giải → đổi bài → sai → thoát và tải lại → sửa → đặt đồng hồ thử qua hạn → Ôn ngay. Nhật ký có ba dòng kể cả mẫu, chỉ hai lần thưởng, vàng 28 → 40 → 52.
+
+- Hạt 53, 10/80 rồi 2/56 cùng ở B. Hạt 56, 6/48 ở A, ôn 3/5 × 4/10, bấm A lần nữa vẫn 40 vàng. Chọn B (12/50) mới có 52. Hạt 56 trên nhánh giữ đáp án sai 4/48 khi quay lại. Với 1.000 hạt, câu 2 và 3 của cùng kỹ năng cơ bản trùng vị trí ở 259 ca nhân và 277 ca cộng. Có thể đoán trúng từng lần, chưa có bằng chứng trẻ tự vận dụng.
+- Đã xem trực tiếp Toán 4 tập hai trang in 74 và 86 về cộng cùng mẫu và nhân phân số. [Màn hình trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/docs/47-52/52-page-main.jpg) · [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/docs/47-52/52-page-pr.jpg) · [Bảng đối chiếu](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/docs/47-52/52-bao-phu.md). Chưa có mô hình chia ô như sách cho phép nhân. Chưa chấm đủ hai mức ở mọi biến thể. Chờ xác minh trên main, chưa đóng mã.
+
+
+**Lỗi học liệu · P1 · phát hiện và thử 15/12/2026 · 11 giờ 02** · Main 0.7.0 `faf9464`, nháp 0.8.0 `fa6ef4a` và [bản sửa 602becc](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/PROGRESS.md). Tác động lớn tới việc luyện hai kỹ năng ở cả hai mức vì có thể lĩnh thưởng đều mà không tính. Chưa thấy sai số tiền hay trao trùng.
+
+1. Chromium 131 Linux Canvas mô phỏng, 390 × 844 và 768 × 1024, mỗi phép một hồ sơ Người hạt 3 đặt thời kỳ 2. Vào Luyện tập Toán, thử sai, mở gợi ý, thoát, tải lại ngoại tuyến rồi thử chọn theo thứ tự tử số tăng dần. Chuyển từ cơ bản sang nâng cao qua Môn, mức bài và kỹ năng.
+2. Mong đợi trẻ cần cộng hoặc nhân, nhận ra bước tính khi sai. Trên main xếp từ nhỏ tới lớn rồi lấy tử số thứ 2 và 3 cho cộng, thứ 1 và 2 cho nhân ở mức cơ bản và nâng cao tương ứng. Mỗi quy luật đúng 1.000/1.000 hạt từ 1 đến 1.000, số thứ tự câu 1. Khi quay lại còn gợi ý nhưng mất lựa chọn sai. [Cộng trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-add-main.jpg) · [Nhân trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-product-main.jpg).
+3. Trên [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85), thay thứ hạng bằng cách tạo các tử số nhiễu khác nhau, giữ bốn phân số cùng mẫu. Câu đang làm từ bản cũ giữ bộ lựa chọn cũ. Khôi phục phương án đã nộp sai, đánh dấu “Thử lại” và nhắc phép tính. [Cộng sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-add-pr.jpg) · [Nhân sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/602becc9b2bb9dfa459f18916ee68aefa42191e8/docs/47-52/52-product-pr.jpg). Tỉ lệ đúng khi áp dụng mẹo cũ lần lượt 250, 237, 276, 259 trên 1.000 câu. Hạt 82 vẫn có thể tình cờ đoán trúng. Chưa kết luận trẻ đã hiểu.
+4. Đợi xác minh main với `tools/fraction-practice-smoke.mjs`, cả hai mức, bốn vị trí thứ hạng đều xuất hiện, bốn lựa chọn khác nhau và chỉ một đáp án đúng. Thử thêm ôn khi đến hạn, đổi bài sau mẫu, mở lại bản cũ, ví và lịch sử không tăng khi sai. Phụ thuộc bộ câu lớp 4 và lưu bài dở. Cần đối chiếu SGK, không gắn nhãn đã duyệt. Chưa mở rộng ngoài phiếu 52.
+
+### LT-017
+
+**Đã xác minh · 15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816` sau [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · [Môi trường và giới hạn](#sau-85). [Khôi phục](tools/review-recovery-smoke.mjs) · Hạt 82, hai thẻ. Ráp run hoặc chọn running ở câu Anna, kiểm tra sai, mở gợi ý, thử bước nhỏ ở trắc nghiệm, Escape, lưu mốc, tải lại ngoại tuyến. Sửa đúng rồi phục hồi mốc, vẫn thấy phần đã nhập, phản hồi và bước trợ giúp. Thêm s hoặc chọn runs chỉ tăng ngoại giao 8 → 16 một lần, một dòng đúng sau gợi ý. Ôn Peter, chọn cycles lên 24, báo cáo có hai dòng.
+
+**15/12/2026 · 10 giờ 09** · Main `faf9464` → #85 `fa6ef4a`, Chromium 131 Canvas, cả hai khổ, ngoại tuyến. Ráp run, kiểm tra sai, mở gợi ý, lưu mốc Anh 82, hoàn thành rồi khôi phục. Main hiện dấu … và mất phản hồi. Trên nhánh còn run và phản hồi, thêm s nhận đúng một lần thưởng, ví Anh 8 → 16. Ví, bài dở, lịch ôn và lịch sử khớp mốc đã lưu. Kiểm tra tiếp hai lần nộp đồng thời và xác minh trên main.
+
+**15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Hiện tại đơn en-present. Ráp run cho Anna ____ to the library every morning. Kiểm tra, gợi ý, Escape, tải lại, mở bài. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-rap-8000.jpg) mất cả chữ và phản hồi sai. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-rap-8001.jpg) giữ run, còn phản hồi sai khi cuộn. Thêm s, kiểm tra, ngoại giao 8 → 16 và giữ sau tải lại. Trên nhánh chỉ lưu thứ tự thẻ đã nộp. Chờ xác minh main, thử lại mốc sao lưu và hai thẻ trình duyệt.
+
+**15/12/2026 · 03 giờ 24** · Main `fbece3d`, cả hai khổ. Chọn running, xin gợi ý, Escape và tải lại ngoại tuyến còn trắc nghiệm và phản hồi sai. Sửa runs, ngoại giao 8 → 16. Giữ mở để thử ráp chữ, bước nhỏ, hai thẻ và khôi phục mốc với cùng câu.
+
+**15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. Câu Anna ____ to the library every morning. Chọn running, kiểm tra, gợi ý, Escape và tải lại ngoại tuyến. Mất cả nút đã chọn và phản hồi sai. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
+
+**21 giờ 04 · 14/12/2026** · Tái hiện ở 390 × 844 trên main 787c070, cả khi tải lại ngoại tuyến. Giữ mã cũ. Mục 47 chỉ thay lối vào, không thay bản lưu câu hỏi.
+
+**Lỗi duy trì lượt · P2 · Phát hiện và kiểm tra ngày 14/12/2026.** Main `b7301cd`, game 0.2.1, Chromium 158 Linux, 768 × 1024, giảm chuyển động, WebGL phần mềm, chạm mô phỏng, chuột và phím. Trẻ vẫn hoàn thành được bài và không mất điểm, nhưng bị mất ngữ cảnh của lần sai sau khi vô tình đóng bảng hoặc chuyển về làng.
+
+1. Tạo làng Người mới, mở **Luyện tập → Tiếng Anh → Hiện tại đơn**. Nghe `Jack ____ to the village every morning.`, đổi sang trắc nghiệm, chọn sai `cycling`, nhấn **Kiểm tra**, nghe lại rồi mở gợi ý. [Trước khi thoát](docs/audit/2026-12-14/tieng-anh-truoc.jpg), game còn đáp án B, câu đã điền, phản hồi sai và gợi ý.
+2. Nhấn Escape rồi mở **Luyện tập · Tiếp tục Tiếng Anh**. [Sau khi quay lại](docs/audit/2026-12-14/tieng-anh-sau.jpg), gợi ý và nhật ký `retry` vẫn còn, nhưng đáp án đã chọn, phản hồi **Chưa đúng** và chế độ trắc nghiệm đều mất. Bảng trở về ráp chữ trống. Tải lại khi ngoại tuyến cho cùng kết quả.
+3. Mong đợi lượt đang làm trở lại cùng kiểu nhập, đáp án sai và phản hồi, để trẻ tiếp tục từ đúng điểm dừng. Cần lưu phần lựa chọn theo mã câu, từ chối dữ liệu cũ khi câu đã đổi và không biến một lần thử thành hai lần.
+4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
+
+### LT-015
+
+**Đã xác minh · 15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816` sau [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · [Môi trường và giới hạn](#sau-85). [Ngữ cảnh](tools/learning-coverage-smoke.mjs) · Cả hai mức, ngoài truyện và ba bối cảnh khung đèn, chậu cây, thẻ ngắm sao. Gợi ý → chọn trừ rồi sửa thành cộng → xem mẫu → tải lại → đổi câu. Đề và lời giải giữ ngữ cảnh, chưa thưởng khi xem mẫu, số câu đúng không tăng. Hạt 82, nhật ký phụ huynh giữ khung đèn cho 25 + 28 và 37 + 44, vàng 28 → 40 → 52.
+
+**15/12/2026 · 10 giờ 09** · Mở rộng sang Góc phụ huynh. Main `faf9464` và nháp `4dbd81d`, hạt 82, cộng cơ bản ở xưởng đèn, tự sửa 25 + 28, ôn 37 + 44 rồi lọc nhật ký Toán. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-report-main.jpg) đổi khung đèn thành chậu cây và hộp bút. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-report-after.jpg) trên `fa6ef4a` giữ đúng hai đề bằng cách ghi bối cảnh xưởng. Bản cũ thiếu bối cảnh hiển thị đề gốc kèm cảnh báo. Đã thử đổi hồi và dữ liệu thiếu trường bằng kiểm thử. Xác minh lại trên main cả mẫu lẫn nhật ký, giữ kết quả, tiến độ và ví.
+
+**15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Nhập 59 ở 25 + 28, thoát và mở lại. Gợi ý → Cùng làm bước đầu → Trừ → Cộng → Xem lời giải. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-mau-8000.jpg) chuyển sang chậu cây. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-mau-8001.jpg) vẫn là khung đèn khi mở lại, vàng giữ 28. Chủ động đổi câu, [nhập 81 cho 37 + 44](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-van-dung.jpg) nhận 12 vàng, tải lại vẫn 40. Kiểm tra Mục 52 tiêu chí 1 và 3 với ba chương và ngoài truyện, hai mức. Chờ xác minh trên main.
+
+**Lỗi P2 · Phát hiện và kiểm tra 14/12/2026** · [Main 90c7050](https://github.com/linhhuynh3112-cyber/lang-trang/commit/90c70500acde4b8f7b2c1bd119c06948637094c1) sau #66. Chromium 158 Linux ngoại tuyến, 390 × 844 và 768 × 1024 mô phỏng, Người · Trái Đất · thung lũng · hạt 82. Cả hai khổ đều đổi vật đếm đúng lúc trẻ cần đối chiếu bài mình vừa làm với lời giải. Phép tính và vàng vẫn đúng.
+
+1. Vào Luyện tập → Toán → Giàn đèn trước sân. Trong “Môn, mức bài và kỹ năng”, chọn “Cộng số tự nhiên”, giữ Tự động · Cơ bản. Nhập 80 cho 37 + 44, Escape, tải lại, mở Luyện tập, sửa thành 81. Luyện thêm, mở gợi ý, cùng làm bước đầu, chọn Trừ rồi Cộng.
+2. Với 33 và 41 khung đèn, chọn “Xem lời giải và đổi câu nhận thưởng”. Mong vẫn thấy đề khung đèn đến khi chủ động đổi câu. [Thực tế trước, sau, tải lại và đổi câu](docs/audit/2026-12-14/de-va-mau.jpg) cho thấy cùng câu số 3 thành 33 và 41 **chậu cây** ở nhà văn hóa, vẫn tính 74. Sau Escape và tải lại vẫn là chậu cây. Câu kế tiếp lại là khung đèn.
+3. [Đối chứng nâng cao](docs/audit/2026-12-14/cong-nang-cao.jpg) giữ nguyên tấm thẻ. Trong [app.js](dist/app.js), đề Toán trong truyện dùng [workshopPrompt](dist/stories.js) còn bảng mẫu đọc `q.prompt`. Đề nghị dùng chung cách hiển thị theo chương, giữ nguyên dữ liệu câu, mã kỹ năng, bản lưu và quy tắc thưởng.
+4. Có thể thử tiếp các chương khác. Cần duyệt phạm vi ngoài lộ trình trước khi sửa, liên quan Mục 29 và 35. Nghiệm thu cả hai mức, trong và ngoài truyện ở hai khổ. Trước, sau xem mẫu và khi mở lại phải khớp vật, đơn vị, số và phép tính. Xem mẫu ghi đúng một lượt mẫu, không tăng vàng hay số câu đúng. Chỉ đổi dữ kiện khi chọn câu mới và chỉ thưởng một lần khi làm đúng.
+
+### LT-021
+
+**Đã xác minh · 15/12/2026 · 14 giờ 07 · main 0.8.0 `10ff816` sau [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · [Môi trường và giới hạn](#sau-85). Đề xuất đã thực hiện · Hiện tại đơn hạt 82. Ôn sau hạn mô phỏng chuyển Anna runs → Peter cycles. Chọn lại kỹ năng qua giao diện được Jack goes. Đổi sang nâng cao với Daisy và May, chọn paint theo chủ ngữ số nhiều và dấu hiệu thói quen, ngoại giao 24 → 36. Không lặp động từ ở 100 hạt mỗi mức trong kiểm thử. Dạng cơ bản vẫn có thể đoán theo đuôi, chưa có căn cứ về độ khó theo SGK Tiếng Anh 4.
+
+**Đề xuất sư phạm · P2 · Phát hiện và thử 15/12/2026 · 10 giờ 09** · [Mục 52, tiêu chí 3](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85). Nguy cơ nhớ nguyên từ để nhận thưởng ở một kỹ năng ôn lặp lại. Chưa quan sát học sinh.
+
+1. Trên main `faf9464` và bản nháp `4dbd81d`, Chromium 131 Linux Canvas 390 × 844 và 768 × 1024, hạt 82. Chọn hiện tại đơn cơ bản, sửa Anna từ run thành runs, chuyển đồng hồ thử qua hạn rồi bấm Ôn ngay.
+2. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-review-main.jpg) đổi sang Lily nhưng vẫn chọn runs được điểm. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fa6ef4a81e8d8c07fade5127ffd1eefae7c563e5/docs/47-52/52-review-after.jpg) trên `fa6ef4a` đổi sang Peter và cycles. Cần chia động từ khác, vẫn có thể đoán theo đuôi. Chỉ là bài tham khảo A1 Movers.
+3. Giữ cùng kỹ năng, đổi đáp án khi sinh câu kế, giữ câu đang làm và lịch ôn cũ. Kiểm thử 100 hạt ở mỗi mức, tải lại giữ nguyên câu. Chờ xác minh main với ôn đến hạn, tự chọn và chuyển độ khó. Phụ thuộc bộ tạo en-present. Chưa mở rộng sang kỹ năng khác.
 
 ### LT-020
 
@@ -522,3 +564,17 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - Main 0.7.0 `faf9464` và [#85 · bad4001](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/PROGRESS.md#doc-hieu-52) 0.8.0 nháp. Thêm [LT-023](#lt-023), tái kiểm tra [LT-022](#lt-022) và [LT-018](#lt-018). Ôn tìm địa điểm và suy luận, thử nhớ vị trí, đọc lại, tự sửa và xem báo cáo. Sau sửa ở khổ 390 thấy tranh đầu bài cùng bốn lựa chọn, còn cuộn khi xem gợi ý. Chuyện hội làng chưa tác động đến sân 3D.
 - Node 22.16.0 đạt 322/322 trên main và 333/333 trên nhánh, chỉ mục ngoại tuyến khớp. Đã chơi hai khổ mô phỏng. Chưa thử máy thật, trình đọc màn hình, đo hiệu năng thực tế hay quan sát học sinh. Đọc [phiếu](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/phieu.md#52) trước khi rà tiếp. Giữ #85 nháp và dành #82 cho chủ dự án.
+
+<a id="sau-85"></a>
+### 15/12/2026 · 14 giờ 07 · Giờ Việt Nam · Sau khi hợp nhất #85
+
+- Main [10ff816](https://github.com/linhhuynh3112-cyber/lang-trang/commit/10ff816f067a8bb558d3c2ea6f1ad9d0abbbe5fc), 0.8.0. Chromium 131 Linux, hồ sơ thử riêng, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột, phím, đồng hồ mô phỏng qua hạn. Đã chơi đọc hiểu, phân số và hiện tại đơn trên Canvas, thử mở lại ngoại tuyến, hai thẻ và báo cáo. WebGL phần mềm cho sân làng. Node 22.16.0 đạt 333/333, chỉ mục ngoại tuyến khớp.
+- Đã xác minh [LT-022](#lt-022), [LT-023](#lt-023), [LT-015](#lt-015), [LT-017](#lt-017), [LT-021](#lt-021). Nạp tám trường hợp bài dở từ mã 0.7.0 `faf9464` trên hai khổ, gồm đọc hiểu hai mức, cộng cơ bản và nhân nâng cao đã thử sai. Đề, lựa chọn và ví được giữ, sửa đúng chỉ thưởng một lần, mỗi hồ sơ có một dòng trong báo cáo. Không dùng dữ liệu người chơi.
+- Trong phút đầu, trẻ thấy mục tiêu và dấu Thử lại, cần cuộn để xem hết gợi ý trên điện thoại. Tranh hội làng giúp đặt tình huống nhưng đáp án chưa đổi cảnh triển lãm. Còn [LT-018](#lt-018) và khoảng cách từ nhận biết tới tự giải thích. Chưa xác nhận mức khó tương đương sách, hiệu quả với trẻ thật, máy thật hay trình đọc màn hình. [Tổng kết 47–52 và đề xuất cần duyệt](PROGRESS.md#sau-52). Không thay đổi game.
+
+<a id="kiem-tra-san"></a>
+### 15/12/2026 · 15 giờ 03 · 0.8.0 · Sân chung sau khi giao rau
+
+- Main [10ff816](https://github.com/linhhuynh3112-cyber/lang-trang/commit/10ff816f067a8bb558d3c2ea6f1ad9d0abbbe5fc) · [PR tài liệu #86](https://github.com/linhhuynh3112-cyber/lang-trang/pull/86). Chromium 131 Linux mô phỏng 390 × 844 và 768 × 1024, chuột, phím, chạm, giảm chuyển động ở khổ lớn khi chơi sân chung. Hồ sơ thử riêng Người, thung lũng, hạt 82, đã giao cà rốt, hẹn giỏ. Canvas ngoại tuyến, chọn việc qua giao diện, thử sai, xin gợi ý, Escape, tải lại, tự sửa và xem kết quả. WebGL phần mềm riêng cho [LT-018](#lt-018).
+- Trong phút đầu, lời nhờ của Mực nêu rõ số cm nhưng khi sai có thể khuất nút [LT-002](#lt-002), hình chưa giúp đo [LT-012](#lt-012). Tưới và chia bữa luyện đếm từng phần. Mầm khóa van, Vừng mời năm người. [LT-013](#lt-013) và [LT-014](#lt-014) còn mở. Chơi lại tưới vẫn chỉ có ba việc hoàn thành, ví 28 vàng, 20 năng lượng, 8 ngoại giao, kho và lô giao không đổi. Không thấy lỗi JavaScript trong tuyến này.
+- Node 22.16.0 đạt 333/333, chỉ mục ngoại tuyến khớp, [LT-016](#lt-016) còn chờ máy thật. Chưa đo hiệu năng thiết bị, nghe trình đọc màn hình hoặc quan sát trẻ. [Đánh giá và phạm vi học](PROGRESS.md#san-chung-080). Không sửa game, chờ duyệt 53–55.

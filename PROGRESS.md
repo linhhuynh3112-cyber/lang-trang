@@ -1,6 +1,43 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="san-chung-080"></a>
+## 15/12/2026 · 15 giờ 03 · Audit sân chung 0.8.0
+
+Main `10ff816` · [#86](https://github.com/linhhuynh3112-cyber/lang-trang/pull/86) chỉ cập nhật tài liệu và [bằng chứng](AUDIT_BACKLOG.md#kiem-tra-san). 333/333 kiểm thử đạt, chỉ mục và thử cập nhật ngoại tuyến đạt trong mô phỏng. Chưa có máy thật hoặc học sinh tham gia. [Đề xuất 53–55](#sau-52) vẫn chờ duyệt.
+
+- **Mỹ thuật** · Trong cảnh mưa, khó phân biệt từng người dưới nón ở sân đông. LT-018 có chen gần ở làng mới và trùng tọa độ ở cảnh đông cố định.
+- **Giao diện** · Trong phút đầu, lời hẹn giúp nhớ việc của Mầm nhưng giảm chỗ hiển thị. Nút thử kệ khuất sau phản hồi sai trên điện thoại (LT-002). Tên nút van và bát thiếu đích (LT-013).
+- **Cách chơi** · Đúng một gáo thừa nhưng cần 7 hoặc 1 thao tác tùy thứ tự tưới (LT-014). Thoát, mở lại và làm lại giữ phần đã đặt, không tăng ví.
+- **Câu chuyện** · Mực dùng được kệ, Mầm khóa van, Vừng mời khách. Phản hồi gắn kết quả với người nhờ. Chưa kiểm tra hệ quả dài hạn.
+- **Học tập** · So khớp cm và đếm từng phần. Đổi khe từ 3 sang 4 cm loại được cách lặp nguyên đáp án, vẫn có thể dò. LT-012 thiếu khe để nhìn. Chưa xác định bài hay mức khó lớp 4 cho ba việc. Trong [bảng đối chiếu](docs/47-52/52-bao-phu.md), `m-unit` ở Toán tập 1 bài 17 trang 56 luyện đổi yến, tạ sang ki-lô-gam. Chêm kệ chưa chứng minh được kỹ năng đó.
+
+<a id="sau-52"></a>
+## Tổng kết 47–52 · 15/12/2026 · 14 giờ 07
+
+Đã xác nhận sáu PR tính năng trên GitHub. Main [10ff816](https://github.com/linhhuynh3112-cyber/lang-trang/commit/10ff816f067a8bb558d3c2ea6f1ad9d0abbbe5fc) chạy 0.8.0. [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) là đợt tài liệu trước. Cột kết quả tổng hợp ảnh và biên bản từng mục phía dưới. Lượt này chơi lại phần học, cập nhật ngoại tuyến và sân làng.
+
+| Mục | Phiên bản và PR | Thay đổi quan sát được | Việc còn thiếu |
+|---|---|---|---|
+| 47 | [0.3.0 · #76](https://github.com/linhhuynh3112-cyber/lang-trang/pull/76) | Lời nhờ không che Mầm, thu gọn nút máy quay. | Tiêu điểm bàn phím ở sân chung, LT-002. |
+| 48 | [0.4.0 · #78](https://github.com/linhhuynh3112-cyber/lang-trang/pull/78) | Đường, mặt nước, mái nhà và sinh hoạt của Mầm rõ hơn. | Cư dân che nhau, LT-018. Cần đo lại trên máy thật. |
+| 49 | [0.5.0 · #80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) | Chọn lời chỉ đường, thấy người nhận đi theo rồi sửa khi nhầm. | So khả năng tự làm khi đổi mốc với việc nhớ vị trí. |
+| 50 | [0.6.0 · #83](https://github.com/linhhuynh3112-cyber/lang-trang/pull/83) | Thứ tự giúp Mầm và Vừng để lại dấu vết ở bếp và trong sổ. | Chưa quan sát trẻ kể lại nguyên nhân và hệ quả. |
+| 51 | [0.7.0 · #84](https://github.com/linhhuynh3112-cyber/lang-trang/pull/84) | So sánh khám phá với xây vườn, xem đường, số dư và lượng hàng còn lại. | Cần theo dõi cân bằng kinh tế qua nhiều buổi chơi. |
+| 52 | [0.8.0 · #85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) | Tra bài, sửa sai, tiếp tục bài dở và ôn với dữ kiện mới. | [45 kỹ năng](docs/47-52/52-bao-phu.md) gồm 18 Toán, 16 Tiếng Việt có bài liên quan và 11 Tiếng Anh tham khảo Movers. Chưa xác nhận đủ chương trình. Lớp 5 chỉ có mẫu kiểm thử. |
+
+**Kiểm chứng sau hợp nhất** · [Nhật ký](AUDIT_BACKLOG.md#sau-85) ghi nhận LT-015, LT-017, LT-021, LT-022, LT-023 trên main. Node 22.16.0 đạt 333/333, chỉ mục ngoại tuyến khớp. Hai khổ Chromium 131 Linux mô phỏng, chưa có quan sát học sinh, iOS thật hay kết luận đạt AAA.
+
+### Đề xuất 53–55 để chủ dự án duyệt
+
+| Thứ tự dự kiến | Trải nghiệm cần đạt | Bằng chứng yêu cầu trước khi nghiệm thu |
+|---|---|---|
+| 53 · Chỗ đứng của cư dân | Phân biệt từng người và việc đang làm ở làng mới lẫn làng đông. | LT-018. Đo riêng khoảng cách khi đi và điểm dừng khi làm việc. Bốn góc, hai khổ, giữ lối đi, nhiệm vụ, sản lượng và bản lưu. |
+| 54 · Tự sửa ở sân chung | Điều khiển kệ, van, bát bằng phím và chạm. Nhận ra đúng luống, bỏ riêng gáo thừa. | LT-002, LT-013, LT-014. Quan sát tiêu điểm, đọc tên nút, thử sai rồi quay lại, giữ phần đúng và chỉ thưởng một lần. |
+| 55 · Nêu căn cứ khi học | Chỉ ra chi tiết trong đoạn đọc hoặc phần hình giúp giải bài, rồi làm bài khác cùng kỹ năng. | Thử hai biến thể mỗi dạng, đảo vị trí, đối chiếu bài, hình và đơn vị với sách. Tách kết quả tự làm và có trợ giúp. Đề nghị thử với học sinh khi có điều kiện. |
+
+Chưa triển khai 53–55. Việc kiểm tra cập nhật an toàn trên iOS thật cho LT-016 vẫn cần thực hiện độc lập. Giữ các ghi chép nghiệm thu trước đây bên dưới.
+
 **15/12/2026 · Đồng bộ trước khi hợp nhất #85** · [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) đã hợp nhất tại `46b8dac`. [Nhật ký audit](AUDIT_BACKLOG.md) đã có trên main. Chủ dự án duyệt riêng việc hợp nhất #82 và #85 lần này, giữ nguyên các giới hạn của lịch. Sau khi GitHub xác nhận #85 đã hợp nhất, lấy main mới nhất, kiểm tra lại các mục đang chờ xác minh, tổng kết 47–52 và đề xuất kế hoạch để duyệt. Tiếp tục audit, chưa phát triển ngoài lộ trình. Vẫn cần rà hình, đơn vị và độ khó, chưa thử với học sinh thật. Các ghi chép bên dưới phản ánh thời điểm từng phiên.
 
 ## Mục 52 · Học liệu và nguồn · 0.8.0
