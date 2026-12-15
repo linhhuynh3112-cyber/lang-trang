@@ -4,12 +4,12 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Đã [xác minh 56](#tui-085) trên main 0.8.5 sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
+Ngày 16/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Đã [xác minh 56](#tui-085) trên main 0.8.5 sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). Đã [chơi lại 57](#thuoc-086) trên main 0.8.6. Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-012](#lt-012) | Đã thấy chân kệ, còn cần thử cách đọc thước | Đề xuất sư phạm, cần thử 2–4 cm | Ứng viên 57 · Chêm chân kệ của Mực |
+| P2 | [LT-012](#lt-012) | Đọc hai mốc, dùng hiệu khi đổi kệ | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57 · Hai vạch thước của Mực](docs/57/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
@@ -31,6 +31,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Kịch bản](tools/cart-load-smoke.mjs) trên Chromium 158 Linux, 390 × 844 và 768 × 1024. Kéo chuyển đúng một lần sang `[-1,0,0]`. Hủy, thả ngoài và ngón thứ hai chạm nền giữ nguyên bản lưu. Hai chạm và kéo chuột vẫn dùng được. [Xem trước và đổi góc](docs/39-46/xep-gio/thao-tac.jpg). Hạ thứ tự trong P2 vì chưa tái hiện sau sửa. Còn thử kéo nhanh, giữ và cuộn trên máy thật.
 
 ### LT-016
+
+**16/12/2026 · 00 giờ 15** · [Lượt 57](#thuoc-086). Chromium Linux 131, nâng ngoại tuyến từ `a95cfbf` lên bản của [#97](https://github.com/linhhuynh3112-cyber/lang-trang/pull/97) ở hai khổ. Khổ lớn đếm ngược 15 giây trước khi mở lại. Hai lần hết hạn ở mốc 15 giây của bài thử, đạt khi cho phép chờ tối đa 45 giây. Giữ nguyên bản lưu và chỉ còn một bộ đệm. Chưa kiểm chứng iOS thật.
 
 **15/12/2026 · 20 giờ 05** · [Lượt 55](#can-cu-084), tiếp tục giữ P1 chờ iOS. Máy chủ cục bộ chuyển 0.8.3 → 0.8.4, gồm lúc bộ tệp chưa đồng bộ, hai thẻ, ngắt mạng và bài cũ. Sau cập nhật, 390 × 844 còn bài số 2 và 40 vàng. 768 × 1024 làm xong trước khi chuyển, còn 52 vàng. Một bộ nhớ đệm ở mỗi hồ sơ.
 
@@ -54,6 +56,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf`** · [Chuyển từ 0.2.0](docs/0.2.1/chuyen-ban.jpg) có thể cần đóng mọi cửa sổ một lần. Từ 0.2.1, [kiểm tra cập nhật](tools/offline-smoke.mjs) với [bản kế tiếp giả lập](docs/0.2.1/thu-nghiem.jpg) đạt ở hai khổ trên Chromium 158 Linux. Thiếu tệp thì giữ bộ cũ. Đủ tệp vẫn chờ thẻ thứ hai đóng. Thử lại khi ngoại tuyến thành công và tự chuyển ở sân sau khi nộp bài. Ghi chú chỉ hiện một lần. Chưa kết luận cho Safari hay ứng dụng Màn hình chính. Tiếp tục [quy trình trên máy thật](PROGRESS.md#cap-nhat-021) trước khi đóng mã.
 
 ### LT-012
+
+**16/12/2026 · 00 giờ 15** · [Lượt 57](#thuoc-086). Trên `a95cfbf` cả ba khe đều in đáp số. Trên main `bbb545b`, [ảnh và cách thử](docs/57/README.md), chêm đúng nhưng thiếu mốc chưa thể qua. Cả 2, 3, 4 cm đều phản hồi đúng. Đọc sai vạch chân vẫn giữ vạch sàn. Thước dịch từ 1 đến 2, hiệu 4 − 1 và 5 − 2 bằng nhau. Kệ thứ hai cần 6 − 2, dùng lại 3 cm thất bại. Đã xác minh cơ chế. Còn mở vì có thể dò. Khi có học sinh, cho trẻ chỉ hai đầu khe, giải thích vì sao dời thước vẫn kê cùng miếng, rồi dự đoán miếng cho kệ khác trước khi thử. Chưa có quan sát này.
 
 **15/12/2026 · 18 giờ 15** · [Lượt sân chung](#san-082) · Trên main 0.8.2 đã có chân kệ, thước và chêm. Thử 3 và 4 cm, còn có thể ghép số ghi sẵn. Giữ mở đến khi thử cả 2 cm, hướng dẫn đọc hai mốc và quan sát cách giải thích.
 
@@ -171,6 +175,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**16/12/2026 · 00 giờ 15** · [Lượt 57](#thuoc-086). Main `a95cfbf`, Chromium 131, WebGL phần mềm, mưa, 12 giây mỗi cảnh. Làng vừa tạo qua giao diện, chưa xây, 8 người, 390 và 768 lần lượt 149 và 113 mẫu, cặp 2/6 cách 2,445 ô ở cuối, gần nhất ở khổ nhỏ 6/801 cách 0,579 ô. Làng đông hạt 82, năm nhà cấp 2, 33 người, 108 và 79 mẫu, cặp 0/24 gần nhất 0,573 ô. Không thấy trùng tọa độ trong 449 mẫu. Vành nón vẫn có thể che nhau ở tầm chơi. Chưa kết luận hai cảnh có cùng nguyên nhân.
 
 **15/12/2026 · 21 giờ 13** · [Lượt 56](#tui-085). Main `1e39853`, WebGL phần mềm, mưa, 12 giây mỗi cảnh. 768 rồi 390, làng mới và đông xen kẽ, 81 + 81 + 172 + 133 = 467 mẫu. Không có cặp trùng tọa độ. Làng vừa tạo qua UI, chưa xây, 8 người, cặp 2/6 cách 2,445 ô, có lúc 6/801 gần 0,360 ô ở 390. Làng thử hạt 82 với năm nhà cấp 2, 33 người, cặp 0/24 gần nhất 0,573 ô. Ở 106% một số vành nón vẫn che nhau. Không suy ra cùng nguyên nhân hoặc hiệu năng trên máy thật.
 
@@ -683,3 +689,14 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 - **Mỹ thuật và truyện** · Cốc hoa sen có hai kích cỡ, dấu ! trên chiếc cần đổi. Khách nhắc đúng vật rồi cảm ơn. Quầy vẫn tách khỏi sân 3D, chưa thấy động tác nhận túi. [LT-018](#lt-018) đo riêng.
 - **Học** · [LT-010](#lt-010), nhận biết two, three và small trong lời yêu cầu. Khi đảo nút, lặp nút đầu cho sai cỡ. Mẫu có hình và chữ sau khi xin. Vẫn có thể dò. Chưa đủ căn cứ gán bài lớp 4 hay chuẩn Movers, chưa quan sát trẻ.
 - Node 22.16.0 từ 349/349 đến 353/353 trên nhánh và main mới. Chỉ mục, cập nhật ngoại tuyến từ 0.8.4 và [phát hành](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49559870680) đạt. [LT-016](#lt-016) còn chờ iOS, chưa thử giọng nói, trình đọc màn hình hoặc hiệu năng thiết bị. Lượt sau ưu tiên [LT-012](#lt-012).
+
+## Nhật ký ngày 16/12/2026
+
+<a id="thuoc-086"></a>
+### 00 giờ 15 · 0.8.6 · Đo khe kệ của Mực
+
+- Main `a95cfbf` → [#97](https://github.com/linhhuynh3112-cyber/lang-trang/pull/97) `83215b1` → main `bbb545b`. [So sánh cùng cảnh](docs/57/README.md). Chromium 131 Linux, Người 81–83 ở thung lũng Trái Đất. Sau giao rau, mở Chuyến xe của Mầm, chọn kệ. Canvas ngoại tuyến, 390 × 844 chạm mô phỏng, 768 × 1024 chuột, cả hai có phím, giảm chuyển động và tắt tiếng.
+- **UI và cách chơi** · Trong phút đầu, từ ghép số và thử sang chỉ hai mốc, chêm và thử. Kệ nghiêng khi thiếu hoặc thừa. Thử sai vạch, tự sửa, đóng và tải lại giữa chừng. Qua cả sáu tổ hợp trên nhánh và main mới. Hai thẻ, một dấu hoàn thành, kho 1/0/0, ví 28/20/8.
+- **Học** · [LT-012](#lt-012), Toán 4 trừ số nhỏ cơ bản, liên hệ m-subtract tập 1 bài 2 trang 9. Đo bằng hiệu là tình huống tự soạn, chưa đối chiếu riêng bài đo trong sách. Có thể thử từng miếng. Chưa quan sát trẻ.
+- **Mỹ thuật và truyện** · Sách nghiêng theo miếng chêm, Mực xếp tập mẫu khi kệ ngang. Còn thiếu cảnh nhân vật thực sự dùng kệ trong sân 3D. [LT-018](#lt-018) kiểm tra riêng cả hai mật độ. Chưa đo hiệu năng trên thiết bị thật hoặc nghe trình đọc màn hình.
+- Node 22.16.0 từ 353 lên 357 kiểm thử, đạt trên nhánh và main mới. Chỉ mục, [LT-016](#lt-016) mô phỏng và [phát hành](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49599693936) đạt. Lượt sau lấy main mới nhất, xem [ứng viên sau 57](PROGRESS.md#thuoc-57) trước khi lập phiếu.
