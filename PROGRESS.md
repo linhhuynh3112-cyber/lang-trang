@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="bien-59"></a>
+## 59 · Hai ngả đường làng · 0.8.8 · 16/12/2026
+
+Nhánh `codex/bien-59` từ main `334a62c`. [LT-025](AUDIT_BACKLOG.md#lt-025) · [Phiếu và ảnh](docs/59/README.md). Sau biển tới lớp, dẫn khách theo hai chi tiết, sửa riêng lối đi hoặc màu mái, thử với lời nhờ khác. Tám lời nhờ, bốn đích. Đã thử hai khổ, hai hạt, ngoại tuyến, bản lưu, hai thẻ, Node 22 đạt 365/365. Chờ xác minh trên main. Chưa thử máy thật hay quan sát trẻ.
+
 <a id="xuong-58"></a>
 ## 58 · Xưởng mộc của Mực · 0.8.7 · 16/12/2026
 
