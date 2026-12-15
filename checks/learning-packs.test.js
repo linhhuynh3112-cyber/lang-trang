@@ -89,3 +89,19 @@ test('LT-017 keeps submitted English pieces separate from edits and choice retri
   assert.ok(submitLesson(copy,q.id,q.answer,awards,true).error);
  }
 });
+
+test('present simple revisits change the correct verb while in-progress questions stay fixed',()=>{
+ for(const level of ['standard','advanced']){
+  for(let seed=1;seed<=100;seed++){
+   const s=newGame('earth','valley','human','female',seed);
+   startPractice(s,'en','en-present',true,level);
+   const first=questionFrom(s);
+   assert.equal(submitLesson(s,first.id,first.answer,{en:8}).correct,true);
+   startPractice(s,'en','en-present',true,level);
+   const next=questionFrom(s);
+   assert.equal(next.skill,first.skill);
+   assert.notEqual(next.answer,first.answer);
+   assert.deepEqual(questionFrom(decodeSave(encodeSave(s))),next);
+  }
+ }
+});

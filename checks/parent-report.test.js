@@ -150,3 +150,33 @@ test('stale tabs and restoring a snapshot keep the report and wallet together',a
  assert.deepEqual(restored.wallet,a.wallet);
  assert.equal(practiceReport(restored).rows.length,1);
 });
+
+test('LT-015 journal uses the workshop at submission, including samples and legacy saves',()=>{
+ const s=game();
+ const first=open(s);
+ answer(s,first,false);
+ assert.ok(view(reload(s)).includes('25 khung đèn'));
+ answer(s,first);
+ s.dynamic.index=6;
+ const sample=open(s);
+ for(const a of ['hint','step','try','solution'])help(s,sample,a);
+ s.dynamic.index=1;
+ const regular=open(s);
+ answer(s,regular);
+ s.dynamic.index=3;
+ const html=view(reload(s));
+ assert.ok(html.includes('25 khung đèn'));
+ assert.ok(html.includes('37 thẻ ngắm sao'));
+ assert.ok(html.includes(regular.prompt));
+ assert.ok(!html.includes('Bản lưu cũ chỉ có đề gốc'));
+ const [row]=s.practiceHistory;
+ for(const invalid of [-2,3,'0',0.5,null]){
+  row.workshop=invalid;
+  assert.equal(usable(s),false);
+ }
+ delete row.workshop;
+ const old=reload(s),before=encodeSave(old);
+ assert.ok(view(old).includes(first.prompt));
+ assert.ok(view(old).includes('Bản lưu cũ chỉ có đề gốc'));
+ assert.equal(encodeSave(old),before);
+});

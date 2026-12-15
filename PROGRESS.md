@@ -3,6 +3,21 @@
 
 ## Mục 52 · Học liệu và nguồn · 0.8.0 (bản nháp)
 
+**15/12/2026 · 10 giờ 06 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · So main `faf9464` và nháp `4dbd81d` với lần sửa này. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md). Chưa nghiệm thu.
+
+| Trong 60 giây đầu của từng tình huống | Trước trên main | Sau trên #85 |
+|---|---|---|
+| LT-015 · Mở Góc phụ huynh, lọc Toán sau khi cộng khung đèn | [25 chậu cây và 37 hộp bút](docs/47-52/52-report-main.jpg) | [Cả hai lần đều là khung đèn](docs/47-52/52-report-after.jpg). Lịch sử cũ thiếu cảnh sẽ ghi rõ giới hạn. |
+| LT-021 · Bấm Ôn ngay sau khi đã sửa run thành runs | [Lily vẫn dùng runs](docs/47-52/52-review-main.jpg) | [Peter cần cycles](docs/47-52/52-review-after.jpg). Đáp án chuyển từ C sang D trong mẫu này. |
+| LT-017 · Mở lại mốc sau khi ráp sai và xin gợi ý | Mất chữ và phản hồi | Còn run và phản hồi sai, thêm s để tự sửa. Ví trở về theo mốc. |
+
+- **Mỹ thuật** · Ở khổ 768, tranh Góc đón khách và chữ đọc được khi nền làng tối đi. Ô che mưa ở sân vẫn che người (LT-018). Chưa đổi chuyển động.
+- **Giao diện** · Nhật ký phân biệt “Tự sửa đúng” với “Đúng ngay”. Dùng chạm, chuột, Enter, Escape và lọc theo môn. Chưa thử trình đọc màn hình.
+- **Cách chơi** · Mỗi môn một hồ sơ riêng. Sai → quay lại → sửa → ôn đến hạn → đọc nhật ký. Ví lần lượt Toán 28 → 40 → 52, Việt 20 → 30 → 41 (cộng dồn thưởng làng), Anh 8 → 16 → 24. Thẻ thứ hai nhận thay đổi, chưa thử hai lần nộp đồng thời.
+- **Cốt truyện** · Phụ huynh đọc lại đúng vật trẻ làm ở xưởng kể cả khi đổi hồi trong kiểm thử. Chưa thêm hệ quả mới.
+- **Học tập** · Mức cơ bản, cộng có nhớ 25 + 28 rồi 37 + 44, nhận biết danh từ “chiếc bàn” rồi “ngọn đèn”, chia động từ ngôi ba số ít. Chưa loại trừ đoán theo đuôi từ. [Bảng nguồn](docs/47-52/52-bao-phu.md) chỉ dẫn sơ bộ Toán tập 1 bài 2 và Tiếng Việt tập 1 trang 9–10. Anh tham khảo A1 Movers. Thiếu đối chiếu SGK để duyệt.
+- **Kiểm tra** · Node 22.16.0 đạt 327/327, chỉ mục ngoại tuyến khớp. Chromium 131 Linux Canvas mô phỏng 390 × 844 và 768 × 1024, hạt 82, ảnh 768. Chạy `tools/review-recovery-smoke.mjs` và `tools/parent-report-smoke.mjs` với dist cổng 8000. Tải lại khi ngắt mạng, đặt đồng hồ thử qua hạn ôn nên ảnh có ngày 16/12. Chưa đo hiệu năng máy thật hoặc quan sát học sinh.
+
 **15/12/2026 · 09 giờ 12 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · So main `faf9464` và bản đầu `29e651f` với bản sửa trong PR. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md). Chưa hợp nhất.
 
 | Tình huống ở phút đầu | Trước trên main | Sau trên nhánh |

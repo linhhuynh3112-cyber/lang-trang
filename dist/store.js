@@ -148,6 +148,8 @@ export function startPractice(s,subject,skill='',fresh=false,selection){
  return '';
 }
 function differentExample(a,b){
+ // Changing just the name or destination can leave the same verb in the blank.
+ if(a.skill==='en-present'&&b.skill===a.skill)return a.answer!==b.answer;
  return a.prompt!==b.prompt||a.passage!==b.passage||a.answer!==b.answer;
 }
 export function questionFrom(state){
