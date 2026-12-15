@@ -1,10 +1,17 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="sau-55"></a>
+## Tổng kết 53–55 · 15/12/2026
+
+[53](docs/53.md) tách chỗ đứng trong làng mới và đông, [54](docs/54.md) cho sửa riêng một gáo hay bát mà không tháo phần đúng. [Sổ khám phá](#hl4) bổ sung 100 câu. [55](#can-cu-55) đưa cách tìm căn cứ sang bài khác và ghi riêng lúc phải gợi ý. Đây là thay đổi đã quan sát trên trình duyệt. Chưa có dữ liệu học sinh để đánh giá mức tiến bộ.
+
+**Ứng viên tiếp theo · 56 · Soạn túi theo lời khách.** Chọn từ [LT-009](AUDIT_BACKLOG.md#lt-009) và [LT-010](AUDIT_BACKLOG.md#lt-010). Trẻ cần dùng số lượng và kích cỡ trong lời khách để tự kiểm túi, thay riêng chiếc cốc sai kể cả ở giữa, giữ những chiếc đúng. Lượt sau thử lại hai và ba cốc trên main, lập phiếu trước khi sửa. So số thao tác, hình hiển thị khi xin giúp, đổi thứ tự, tắt tiếng, thoát và quay lại. Không đổi thưởng, cấu trúc lưu hoặc chương trình. Việc này chưa triển khai, không phải duyệt riêng PR.
+
 <a id="can-cu-55"></a>
 ## 55 · Vì sao em biết? · 0.8.4 · 15/12/2026
 
-Từ `5d67f75`, nhánh `codex/can-cu-55`. [Phiếu, ảnh và cách thử](docs/55/README.md) · [LT-024](AUDIT_BACKLOG.md#lt-024). Sáu đoạn và ba hình mới yêu cầu chọn căn cứ và giải thích. Ghi riêng lần đầu và sau gợi ý, giữ dấu cũ. Lặp vị trí đầu trên LT4-039 chưa thể qua cảnh mới. Hai khổ mô phỏng, sửa sau tải lại, hai thẻ, ngoại tuyến, 349/349. Chờ kiểm tra trên main. LT-016 còn cần iOS. Chưa quan sát học sinh. Sau hợp nhất tổng kết 53–55, chọn phiếu tiếp dựa trên kết quả chơi.
+Từ `5d67f75`, nhánh `codex/can-cu-55`. [Phiếu, ảnh và cách thử](docs/55/README.md) · [LT-024](AUDIT_BACKLOG.md#lt-024). Sáu đoạn và ba hình mới yêu cầu chọn căn cứ và giải thích. Ghi riêng lần đầu và sau gợi ý, giữ dấu cũ. Lặp vị trí đầu trên LT4-039 chưa thể qua cảnh mới. Hai khổ mô phỏng, sửa sau tải lại, hai thẻ, ngoại tuyến, 349/349. Đã hợp nhất [#93](https://github.com/linhhuynh3112-cyber/lang-trang/pull/93) ở `36b2d74` và [xác minh trên main](AUDIT_BACKLOG.md#can-cu-084). LT-016 còn cần iOS. Chưa quan sát học sinh.
 
 <a id="hl4"></a>
 ## HL4 · Sổ khám phá · 0.8.3 · 15/12/2026
