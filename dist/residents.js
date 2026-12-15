@@ -183,9 +183,61 @@ export function connectResidents(v,oldWalkers,newWalkers,now,traffic){
   w.offset=-now-duration;
  }
 }
+// Pick a stopping place only when the trip changes. Keep the original
+// entrance in the route. At work, spread out along the front of the shop
+// or around the hearth. Never cross a wall or a bridge to make room.
+function stoppingPlace(v,w,steps,goal,occupied){
+ const door=steps.at(-1),[x,y]=door;
+ const work=goal==='work',square=work&&w.job.type==='plaza';
+ const preferred=work?w.points.at(-1):goal==='home'?w.points[0]:[x+.32,y+.32];
+ let best=-Infinity,spot,extra;
+ function consider(path,a,b){
+  // Prefer separation in both camera diagonals. Once clear, stay close
+  // to the original door. Stable candidate order breaks ties on reload.
+  let space=1;
+  for(const [px,py] of occupied){
+   const dx=Math.abs(a-px),dy=Math.abs(b-py);
+   if(dx>1.5||dy>1.5)continue;
+   space=Math.min(space,(dx-dy)**2+.25*(dx+dy)**2);
+  }
+  if(space<.0001)return;
+  const cost=square?Math.abs(Math.hypot(a-x,b-y)-.85):Math.hypot(a-preferred[0],b-preferred[1]);
+  const score=space-.04*cost-.03*path.length;
+  if(score>best){best=score;spot=[a,b];extra=path;}
+ }
+ if(!square)consider([],...preferred);
+ // Search only the eight cells circling the site, starting at the
+ // assigned entrance. A directed gate confines workers to its frontage.
+ const routes=[[]],seen=new Set([key(x,y)]);
+ for(const path of routes){
+  const cell=path.at(-1)||door;
+  for(const dx of [0,-.36,.36])for(const dy of [0,-.36,.36]){
+   const a=cell[0]+dx,b=cell[1]+dy;
+   if(square&&Math.hypot(a-x,b-y)<.4)continue;
+   if(work&&Math.hypot(a-w.job.x,b-w.job.y)>(square?1.52:1.72))continue;
+   consider(path,a,b);
+  }
+  if(!work||best>=.95||path.length>=(w.job.gate===undefined?4:1))continue;
+  for(const [dx,dy] of exits){
+   const next=[cell[0]+dx,cell[1]+dy],id=key(...next);
+   if(seen.has(id)||Math.abs(next[0]-w.job.x)>1||Math.abs(next[1]-w.job.y)>1)continue;
+   const tile=v.buildings[id];
+   if(tile&&tile.type!=='path'||!passable(v,...next)||!canStep(v,cell,next))continue;
+   seen.add(id);
+   routes.push([...path,next]);
+  }
+ }
+ // Even a single enclosed doorway can serve more than nine people.
+ if(!spot){
+  for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)consider([],x+i*.13,y+j*.13);
+ }
+ steps.push(...extra);
+ return spot;
+}
+
 // One trip from the current feet to an assigned door or the nearest reachable
 // square. Use the same graph as ordinary walks, including bridge directions.
-export function dailyTrip(v,w,from,goal,squares){
+export function dailyTrip(v,w,from,goal,squares,occupied=[]){
  const cell=from.map(Math.round);
  if(!passable(v,...cell))return null;
  const door=goal==='home'?w.steps[0]:w.steps.at(-1);
@@ -193,10 +245,7 @@ export function dailyTrip(v,w,from,goal,squares){
  if(!targets.size)return null;
  const steps=walkTo(v,[cell],targets);
  if(!steps.length)return null;
- const end=steps.at(-1);
- // Prefer the front edge so the hearth does not hide the lunch gesture.
- const seat=[end[0]+(1-w.id%3)*.32,end[1]+(1-Math.floor(w.id/3)%3)*.32];
- const dest=goal==='plaza'?seat:goal==='home'?w.points[0]:w.points.at(-1);
+ const dest=stoppingPlace(v,w,steps,goal,occupied);
  const via=steps.length===1?[]:steps;
  const points=roundedRoute([from,...via,dest]),lengths=[0];
  for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
@@ -393,7 +442,18 @@ export function passingLanes(actors,world,traffic,seconds,obstacles=[]){
     // Break perfect ties consistently, including two people on one doorstep.
     const sign=a.p.id<b.p.id?1:-1;
     const amount=(.34-gap)*.52;
-    const ox=amount*(gap>.001?dx/gap:sign*.5),oy=amount*(gap>.001?dy/gap:-sign*.5);
+    let ox=amount*(gap>.001?dx/gap:sign*.5),oy=amount*(gap>.001?dy/gap:-sign*.5);
+    // A straight approach to a stationary worker needs a lateral nudge.
+    // Pure radial repulsion otherwise pushes both along the same line.
+    if(!a.fixed&&!b.fixed&&a.p.walking!==b.p.walking){
+     const walker=a.p.walking?a.p:b.p;
+     const side=dy*walker.dx-dx*walker.dy;
+     if(Math.abs(side)<.09){
+      const nudge=(Math.sign(side)||sign)*amount;
+      ox-=walker.dy*nudge;
+      oy+=walker.dx*nudge;
+     }
+    }
     if(!a.fixed){a.p.x+=ox;a.p.y+=oy;}
     if(!b.fixed){b.p.x-=ox;b.p.y-=oy;}
    }

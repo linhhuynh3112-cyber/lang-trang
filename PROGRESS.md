@@ -1,6 +1,33 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="cu-dan-53"></a>
+## 53 · Mỗi người một góc sân · 0.8.1 · 15/12/2026 · 15 giờ 27
+
+[Phiếu và ảnh trước, sau](docs/53.md) · [LT-018](AUDIT_BACKLOG.md#lt-018) · Từ main [ca5e8bb](https://github.com/linhhuynh3112-cyber/lang-trang/commit/ca5e8bb88d54c2948d257232ec8f5148fbe373d2), nhánh `codex/cu-dan-53`. Đã hợp nhất [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87) trên [main](https://github.com/linhhuynh3112-cyber/lang-trang/commit/c16b4b574fd7a15e82b552f5233459b4ca02457c). Đã xác minh [LT-018](AUDIT_BACKLOG.md#giao-rau-081) lúc 16 giờ 04 trên cả hai khổ, từ sân mới và làng đông đến giao rau, tải lại lời hẹn. Đạt 335/335 và kiểm tra chỉ mục ngoại tuyến. LT-016 vẫn chờ iOS thật.
+
+Trong phút đầu, có thể thấy khoảng trống giữa những người đứng cạnh bếp và lần theo từng người đến chỗ làm. Lúc đổi ca, cư dân giữ chỗ cho người đang tới. Nếu gặp người đứng làm việc trên đường thẳng, người đi có thể né sang bên. Vẫn dùng lối vào được chỉ định, chỉ tìm thêm chỗ quanh công trình trên đất hay đường đi được. Không ghi vị trí vào bản lưu.
+
+| Tiêu chí | Kết quả và bằng chứng |
+|---|---|
+| 1 · Chỗ đứng | Đạt trong mẫu. Cùng hạt 82, sáng nắng giây 4. Khoảng cách cặp 2 và 6 ở làng mới từ 0,414 lên 2,445 ô. Ở làng xây thêm năm nhà, hai cặp 5/27 và 23/31 trùng vị trí trước khi sửa. Sau sửa khoảng cách nhỏ nhất 0,573 ô. Bốn hướng, hai khổ ở 144%. |
+| 2 · Đường đi và kinh tế | Đạt trong mẫu. [Kiểm thử](checks/resident-spacing.test.js) mô phỏng 120 giây mỗi lượt ở 10 mẫu/giây, đổi sang trưa ở giây 60, nắng và mưa, không thêm nhà hoặc thêm 5 và 6 nhà. Kiểm tra riêng chỗ dừng, khi đi, lối hẹp, tải lại và giảm chuyển động. Nghề, cửa, đường gốc, dự báo sản lượng và dữ liệu lưu giữ nguyên. |
+| 3 · Thao tác | Đạt trên Chromium 131 Linux, WebGL phần mềm, DPR 1. 390 × 844 và 768 × 1024. Đổi hướng, chuột, phím, chạm, theo chân, đổi buổi. Giảm chuyển động ở khổ lớn trong ca đối chiếu. Bốn mức phóng ở hướng đầu. |
+| Lưu và thưởng | Mở bản lưu 0.8.0 ngoại tuyến, thử hai khay 1 và 5 kg, thoát rồi mở lại đúng vị trí giỏ. Dời 2 kg về bên trái, cân 3 và 3 kg, khởi hành. Ví 28/20/8. Đạt thử nâng phiên bản mô phỏng trên hai khổ. |
+| Chất lượng | Node 22.16.0 đạt 335/335, trước sửa 333/333. Chỉ mục ngoại tuyến khớp. Xem CI tại PR. Chưa thử 10 phút trên iPhone, Android hoặc quan sát học sinh. |
+
+**Mỹ thuật** · Tách được các nhóm quanh bếp, nón và ô vẫn che một phần nhau ở một số góc. **Giao diện** · Giữ lối tìm Mầm từ mục tiêu và theo chân từ danh sách. **Cách chơi** · Đổi ca, đi qua người khác và quay lại không làm mất việc. **Truyện** · Vẫn nhận lời chở cà rốt của Mầm đến bếp của Vừng. **Học tập** · Người chơi so hai tổng và thử cân bằng khối lượng. Phản hồi nêu bên nặng và độ lệch 4 kg. Chưa đo khả năng chuyển sang bộ giỏ khác ở lượt này. [Toán 4 tập 1 bài 17](docs/47-52/52-bao-phu.md) dạy đổi đơn vị, chưa có căn cứ gắn trực tiếp bài cân xe hay mức khó vào bài này.
+
+**Hiệu năng** · Chạy `node tools/world-benchmark.mjs` riêng từng bản, cùng máy ở 135%, đồng bộ đọc điểm ảnh, bỏ bốn lượt đầu, lấy trung vị chín lượt còn lại (ms). Tìm chỗ khi lập chuyến, không tìm lại mỗi khung hình. Chi phí vẽ phần mềm và đọc điểm ảnh dao động, chưa tách được ảnh hưởng riêng của thay đổi. Không quy đổi sang FPS máy thật.
+
+| Khổ và CPU | 3D trước → sau | Tiết kiệm trước → sau |
+|---|---|---|
+| 390 · 1× | 91,3 → 87,0 | 113,9 → 117,4 |
+| 768 · 1× | 148,2 → 145,0 | 229,3 → 213,5 |
+| 390 · chậm 4× | 112,9 → 111,2 | 139,2 → 128,1 |
+
+Lượt kế tiếp, đọc lại main và lập phiếu 54 theo [lộ trình](ROADMAP.md). Các mục dưới đây là lịch sử.
+
 <a id="san-chung-080"></a>
 ## 15/12/2026 · 15 giờ 03 · Audit sân chung 0.8.0
 

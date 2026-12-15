@@ -1,6 +1,6 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='408994f4c08d591a';
-const release={"version":"0.8.0","date":"2026-12-15","title":"Học liệu và nguồn","changes":["Mở Cài đặt → Xem học liệu để xem các kỹ năng Toán, Tiếng Việt và Tiếng Anh đang có trong game.","Thông tin học liệu nói rõ đâu là bài tự biên soạn và phần nào chưa được đối chiếu với sách.","Bài đang làm, lịch ôn và phần thưởng vẫn giữ như trước. Không mở lớp 5 trong bản này."]};
+const version='c704d7cc96499fd0';
+const release={"version":"0.8.1","date":"2026-12-15","title":"Mỗi người một góc sân","changes":["Quanh bếp, trước lớp học và cạnh vườn, dân làng chọn chỗ trống để em dễ nhìn từng người.","Khi đổi ca, người đến sau nhường chỗ cho bạn đang trên đường tới."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
  "advanced-math.js": "sha256-Mk+dGhXPFQfT23FXuN+3QFMwCtmfMnjhnIzawng2LKc=",
@@ -450,11 +450,11 @@ const assets={
  "question-bank.js": "sha256-/IjRz4RVGMgGu5VKQMl0NjTQ32J2XQkTy+jf9Qt/6SE=",
  "questions.js": "sha256-yqNVp+DXyGgRb2sXovpwJsCKIgZAUmx3HqbFfRq0JZI=",
  "reading-grade4.js": "sha256-SbsjqFOFlObE2eN+SgvFpcfKfxU51efghcbfXSxSaro=",
- "releases.js": "sha256-ip0kZsU+3H3UeNIw1oHyOL+xC3Lf/kN51cjoTla+Mpk=",
+ "releases.js": "sha256-Ox6oGYOC0oO1u1Wx6D01JeuwlgDCY3R/78S0vPo6cjw=",
  "resident-life.js": "sha256-JRA00f6hg+9nKFZq+EXGTLayIGlBq5nDEgJJVl+B06A=",
  "resident-memory.js": "sha256-pgpE8LfwwYgIWBryEaByZn3BzOODWTcGFIQqeMekdhg=",
- "resident-routines.js": "sha256-AmpzAHgP5EISMBsESzBjvlzGQxlAttu9XwUT2NEGy0k=",
- "residents.js": "sha256-rQBrLNgtlSCHKM3iazGqdf6CM0vfpHcjxR1tCaZajCw=",
+ "resident-routines.js": "sha256-Q52y4mdMJuCD5vxmAInXyTrm/MmzHMlbTo/XBDlwo+k=",
+ "residents.js": "sha256-11tVRNGVfDMC8uD3HY73SZHkJMQ2IJet+IXp3ETYjM4=",
  "review-view.js": "sha256-n0Uoksq8gFpJViHHHO6JAnZrPSvm2YRUr/Xo7QHXS0g=",
  "reward-bonus.js": "sha256-h9hDiKjIRDcKH5BD7hki8oASKkndB5lyjh7anoV4ZRk=",
  "riverside.js": "sha256-KdINjWpYH4Kw927v2xm8oJrjL6csy0mJOkXiu+BvSeo=",
