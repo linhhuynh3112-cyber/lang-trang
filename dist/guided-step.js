@@ -46,9 +46,11 @@ const steps = {
  'en-before-after': ['“I wash before I eat.” Việc nào xảy ra trước?', 'Rửa', 'Ăn'],
  'en-need': ['Trong “I need to read”, từ nào chỉ hành động cần làm?', 'read', 'I']
 };
-export const stepPrompt=skill=>steps[skill][0];
+export const stepPrompt=skill=>skill==='vi-reading'?'Chi tiết nào trong đoạn giúp con trả lời?':steps[skill][0];
 export function guidedStep(q) {
- const [prompt, right, other] = steps[q.skill];
+ const [prompt, right, other] = q.skill==='vi-reading'&&q.difficulty==='advanced'
+  ? ['Muốn hiểu mục đích của một việc, em cần tìm gì?', 'Việc đó giúp ích gì', 'Tên của người kể']
+  : steps[q.skill];
  const serial = Number(q.id.split('-').at(-1));
  return {prompt, right, options: serial % 2 ? [other, right] : [right, other]};
 }

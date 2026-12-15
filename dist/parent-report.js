@@ -35,7 +35,7 @@ function nextPractice(s,subject,button,escape,now){
 }
 
 function questionRow(s,r,escape){
- const q=generate(r.subject,s.seed,r.serial,r.level,r.skill,r.advanced?'advanced':'standard');
+ const q=generate(r.subject,s.seed,r.serial,r.level,r.skill,r.advanced?'advanced':'standard',r.skill==='vi-reading'&&r.readingVersion!==2);
  const prompt=r.workshop>=0?workshopPrompt(q,r.workshop):q.prompt;
  const legacy=r.subject==='math'&&!r.advanced&&r.workshop===undefined;
  const label=r.status==='open'?(s.pending?.serial===r.serial?'Đang làm':'Chưa hoàn thành'):

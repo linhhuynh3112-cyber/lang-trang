@@ -9,10 +9,10 @@
 
 Đã xem mục lục và trang bài học trong bốn bản PDF Toán 4 và Tiếng Việt 4, mỗi môn hai tập, bộ Kết nối tri thức với cuộc sống, NXB Giáo dục Việt Nam. Các trang bản quyền ghi © 2022, chưa xác định lần in. T là tập, B là số bài, tr. là số trang in. Để tìm trong các tệp này, cộng 1 vào trang in của Toán và cộng 2 với Tiếng Việt. Ví dụ trang in 74, 86 của Toán tập hai tương ứng trang PDF 75, 87.
 
-Đã tìm thấy bài liên quan cho **18/18 kỹ năng Toán và 15/16 kỹ năng Tiếng Việt đang có trong game**. Các tỉ lệ này chỉ đếm kỹ năng có địa chỉ tra cứu. Một số kỹ năng khớp một phần. Không suy ra tỉ lệ bao phủ chương trình, mức khó hay toàn bộ đề đã được duyệt. Chỉ lưu số bài, trang và mô tả tự viết trong [dữ liệu lớp 4](../../dist/grade4-pages.js). Không đưa PDF lên kho.
+Đã tìm thấy bài liên quan cho **18/18 kỹ năng Toán và 16/16 kỹ năng Tiếng Việt đang có trong game**. Các tỉ lệ này chỉ đếm kỹ năng có địa chỉ tra cứu. Một số kỹ năng khớp một phần. Không suy ra tỉ lệ bao phủ chương trình, mức khó hay toàn bộ đề đã được duyệt. Chỉ lưu số bài, trang và mô tả tự viết trong [dữ liệu lớp 4](../../dist/grade4-pages.js). Không đưa PDF lên kho.
 
 - 11 kỹ năng tiếng Anh chỉ tham khảo Movers. Hai sách Khoa học và Lịch sử và Địa lí chưa có môn tương ứng trong bản chơi. Đề xuất duyệt riêng nếu muốn mở rộng.
-- Đọc hiểu thông tin dùng đoạn tự soạn. Chưa đối chiếu được một bài cụ thể cho cả tìm chi tiết và suy luận nguyên nhân.
+- Đọc hiểu thông tin · Tiếng Việt 4 tập hai, Bài 3 *Ông Bụt đã đến*, trang in 17 (PDF 19). Câu 1 yêu cầu tìm chi tiết, câu 3 yêu cầu giải thích hành động. Game dùng đoạn riêng, mức cơ bản chỉ tìm địa điểm được viết rõ, mức nâng cao ghép sự việc và hành động để suy ra mục đích. Không đồng nhất độ khó với văn bản trong sách.
 - Trong Cài đặt → Xem học liệu, mỗi kỹ năng có tối đa một địa chỉ tiêu biểu. Trong câu đang làm, mở Môn, mức bài và kỹ năng. Đổi đơn vị dùng thêm T1 B18 tr.61 (m² sang dm²), T1 B19 tr.66 (phút sang giây), T1 B36 tr.125 (kg sang g), T2 B71 tr.113 (giờ sang phút). Chưa gắn m sang cm, km sang m và làm tròn đến hàng trăm. T1 B13 tr.45 dạy hàng trăm nghìn.
 
 ## Toán
@@ -58,7 +58,7 @@ Chưa có đủ viết đoạn, đọc nhiều thể loại, nói và nghe. Bài
 | Biện pháp và dấu câu | `vi-personification` · Nhân hóa | T1 B17 tr.78 · Nhận biết cách nhân hoá | Cơ bản, Nâng cao · 1 | Đã xem trang sách · đề tự soạn |
 | Biện pháp và dấu câu | `vi-quotes` · Dấu ngoặc kép | T2 B19 tr.90 · Đánh dấu lời nói trực tiếp | Cơ bản, Nâng cao · 1 | Đã xem trang sách · đề tự soạn |
 | Biện pháp và dấu câu | `vi-dash` · Dấu gạch ngang | T1 B27 tr.119 · Đánh dấu lượt lời trong đối thoại | Cơ bản, Nâng cao · 2 | Đã xem trang sách · đề tự soạn |
-| Đọc hiểu | `vi-reading` · Đọc hiểu thông tin | Chưa xác minh | Cơ bản, Nâng cao · 1 | Tự biên soạn · chưa xác minh SGK |
+| Đọc hiểu | `vi-reading` · Đọc hiểu thông tin | T2 B3 tr.17 · Chi tiết và lí do hành động | Cơ bản, Nâng cao · 1 | Đã xem trang sách · khớp kỹ năng một phần |
 | Đọc hiểu | `vi-topic` · Câu chủ đề | T1 B1 tr.10 · Tìm câu nêu ý chính của đoạn | Cơ bản, Nâng cao · 2 | Đã xem trang sách · đề tự soạn |
 | Biện pháp và dấu câu | `vi-parentheses` · Dấu ngoặc đơn | T2 B21 tr.100 · Nhận ra phần chú thích | Cơ bản, Nâng cao · 2 | Đã xem trang sách · đề tự soạn |
 | Từ và câu | `vi-reason` · Trạng ngữ chỉ nguyên nhân | T2 B15 tr.65 · Tìm nguyên nhân của sự việc | Cơ bản, Nâng cao · 2 | Đã xem trang sách · đề tự soạn |

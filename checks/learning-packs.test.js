@@ -14,7 +14,7 @@ test('coverage enumerates each actual skill, no unnamed groups and no unverified
   assert.deepEqual(rows.map(r=>r.id),skills.map(r=>r.id));
   for(const r of rows){
    assert.notEqual(r.group,'Chưa phân nhóm');
-   if(subject==='en'||r.id==='vi-reading'){
+   if(subject==='en'){
     assert.equal(r.lesson,null);
     assert.equal(r.reference,null);
    }else{
@@ -164,7 +164,7 @@ test('LT-022 old fraction choices survive a reload and new wrong choices survive
 test('printed Grade 4 pages are keyed by skill, including partial matches and repeated lesson numbers',()=>{
  const rows=[...learningCoverage('math'),...learningCoverage('vi')];
  const ref=id=>rows.find(row=>row.id===id).reference;
- assert.equal(rows.filter(r=>r.reference).length,33);
+ assert.equal(rows.filter(r=>r.reference).length,34);
  assert.equal(ref('m-fraction-add').label,'Tập 2 · Bài 60 · trang 74');
  assert.equal(ref('m-fraction-multiply').label,'Tập 2 · Bài 63 · trang 86');
  assert.match(ref('m-round').scope,/hàng chục/);
@@ -188,4 +188,52 @@ test('printed references follow actual units and omit unverified variants',()=>{
  }
  assert.equal(seen.size,7);
  assert.equal(bookReference('grade5:m-add'),null);
+});
+
+test('LT-023 reading varies the purpose, keeps all four plausible choices and uses past events',()=>{
+ const reasons=new Map(),scenes=new Set(),choices=new Set();
+ for(let seed=1;seed<=1000;seed++){
+  const basic=generate('vi',seed,1,1,'vi-reading','standard');
+  assert.doesNotMatch(basic.passage,/Ngày mai/);
+  assert.ok(basic.passage.includes('đến '+basic.answer+'.'));
+  assert.ok(basic.passage.includes(basic.prompt.split(' ')[0]+' mang'));
+  assert.equal(new Set(basic.options).size,4);
+  const q=generate('vi',seed,1,1,'vi-reading','advanced');
+  assert.equal(new Set(q.options).size,4);
+  assert.ok(q.options.includes(q.answer));
+  choices.add(q.options.slice().sort().join('|'));
+  scenes.add(q.passage);
+  reasons.set(q.answer,(reasons.get(q.answer)||0)+1);
+ }
+ assert.equal(choices.size,1);
+ assert.equal(scenes.size,8);
+ assert.equal(reasons.size,4);
+ assert.ok([...reasons.values()].every(n=>n>150&&n<350));
+ assert.equal(bookReference('vi-reading').label,'Tập 2 · Bài 3 · trang 17');
+});
+
+test('LT-023 both versions survive a reload, journal reconstruction, self-correction and review',()=>{
+ for(const mode of ['standard','advanced'])for(const legacy of [true,false]){
+  const s=newGame('earth','valley','human','female',7),skill='vi-reading',awards={vi:10};
+  s.era=1;startPractice(s,'vi',skill,true,mode);
+  if(legacy)delete s.pending.readingVersion;
+  const first=questionFrom(s),before=s.wallet.vi;
+  if(legacy&&mode==='standard')assert.match(first.passage,/^Ngày mai, Hoa/);
+  if(legacy&&mode==='advanced')assert.match(first.answer,/thời tiết/);
+  const wrong=first.options.find(v=>v!==first.answer);
+  assert.equal(submitLesson(s,first.id,wrong,awards).correct,false);
+  const copy=decodeSave(encodeSave(s));
+  assert.deepEqual(questionFrom(copy),first);
+  assert.equal(first.options[copy.pending.wrongChoice],wrong);
+  assert.equal(copy.wallet.vi,before);
+  assert.ok(submitLesson(copy,first.id,first.answer,awards).correct);
+  assert.ok(submitLesson(copy,first.id,first.answer,awards).error);
+  assert.equal(copy.wallet.vi,before+(mode==='advanced'?16:10));
+  const [r]=copy.practiceHistory;
+  assert.equal(r.readingVersion,legacy?undefined:2);
+  assert.deepEqual(generate('vi',copy.seed,r.serial,r.level,skill,mode,r.readingVersion!==2),first);
+  startPractice(copy,'vi',skill,true,mode);
+  assert.equal(copy.pending.readingVersion,2);
+  assert.notEqual(questionFrom(copy).answer,first.answer);
+ }
 });

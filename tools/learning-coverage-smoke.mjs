@@ -9,7 +9,7 @@ try{
   const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   const p=await ctx.newPage(),errors=[];
   p.on('pageerror',e=>errors.push(e.message));
-  const url='http://127.0.0.1:8000/', start=newGame('earth','valley','human','female',82);
+  const url=process.env.URL||'http://127.0.0.1:8000/', start=newGame('earth','valley','human','female',82);
   const act=a=>p.locator('[data-act="'+a+'"]:visible').first();
   const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),STORAGE_KEY);
   const close=async()=>{await p.keyboard.press('Escape');await p.locator('dialog[open]').waitFor({state:'hidden'});};

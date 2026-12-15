@@ -15,7 +15,7 @@ const groupCodes={
 };
 export const coverageGaps={
  math:'Còn thiếu một số dạng hình học, thống kê và xác suất. Phần phân số chưa có phép trừ và phép chia.',
- vi:'Cần bổ sung viết đoạn, đọc nhiều thể loại, nói và nghe. Đọc hiểu dùng đoạn tự soạn, chưa gắn với một bài cụ thể.',
+ vi:'Cần bổ sung viết đoạn, đọc nhiều thể loại, nói và nghe. Đoạn đọc tự soạn chỉ luyện tìm chi tiết và suy luận ngắn.',
  en:'Tham khảo A1 Movers; chưa đối chiếu Tiếng Anh 4 theo bộ sách và chưa đủ nghe, nói, đọc, viết.'
 };
 export function learningCoverage(subject){

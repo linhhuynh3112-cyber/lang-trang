@@ -1,5 +1,6 @@
 import {createQuestionBank,hash,random} from './question-bank.js';
 export {hash,random} from './question-bank.js';
+import {grade4Reading} from './reading-grade4.js';
 import {advancedMath} from './advanced-math.js';
 import {advancedVietnamese} from './advanced-vi.js';
 import {advancedEnglish} from './advanced-en.js';
@@ -241,6 +242,7 @@ export const fractionCalculation=id=>id==='m-fraction-add'||id==='m-fraction-mul
 // the available positive proper fractions. Old pending choices retain their indices.
 export function generate(subject,seed,serial,level,skill,difficulty,legacy=false){
  const q=grade4.generate(subject,seed,serial,level,skill,difficulty);
+ if(!legacy&&q.skill==='vi-reading')return grade4Reading(q,seed,serial,places,people);
  if(legacy||!fractionCalculation(q.skill))return q;
  const [top,den]=q.answer.split('/').map(Number);
  const rng=random(hash([seed,serial,q.skill,q.difficulty,'fractions'].join('|')));

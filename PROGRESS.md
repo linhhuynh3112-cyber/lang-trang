@@ -3,6 +3,22 @@
 
 ## Mục 52 · Học liệu và nguồn · 0.8.0 (bản nháp)
 
+<a id="doc-hieu-52"></a>
+**15/12/2026 · 13 giờ 08 · [LT-023](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-023) · Đọc hiểu thông tin** · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85), so main `faf9464` và nháp `8414740` với bản sửa. Chờ xác minh trên main.
+
+| Trong 60 giây đầu từ lúc mở từng bài, hạt 7 | Main 0.7.0 | Nhánh 0.8.0 |
+|---|---|---|
+| Tìm nơi nhận đồ | [Ngày mai nhưng hỏi việc đã làm](docs/47-52/52-reading-place-main.jpg) | [Minh đã mang đèn đến nhà văn hóa](docs/47-52/52-reading-place-pr.jpg) |
+| Suy ra mục đích | [Chi lấy vải không thấm nước](docs/47-52/52-reading-purpose-main.jpg) | [Lan mời các bạn kí tên](docs/47-52/52-reading-purpose-pr.jpg) |
+| Ôn khi đến hạn mô phỏng | [Đổi nhân vật, vẫn chọn bảo vệ tranh](docs/47-52/52-reading-review-main.jpg) | [Dời giá tranh khỏi chỗ dột](docs/47-52/52-reading-review-pr.jpg) |
+
+- **Mỹ thuật** · Khung giấy và tranh đầu bài giữ bản sắc hội làng. Ở 390, đoạn nâng cao mới ngắn hơn, thấy tranh đầu bài cùng cả bốn lựa chọn. Chưa có minh họa riêng cho manh mối, không đổi chuyển động sân 3D.
+- **UI** · Chạm đánh dấu từ, Enter bỏ dấu. Chọn sai, mở gợi ý, Escape, tải lại ngoại tuyến. [Ô đã chọn có chữ Thử lại](docs/47-52/52-reading-retry.jpg) và trạng thái cho công nghệ hỗ trợ. Còn phải cuộn để xem trọn phần giúp đỡ. Chưa thử trình đọc màn hình.
+- **Gameplay** · Ôn nâng cao trên main chọn lại cùng câu chữ từ D sang C vẫn nhận thưởng. Trên nhánh, thử ô D cũ rồi lí do cũ ở B đều giữ ví ở 36. Chọn C để tránh ướt mới lên 52. Hai câu cơ bản 20 → 30 → 41. Góc phụ huynh hiện đúng hai đoạn sau khi tải lại.
+- **Cốt truyện** · Trong hội làng, khách muốn biết nên khen ai, sau đó tranh có nguy cơ ướt. Trẻ suy ra tác dụng của hành động. Việc chọn đáp án chưa làm đổi triển lãm trong thế giới 3D.
+- **Học tập** · [Nguồn và giới hạn](docs/47-52/52-bao-phu.md). Bài 3 tập hai trang 17 liên quan đến tìm chi tiết và suy luận. 1.000 hạt mỗi mức, 158 đề cơ bản cũ dùng “Ngày mai”, nâng cao chỉ một đáp án đúng. Bản mới có 8 cảnh nâng cao và bốn mục đích, phân bố 265, 245, 245, 245. Khi làm đúng rồi ôn ngay cùng mức, không lặp nội dung đáp án đúng nhưng vị trí trùng 263 lần cơ bản và 271 lần nâng cao. Có thể đoán trúng hoặc nhớ tám cảnh, chưa chứng minh trẻ vận dụng độc lập.
+- **Kiểm tra** · Node 22.16.0, 322/322 main, 333/333 nhánh, chỉ mục ngoại tuyến khớp. [Chơi lại](tools/reading-smoke.mjs) với Chromium 131 Linux Canvas, hồ sơ thử ở thời kỳ 1, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột và phím. Đặt `URL` trỏ đến dist và `BASELINE=1` cho main. Ôn theo đồng hồ mô phỏng. LT-022 cộng, nhân phân số và đổi bài sau lời giải vẫn đạt trên nhánh. Chưa đo máy thật hoặc quan sát học sinh. Tiếp tục rà độ khó, hình và đơn vị, chưa duyệt toàn bộ 45 kỹ năng.
+
 **15/12/2026 · 12 giờ 04 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) · Tra bài trong sách** · Nền main `faf9464`, nháp trước `602becc`. [LT-022 trong #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-022). Chưa nghiệm thu.
 
 Trong 60 giây đầu của bài nhân, mở **Môn, mức bài và kỹ năng** để thấy Tập 2 · Bài 63 · trang 86 ngay bên dưới lựa chọn. [Trước trên main](docs/47-52/52-page-main.jpg) · [Sau trên nhánh](docs/47-52/52-page-pr.jpg). Trong **Cài đặt → Xem học liệu**, so [danh sách cũ của #85](docs/47-52/52-index-old.jpg) với [danh sách có địa chỉ](docs/47-52/52-index-pr.jpg).

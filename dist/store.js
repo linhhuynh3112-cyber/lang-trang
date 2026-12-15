@@ -52,6 +52,7 @@ function validate(s){
   if(s.pending.subject!=='en'||s.pending.wrongChoice!==undefined||!s.pending.retried)return false;
   if(!submittedText(questionFrom(s),s.pending.wrongPieces))return false;
  }
+ if(s.pending?.readingVersion!==undefined&&(s.pending.readingVersion!==2||s.pending.subject!=='vi'||s.pending.skill!=='vi-reading'))return false;
  if(s.pending?.fractionChoices!==undefined&&(s.pending.fractionChoices!==2||s.pending.subject!=='math'||!fractionCalculation(s.pending.skill)))return false;
  if(s.pending?.adaptive!==undefined&&typeof s.pending.adaptive!=='boolean')return false;
  if(s.pending&&(typeof s.pending.subject!=='string'||!Object.hasOwn(CURRENCIES,s.pending.subject)||s.pending.skill?.length>128))return false;
@@ -121,6 +122,7 @@ export function nextQuestion(state,subject,skill,level,difficulty='standard'){
  if(prev?.subject===subject&&prev.skill===skill&&prev.level===level&&(prev.difficulty??'standard')===difficulty)return '';
  state.serial++;
  state.pending={subject,skill,level,serial:state.serial,difficulty};
+ if(skill==='vi-reading')state.pending.readingVersion=2;
  if(fractionCalculation(skill))state.pending.fractionChoices=2;
  return '';
 }
@@ -151,12 +153,12 @@ export function startPractice(s,subject,skill='',fresh=false,selection){
 }
 function differentExample(a,b){
  // Changing just the name or destination can leave the same verb in the blank.
- if(a.skill==='en-present'&&b.skill===a.skill)return a.answer!==b.answer;
+ if((a.skill==='en-present'||a.skill==='vi-reading')&&b.skill===a.skill)return a.answer!==b.answer;
  return a.prompt!==b.prompt||a.passage!==b.passage||a.answer!==b.answer;
 }
 export function questionFrom(state){
  const p=state.pending;
- return p?generate(p.subject,state.seed,p.serial,p.level,p.skill,p.difficulty,p.fractionChoices!==2):null;
+ return p?generate(p.subject,state.seed,p.serial,p.level,p.skill,p.difficulty,p.skill==='vi-reading'?p.readingVersion!==2:p.fractionChoices!==2):null;
 }
 // Transitions are bound to the visible question, including after a reload or a tab switch.
 export function lessonHelp(state,id,action,value){
@@ -189,6 +191,7 @@ export function lessonHelp(state,id,action,value){
    if(!differentExample(q,other))continue;
    state.serial=serial;
    state.pending={subject:q.subject,skill:q.skill,level:p.level,serial,difficulty,auto:p.auto,adaptive:p.adaptive};
+   if(q.skill==='vi-reading')state.pending.readingVersion=2;
    if(fractionCalculation(q.skill))state.pending.fractionChoices=2;
    return '';
   }
@@ -235,7 +238,7 @@ function submittedText(q,ids){
 // grade() leaves incorrect guesses untouched. Only a submitted attempt is saved.
 export function submitLesson(s,id,answer,awards,constructed=false,ids){
  const result=grade(s,id,answer,awards,constructed);
- if(result.correct===false&&(result.q.subject==='en'||fractionCalculation(result.q.skill))){
+ if(result.correct===false&&(result.q.subject==='en'||result.q.skill==='vi-reading'||fractionCalculation(result.q.skill))){
   const index=constructed?undefined:result.q.options.indexOf(answer);
   const attempt=constructed&&answer&&submittedText(result.q,ids)===answer?ids:undefined;
   if(JSON.stringify(attempt)!==JSON.stringify(s.pending.wrongPieces)){

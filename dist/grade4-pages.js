@@ -31,6 +31,7 @@ const grade4Pages={
  'vi-personification':[1,17,78,"Nhận biết cách nhân hoá"],
  'vi-quotes':[2,19,90,"Đánh dấu lời nói trực tiếp"],
  'vi-dash':[1,27,119,"Đánh dấu lượt lời trong đối thoại"],
+ 'vi-reading':[2,3,17,"Tìm chi tiết và suy luận lí do nhân vật hành động"],
  'vi-topic':[1,1,10,"Tìm câu nêu ý chính của đoạn"],
  'vi-parentheses':[2,21,100,"Nhận ra phần chú thích"],
  'vi-reason':[2,15,65,"Tìm nguyên nhân của sự việc"],

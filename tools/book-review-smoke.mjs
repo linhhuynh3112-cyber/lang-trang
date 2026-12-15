@@ -30,7 +30,7 @@ try{
    await row.evaluate(el=>el.scrollIntoView({block:'center'}));
    if(!baseline){
     assert.ok((await row.innerText()).includes(reference));
-    assert.equal(await panel.locator('li small').count(),subject==='math'?18:15);
+    assert.equal(await panel.locator('li small').count(),subject==='math'?18:16);
     assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    }
    await shot(subject);
