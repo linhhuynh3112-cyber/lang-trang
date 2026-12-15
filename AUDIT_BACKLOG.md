@@ -4,12 +4,12 @@
 
 ## Việc còn mở
 
-Ngày 16/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Đã [xác minh 56](#tui-085) trên main 0.8.5 sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). Đã [chơi lại 57](#thuoc-086) trên main 0.8.6 và [58](#xuong-087) trên main 0.8.7. Đã [chơi lại 59](#bien-088) trên main 0.8.8. Đã [xác minh Mục 60](#sa-ban-089) trên main 0.8.9. Đã [xác minh Mục 61](#kiem-bien-0810) trên main 0.8.10. Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
+Ngày 16/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Đã [xác minh 56](#tui-085) trên main 0.8.5 sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). Đã [chơi lại 57](#thuoc-086) trên main 0.8.6 và [58](#xuong-087) trên main 0.8.7. Đã [chơi lại 59](#bien-088) trên main 0.8.8. Đã [xác minh Mục 60](#sa-ban-089) trên main 0.8.9. Đã [xác minh Mục 61](#kiem-bien-0810) trên main 0.8.10. Đã [xác minh Mục 62](#hoi-0811) trên main 0.8.11. Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-028](#lt-028) | Cả tám lời nhờ đều cho đủ dữ kiện, chưa có dịp hỏi lại khách | Đề xuất sư phạm, chưa triển khai | [Sau 61](PROGRESS.md#sau-61) |
+| P2 | [LT-029](#lt-029) | Đổi vai để tự soạn lời chỉ đường và thấy bạn hiểu thế nào | Đề xuất sư phạm, chưa triển khai | [Sau 62](PROGRESS.md#sau-62) |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,13 +20,13 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
-### LT-028
+### LT-029
 
-**Đề xuất P2 · Phát hiện và kiểm tra 16/12/2026 lúc 05 giờ 17 · main `815af41` · [môi trường](#kiem-bien-0810)**. Cả tám lời nhờ hiện đều đủ hai chi tiết. Trẻ có thể chọn căn cứ nhưng chưa có dịp nhận ra khi nào cần hỏi lại trước khi dẫn đường.
+**Đề xuất P2 · Phát hiện và kiểm tra ngày 16/12/2026 lúc 06 giờ 14 · main `ea203e4` · [môi trường](#hoi-0811)**. Cả tám lượt hiện luyện hiểu lời khách. Chưa có lượt nào cho trẻ tự chỉ đường bằng lời để người khác làm theo. Đề xuất tiếp vì có thể dùng chính sa bàn để thử xem lời mình nói đã đủ rõ chưa.
 
-- Sau Đổi cảnh, đọc [lời Mực](docs/61/sau.jpg), tiếp tục [lời Mây](docs/61/leaf.jpg), lần lượt kiểm tra tám lời. Mỗi lần có đúng một đích xác định ngay từ đầu, kể cả khi màu mái được nói gián tiếp. Đây là giới hạn của bài luyện, không phải lỗi chấm.
-- Đề xuất cho trẻ tự quyết định đã đủ dữ kiện chưa. Ví dụ khách chỉ nói qua ao sen, hai nhà cùng lối đều có thể đúng. Hỏi về mái để nhận chi tiết còn thiếu. Nếu hỏi lại điều đã biết, khách giải thích và cho thử tiếp. Không thưởng khi đoán.
-- Sau [61](docs/61/README.md), lập phiếu rồi thử ca đủ, thiếu lối và thiếu mái, đổi khách và vị trí. Đạt khi hỏi đúng làm hai đích thu về một, giữ phần đã biết qua tải lại, bấm một câu cố định không qua mọi ca. Giữ luật thưởng. Đổi lớn chương trình hoặc dữ liệu lưu cần duyệt riêng.
+- Sau khi [trao diều](docs/62/hoi62-390-arrive.jpg), nghe lời tiếp theo của Mực. Trẻ được hỏi về lối, giữ một nhà và dẫn đi. Có thể [đến nhầm](docs/62/hoi62-390-miss.jpg) rồi thử cửa còn lại. Chưa có bằng chứng trẻ tự diễn đạt được chỉ dẫn.
+- Đổi vai. Cho xem nơi cần trả vở rồi ghép lời nhắn từ các cụm từ. Nếu chỉ nói mái đỏ, bạn phải chỉ ra hai nhà có thể đúng và hỏi lại. Nói đủ nhưng sai thì bạn đi nhầm theo đúng lời. Sửa riêng một cụm rồi quan sát bạn đổi đường.
+- Phụ thuộc [62](docs/62/README.md). Trước khi sửa lập phiếu, thử thiếu, mâu thuẫn, sai và đủ trên hai cách bố trí cùng một đích, thêm đích mới. Đạt khi bạn chỉ đến nơi nếu lời đủ và đúng, phản ứng khác nhau với hai đích và không có đích, giữ phần đúng qua tải lại, không tăng thưởng. Chưa mở rộng chương trình hay chấm điểm viết. Thay đổi lớn cần duyệt riêng.
 
 ### LT-003
 
@@ -40,6 +40,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Kịch bản](tools/cart-load-smoke.mjs) trên Chromium 158 Linux, 390 × 844 và 768 × 1024. Kéo chuyển đúng một lần sang `[-1,0,0]`. Hủy, thả ngoài và ngón thứ hai chạm nền giữ nguyên bản lưu. Hai chạm và kéo chuột vẫn dùng được. [Xem trước và đổi góc](docs/39-46/xep-gio/thao-tac.jpg). Hạ thứ tự trong P2 vì chưa tái hiện sau sửa. Còn thử kéo nhanh, giữ và cuộn trên máy thật.
 
 ### LT-016
+
+**16/12/2026 · [Lượt 62](#hoi-0811)** · Máy chủ thử chuyển 0.8.10 → 0.8.11 trên Chromium 131, cả hai khổ giữ được tiến độ khi ngoại tuyến. Chờ iOS thật.
 
 **16/12/2026 · [Lượt 61](#kiem-bien-0810)** · Chromium 131, 390 và 768, máy chủ thử nâng 0.8.9 → 0.8.10 giữ bản lưu và trạng thái câu hỏi, còn một bộ nhớ đệm, không lặp nhắc. Chờ iOS thật.
 
@@ -103,6 +105,16 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-028
+
+**Đã xác minh cơ chế ngày 16/12/2026 lúc 06 giờ 14 · [#107](https://github.com/linhhuynh3112-cyber/lang-trang/pull/107) · main `ea203e4` · [Lượt 62](#hoi-0811)**. Chơi lại tám lời trên từng khổ. Ba lượt hỏi mái, ba lượt hỏi lối, hai lượt xác nhận đã đủ. Tải lại giữ dấu và câu trả lời. Một câu cố định đúng tối đa 3/8. Chưa quan sát học sinh tự đặt câu hỏi.
+
+**Đề xuất P2 · Phát hiện và kiểm tra 16/12/2026 lúc 05 giờ 17 · main `815af41` · [môi trường](#kiem-bien-0810)**. Cả tám lời nhờ hiện đều đủ hai chi tiết. Trẻ có thể chọn căn cứ nhưng chưa có dịp nhận ra khi nào cần hỏi lại trước khi dẫn đường.
+
+- Sau Đổi cảnh, đọc [lời Mực](docs/61/sau.jpg), tiếp tục [lời Mây](docs/61/leaf.jpg), lần lượt kiểm tra tám lời. Mỗi lần có đúng một đích xác định ngay từ đầu, kể cả khi màu mái được nói gián tiếp. Đây là giới hạn của bài luyện, không phải lỗi chấm.
+- Đề xuất cho trẻ tự quyết định đã đủ dữ kiện chưa. Ví dụ khách chỉ nói qua ao sen, hai nhà cùng lối đều có thể đúng. Hỏi về mái để nhận chi tiết còn thiếu. Nếu hỏi lại điều đã biết, khách giải thích và cho thử tiếp. Không thưởng khi đoán.
+- Sau [61](docs/61/README.md), lập phiếu rồi thử ca đủ, thiếu lối và thiếu mái, đổi khách và vị trí. Đạt khi hỏi đúng làm hai đích thu về một, giữ phần đã biết qua tải lại, bấm một câu cố định không qua mọi ca. Giữ luật thưởng. Đổi lớn chương trình hoặc dữ liệu lưu cần duyệt riêng.
 
 ### LT-027
 
@@ -224,6 +236,12 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**16/12/2026 · [Lượt 62](#hoi-0811)** · WebGL phần mềm dưới mưa, 12 giây mỗi cảnh. Tạo mới qua giao diện 8 cư dân, chưa xây thêm. Hồ sơ đông dựng sẵn 5 nhà cấp 2, 33 cư dân. Ghi chiều rộng (hạt), số mẫu, khoảng cách nhỏ nhất và mã cặp.
+
+- `4175edc` · mới 768 (1489320407) 115 mẫu, 0,982 ô 6/801, đông 768 (82) 85 mẫu, 0,573 ô 0/24, mới 390 (727382600) 169 mẫu, 0,362 ô 6/801, đông 390 (82) 136 mẫu, 0,573 ô 0/24.
+- `ea203e4` · mới 768 (1391795133) 118 mẫu, 1,000 ô 1/5, đông 768 (82) 93 mẫu, 0,573 ô 0/24, mới 390 (2061880766) 165 mẫu, 0,971 ô 800/801, đông 390 (82) 141 mẫu, 0,573 ô 0/24.
+- Không có cặp trùng tọa độ trong 505 + 517 mẫu. Vẫn có che khuất ở tầm chơi khi nhiều ô sát nhau. Làng mới khác hạt. Không suy ra chen gần và trùng tọa độ cùng nguyên nhân hoặc kết luận ngoài khoảng đo.
 
 **16/12/2026 · [Lượt 61](#kiem-bien-0810)** · WebGL phần mềm, mưa, 12 giây mỗi cảnh. Tạo mới qua giao diện 8 cư dân, chưa xây thêm. Hồ sơ đông dựng sẵn 5 nhà cấp 2, 33 cư dân. Ghi chiều rộng (hạt), số mẫu, khoảng cách nhỏ nhất và mã cặp.
 
@@ -802,3 +820,12 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 - **Học** · [LT-027](#lt-027) đạt về cơ chế. Lời mới của Mây cần suy ra màu lá, Mầm cần loại lối bị dặn tránh. Tiếng Việt 4, tập hai bài 3 tr.17, tìm chi tiết mức 1, chỉ khớp một phần. Còn có thể thử dần. Xem [LT-028](#lt-028).
 - **Mỹ thuật và truyện** · Dấu đường và cờ cho biết khách sẽ đi đâu. Mực được mượn truyện khi trả sách đúng nhà. Hệ quả còn ngắn, cảnh tách khỏi làng. [LT-018](#lt-018) chưa tái hiện trùng điểm.
 - Node 22.16 đạt 368/368, chỉ mục, hai thẻ, nâng bản thử và [Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49660989912) đạt. Thời gian dựng chế độ nhẹ khi giảm CPU 4 lần cao hơn trong hai lượt đo. Chưa xác định nguyên nhân. Chưa thử iOS [LT-016](#lt-016), cảm ứng thật, trình đọc màn hình, FPS máy thật hay học sinh.
+
+<a id="hoi-0811"></a>
+### 06 giờ 14 · 16/12/2026 · Giờ Việt Nam · Hỏi khách trước khi dẫn đường · 0.8.11
+
+- `4175edc` → [#107](https://github.com/linhhuynh3112-cyber/lang-trang/pull/107) `abf10e5` → main `ea203e4`. [Phiếu và ảnh](docs/62/README.md). Chromium 131 Linux, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột, Enter, ngoại tuyến, giảm chuyển động trên 768. Thử 2D và WebGL SwiftShader trên nhánh, chơi lại WebGL trên main.
+- **Chơi và giao diện** · Trong phút đầu dẫn Mực trả sách rồi hỏi Mây. Bỏ sót nhà, hỏi lại lối, Esc, tải lại, hỏi màu, bỏ nhầm dấu và đến sai mái đỏ. Chọn lại mái xanh, hai bạn đi thả diều. Lượt thiếu cần 5 thao tác đúng thay vì 3 khi đủ. Dấu có chữ, nút cao từ 44 px, không tràn ngang ở màn đã đo. Hai thẻ cùng đi chỉ một lần có hiệu lực. Ví, kho, lượt và sổ giao không đổi.
+- **Học** · [LT-028](#lt-028) đạt về cơ chế. Từ so màu lá chuyển sang [loại lối qua ao sen](docs/62/hoi62-768-answer.jpg), rồi nhận ra lời vá diều đã đủ. Tiếng Việt 4 tập hai bài 3 tr.17, tìm chi tiết mức 1, chỉ khớp một phần. Còn có thể thử từng cửa. Đề xuất [LT-029](#lt-029).
+- **Mỹ thuật và truyện** · Đường chấm trên sa bàn tách đến hai nhà rồi thu về một. Nhân vật gặp nhau sát cửa, có lời kết nhưng chưa có cử chỉ trao vật riêng. [LT-018](#lt-018) chưa tái hiện trùng điểm.
+- Node 22.16 đạt 370/370, chỉ mục, nâng phiên bản và [Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49671210341) đạt. Sân 768 chế độ tiết kiệm, ba cặp trung vị ms trước → sau là 124,8 → 135,9, 147,0 → 121,4 và 141,2 → 135,0. Đổi thứ tự đo ở hai cặp cuối. Dao động hai chiều, mã dựng sân chính giữ nguyên, chưa quy nguyên nhân. Chưa thử máy thật, [iOS](#lt-016), trình đọc màn hình hoặc học sinh.
