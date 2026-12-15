@@ -4,7 +4,7 @@
 <a id="san-54"></a>
 ## 54 · Một gáo vừa đủ · 0.8.2 · 15/12/2026
 
-[Phiếu, ảnh đối chiếu và kết quả](docs/54.md) · Từ main `e776fc6`, nhánh `codex/san-chung-54`. LT-002, LT-013 và LT-014 chờ xác minh trên main. Chưa chuyển sang 55.
+[Phiếu, ảnh đối chiếu và kết quả](docs/54.md) · Từ main `e776fc6`, nhánh `codex/san-chung-54`. Đã hợp nhất [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89) ở `eee36b0`, [chơi lại và xác minh LT-002, LT-013, LT-014](AUDIT_BACKLOG.md#san-082) lúc 18 giờ 15, 342/342 trên main. Lượt sau làm 55.
 
 - **Mỹ thuật** · Trong phút đầu, thay hình chuyến xe trong ba bảng việc bằng từng cây, lá chuối và kệ có chân, có thước. Khi thêm, bớt hoặc chuyển, vật đổi ngay. Ký hiệu cộng gom phần dư. Giữ nguyên bản đồ 3D.
 - **Giao diện** · Nút có tên riêng theo đích và số phần, cuộn vừa đủ để thấy viền. Cả hai khổ mô phỏng thấy nút kiểm tra sau khi chêm sai.
