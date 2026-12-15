@@ -4,7 +4,7 @@
 <a id="cu-dan-53"></a>
 ## 53 · Mỗi người một góc sân · 0.8.1 · 15/12/2026 · 15 giờ 27
 
-[Phiếu và ảnh trước, sau](docs/53.md) · [LT-018](AUDIT_BACKLOG.md#lt-018) · Từ main [ca5e8bb](https://github.com/linhhuynh3112-cyber/lang-trang/commit/ca5e8bb88d54c2948d257232ec8f5148fbe373d2), nhánh `codex/cu-dan-53`. Chờ xác minh lại sau khi hợp nhất. Trước khi tiếp tục, kiểm tra trạng thái PR và nhánh audit mới nhất.
+[Phiếu và ảnh trước, sau](docs/53.md) · [LT-018](AUDIT_BACKLOG.md#lt-018) · Từ main [ca5e8bb](https://github.com/linhhuynh3112-cyber/lang-trang/commit/ca5e8bb88d54c2948d257232ec8f5148fbe373d2), nhánh `codex/cu-dan-53`. Đã hợp nhất [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87) trên [main](https://github.com/linhhuynh3112-cyber/lang-trang/commit/c16b4b574fd7a15e82b552f5233459b4ca02457c). Đã xác minh [LT-018](AUDIT_BACKLOG.md#giao-rau-081) lúc 16 giờ 04 trên cả hai khổ, từ sân mới và làng đông đến giao rau, tải lại lời hẹn. Đạt 335/335 và kiểm tra chỉ mục ngoại tuyến. LT-016 vẫn chờ iOS thật.
 
 Trong phút đầu, có thể thấy khoảng trống giữa những người đứng cạnh bếp và lần theo từng người đến chỗ làm. Lúc đổi ca, cư dân giữ chỗ cho người đang tới. Nếu gặp người đứng làm việc trên đường thẳng, người đi có thể né sang bên. Vẫn dùng lối vào được chỉ định, chỉ tìm thêm chỗ quanh công trình trên đất hay đường đi được. Không ghi vị trí vào bản lưu.
 
@@ -26,7 +26,7 @@ Trong phút đầu, có thể thấy khoảng trống giữa những người đ
 | 768 · 1× | 148,2 → 145,0 | 229,3 → 213,5 |
 | 390 · chậm 4× | 112,9 → 111,2 | 139,2 → 128,1 |
 
-Tiếp theo, xác minh LT-018 trên main, rồi mới chuyển sang 54 theo [lộ trình](ROADMAP.md). Các mục dưới đây là lịch sử.
+Lượt kế tiếp, đọc lại main và lập phiếu 54 theo [lộ trình](ROADMAP.md). Các mục dưới đây là lịch sử.
 
 <a id="san-chung-080"></a>
 ## 15/12/2026 · 15 giờ 03 · Audit sân chung 0.8.0
