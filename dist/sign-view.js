@@ -1,5 +1,5 @@
-import {signs} from './sign-lesson.js';
-import {journey,sideOf} from './sign-route.js';
+import {signs,dialogues} from './sign-lesson.js';
+import {journey,sideOf,houseId} from './sign-route.js';
 
 function cottage(x,red){
  const roof=red?'#ae3e29':'#206350',tile=red?'#ef834a':'#509c68';
@@ -88,9 +88,15 @@ function board(j,btn){
   const extra='aria-label="'+name+'" data-house="board'+group+'" style="left:'+x+'%" data-target="'+op+'"';
   return btn(op,'<span>'+label+'</span>',n,selected,extra+(selected?'':' aria-pressed="false"'));
  }
- const forks=order.map(n=>target('fork',n,n===1?'Cây bàng':'Ao sen',50+sideOf(n,flipped)*36,n===place)).join('');
+ const forks=order.map(n=>j.talk?
+  '<span class="fork-tag" style="left:'+(50+sideOf(n,flipped)*36)+'%">'+(n===1?'Cây bàng':'Ao sen')+'</span>':target('fork',n,n===1?'Cây bàng':'Ao sen',50+sideOf(n,flipped)*36,n===place)).join('');
  const homes=order.map(k=>houses.map(n=>{
   const label=n===1?'Đỏ':'Xanh',x=50+24*sideOf(k,flipped)+12*sideOf(n,roofFlipped);
+  if(j.talk){
+   const id=houseId(k,n),on=j.talk.marked.includes(id);
+   const name='Mái '+signs.roofs[n-1]+' bên '+signs.places[k-1];
+   return btn('mark','<span>'+label+'</span>',id,on,'aria-label="'+name+'" data-target="roof" data-house="board'+k+'" style="left:'+x+'%"'+(on?'':' aria-pressed="false"'));
+  }
   if(k!==place)return '<span class="roof-tag" style="left:'+x+'%">'+label+'</span>';
   return target('roof',n,label,x,n===roof,k);
  }).join('')).join('');
@@ -114,8 +120,36 @@ function details(t,guest,btn,esc){
    picks.includes(i)?'':'aria-pressed="false"')).join('')}</div>
  </div>`;
 }
+function flatHomes(j,btn){
+ const places=j.flipped?[2,1]:[1,2],roofs=j.roofFlipped?[2,1]:[1,2];
+ return '<div class="sign-options" role="group" aria-label="Đánh dấu nhà">'+places.map(k=>roofs.map(n=>{
+  const id=houseId(k,n),on=j.talk.marked.includes(id);
+  return btn('mark',signs.places[k-1]+' · mái '+signs.roofs[n-1],id,on,on?'':'aria-pressed="false"');
+ }).join('')).join('')+'</div>';
+}
+function conversation(t,j,btn,esc,reminder){
+ const {guest,talk,arrived}=j,{line,reply}=dialogues[t.route[0]];
+ const response=talk.answered?(reply||'Đúng rồi, em đã có đủ hai chi tiết!'):'';
+ const instruction=j.tried&&!arrived?'Chạm nhà vừa đến để bỏ dấu rồi chọn lại theo lời đáp.':
+  !talk.answered?'Chạm mọi mái nhà có thể đúng. Cần hỏi thêm gì?':
+  !reply?'Giữ dấu ở nhà đúng rồi dẫn bạn đi nhé!':'Chạm lại để bỏ nhà không khớp lời đáp. Giữ một nhà rồi đi.';
+ const decisions=btn('ask','Đi lối nào?','place')+btn('ask','Mái màu gì?','roof')+btn('ask','Đã đủ','ready');
+ return {title:'Hỏi đường cùng bạn',glyph:'leaf',style:'cart-panel',body:reminder+`
+ <article class="cart-play cart-controls yard-work sign-map sign-talk">
+  <p class="sign-letter" tabindex="-1"><b>${guest.who}</b> “${esc(line)}”${response?'<span class="sign-answer">'+esc(response)+'</span>':''}</p>
+  ${arrived?'':'<p class="sign-goal">'+instruction+'</p>'}
+  ${map(j,esc)}
+  ${arrived?'':flatHomes(j,btn)}
+  ${board(j,btn)}
+  <p role="status" class="cart-feedback sign-note" tabindex="-1">${esc(t.feedback||(j.tried?feedback(j):'Đã đánh dấu '+talk.marked.length+' nhà.'))}</p>
+  ${talk.answered?'':'<div class="yard-tools sign-questions">'+decisions+'</div>'}
+  ${arrived?btn('talk','Nghe lời nhờ tiếp theo'):''}
+  <div class="yard-tools">${arrived?btn('guest','Dẫn khách như cũ'):(talk.answered?btn('walk','Đi thử'):'')+btn('hint','Gợi ý')}${reminder?'':btn('back','Về sân')}</div>
+ </article>`};
+}
 export function signPanel(t,btn,esc,reminder){
  const j=journey(t),{guest,place,roof,arrived}=j;
+ if(t.talk)return conversation(t,j,btn,esc,reminder);
  const review=t.signCheck&&!arrived;
  const message=review&&!j.tried?'Kiểm tra biển của bạn. Giữ phần đúng, chạm để sửa phần sai.':feedback(j);
  const choices=(op,list,prefix,selected,flip)=>(flip?[2,1]:[1,2]).map(n=>btn(op,prefix+list[n-1],n,selected===n,
@@ -128,6 +162,7 @@ export function signPanel(t,btn,esc,reminder){
   ${arrived?'':`<div class="sign-options" role="group" aria-label="Dòng 1, chọn lối đi">${choices('fork',signs.places,'Qua ',place,j.flipped)}</div>
   <div class="sign-options" role="group" aria-label="Dòng 2, chọn nhà">${choices('roof',signs.roofs,'Nhà mái ',roof,j.roofFlipped)}</div>`}
   ${board(j,btn)}
+  ${arrived?btn('talk','Hỏi khách trước khi dẫn đường'):''}
   ${arrived?(t.signCheck?btn('inspect','Kiểm biển cho bạn khác'):btn('remap','Đổi cảnh · kiểm tra biển')):''}
   <p role="status" class="cart-feedback sign-note" tabindex="-1">${esc(t.feedback||message)}</p>
   <div class="yard-tools">${arrived?btn('guest','Khách tiếp theo'):btn('walk','Đi thử','',false,place&&roof?'':'disabled')+btn('hint','Gợi ý')}${reminder?'':btn('back','Về sân')}</div>

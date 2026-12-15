@@ -1,5 +1,9 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:'0.8.11',date:'2026-12-16',title:'Hỏi khách trước khi dẫn đường',changes:[
+  'Dẫn khách đến nhà rồi thử nghe lời nhờ mới. Đặt cờ ở mọi nhà có thể đúng.',
+  'Hỏi điều còn thiếu hoặc xác nhận đã đủ. Dựa vào lời đáp để gỡ cờ và đưa bạn tới nhà.'
+ ]},
  {version:'0.8.10',date:'2026-12-16',title:'Kiểm tra biển cho bạn',changes:[
   'Sau khi dẫn khách đến nhà, chọn Đổi cảnh. Tìm hai chi tiết trong lời nhờ, giữ biển đúng và sửa chặng sai.',
   'Thử kiểm biển cho bạn khác trên sa bàn hoặc sơ đồ. Mái nhà và lối đi có thể đổi bên riêng.'

@@ -150,3 +150,63 @@ test('Từ chối bố cục hỏng, nhận hành trình cũ và dọn bố cụ
  assert.ok(validTrip(trip(s)));
  assert.equal(trip(s).mirror,undefined);
 });
+
+test('Hỏi khách qua hai vòng, chọn đủ nhà rồi mới hỏi, đổi bên mà giữ nghĩa',()=>{
+ let s=village();
+ const before=structuredClone(s),layouts=[];
+ move(s,'guide');move(s,'fork',1);move(s,'roof',1);move(s,'walk');
+ // Each row specifies the question, all possible houses, then the actual destination.
+ const cases=[['roof',[3,4],3],['place',[2,4],4],['roof',[1,2],2],['place',[1,3],1],
+  ['ready',[3],3],['roof',[1,2],2],['place',[2,4],4],['ready',[1],1]];
+ for(let round=0;round<2;round++)for(const [i,[need,homes,target]] of cases.entries()){
+  move(s,'talk');
+  const {layout}=trip(s).talk;
+  if(round)assert.equal(layout,layouts[i]^3);
+  else layouts.push(layout);
+  assert.doesNotMatch(cartPanel(s).body,/sign-answer|<mark>/);
+  assert.ok(cartMove(s,'earth',trip(s).rev,'walk',''));
+  for(const id of [...homes].reverse()){
+   move(s,'ask',need);assert.equal(trip(s).talk.answered,false);
+   move(s,'mark',id);
+  }
+  const extra=[1,2,3,4].find(id=>!homes.includes(id));
+  move(s,'mark',extra);move(s,'ask',need);assert.equal(trip(s).talk.answered,false);
+  move(s,'mark',extra);
+  for(const key of ['place','roof','ready'])if(key!==need){
+   move(s,'ask',key);assert.equal(trip(s).talk.answered,false);
+  }
+  const rev=trip(s).rev;
+  move(s,'ask',need);s=reload(s);
+  assert.ok(cartMove(s,'earth',rev,'ask',need));
+  assert.match(cartPanel(s).body,/sign-answer/);
+  assert.deepEqual(trip(s).talk.marked,[...homes].reverse());
+  if(homes.length===2){
+   move(s,'walk');assert.equal(trip(s).route[3],0);
+   move(s,'mark',target);move(s,'walk');s=reload(s);
+   assert.equal(journey(trip(s)).arrived,false);
+   move(s,'mark',target);move(s,'mark',homes.find(id=>id!==target));
+  }
+  move(s,'walk');s=reload(s);
+  assert.ok(journey(trip(s)).arrived);
+  assert.ok(cartMove(s,'earth',trip(s).rev,'walk',''));
+ }
+ move(s,'back');
+ Object.assign(trip(before),{rev:trip(s).rev,feedback:''});
+ assert.deepEqual(s,before);
+});
+
+test('Nháp kiểm biển cũ, lệnh sai làng và lựa chọn nhà hỏng',()=>{
+ const s=village();move(s,'guide');move(s,'fork',1);move(s,'roof',1);move(s,'walk');
+ move(s,'remap');move(s,'clue',1);
+ assert.deepEqual(trip(reload(s)).signCheck.picks,[1]);
+ move(s,'clue',0);move(s,'walk');move(s,'talk');
+ assert.equal(trip(s).signCheck,undefined);
+ assert.ok(cartMove(s,'moon',trip(s).rev,'mark','3'));
+ for(const [op,v] of [['mark','0'],['mark','5'],['ask',''],['fork','1'],['clue','0'],['guest','']])
+  assert.ok(cartMove(s,'earth',trip(s).rev,op,v));
+ for(const data of [{marked:[1,1]},{layout:4},{marked:[0]},{answered:1},{answered:true,marked:[1]}])
+  assert.equal(validTrip({...trip(s),talk:{...trip(s).talk,...data}}),false);
+ assert.equal(validTrip({...trip(s),route:[1,2,1,1]}),false);
+ move(s,'mark',3);move(s,'mark',4);move(s,'ask','roof');move(s,'mark',4);move(s,'walk');
+ move(s,'guest');assert.equal(trip(s).talk,undefined);
+});

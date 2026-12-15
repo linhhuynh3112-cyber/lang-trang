@@ -646,3 +646,10 @@ canvas.room-scene:active{cursor:grabbing}
 .sign-proof{margin:.4rem 0 .55rem;color:#563415}
 .sign-proof .sign-options button{padding:.3rem;font-size:.94rem;line-height:1.2}
 .sign-proof~.sign-board .sign-land{max-width:29rem}
+.sign-land .fork-tag{position:absolute;top:59%;transform:translateX(-50%);padding:.16rem .34rem;border-radius:.5rem;color:white;background:#193c31;font-size:.9rem;font-weight:bold;white-space:nowrap}
+.sign-talk .sign-answer{display:block;margin-top:.38rem;padding:.4rem .65rem;border-left:4px solid #286448;border-radius:.3rem;background:#e3efd1;color:#173829;font-weight:700}
+.sign-talk .sign-goal{margin:.35rem 0 .55rem;font-weight:bold;color:#613719}
+.sign-talk .yard-tools+.yard-tools{margin-top:6px}
+.sign-talk .cart-btn{padding-inline:.3rem}
+.sign-talk .sign-land{max-width:30rem}
+.sign-talk .sign-questions .cart-btn:first-child{background:#fffaf0;color:#30473b;border-color:#af9b77}
