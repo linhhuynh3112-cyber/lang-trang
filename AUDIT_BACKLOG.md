@@ -4,14 +4,12 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Đã [xác minh 56](#tui-085) trên main 0.8.5 sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần thử lại | 56 · Túi hàng |
-| P2 | [LT-012](#lt-012) | Đã thấy chân kệ, còn cần thử cách đọc thước | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
-| P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần thử lại | 56 · Túi hàng |
+| P2 | [LT-012](#lt-012) | Đã thấy chân kệ, còn cần thử cách đọc thước | Đề xuất sư phạm, cần thử 2–4 cm | Ứng viên 57 · Chêm chân kệ của Mực |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
@@ -55,16 +53,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 - **14/12/2026 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf`** · [Chuyển từ 0.2.0](docs/0.2.1/chuyen-ban.jpg) có thể cần đóng mọi cửa sổ một lần. Từ 0.2.1, [kiểm tra cập nhật](tools/offline-smoke.mjs) với [bản kế tiếp giả lập](docs/0.2.1/thu-nghiem.jpg) đạt ở hai khổ trên Chromium 158 Linux. Thiếu tệp thì giữ bộ cũ. Đủ tệp vẫn chờ thẻ thứ hai đóng. Thử lại khi ngoại tuyến thành công và tự chuyển ở sân sau khi nộp bài. Ghi chú chỉ hiện một lần. Chưa kết luận cho Safari hay ứng dụng Màn hình chính. Tiếp tục [quy trình trên máy thật](PROGRESS.md#cap-nhat-021) trước khi đóng mã.
 
-### LT-009
-
-**Lỗi phản hồi · P2 · Phát hiện và kiểm tra ngày 14/12/2026 lúc 11 giờ 23.** [Main 354ae1a](https://github.com/linhhuynh3112-cyber/lang-trang/commit/354ae1ad936273762c71117933c14a4d96eb8ccf), Chromium 158 Linux, WebGL phần mềm, ngoại tuyến trên hai khổ màn hình. Ở bước sửa sai, lời kể mâu thuẫn với trạng thái túi. Trẻ vẫn có thể tự bỏ cốc.
-
-1. Giao rau, hẹn Vừng, chơi lại, lắp bàn, mở “Chuẩn bị túi cho khách”. Khi khách xin ba cốc nhỏ, thêm một cốc lớn rồi chọn “Thử xem”.
-2. Khách nói “Small, please.” Lời kể cho biết khách đã nhấc cốc lớn ra, nhưng [ảnh 390 × 844](docs/audit/2026-12-14/coc-lon.jpg) vẫn có cốc lớn và bản lưu ghi `pieces=[1]`. Phải bấm “Bỏ vật cuối” trước khi thêm cốc nhỏ. Cũng tái hiện trong bản lưu ở 768 × 1024.
-3. Mong đợi lời thoại khớp hành động. Đề xuất để khách chỉ vào cốc lớn và nhờ đổi, giữ quyền tự sửa cho trẻ. Kiểm tra cốc lớn ở đầu, giữa và cuối túi, thoát, vào lại, sửa đủ số cốc và xác nhận đúng một lần. Không thêm kiện hoặc đổi ví. Phụ thuộc hoạt động order trong [cart-journey.js](dist/cart-journey.js), ngoài phiếu 44, cần duyệt riêng.
-
-**Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
-
 ### LT-012
 
 **15/12/2026 · 18 giờ 15** · [Lượt sân chung](#san-082) · Trên main 0.8.2 đã có chân kệ, thước và chêm. Thử 3 và 4 cm, còn có thể ghép số ghi sẵn. Giữ mở đến khi thử cả 2 cm, hướng dẫn đọc hai mốc và quan sát cách giải thích.
@@ -77,15 +65,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 2. [Khe 4 cm, Người 83, 768 × 1024](docs/audit/2026-12-14/ke-bon.jpg). Chọn 1 cm, 5 cm, rồi dùng lại 3 cm của hồ sơ trước vẫn nghiêng. Chọn 4 cm thì ngang. Trong từng hồ sơ, chơi lại vẫn cùng số đo và vị trí nút đúng.
 3. Đề xuất vẽ chân kệ, mặt đất, miếng chêm và thước có vạch cùng tỉ lệ. Gắn gợi ý vào mốc 0 và đầu khe. Giữ mô tả số đo tương đương cho người không nhìn hình. Phụ thuộc [cảnh kệ](dist/cart-view.js) và [số đo, gợi ý](dist/cart-journey.js). Ngoài 39–46, chờ duyệt.
 4. Nghiệm thu ở cả hai khổ với khe 2, 3, 4 cm. Tắt âm và giảm chuyển động vẫn nhận ra thiếu, thừa và vừa đủ. Hình và số khớp sau tải lại. Đổi khe để quan sát trẻ chỉ hai đầu đoạn đo và giải thích lựa chọn. Không nhân kiện hay ghi nhận thành thạo chỉ vì chọn đúng.
-
-### LT-010
-
-**Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 14/12/2026.** [Main 52da3fa](https://github.com/linhhuynh3112-cyber/lang-trang/commit/52da3fab29fe7330f58050dfab2eeaee20739653), Chromium 158 Linux, cảm ứng mô phỏng ngoại tuyến. Trẻ mới học số đếm vẫn có thể thử tiếp nhưng thiếu cách nối từ tiếng Anh với số lượng ngay khi xin giúp.
-
-1. Ở 390 × 844, sau khi giao rau và hẹn lắp bàn, mở túi rồi chọn “Nhờ một tay” khi khách xin “two small cups”. Giao đủ hai cốc, chơi lại với bộ giỏ khác, giữ bàn và xin giúp ở đơn “three small cups”.
-2. [Hai gợi ý, thử thiếu và tự sửa](docs/audit/2026-12-14/goi-y-coc.jpg). Cả hai lần đều kể khách chỉ cốc nhỏ rồi giơ từng ngón tay. Hình vẫn là xe chở giỏ, không có ngón tay để đếm. Trong từng đơn, SVG trước và 1,2 giây sau khi xin giúp giống nhau, nhãn vẫn là “Sân chung bên bếp của Vừng.” Có thể bấm nút thêm đầu tiên hai lần, nếu thiếu thì bấm thêm một lần. Chưa biết trẻ thật có dùng mẹo này. Khác LT-009, xảy ra cả khi túi trống.
-3. Mong đợi gợi ý giúp liên hệ “two”, “three” và “small” với đồ vật. Đề xuất hiện hai hoặc ba hình cốc nhỏ rỗng có thể đếm, kèm mô tả tương đương, để trẻ tự xếp. Phụ thuộc [cảnh túi](dist/cart-view.js) và [gợi ý](dist/cart-journey.js). Ngoài 39–46 sau [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61), chờ duyệt.
-4. Nghiệm thu ở hai khổ, tắt âm và giảm chuyển động. Trước khi xin giúp không lộ đáp án. Sau khi xin, phân biệt được hai đơn bằng hình và bằng mô tả, túi không tự đổi. Thử sai cỡ, thiếu và thừa, tự sửa, mở lại không nhân thưởng. Đổi thứ tự đơn để quan sát trẻ giải thích và làm lại không cần gợi ý.
 
 ### LT-005
 
@@ -101,6 +80,29 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-009
+
+**Đã xác minh cơ chế ngày 15/12/2026 · 21 giờ 13** · Main `07563b8` sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). [Lượt 56](#tui-085) · [Bằng chứng](docs/56/README.md). Cốc sai vẫn nằm trong túi và có số chỉ đúng vị trí. Chỉ thay cỡ khi em chủ động đổi. Mở lại nếu lời kể không khớp, đổi nhầm cốc hoặc mất phần đúng.
+
+**Lỗi phản hồi · P2 · Phát hiện và kiểm tra ngày 14/12/2026 lúc 11 giờ 23.** [Main 354ae1a](https://github.com/linhhuynh3112-cyber/lang-trang/commit/354ae1ad936273762c71117933c14a4d96eb8ccf), Chromium 158 Linux, WebGL phần mềm, ngoại tuyến trên hai khổ màn hình. Ở bước sửa sai, lời kể mâu thuẫn với trạng thái túi. Trẻ vẫn có thể tự bỏ cốc.
+
+1. Giao rau, hẹn Vừng, chơi lại, lắp bàn, mở “Chuẩn bị túi cho khách”. Khi khách xin ba cốc nhỏ, thêm một cốc lớn rồi chọn “Thử xem”.
+2. Khách nói “Small, please.” Lời kể cho biết khách đã nhấc cốc lớn ra, nhưng [ảnh 390 × 844](docs/audit/2026-12-14/coc-lon.jpg) vẫn có cốc lớn và bản lưu ghi `pieces=[1]`. Phải bấm “Bỏ vật cuối” trước khi thêm cốc nhỏ. Cũng tái hiện trong bản lưu ở 768 × 1024.
+3. Mong đợi lời thoại khớp hành động. Đề xuất để khách chỉ vào cốc lớn và nhờ đổi, giữ quyền tự sửa cho trẻ. Kiểm tra cốc lớn ở đầu, giữa và cuối túi, thoát, vào lại, sửa đủ số cốc và xác nhận đúng một lần. Không thêm kiện hoặc đổi ví. Phụ thuộc hoạt động order trong [cart-journey.js](dist/cart-journey.js), ngoài phiếu 44, cần duyệt riêng.
+
+**Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
+
+### LT-010
+
+**Đã xác minh cơ chế ngày 15/12/2026 · 21 giờ 13** · Main `07563b8` sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). [Lượt 56](#tui-085) · [Bằng chứng](docs/56/README.md). Khi xin giúp xuất hiện hai hoặc ba mẫu có thể đếm và chữ tương ứng. Không tự thêm cốc. Mở lại nếu mẫu khác đơn, xuất hiện trước khi xin hoặc sửa túi hộ. Chưa quan sát học sinh tự giải thích.
+
+**Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 14/12/2026.** [Main 52da3fa](https://github.com/linhhuynh3112-cyber/lang-trang/commit/52da3fab29fe7330f58050dfab2eeaee20739653), Chromium 158 Linux, cảm ứng mô phỏng ngoại tuyến. Trẻ mới học số đếm vẫn có thể thử tiếp nhưng thiếu cách nối từ tiếng Anh với số lượng ngay khi xin giúp.
+
+1. Ở 390 × 844, sau khi giao rau và hẹn lắp bàn, mở túi rồi chọn “Nhờ một tay” khi khách xin “two small cups”. Giao đủ hai cốc, chơi lại với bộ giỏ khác, giữ bàn và xin giúp ở đơn “three small cups”.
+2. [Hai gợi ý, thử thiếu và tự sửa](docs/audit/2026-12-14/goi-y-coc.jpg). Cả hai lần đều kể khách chỉ cốc nhỏ rồi giơ từng ngón tay. Hình vẫn là xe chở giỏ, không có ngón tay để đếm. Trong từng đơn, SVG trước và 1,2 giây sau khi xin giúp giống nhau, nhãn vẫn là “Sân chung bên bếp của Vừng.” Có thể bấm nút thêm đầu tiên hai lần, nếu thiếu thì bấm thêm một lần. Chưa biết trẻ thật có dùng mẹo này. Khác LT-009, xảy ra cả khi túi trống.
+3. Mong đợi gợi ý giúp liên hệ “two”, “three” và “small” với đồ vật. Đề xuất hiện hai hoặc ba hình cốc nhỏ rỗng có thể đếm, kèm mô tả tương đương, để trẻ tự xếp. Phụ thuộc [cảnh túi](dist/cart-view.js) và [gợi ý](dist/cart-journey.js). Ngoài 39–46 sau [#61](https://github.com/linhhuynh3112-cyber/lang-trang/pull/61), chờ duyệt.
+4. Nghiệm thu ở hai khổ, tắt âm và giảm chuyển động. Trước khi xin giúp không lộ đáp án. Sau khi xin, phân biệt được hai đơn bằng hình và bằng mô tả, túi không tự đổi. Thử sai cỡ, thiếu và thừa, tự sửa, mở lại không nhân thưởng. Đổi thứ tự đơn để quan sát trẻ giải thích và làm lại không cần gợi ý.
 
 ### LT-024
 
@@ -169,6 +171,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**15/12/2026 · 21 giờ 13** · [Lượt 56](#tui-085). Main `1e39853`, WebGL phần mềm, mưa, 12 giây mỗi cảnh. 768 rồi 390, làng mới và đông xen kẽ, 81 + 81 + 172 + 133 = 467 mẫu. Không có cặp trùng tọa độ. Làng vừa tạo qua UI, chưa xây, 8 người, cặp 2/6 cách 2,445 ô, có lúc 6/801 gần 0,360 ô ở 390. Làng thử hạt 82 với năm nhà cấp 2, 33 người, cặp 0/24 gần nhất 0,573 ô. Ở 106% một số vành nón vẫn che nhau. Không suy ra cùng nguyên nhân hoặc hiệu năng trên máy thật.
 
 **15/12/2026 · 20 giờ 05** · [Lượt 55](#can-cu-084), trước thay đổi trên main `5d67f75`. Mưa, Chromium WebGL phần mềm, mỗi khổ và mật độ khoảng 12 giây. Làng mới tạo từ giao diện, 8 cư dân, cặp 2/6 cách 2,445 ô. Làng hạt 82 dựng năm nhà cấp 2, 33 cư dân, gần nhất 0/24 cách 0,573 ô. Không thấy trùng tọa độ qua 498 mẫu (106 + 88 + 166 + 138). Chưa loại trừ che nhau do góc nhìn, không suy ra chung nguyên nhân. Mục 55 không thay đổi 3D.
 
@@ -670,3 +674,12 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 - **Chơi và giao diện** · [LT-024](#lt-024) trên gốc vẫn lấy được dấu bằng cách chọn đầu tiên còn lại, 1/6 và 2/6 đúng ngay. Trong phút đầu trên bản mới, sau câu gốc mở ngay cảnh khác. Phải khớp 6 cặp đọc và 3 cặp Toán. Ở mỗi khổ, cố ý sai hai cảnh mỗi nhóm, tải lại ngoại tuyến và sửa riêng phần sai. Sổ ghi đọc 4 tự làm, 2 sau gợi ý, Toán 1 tự làm, 2 sau gợi ý. Hai thẻ cùng tiến chỉ lên 2/6, giữ dấu cũ, bài chính 25 + 28 và ví.
 - **Truyện, mỹ thuật, học tập** · Từ Mầm cuộn chiếu sang Vừng cất thóc, chọn hành động và giải thích vì sao đó là phòng mưa. Đoạn tự soạn theo kỹ năng đọc chi tiết, Tiếng Việt 4 tập 1 bài 1. Đổi từ phần bể sang độ dài luống, đối chiếu các ô gạch chéo cùng cỡ, Toán 4 tập 2 bài 58. Mức vận dụng do game đặt. Chưa có hệ quả ngoài sổ, chưa quan sát học sinh.
 - Node 22.16.0 đạt 346/346 → 349/349 trên nhánh và main mới. Chỉ mục, thử ngoại tuyến, [phát hành](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49546614660) đạt. [LT-016](#lt-016) chờ iOS. Chưa đo pin hay hiệu năng máy thật, chưa dùng trình đọc màn hình. Lượt sau tái hiện [LT-009](#lt-009) và [LT-010](#lt-010) trước khi sửa.
+
+<a id="tui-085"></a>
+### 15/12/2026 · 21 giờ 13 · Giờ Việt Nam · 0.8.4 → 0.8.5 · Soạn túi theo lời khách
+
+- Main `1e39853` → [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95) `d4dd85e` → main `07563b8`. [Phiếu và ảnh](docs/56/README.md). Chromium Linux, Người 82, Canvas, ngoại tuyến, 390 × 844 và 768 × 1024, tắt tiếng, chuột, phím, chạm mô phỏng. Đảo hai đơn và giảm chuyển động, thử cả nút đóng và Escape.
+- **UI và cách chơi** · Trong phút đầu thêm nhỏ – lớn – nhỏ cho ba cốc, lớn – nhỏ cho hai cốc. [LT-009](#lt-009) từ bỏ hai rồi thêm hai đến đổi đúng một chiếc sau tải lại. Thử cả cuối túi, thiếu và thừa. Chơi lại và mở hai thẻ, nút cũ mất khi thẻ kia giao xong. Ví 28/20/8, kho 1/0/0, một dấu hoàn thành.
+- **Mỹ thuật và truyện** · Cốc hoa sen có hai kích cỡ, dấu ! trên chiếc cần đổi. Khách nhắc đúng vật rồi cảm ơn. Quầy vẫn tách khỏi sân 3D, chưa thấy động tác nhận túi. [LT-018](#lt-018) đo riêng.
+- **Học** · [LT-010](#lt-010), nhận biết two, three và small trong lời yêu cầu. Khi đảo nút, lặp nút đầu cho sai cỡ. Mẫu có hình và chữ sau khi xin. Vẫn có thể dò. Chưa đủ căn cứ gán bài lớp 4 hay chuẩn Movers, chưa quan sát trẻ.
+- Node 22.16.0 từ 349/349 đến 353/353 trên nhánh và main mới. Chỉ mục, cập nhật ngoại tuyến từ 0.8.4 và [phát hành](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49559870680) đạt. [LT-016](#lt-016) còn chờ iOS, chưa thử giọng nói, trình đọc màn hình hoặc hiệu năng thiết bị. Lượt sau ưu tiên [LT-012](#lt-012).
