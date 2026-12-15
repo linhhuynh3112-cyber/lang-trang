@@ -4,16 +4,16 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. Phiên sau xem [Mục 52](docs/47-52/phieu.md#52). Việc ngoài phiếu vẫn cần duyệt.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đang ở bản nháp, tiếp tục trên cùng nhánh. Việc ngoài phiếu vẫn cần duyệt.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
 | P2 | [LT-018](#lt-018) | Cư dân chen nhau ngay khi tạo làng, trùng chỗ khi làng đông | Lỗi dễ thấy ngay trong phút đầu, cần duyệt sửa | 48, 51 |
-| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Đạt ở kệ 3 cm, van và bát, còn kiểm tra lời giải | Sân chung sau [44](docs/39-46/44.md) |
-| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Đạt trắc nghiệm khi mở lại, còn kiểm tra ráp chữ và khôi phục | Luyện tập Tiếng Anh · 29, 35 |
+| P2 | [LT-002](#lt-002) | Mất tiêu điểm khi chêm kệ, mở van, đặt bát và xem lời giải | Lời giải đã sửa trên #85, chờ xác minh main | Sân chung sau [44](docs/39-46/44.md) |
+| P2 | [LT-017](#lt-017) | Quay lại bài Tiếng Anh làm mất đáp án sai và phản hồi tự sửa | Ráp chữ đã sửa trên #85, chờ main và khôi phục mốc | Luyện tập Tiếng Anh · 29, 35 |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
-| P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Lỗi ngữ cảnh, cần duyệt | Luyện tập Toán · 29, 35 |
+| P2 | [LT-015](#lt-015) | Đề đếm khung đèn nhưng lời giải chuyển sang chậu cây | Sửa trên #85, chờ xác minh main | Luyện tập Toán · 29, 35 |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
 | P2 | [LT-014](#lt-014) | Phải bỏ cả phần đúng để sửa một gáo thừa | Đề xuất, cần duyệt | Dẫn nước vào luống |
 | P2 | [LT-012](#lt-012) | Gợi ý yêu cầu nhìn khe dưới chân kệ nhưng hình chỉ có mặt kệ | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
@@ -50,6 +50,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-017
 
+**15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Hiện tại đơn en-present. Ráp run cho Anna ____ to the library every morning. Kiểm tra, gợi ý, Escape, tải lại, mở bài. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-rap-8000.jpg) mất cả chữ và phản hồi sai. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-rap-8001.jpg) giữ run, còn phản hồi sai khi cuộn. Thêm s, kiểm tra, ngoại giao 8 → 16 và giữ sau tải lại. Trên nhánh chỉ lưu thứ tự thẻ đã nộp. Chờ xác minh main, thử lại mốc sao lưu và hai thẻ trình duyệt.
+
 **15/12/2026 · 03 giờ 24** · Main `fbece3d`, cả hai khổ. Chọn running, xin gợi ý, Escape và tải lại ngoại tuyến còn trắc nghiệm và phản hồi sai. Sửa runs, ngoại giao 8 → 16. Giữ mở để thử ráp chữ, bước nhỏ, hai thẻ và khôi phục mốc với cùng câu.
 
 **15/12/2026 · 02 giờ 29** · Main `ac9ae5d`, hai khổ mô phỏng. Câu Anna ____ to the library every morning. Chọn running, kiểm tra, gợi ý, Escape và tải lại ngoại tuyến. Mất cả nút đã chọn và phản hồi sai. Kiểm tra lại trong [Mục 49](docs/47-52/phieu.md#49) trước khi đóng mã.
@@ -64,6 +66,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 4. Nghiệm thu ở 390 × 844 và 768 × 1024 với ráp chữ và trắc nghiệm, cả sau Escape, tải lại, hai thẻ và khôi phục mốc. Thử sai, gợi ý, bước nhỏ rồi quay lại phải giữ đúng ngữ cảnh. Sửa đúng chỉ cộng 8 điểm ngoại giao một lần, lịch ôn và báo cáo vẫn ghi một lần tự sửa. Liên quan cơ chế học thích ứng Mục 29 và báo cáo Mục 35, cần duyệt trước khi triển khai.
 
 ### LT-002
+
+**15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Xem mẫu câu cộng đưa tiêu điểm về BODY trên bản cũ. Trên nhánh, nhấn Enter để xem mẫu và đổi bài đều đưa tiêu điểm đến tiêu đề hộp thoại. Chờ xác minh phần này trên main, chưa thử trình đọc màn hình.
 
 **15/12/2026 · 05 giờ 30** · Trên main `5a03e21`, Chromium Linux, Canvas ngoại tuyến, cả hai khổ. Sau khi giao rau, mở Chia bữa rồi Dẫn nước. Enter ở cả hai cột, thử thiếu, xin giúp, bỏ vật cuối. Mỗi lần đợi 450 ms rồi Tab và Shift+Tab đều trở về đúng nút. Đóng và tải lại khi còn một bát bên trái, chia đủ 3 và 2 bát. Tưới đủ 2 và 3 gáo. Cả hai đưa tiêu điểm về tiêu đề món khi xong. Chưa kiểm lại bước xem lời giải, giữ mở. Tên nút trùng là vấn đề riêng LT-013.
 
@@ -93,6 +97,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-015
 
+**15/12/2026 · 09 giờ 16** · Main `faf9464` và bản nháp đầu `29e651f` so với [#85 `4dbd81d`](https://github.com/linhhuynh3112-cyber/lang-trang/commit/4dbd81d089bb76c695d97253fb103437fcc76944), hai khổ mô phỏng, hồ sơ Người 82, ngoại tuyến. Nhập 59 ở 25 + 28, thoát và mở lại. Gợi ý → Cùng làm bước đầu → Trừ → Cộng → Xem lời giải. [Trước](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-mau-8000.jpg) chuyển sang chậu cây. [Sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-mau-8001.jpg) vẫn là khung đèn khi mở lại, vàng giữ 28. Chủ động đổi câu, [nhập 81 cho 37 + 44](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4dbd81d089bb76c695d97253fb103437fcc76944/docs/47-52/52-van-dung.jpg) nhận 12 vàng, tải lại vẫn 40. Kiểm tra Mục 52 tiêu chí 1 và 3 với ba chương và ngoài truyện, hai mức. Chờ xác minh trên main.
+
 **Lỗi P2 · Phát hiện và kiểm tra 14/12/2026** · [Main 90c7050](https://github.com/linhhuynh3112-cyber/lang-trang/commit/90c70500acde4b8f7b2c1bd119c06948637094c1) sau #66. Chromium 158 Linux ngoại tuyến, 390 × 844 và 768 × 1024 mô phỏng, Người · Trái Đất · thung lũng · hạt 82. Cả hai khổ đều đổi vật đếm đúng lúc trẻ cần đối chiếu bài mình vừa làm với lời giải. Phép tính và vàng vẫn đúng.
 
 1. Vào Luyện tập → Toán → Giàn đèn trước sân. Trong “Môn, mức bài và kỹ năng”, chọn “Cộng số tự nhiên”, giữ Tự động · Cơ bản. Nhập 80 cho 37 + 44, Escape, tải lại, mở Luyện tập, sửa thành 81. Luyện thêm, mở gợi ý, cùng làm bước đầu, chọn Trừ rồi Cộng.
@@ -111,6 +117,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 **Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
 
 ### LT-018
+
+**15/12/2026 · 09 giờ 16** · Main `faf9464`, Chromium 131 Linux WebGL phần mềm, chạm mô phỏng, sáng nắng cố định. Từ hồ sơ trắng, Bắt đầu xây làng → Chọn thị trưởng → Tạo làng, chưa xây thêm. Sau khoảng 4 giây, cặp 2 và 6 cách nhau 0,317 ô ở 390 × 844 (hạt 2388502946), 0,304 ô ở 768 × 1024 (3955427687). [Ảnh sân mới](docs/audit/2026-12-15/main-070-start.jpg). Hồ sơ dựng riêng hạt 82, 17 bài, thêm 5 nhà cấp 2 tại y = 2, x = −4, −3, −1, 0, 1. [Cụm người che nhau](docs/audit/2026-12-15/main-070-five.jpg) trong 33 nhân vật có ID không âm. Không thấy khoảng cách bằng 0 tại hai mẫu lần này, chưa bác bỏ trùng tọa độ ở thời điểm khác. Giữ đầu P2, chưa sửa chuyển động. Cần duyệt riêng.
 
 **15/12/2026 · 06 giờ 48 · Ưu tiên đầu P2** · Chủ dự án phản ánh cảnh vào làng thiếu tự nhiên. Tái hiện trên main 0.6.0 `8bb6acc`, Chromium Linux WebGL phần mềm, hai hồ sơ trắng. Chạm Bắt đầu xây làng → Chọn thị trưởng → Tạo làng theo mặc định. Chưa xây thêm, chưa đổi camera. Trong 12 giây đầu đã khó phân biệt người ở sân, chưa thấy chặn thao tác.
 
@@ -435,3 +443,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 ### 15/12/2026 · 06 giờ 48 · Sân lúc mới vào và kho chung
 
 - LT-018 nâng lên đầu P2 sau khi tái hiện ngay từ hai làng mới trên `8bb6acc`. LT-020 đạt trên `faf9464`, 0.7.0. Toán 4 M1 cộng số tự nhiên trên nhánh #84, 25 + 28 trả lời 59, thoát, sửa 53 ngoại tuyến, vàng tăng một lần. Bảng phần ăn còn cho đọc sẵn đáp số. 322/322, chưa thử máy thật, trình đọc màn hình hoặc học sinh.
+
+### 15/12/2026 · 09 giờ 16 · 0.7.0 và 0.8.0 nháp · Học mẫu và tự sửa
+
+- Main `faf9464` sau #84, [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) `4dbd81d`. Chromium 131 Linux, 390 × 844 và 768 × 1024, phím, chuột, chạm mô phỏng. Node 22.16.0 đạt 322/322 trên main và 325/325 trên nhánh, chỉ mục ngoại tuyến khớp. Sửa sai trắc nghiệm ba môn, đối chiếu ví và lịch ôn khi tải lại. Tiếng Việt nhận biết danh từ “chiếc bàn”. LT-002, LT-015, LT-017 có tiến triển trên nhánh. LT-018 còn ở sân mới và đông.
+- Mỹ thuật và truyện giữ tuyến Mầm, người đứng sát che công việc. Bảng Anh cần cuộn trên điện thoại. Bài cộng đổi số để trẻ tính lại, ráp chữ vẫn có thể thử mò. Không suy ra trẻ đã hiểu từ kết quả mô phỏng. Chưa đo hiệu năng máy thật, thử iOS, trình đọc màn hình hoặc học sinh. Tiếp tục rà nguồn theo ấn bản và khôi phục mốc. Chưa nghiệm thu #85. #82 chỉ chủ dự án hợp nhất.

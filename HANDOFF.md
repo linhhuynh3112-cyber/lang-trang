@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**15/12/2026 · 09 giờ 12** · Main `faf9464` (0.7.0). [Mục 52 · #85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đang là bản nháp trên `codex/hoc-lieu-52`. Tiếp tục đúng PR, rà nguồn và thử khôi phục bài Anh. LT-015, LT-017 và phần xem mẫu LT-002 chờ xác minh trên main. LT-018 còn xảy ra ngay khi tạo làng, cần duyệt riêng. Đọc [nhật ký mới nhất trên #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md) trước khi làm. Chỉ cập nhật tài liệu trên #82, dành việc hợp nhất cho chủ dự án. Không tự hợp nhất PR bị chặn ở tài khoản cũ.
+
 **15/12/2026 · 06 giờ 48** · [#84](https://github.com/linhhuynh3112-cyber/lang-trang/pull/84) đã hợp nhất Mục 51. Main `faf9464`, 0.7.0, [LT-020](AUDIT_BACKLOG.md#lt-020) đã xác minh. [LT-018](AUDIT_BACKLOG.md#lt-018) gặp ngay khi tạo làng, ưu tiên đầu P2, cần duyệt riêng. Đọc [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) khi còn mở, chưa thử lại hợp nhất PR này nếu chưa được chủ dự án tái xác nhận riêng. Kiểm tra nhánh, PR và lượt đang chạy trước [Mục 52](docs/47-52/phieu.md#52).
 
 **15/12/2026 · 06 giờ 33** · Main `8bb6acc` sau #83. [LT-018](AUDIT_BACKLOG.md#lt-018) gặp lại với năm nhà mới, cần duyệt sửa lịch. [LT-020](AUDIT_BACKLOG.md#lt-020) thuộc [Mục 51](docs/47-52/phieu.md#51). Kiểm tra PR của `codex/nga-re-51` trước khi tiếp tục. Đọc nhánh [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) nếu còn mở.
