@@ -4,15 +4,14 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Lượt sau làm Mục 55 theo [thứ tự 53–55](PROGRESS.md#sau-52). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-024](#lt-024) | Có thể lấy dấu đọc hiểu bằng cách chọn lần lượt | Đề xuất sư phạm, đã tái hiện | HL4 → 55 |
-| P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
+| P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần thử lại | 56 · Túi hàng |
 | P2 | [LT-012](#lt-012) | Đã thấy chân kệ, còn cần thử cách đọc thước | Đề xuất sư phạm, chờ duyệt | Chêm chân kệ của Mực |
-| P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần duyệt | Túi hàng sau giao rau |
+| P2 | [LT-010](#lt-010) | Gợi ý kể khách giơ tay nhưng thiếu dấu hiệu để đếm hai hay ba cốc | Đề xuất sư phạm, cần thử lại | 56 · Túi hàng |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
@@ -35,6 +34,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-016
 
+**15/12/2026 · 20 giờ 05** · [Lượt 55](#can-cu-084), tiếp tục giữ P1 chờ iOS. Máy chủ cục bộ chuyển 0.8.3 → 0.8.4, gồm lúc bộ tệp chưa đồng bộ, hai thẻ, ngắt mạng và bài cũ. Sau cập nhật, 390 × 844 còn bài số 2 và 40 vàng. 768 × 1024 làm xong trước khi chuyển, còn 52 vàng. Một bộ nhớ đệm ở mỗi hồ sơ.
+
 **15/12/2026 · 19 giờ 02** · [Sổ khám phá](#so-kham-pha). Giữ P1, thiếu máy iOS. Máy chủ thử chuyển 0.8.2 → 0.8.3 với hai thẻ, bản lưu cũ, lúc phát hành thiếu tệp đồng bộ và lúc ngắt mạng. Lần đầu trên 768 × 1024 kịch bản nhận nhầm tiêu đề “Có bản mới” vì chỉ dò số phiên bản. Chờ đúng “Đã cập nhật · 0.8.3” rồi thử lại cả hai khổ, giữ đúng bài dở và ví, còn một bộ nhớ đệm.
 
 
@@ -53,14 +54,6 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 3. Nghiệm thu từ bản có cơ chế mới trên một và hai cửa sổ, cả khi mất mạng, cập nhật thiếu tệp, làm dở và đã nhận thưởng. Mở lại đúng phiên bản, thấy ghi chú, giữ nguyên bản lưu, không thưởng lặp, không lặp tải trang. Cần thử Safari và biểu tượng Màn hình chính trên iOS thật. Các bản cũ chưa có điều khiển mới có thể cần đóng hết một lần.
 
 - **14/12/2026 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) đã hợp nhất, main `6391fdf`** · [Chuyển từ 0.2.0](docs/0.2.1/chuyen-ban.jpg) có thể cần đóng mọi cửa sổ một lần. Từ 0.2.1, [kiểm tra cập nhật](tools/offline-smoke.mjs) với [bản kế tiếp giả lập](docs/0.2.1/thu-nghiem.jpg) đạt ở hai khổ trên Chromium 158 Linux. Thiếu tệp thì giữ bộ cũ. Đủ tệp vẫn chờ thẻ thứ hai đóng. Thử lại khi ngoại tuyến thành công và tự chuyển ở sân sau khi nộp bài. Ghi chú chỉ hiện một lần. Chưa kết luận cho Safari hay ứng dụng Màn hình chính. Tiếp tục [quy trình trên máy thật](PROGRESS.md#cap-nhat-021) trước khi đóng mã.
-
-### LT-024
-
-**Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 15/12/2026 lúc 19 giờ 02** · [Sổ khám phá](#so-kham-pha), main `86c31fc` sau [#91](https://github.com/linhhuynh3112-cyber/lang-trang/pull/91). Ảnh hưởng cách hiểu kết quả của cả nhóm đọc. Dấu ghi hoàn thành, không có tiền thưởng hay thay đổi tiến độ chính.
-
-- **Tái hiện** · Chromium Linux, ngoại tuyến, Người 82. Vào Luyện tập → Sổ khám phá → Tiếng Việt → Đọc và tìm bằng chứng. Chọn phương án trên cùng còn bấm được cho đến khi đúng, lặp lại đủ sáu câu.
-- **Quan sát** · [390 × 844](docs/hoc-lieu/trial-390-loai-tru.jpg) đúng ngay 1/6 sau tổng cộng 12 lần chọn. [768 × 1024](docs/hoc-lieu/trial-768-loai-tru.jpg) đúng ngay 3/6 sau 11 lần chọn. Cả hai đều có dấu và ghi riêng số câu sửa. Không cần tìm chi tiết trong đoạn. Chưa quan sát trẻ thật.
-- **Đích và cách thử ở Mục 55** · Phân biệt đã làm hết với biết tìm căn cứ. Cho trẻ chỉ ra chi tiết, giải thích vì sao chi tiết liên quan rồi dùng cách đọc ấy ở đoạn mới. Thử hai biến thể đổi thứ tự, thoát và làm tiếp. Chọn lần lượt không đủ để chứng minh vận dụng. Giữ cơ hội tự sửa, không đổi ví hay hạ kết quả cũ. Không phụ thuộc thay đổi chương trình học. Nếu cần đổi lớn dữ liệu lưu hoặc chương trình, xin duyệt riêng.
 
 ### LT-009
 
@@ -108,6 +101,17 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-024
+
+**Đã xác minh phần cơ chế · 15/12/2026 · 20 giờ 05** · Main `36b2d74` sau [#93](https://github.com/linhhuynh3112-cyber/lang-trang/pull/93). [Cảnh và số liệu](#can-cu-084) · [Phiếu, ảnh trước và sau](docs/55/README.md). Sau câu gốc, cần ghép đúng căn cứ và lý do ở cảnh khác. Thử lại cùng vị trí ở LT4-039 vẫn dừng ở câu đầu. Tách dấu hoàn thành khỏi kết quả đúng ngay và sau gợi ý. Nếu bỏ qua được cặp hoặc ghi tự làm sau khi đã nhận gợi ý ở cảnh mới, mở lại mã này. Trẻ vẫn có thể thử nhiều cặp hoặc nhớ nội dung đã gặp. Chưa kiểm tra năng lực đọc thực tế.
+
+
+**Đề xuất sư phạm · P2 · Phát hiện và kiểm tra 15/12/2026 lúc 19 giờ 02** · [Sổ khám phá](#so-kham-pha), main `86c31fc` sau [#91](https://github.com/linhhuynh3112-cyber/lang-trang/pull/91). Ảnh hưởng cách hiểu kết quả của cả nhóm đọc. Dấu ghi hoàn thành, không có tiền thưởng hay thay đổi tiến độ chính.
+
+- **Tái hiện** · Chromium Linux, ngoại tuyến, Người 82. Vào Luyện tập → Sổ khám phá → Tiếng Việt → Đọc và tìm bằng chứng. Chọn phương án trên cùng còn bấm được cho đến khi đúng, lặp lại đủ sáu câu.
+- **Quan sát** · [390 × 844](docs/hoc-lieu/trial-390-loai-tru.jpg) đúng ngay 1/6 sau tổng cộng 12 lần chọn. [768 × 1024](docs/hoc-lieu/trial-768-loai-tru.jpg) đúng ngay 3/6 sau 11 lần chọn. Cả hai đều có dấu và ghi riêng số câu sửa. Không cần tìm chi tiết trong đoạn. Chưa quan sát trẻ thật.
+- **Đích và cách thử ở Mục 55** · Phân biệt đã làm hết với biết tìm căn cứ. Cho trẻ chỉ ra chi tiết, giải thích vì sao chi tiết liên quan rồi dùng cách đọc ấy ở đoạn mới. Thử hai biến thể đổi thứ tự, thoát và làm tiếp. Chọn lần lượt không đủ để chứng minh vận dụng. Giữ cơ hội tự sửa, không đổi ví hay hạ kết quả cũ. Không phụ thuộc thay đổi chương trình học. Nếu cần đổi lớn dữ liệu lưu hoặc chương trình, xin duyệt riêng.
 
 ### LT-002
 
@@ -165,6 +169,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**15/12/2026 · 20 giờ 05** · [Lượt 55](#can-cu-084), trước thay đổi trên main `5d67f75`. Mưa, Chromium WebGL phần mềm, mỗi khổ và mật độ khoảng 12 giây. Làng mới tạo từ giao diện, 8 cư dân, cặp 2/6 cách 2,445 ô. Làng hạt 82 dựng năm nhà cấp 2, 33 cư dân, gần nhất 0/24 cách 0,573 ô. Không thấy trùng tọa độ qua 498 mẫu (106 + 88 + 166 + 138). Chưa loại trừ che nhau do góc nhìn, không suy ra chung nguyên nhân. Mục 55 không thay đổi 3D.
 
 **15/12/2026 · 19 giờ 02** · [Lượt học liệu](#so-kham-pha). Main `aa678fc`, Chromium WebGL phần mềm, mưa, mỗi cảnh khoảng 12 giây ở mỗi khổ. Làng mới qua giao diện chưa xây thêm có 8 người, cặp 2 và 6 cách 2,445 ô. Làng hạt 82 thêm năm nhà cấp 2 có 33 người, gần nhất cặp 0 và 24 cách 0,573 ô. Không ghi nhận trùng tọa độ trong 293 mẫu (66 + 59 + 88 + 80). Vẫn có thể che nhau theo góc máy. Không gộp nguyên nhân.
 
@@ -656,3 +662,11 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 - **Chơi và truyện** · Từ Làng em, giúp Mầm đọc bản đồ để tìm bến, đúng ngay 3/4. Sửa câu còn lại sau khi mở lại ngoại tuyến. Kết quả có lời đáp và dấu trong sổ, chưa có chuyển động ở bến. Hai thẻ cùng trả lời và cùng bấm tiếp chỉ tới 2/6. Ví, bài chính, số câu và phần thưởng chính giữ nguyên. Dấu lưu trên trình duyệt và không theo tệp xuất.
 - **Học tập** · So sánh phân số cùng mẫu (Toán 4 tập 2 bài 58), sửa một câu trong ba và mở ôn riêng câu đó. Đọc chi tiết (Tiếng Việt 4 tập 1 bài 1), tìm hướng trên bản đồ (Lịch sử và Địa lí 4 bài 1), thử nối ý tiếng Anh. Đề tự soạn, Công nghệ chưa có sách gốc. Vẫn có thể thử lần lượt để lấy dấu. Mục 55 cần đo khả năng chỉ ra căn cứ rồi áp dụng vào dữ kiện khác. Chưa có quan sát học sinh.
 - [Đã hợp nhất và kiểm tra lại](PROGRESS.md#hl4) trên main `86c31fc` (0.8.3), cả 100 câu trên từng khổ, thêm lượt sai và tự sửa. [LT-024](#lt-024) mới là đề xuất cho 55. Node 22.16.0 đạt 342/342 → 346/346 trên PR và main, chỉ mục, cập nhật mô phỏng và [phát hành](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49535230574) đạt. [LT-016](#lt-016) chờ iOS. Chưa thử máy thật hoặc trình đọc màn hình, không suy ra hiệu năng thiết bị từ WebGL phần mềm.
+
+<a id="can-cu-084"></a>
+### 15/12/2026 · 20 giờ 05 · Giờ Việt Nam · 0.8.3 → 0.8.4 · Vì sao em biết?
+
+- [Phiếu và ảnh](docs/55/README.md) · [#93](https://github.com/linhhuynh3112-cyber/lang-trang/pull/93) · main `5d67f75` → nhánh `6258393` → main `36b2d74`. Chromium Linux mô phỏng, Canvas, Người 82, hai khổ 390 × 844 và 768 × 1024, giảm chuyển động ở khổ lớn. Chuột, chạm, phím. Thử thêm Tab và Enter ở hạt 94. [LT-018](#lt-018) đo riêng trong 3D.
+- **Chơi và giao diện** · [LT-024](#lt-024) trên gốc vẫn lấy được dấu bằng cách chọn đầu tiên còn lại, 1/6 và 2/6 đúng ngay. Trong phút đầu trên bản mới, sau câu gốc mở ngay cảnh khác. Phải khớp 6 cặp đọc và 3 cặp Toán. Ở mỗi khổ, cố ý sai hai cảnh mỗi nhóm, tải lại ngoại tuyến và sửa riêng phần sai. Sổ ghi đọc 4 tự làm, 2 sau gợi ý, Toán 1 tự làm, 2 sau gợi ý. Hai thẻ cùng tiến chỉ lên 2/6, giữ dấu cũ, bài chính 25 + 28 và ví.
+- **Truyện, mỹ thuật, học tập** · Từ Mầm cuộn chiếu sang Vừng cất thóc, chọn hành động và giải thích vì sao đó là phòng mưa. Đoạn tự soạn theo kỹ năng đọc chi tiết, Tiếng Việt 4 tập 1 bài 1. Đổi từ phần bể sang độ dài luống, đối chiếu các ô gạch chéo cùng cỡ, Toán 4 tập 2 bài 58. Mức vận dụng do game đặt. Chưa có hệ quả ngoài sổ, chưa quan sát học sinh.
+- Node 22.16.0 đạt 346/346 → 349/349 trên nhánh và main mới. Chỉ mục, thử ngoại tuyến, [phát hành](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49546614660) đạt. [LT-016](#lt-016) chờ iOS. Chưa đo pin hay hiệu năng máy thật, chưa dùng trình đọc màn hình. Lượt sau tái hiện [LT-009](#lt-009) và [LT-010](#lt-010) trước khi sửa.
