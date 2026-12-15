@@ -1,3 +1,4 @@
+import {inWorkshop} from './wood.js';
 import {explorationBook} from './exploration.js';
 import {bookReference} from './grade4-pages.js';
 import {learningCoverage,learningSources,coverageGaps} from './learning-coverage.js';
@@ -759,6 +760,10 @@ function actOnCart(encoded){
   }
   if(op==='mail-close'||travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
   else renderDialog();
+  if(inWorkshop(after)){
+   if(op==='new-pair')dialog.querySelector('.wood-picks button')?.focus();
+   if(['saw','flip','recut'].includes(op))dialog.querySelector('.wood-result')?.focus();
+  }
   if(after.task==='shelf'&&(op==='slide'||(op==='mark'&&after.pieces[2]===2))){
    dialog.querySelector('.measure-keys button, .yard-wedges button')?.focus();
   }

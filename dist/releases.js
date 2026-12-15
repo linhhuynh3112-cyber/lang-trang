@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.7',date:'2026-12-16',title:'Xưởng mộc của Mực',
+  changes:[
+   'Sau khi chêm kệ của Mực, vào Xưởng mộc ở sân chung. Đo hai khe rồi chia một thanh gỗ để kê cả hai kệ.',
+   'Nếu đã đủ gỗ mà sách vẫn nghiêng, đổi chỗ hai miếng. Thử một cặp kệ khác xem cách chia cũ còn vừa không nhé!'
+  ]
+ },
+ {
   version:'0.8.6',date:'2026-12-16',title:'Hai vạch thước của Mực',
   changes:[
    'Ở sân chung, tìm vạch sàn và vạch chân kệ trên thước. Lấy hiệu để chọn miếng chêm và nhìn sách nghiêng về bên nào.',
