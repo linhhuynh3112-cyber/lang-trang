@@ -1,3 +1,4 @@
+import {shelfReading} from './cart-journey.js';
 // The saved pieces are the only source of truth, including after a reload.
 function plot(water,need,count){
  const slots=need+(count>need?1:0);
@@ -38,35 +39,63 @@ function station(t,btn,need,i){
  </div>`;
 }
 
-function shelf(btn,gap,n){
- // Each centimetre is ten drawing units. The left foot stays planted.
- const delta=gap-n,angle=Math.atan2(delta*10,170)*180/Math.PI;
- const marks=Array.from({length:6},(_,i)=>`<path d="M250 ${110-10*i}h9" stroke="#553521" stroke-width="2"/>`).join('');
- return `<p>Mực nhờ em kê chân phải để sách đứng thẳng. Thử một miếng rồi nhìn xem bên nào thấp hơn.</p>
-  <svg viewBox="0 -8 300 134" role="img" aria-label="Kệ ${delta>0?'thấp bên phải':delta<0?'cao bên phải':'đã cân bằng'}">
-   <rect y="-8" width="300" height="134" rx="10" fill="#f6e6bc"/>
-   <path d="M0 110H300V126H0" fill="#ba7947"/>
-   <path d="M12 55H242" stroke="#926d41" stroke-dasharray="4 4"/>
-   <path d="M48 110V55H62V110M218 ${110-n*10}V${55+delta*10}h14V${110-n*10}" fill="#754327"/>
-   <g transform="rotate(${angle} 55 55)">
-    <rect x="31" y="45" width="210" height="13" rx="3" fill="#8d502f"/>
-    <path d="M32 48H239" stroke="#cb8a4e" stroke-width="4"/>
-    <path d="M90 39h78" stroke="#215358" stroke-width="12"/>
-    <path d="M96 27h66" stroke="#ad422c" stroke-width="12"/>
-    <path d="M102 27h60M96 39h72" stroke="#fff8d9" stroke-width="6"/>
+function shelf(t,btn,gap){
+ const {wedge,origin,ends,second}=shelfReading(t);
+ // Both views share a floor and a scale of 15 drawing units per cm.
+ const delta=gap-wedge,angle=Math.atan2(delta*15,127)*180/Math.PI;
+ const floor=156,foot=floor-gap*15,base=floor-wedge*15,top=origin+gap;
+ const tilt=delta>0?'Phải thấp':delta<0?'Phải cao':'Kệ ngang';
+ const marks=Array.from({length:7},(_,n)=>{
+  const selected=(ends>=1&&n===origin)||(ends===2&&n===top);
+  return `<g transform="translate(283 ${floor+15*(origin-n)})">
+   <path d="M0 0h13" stroke="#694626" stroke-width="2"/>
+   ${selected?'<circle cx="24" r="8" fill="#125955"/>':''}
+   <text x="24" y="5" fill="${selected?'white':'#47280e'}">${n}</text></g>`;
+ }).join('');
+ const prompt=ends===0?'Chọn vạch ngang sàn':ends===1?'Chọn vạch ngang đáy chân':delta?'Chọn miếng chêm':'Đã kê vừa';
+ const formula=ends===2?top+' − '+origin+' = '+(delta?'?':wedge)+' cm':ends===1?'Sàn ở vạch '+origin:'';
+ const desc=tilt+'. Khi Mực giữ kệ ngang, mặt sàn ở vạch '+origin+' cm, đáy chân phải ở vạch '+top+' cm.';
+ const keys=ends<2?`<div class="measure-keys" role="group" aria-label="${prompt}">${Array.from({length:7},(_,i)=>btn('mark',i,i,false,'aria-label="Vạch '+i+' cm"')).join('')}</div>`:'';
+ return `<div class="shelf-lab">
+  <strong>${second?'Kệ thứ hai':'Kệ của Mực'} · Đo khe bên phải để kê sách.</strong>
+  <svg viewBox="0 0 330 201" role="img" aria-label="${desc}" font-size="14" font-weight="bold" text-anchor="middle" fill="#482f20">
+   <rect width="330" height="201" rx="12" fill="#f4deae"/>
+   <rect x="186" width="144" height="201" rx="12" fill="#dbeadb"/>
+   <path d="M0 156H186v45H0Z" fill="#ae693c"/>
+   <path d="M8 76H180" stroke="#8a6948" stroke-dasharray="4 3"/>
+   <path d="M63 156h95" stroke="#603920" stroke-width="6" opacity=".3"/>
+   <path d="M24 156V76h13v80M151 ${base}V${76+15*delta}h13V${base}" fill="#714026"/>
+   <g transform="rotate(${angle} 30 76)">
+    <rect x="13" y="66" width="161" height="14" rx="4" fill="#754127"/>
+    <path d="M16 69H171" stroke="#d28c56" stroke-width="5"/>
+    <path d="M56 59h73M67 33h48" stroke="#185753" stroke-width="13"/>
+    <path d="M61 46h66" stroke="#aa442b" stroke-width="13"/>
+    <path d="M61 59h68M66 46h61M72 33h43" stroke="#fff7d7" stroke-width="7"/>
+    <path d="M75 31h31M69 47h42M63 58h54" stroke="#bca277"/>
+    <path d="M96 42h6v11l-3-2-3 2Z" fill="#cc5326"/>
    </g>
-   <rect x="211" y="${110-n*10}" width="28" height="${n*10}" fill="#217466"/>
-   <path d="M250 110V60" stroke="#553521" stroke-width="2"/>${marks}
-   <text x="264" y="65" font-size="13" fill="#553521">5</text>
-   <text x="264" y="114" font-size="13" fill="#553521">0</text>
+   <rect x="143" y="${base}" width="29" height="${wedge*15}" rx="2" fill="#11665c"/>
+   <text x="91" y="183" fill="white">${tilt} · ${wedge?'chêm '+wedge+' cm':'chưa kê'}</text>
+   <text x="257" y="21">Giữ kệ ngang</text>
+   <text x="306" y="42">cm</text>
+   <path d="M209 76H225V${foot}H209Z" fill="#774128"/>
+   <rect x="194" y="62" width="55" height="14" rx="3" fill="#a95a2d"/>
+   <path d="M198 65H244" stroke="#efb571" stroke-width="3"/>
+   <rect x="283" y="${floor+origin*15-101}" width="39" height="112" rx="4" fill="#ffe69e" stroke="#855828"/>
+   ${marks}
+   <path d="M202 ${foot}H283" stroke="#9b3720" stroke-width="2" stroke-dasharray="5 2"/>
+   <path d="M193 156H283" stroke="#165655" stroke-width="3"/>
+   <path d="M245 ${foot+2}V154m-5 -5 5 5 5-5M240 ${foot+7}l5-5 5 5" fill="none" stroke="#a33e22" stroke-width="2"/>
+   <text x="216" y="176">Sàn</text>
   </svg>
-  <p>Thước đo khe hở · ${gap} cm. Miếng chêm · ${n} cm.</p>
-  <div class="yard-wedges">${[1,2,3,4,5].map(i=>btn('piece',i+' cm',i,n===i)).join('')}</div>
-  ${btn('undo','Gỡ miếng chêm')}`;
+  <div class="shelf-step"><b>${prompt}</b> <span>${formula}</span></div>${keys}
+  <div class="yard-wedges" role="group" aria-label="Độ dày miếng chêm">${[1,2,3,4,5].map(i=>btn('piece',i+' cm',i,wedge===i)).join('')}</div>
+  <div class="shelf-adjust">${btn('slide','Dịch thước')}${btn('undo','Gỡ miếng chêm')}</div>
+ </div>`;
 }
 
 export function yardView(t,btn,gap,targets){
- if(t.task==='shelf')return shelf(btn,gap,t.pieces[0]||0);
+ if(t.task==='shelf')return shelf(t,btn,gap);
  const goal=t.task==='water'?'Mầm nhờ em tưới mỗi cây một gáo.':'Vừng nhờ em đặt một bát cho mỗi lá chuối.';
  return `<p>${goal} Có thể chuyển một phần sang bên kia.</p>
   <div class="cart-houses">${targets.map((need,i)=>station(t,btn,need,i)).join('')}</div>`;

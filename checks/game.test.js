@@ -1025,7 +1025,9 @@ test('town activities provide retries, keep signs, shelf and menu, and send one 
  const keys={shelf:[targetDepth(s)],message:[0,1,2],sign:[0,1],order:[0,0],water:[0,0,1,1,1],portions:[0,0,0,1,1]};
  for(const task of activities){
   act('activity',task);act('check');assert.equal(trip(s).task,task);assert.ok(trip(s).feedback);
-  act('hint');for(const n of keys[task])act('piece',n);
+  act('hint');
+  if(task==='shelf'){act('mark','1');act('mark',String(1+targetDepth(s)));}
+  for(const n of keys[task])act('piece',n);
   assert.ok(usable(JSON.parse(JSON.stringify(s))));act('check');assert.ok(trip(s).done.includes(task));
  }
  assert.equal(trip(s).sign,1);assert.match(cartMemory(trip(s),'stamp'),/kệ/);

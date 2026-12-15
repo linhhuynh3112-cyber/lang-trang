@@ -759,6 +759,9 @@ function actOnCart(encoded){
   }
   if(op==='mail-close'||travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
   else renderDialog();
+  if(after.task==='shelf'&&(op==='slide'||(op==='mark'&&after.pieces[2]===2))){
+   dialog.querySelector('.measure-keys button, .yard-wedges button')?.focus();
+  }
   if(op==='remove'&&after.task==='order'){
    const cups=dialog.querySelectorAll('.cup-bag [data-act]');
    (cups[Number(value)*2]||cups[cups.length-2]||dialog.querySelector('.cup-pair button'))?.focus();

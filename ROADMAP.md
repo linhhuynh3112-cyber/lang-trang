@@ -10,6 +10,7 @@ Theo yêu cầu chủ động cải tiến ngày 15/12/2026, tiếp tục theo [
 | [54 · Tự sửa ở sân chung](docs/54.md) | LT-002, LT-013, LT-014 | Thấy nút đang chọn, phân biệt đích và chỉ bỏ phần thừa. |
 | [55 · Nêu căn cứ khi học](docs/55/README.md) | Theo [tổng kết 47–52](PROGRESS.md#sau-52) | Dùng chi tiết trong bài hoặc hình để giải một tình huống mới. |
 | [56 · Soạn túi theo lời khách](docs/56/README.md) | LT-009, LT-010 | Đếm cốc theo lời khách, tự đổi một chiếc trong túi và giữ phần đúng. |
+| [57 · Hai vạch thước của Mực](docs/57/README.md) | LT-012 | Đặt thước, đọc hai mốc, lấy hiệu để chêm kệ rồi thử ở kệ khác. |
 
 <a id="ke-hoach-47-52"></a>
 ## Mục 47–52 · Đã duyệt ngày 14/12/2026

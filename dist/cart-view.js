@@ -77,10 +77,12 @@ export function cartPanel(s,selected=-1){
  if(t.task==='order')return {title:names.order,glyph:'leaf',style:'cart-panel',body:reminder+cupCounter(s,t,btn,reminder)};
  if(t.task==='message'||t.mail?.receipt)return mailPanel(t,btn,esc);
  if(t.task==='shelf'||yardTargets(t.task)){
+  // Older saves can still hold the previous hint about an empty gap.
+  const feedback=t.task==='shelf'&&t.feedback?.startsWith('Mực kê thước')?hint(s,t):t.feedback;
   const yard=yardView(t,btn,targetDepth(s),yardTargets(t.task));
   return {title:names[t.task],glyph:'leaf',style:'cart-panel',
    body:reminder+'<article class="cart-play cart-controls yard-work">'+yard+
-    '<p role="status" class="cart-feedback">'+esc(t.feedback||'Thử xem khi em đã sẵn sàng.')+'</p>'+
+    '<p role="status" class="cart-feedback">'+esc(feedback||'Thử xem khi em đã sẵn sàng.')+'</p>'+
     '<div class="yard-tools">'+btn('check','Thử xem')+btn('hint','Nhờ một tay')+
     (reminder?'':btn('back','Về sân chung'))+'</div></article>'};
  }

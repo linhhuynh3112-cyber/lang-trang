@@ -50,7 +50,9 @@ try{
  }
  await quit();await open();
  const wallet=(await read()).wallet;
- await op('activity','shelf').click();await op('piece',3).press('Enter');
+ await op('activity','shelf').click();
+ if(!old){await op('mark',1).click();await op('mark',4).click();}
+ await op('piece',3).press('Enter');
  await op('piece',3).waitFor({state:'visible'});await p.waitForTimeout(200);console.log('focus',await p.evaluate(()=>document.activeElement.dataset.value));
  if(!old){
   assert.match(await p.evaluate(()=>document.activeElement.dataset.value),/piece[|]3$/);

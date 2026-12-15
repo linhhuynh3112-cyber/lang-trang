@@ -17,6 +17,7 @@ export function validTrip(t){
  return !!t&&validMail(t)&&natural(t.rev)&&natural(t.round)&&stages.includes(t.stage)&&Array.isArray(t.slots)&&t.slots.length===3&&t.slots.every(n=>[-1,0,1].includes(n))&&validRecords(t)&&
  [1,2,3].includes(t.force)&&[1,2,3].includes(t.catcher)&&[0,1].includes(t.sail)&&[0,1].includes(t.path)&&natural(t.steps)&&t.steps<=3&&typeof t.delivered==='boolean'&&
  (t.task===''||activities.includes(t.task))&&Array.isArray(t.pieces)&&t.pieces.length<=12&&t.pieces.every(n=>natural(n)&&n<8)&&
+ (t.task!=='shelf'||(t.pieces.length<=1||t.pieces.length===4)&&t.pieces.every((n,i)=>n<=[5,2,2,1][i]))&&
  Array.isArray(t.done)&&t.done.length<=activities.length&&new Set(t.done).size===t.done.length&&t.done.every(n=>activities.includes(n))&&
  [-1,0,1,2].includes(t.dish)&&['','basket','table'].includes(t.promise)&&Array.isArray(t.keepsakes)&&t.keepsakes.length<=2&&new Set(t.keepsakes).size===t.keepsakes.length&&t.keepsakes.every(n=>['basket','table'].includes(n))&&Object.hasOwn(loads,t.cargo)&&
  (t.supper===undefined||(t.delivered&&t.keepsakes.length>0&&['retry','shared'].includes(t.supper)))&&
@@ -30,10 +31,25 @@ export function shelter(s){
  return works.some(b=>b.x>=0)?0:1;
 }
 export function orderSize(s,t){return 2+(t.round%2);}
-export function targetDepth(s){return 2+s.seed%3;}
+// Shelf pieces hold wedge, ruler origin, confirmed ends and second shelf flag.
+// Older drafts contain just the wedge. Keep their original height and choice.
+export function shelfReading(t){
+ const [wedge=0,origin=1,ends=0,second=0]=t.pieces;
+ return {wedge,origin,ends,second};
+}
+export function targetDepth(s){
+ const t=trip(s);
+ return 2+(s.seed+(t.task==='shelf'?shelfReading(t).second:0))%3;
+}
+function shelfTip(t){
+ const {ends}=shelfReading(t);
+ if(!ends)return 'Dò từ đường sàn sang thước. Vạch đầu có thể khác 0.';
+ if(ends===1)return 'Dò ngang từ đáy chân kệ khi giữ ngang, không đo đến mặt kệ.';
+ return 'Đếm các khoảng giữa hai vạch, hoặc lấy số trên trừ số dưới.';
+}
 export function hint(s,t){
  if(t.task==='message')return directions(t);
- if(t.task)return ({shelf:'Mực kê thước sát chân kệ. Hãy nhìn khoảng trống dưới chân ngắn.',sign:'Nếu chỉ thấy màu mái, người đi đường có phân biệt được hai ngôi nhà không?',order:'Đếm cốc mẫu rồi so từng chiếc với túi của em.',portions:'Vừng chỉ vào từng lá chuối. Mỗi lá đã có đúng một bát chưa?',water:'Mầm ghép mỗi cây với một giọt. Bên nào thừa, bên nào thiếu?'})[t.task];
+ if(t.task)return ({shelf:shelfTip(t),sign:'Nếu chỉ thấy màu mái, người đi đường có phân biệt được hai ngôi nhà không?',order:'Đếm cốc mẫu rồi so từng chiếc với túi của em.',portions:'Vừng chỉ vào từng lá chuối. Mỗi lá đã có đúng một bát chưa?',water:'Mầm ghép mỗi cây với một giọt. Bên nào thừa, bên nào thiếu?'})[t.task];
  if(t.stage==='load')return 'Mầm đặt một ngón tay dưới trục xe. Bên nào đang kéo tay Mầm xuống?';
  return ({earth:'Nhìn tấm ván nối hai bờ trước khi đẩy.',moon:'Một nấc lực đưa kiện qua một cột mốc. Hãy cho Neo đứng ở nơi kiện sẽ rơi.',mars:'Cờ chỉ chiều gió. Dọc tường chắn gió, xe có thể giương buồm mà giữ được hàng.'})[s.active];
 }
@@ -43,7 +59,14 @@ export function yardTargets(task){
 }
 export function taskFeedback(s,t){
  const p=t.pieces;
- if(t.task==='shelf')return p.length===1&&p[0]===targetDepth(s)?'':!p.length?'Hãy đặt một miếng chêm dưới chân kệ.':p[0]<targetDepth(s)?'Kệ vẫn nghiêng về chân ngắn.':'Sách trượt về phía bên kia. Miếng chêm quá dày.';
+ if(t.task==='shelf'){
+  const {wedge,ends}=shelfReading(t);
+  if(ends!==2)return shelfTip(t);
+  if(!wedge)return 'Chọn độ dày bằng hiệu hai số em vừa đọc.';
+  if(wedge<targetDepth(s))return 'Bên phải còn thấp. Thử miếng dày hơn nhé.';
+  if(wedge>targetDepth(s))return 'Bên phải cao quá. Thử miếng mỏng hơn nhé.';
+  return '';
+ }
  if(t.task==='sign'){
   if(p.length!==2||p[0]!==0)return 'Em hãy viết màu mái trước rồi thêm một dấu mốc.';
   if(p[1]!==1)return 'Khách đang đứng cạnh ao. Em cần dẫn khách đến lớp dưới tán bàng.';
@@ -82,7 +105,8 @@ export function cartMove(s,planet,revision,op,value){
  if(t.rev!==revision)return 'Chuyến xe đã thay đổi. Em hãy xem lại xe.';
  const n=Number(value),v=s.worlds[planet];
  const editingCup=t.task==='order'&&(op==='swap'||op==='remove');
- if(t.task&&!editingCup&&!['back','undo','remove','take','transfer','piece','check','hint'].includes(op))return 'Em hãy cất đồ trên bàn trước.';
+ const measuring=t.task==='shelf'&&(op==='mark'||op==='slide');
+ if(t.task&&!measuring&&!editingCup&&!['back','undo','remove','take','transfer','piece','check','hint'].includes(op))return 'Em hãy cất đồ trên bàn trước.';
  if(t.task==='message'&&!t.mail)openLetter(t,true);
  if(t.mail?.receipt){
   if(op==='mail-close'){openLetter(t);t.feedback='';t.rev++;return '';}
@@ -143,6 +167,7 @@ export function cartMove(s,planet,revision,op,value){
   t.supper=n===noteFor(s,t).target?'shared':'retry';
  }else if(op==='activity'&&t.delivered&&activities.includes(value)){
   t.task=value;t.pieces=[];
+  if(value==='shelf'&&t.done.includes('shelf'))t.pieces=[0,2,0,1];
   if(value==='message'){
    openLetter(t);t.pieces=t.mail.draft.slice();
    if(t.mail.tries)feedback=directions(t);
@@ -152,7 +177,24 @@ export function cartMove(s,planet,revision,op,value){
   if(t.task==='message')t.mail.draft=t.pieces.slice();
   t.task='';t.pieces=[];
  }
- else if(editingCup){
+ else if(measuring){
+  const {wedge,origin,ends,second}=shelfReading(t);
+  if(op==='slide'){
+   t.pieces=[wedge,(origin+1)%3,0,second];
+   feedback='Thước đã dịch. Khe vẫn thế. Đọc lại từ sàn nhé.';
+  }else{
+   if(!natural(n)||n>6||String(n)!==value||ends>=2)return 'Em chọn một vạch trên thước nhé.';
+   const correct=ends?origin+targetDepth(s):origin;
+   if(n!==correct){
+    feedback='Vạch '+n+' '+(n<correct?'thấp hơn ':'cao hơn ')+(ends?'đáy chân kệ.':'mặt sàn.')+' Dò ngang lại nhé.';
+   }else{
+    t.pieces=[wedge,origin,ends+1,second];
+    feedback=ends?shelfTip(t):'Đã đánh dấu sàn. Tìm vạch ngang đáy chân kệ.';
+   }
+  }
+ }else if(op==='undo'&&t.task==='shelf'){
+  t.pieces[0]=0;
+ }else if(editingCup){
   if(!natural(n)||n>=t.pieces.length||String(n)!==value)return 'Em chọn một cốc trong túi nhé.';
   if(op==='remove')t.pieces.splice(n,1);
   else t.pieces[n]=t.pieces[n]===0?1:0;
@@ -171,7 +213,7 @@ export function cartMove(s,planet,revision,op,value){
   if(t.task==='order'&&t.pieces.length>=12)return 'Túi đầy rồi. Em lấy bớt cốc ra nhé.';
   if(yardTargets(t.task)&&t.pieces.length>=12)return 'Hãy lấy bớt một phần trước nhé.';
   if(!allowed[t.task].includes(n))return 'Em hãy chọn một vật trên bàn.';
-  if(t.task==='shelf')t.pieces=[n];
+  if(t.task==='shelf')t.pieces[0]=n;
   else if(t.task==='message'){
    const i=t.pieces.findIndex(k=>k===n||(n>=2&&k>=2));
    if(i<0&&t.pieces.length<3)t.pieces.push(n);
