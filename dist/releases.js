@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:'0.9.0',date:'2026-12-16',title:'Hội đèn trăng',changes:['Chạm đèn đỏ bên phải sân để cùng Trâu Trắng lên thuyền.','Gom sen, đo khe và giải đố ở bốn bến để thắp sáng sân chung.','Thử Đua thuyền với bảng chia hoặc giúp Mực dịch thước và chêm kệ.']},
  {version:'0.8.11',date:'2026-12-16',title:'Hỏi khách trước khi dẫn đường',changes:[
   'Dẫn khách đến nhà rồi thử nghe lời nhờ mới. Đặt cờ ở mọi nhà có thể đúng.',
   'Hỏi điều còn thiếu hoặc xác nhận đã đủ. Dựa vào lời đáp để gỡ cờ và đưa bạn tới nhà.'

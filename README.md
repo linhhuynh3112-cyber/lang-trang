@@ -1,5 +1,13 @@
 # Làng Trạng
 
+## Hội đèn trăng · 0.9.0
+
+Chọn **Chơi Hội đèn** để bắt đầu ngay. Nếu đã có làng, chạm đèn đỏ ở mép phải màn hình. Chọn **Đua thuyền** trước khi hái sen, hoặc hoàn thành ba thử thách ở từng bến để treo đèn ở sân. [Xem ảnh trong game](docs/63/README.md).
+
+Để chơi trên máy tính, mở cửa sổ dòng lệnh trong thư mục đã giải nén và chạy `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Truy cập [localhost](http://127.0.0.1:8000/) trong trình duyệt. Mở trực tiếp index.html bằng thao tác nhấp đúp có thể khiến trình duyệt chặn các mô-đun.
+
+Khi chuyển địa chỉ chơi, trong **Sổ lưu làng** ở bản cũ, chọn **Tải bản hiện tại**, sau đó ở bản mới chọn **Sổ lưu làng · Khôi phục** → **Mở tệp từ máy**. Đèn hội và kỷ lục đua được lưu riêng tại địa chỉ chơi trong trình duyệt, không đi theo tệp làng.
+
 Bản web chơi đơn. Người chơi chọn hành tinh, địa hình, chủng tộc và thị trưởng. Tiến trình gồm ba môn học, tài nguyên dùng chung, xây dựng, nâng cấp, 12 mốc phát triển qua bốn cấp kỹ thuật và định cư trên cả ba hành tinh.
 
 ## Phát triển tiếp qua từng phiên

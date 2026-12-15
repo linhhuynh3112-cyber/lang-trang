@@ -1,4 +1,6 @@
 import {inWorkshop} from './wood.js';
+import {logo,item,motes,soundButton,toggleChimes} from './festival-art.js';
+import {openFestival,litCount} from './festival.js';
 import {explorationBook} from './exploration.js';
 import {bookReference} from './grade4-pages.js';
 import {learningCoverage,learningSources,coverageGaps} from './learning-coverage.js';
@@ -277,10 +279,14 @@ function startScreen(action,value){
  const p=setup.phase,r=RACES[setup.race],art=PLANETS[setup.planet];
  const steps=p? `<ol class="steps"><li class="${p===1?'current':'done'}">Thế giới</li><li class="${p===2?'current':''}">Thị trưởng</li></ol>`:'';
  const content=p===0?
-  `<div class="welcome-content"><span class="crest"><img src="./assets/blocks/hall.webp" alt=""></span><h1>Làng <span>Trạng</span></h1><p>Em làm bài, xây làng và cùng cư dân khám phá ba hành tinh.</p>
-   ${button('step','Bắt đầu xây làng','button primary large','1')}${warning?'<p class="save-warning">'+escape(warning)+'</p>':''}
-   ${button('saves','Sổ lưu làng · Khôi phục','button secondary')}
-   <div class="preview-subjects"><span>${icon('coin')} Toán lớp 4</span><span>${icon('energy')} Tiếng Việt lớp 4</span><span>${icon('flag')} A1 Movers</span></div>${offlinePanel()}</div>`:
+  `${motes()}<div class="sky-tools">${soundButton(audio)}${round('fullscreen','fullscreen','Toàn màn hình')}</div>
+   ${logo()}
+   <div class="sky-play">
+    ${state?button('resume-village',item(0)+'Về làng của em','fair-play'):button('step',item(0)+'Bắt đầu xây làng','fair-play','1')}
+    ${button('river',item(5)+'Chơi Hội đèn','fair-play blue')}
+    ${warning?'<p class="save-warning">'+escape(warning)+'</p>':''}
+   </div>
+   <div class="sky-foot">${button('saves',icon('book')+' Sổ lưu làng · Khôi phục','sky-save')}${offlinePanel()}</div>`:
   p===1?
    `${steps}<h2>Tạo thế giới</h2><p>Em muốn đặt ngôi làng đầu tiên ở đâu?</p><div class="planet-choices">${Object.entries(PLANETS).map(([k,x])=>`<button type="button" class="choice planet-choice${setup.planet===k?' active':''}" data-act="planet" data-value="${k}"${selected(setup.planet===k)}>${sphere(k)}<span>${x.name}</span></button>`).join('')}</div>
    <h3>Địa hình</h3>${terrainChoices(setup.terrain)}<p class="details">${TERRAINS[setup.terrain].story}</p>
@@ -290,8 +296,8 @@ function startScreen(action,value){
    <div class="race-grid">${Object.entries(RACES).map(([k,x])=>`<button type="button" class="choice race-choice${setup.race===k?' active':''}" data-act="race" data-value="${k}"${selected(setup.race===k)}>${portrait(k,setup.gender)}<span>${x.name}</span></button>`).join('')}</div>
    <div class="gender"><span>Thị trưởng</span><div><button type="button" class="choice${setup.gender==='female'?' active':''}" data-act="gender" data-value="female"${selected(setup.gender==='female')}>Nữ</button><button type="button" class="choice${setup.gender==='male'?' active':''}" data-act="gender" data-value="male"${selected(setup.gender==='male')}>Nam</button></div></div>
    <div class="actions">${button('step','Quay lại','button secondary','1')}${button('start','Tạo làng','button primary')}</div>`;
- app.innerHTML=`<main class="setup-page"><section class="cover ${setup.planet}" aria-label="${art.name} · ${signs[setup.terrain]}"><div class="cover-note">${p?`${sphere(setup.planet)}<div><strong>${art.name}</strong><span>${art.story}</span></div>`:`<div class="village-stamp">${icon('leaf')} Làng Bên Suối</div>`}</div></section><section class="setup-content" aria-label="Thiết lập trò chơi">${content}</section></main><div class="toast" role="status"></div>`;
- offline.refresh();
+ app.innerHTML=`<main class="setup-page ${p?'choosing':'sky'}"><section class="cover ${setup.planet}" aria-label="${art.name} · ${signs[setup.terrain]}"><div class="cover-note">${p?`${sphere(setup.planet)}<div><strong>${art.name}</strong><span>${art.story}</span></div>`:`<div class="village-stamp">${icon('leaf')} Làng Bên Suối</div>`}</div></section><section class="setup-content" aria-label="Thiết lập trò chơi">${content}</section></main><div class="toast" role="status"></div>`;
+ motion();syncFullscreen();offline.refresh();
  if(action){
   const next=action==='step'?app.querySelector('.setup-content h2,.setup-content h1'):[...app.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===action&&b.dataset.value===value);
   if(next?.matches('h1,h2'))next.tabIndex=-1;
@@ -304,6 +310,7 @@ function enterGame(){
  app.innerHTML=`<main class="game">
   <canvas id="scene" tabindex="0" aria-label="Bản đồ xây làng. Chụm hoặc tách hai ngón để thu nhỏ hoặc phóng to. Em dùng các phím mũi tên để di chuyển và nhấn Enter để chọn ô giữa. Khi theo dấu, nhấn Enter để quan sát. Nhấn Escape để dừng quan sát hoặc hủy quy hoạch."></canvas>
   ${dock(button)}
+  ${button('river',item(5)+'<span>Hội đèn</span>','fair-invite')}
   <header class="hud"><div class="village-head"></div><div class="hud-right"><div id="wallet"></div>${round('settings','settings','Cài đặt')}</div><section id="goal" aria-label="Việc cần làm"></section></header>
   <aside id="life-notice" aria-live="polite"></aside>
   <div class="map-actions" role="group" aria-label="Điều khiển bản đồ">
@@ -455,6 +462,7 @@ function syncGame(reset){
   document.querySelector('#goal').innerHTML=button('advice-plot','<span><small>Việc em đã hẹn</small><strong>'+goal+'</strong></span>','map-letter',v.promise);
  }
  document.querySelector('#goal').insertAdjacentHTML('beforeend',button('adviser',icon('people')+' Trợ lý Mây','map-adviser'));
+ scene.riverLights=litCount();
  scene.seedFlowers=state.seedStory===3;
  scene.duoLights=state.active===state.origin&&state.duoWins?duoRound(state.seed,state.duoWins-1).order:null;
  scene.fairColour=state.active===state.origin&&state.flowerFair?.step===3?flowers[field(state).beds[state.flowerFair.bed]][2]:null;scene.festivalSeed=state.seed;scene.festivalLights=state.active===state.origin?(state.puzzleStage||0):0;
@@ -1018,9 +1026,9 @@ function learningPanel(){
   return {title:'Luyện tập',glyph:'book',style:'wide field-journal study-home',body:`
   <h3 class="journal-subhead">Em muốn luyện môn nào?</h3><div class="study-routes">${subjects.map(k=>{
    const x=SUBJECTS[k];
-   return button('study-subject',icon(x.icon)+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
+   return button('study-subject',item({math:7,vi:2,en:4}[k])+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
   }).join('')}</div>
-  ${button('explore',sign('learn')+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
+  ${button('explore',item(5)+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
   ${reviewList(state,button)}${storyCard(story)}
   ${button('kite','Diều đón bạn · Giúp Vy ở điểm hẹn','button secondary')}`};
  }
@@ -1375,7 +1383,7 @@ function releaseHistory(){
  </details>`;
 }
 function settingsPanel(){
- return {title:'Cài đặt',glyph:'settings',body:`<div class="settings">${offlinePanel()}${releaseHistory()}<details class="map-performance"><summary>Độ mượt bản đồ</summary>${frameReport()}</details>${button('parent','Góc phụ huynh · Báo cáo luyện tập','button secondary')}${audioPanel()}
+ return {title:'Cài đặt',glyph:'settings',body:`<div class="settings">${button('home-screen',icon('home')+' Màn hình chính','button secondary')}${offlinePanel()}${releaseHistory()}<details class="map-performance"><summary>Độ mượt bản đồ</summary>${frameReport()}</details>${button('parent','Góc phụ huynh · Báo cáo luyện tập','button secondary')}${audioPanel()}
   <label class="setting-row motion-option"><input type="checkbox" id="reduce-field" ${preferences.getItem('lang-motion')==='reduce'?'checked':''}> Giảm chuyển động</label>
   <label class="setting-row"><span><strong>Bầu trời trong làng</strong><br>Tự đổi theo ngày và mùa trong game.</span><select id="sky-preset"><option value="">Tự nhiên</option>${skies[state.active].map(([v,n])=>`<option value="${v}" ${scene.skyPreset===v?'selected':''}>${n}</option>`).join('')}</select></label>
   ${canSpaceVillage(activeVillage(state))?`<div class="setting-row"><div><strong>Làng mở đầu</strong><p>Giãn nhà, trường và vườn để chừa thêm lối đi.</p></div>${button('space-village','Giãn bố cục','button secondary')}</div>`:''}
@@ -1468,6 +1476,14 @@ function openBook(group){
  show('explore');
 }
 const menuActions={
+ 'home-screen':()=>{location.hash='home';location.reload();},
+ 'resume-village':()=>{enterGame();mirror(state,true);},
+ chimes:()=>{
+  toggleChimes(audio);
+  const b=app.querySelector('[data-act=chimes]');
+  b.outerHTML=soundButton(audio);app.querySelector('[data-act=chimes]').focus();
+ },
+ river:()=>openFestival(audio,mode==='game'?scene:null),
  explore:()=>openBook('0'),
  'explore-quests':()=>openBook('3'),
  'explore-do':v=>{
@@ -1979,7 +1995,7 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('keydown',e=>{
  if(scene?.mamFocus&&!dialog.open&&e.key==='Escape'){e.preventDefault();leaveMam(scene);return;}
- if((plan||scene.watch)&&!dialog.open&&e.key==='Escape'){e.preventDefault();cancelPlan();}
+ if((plan||scene?.watch)&&!dialog?.open&&e.key==='Escape'){e.preventDefault();cancelPlan();}
 });
 app.addEventListener('change',async e=>{
  const {id,value}=e.target;
@@ -2044,7 +2060,7 @@ window.addEventListener('storage',e=>{
 // A transaction persists synchronously before its UI result. Never save a stale tab
 // over another one, or discard a form/placement that exists only on this page.
 function canRestart(manual){
- if(busy||warning||plan||document.querySelector('.save-panel[open]'))return false;
+ if(busy||warning||plan||document.querySelector('.save-panel[open],.river[open]'))return false;
  if(mode==='setup'&&setup.phase!==0)return false;
  if(layer&&!(manual&&layer==='settings'))return false;
  if(!manual&&(state?.pending||picked||scene?.watch||scene?.visit||scene?.production||scene?.mamFocus))return false;
@@ -2052,5 +2068,7 @@ function canRestart(manual){
  catch{return false;}
 }
 const offline=connectOffline(toast,canRestart,!!state);
-if(state){enterGame();mirror(state,true);}else startScreen();
+const home=location.hash==='#home';
+if(home)history.replaceState(null,'',location.pathname+location.search);
+if(state&&!home){enterGame();mirror(state,true);}else startScreen();
 offline.presentNotes();

@@ -1,3 +1,4 @@
+import {festivalMesh} from './river-lights.js';
 import {RACES,key} from './world.js';
 import {walkingHeight} from './bridge.js';
 import {mayorId} from './mayor-map.js';
@@ -330,6 +331,7 @@ export function movingMesh(mesh,s,people,following,time){
   const {x,y}=plot;
   architecture(mesh.part({b:plot,t:{x,y}},x,y,groundZ(s.tile(x,y)),facing(plot)),plot,s);
  }
+ festivalMesh(mesh,s,time);
  kite(mesh,s);production(mesh,s,time);comedy(mesh,s);
  for(const p of people){
   if(p.opacity===0)continue;
