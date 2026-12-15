@@ -1,3 +1,4 @@
+import {stories,villageStory} from './stories.js';
 import {SKILLS} from './questions.js';
 
 export const historyLimit=300;
@@ -10,6 +11,13 @@ export function recordPractice(s,q,status='open',at=Date.now()){
  const p=s.pending,rows=s.practiceHistory??=[];
  const row={serial:p.serial,skill:q.skill,level:p.level,advanced:q.difficulty==='advanced',
   retried:!!p.retried,hint:status==='sample'||!!p.usedHint,status,at};
+ if(p.readingVersion===2)row.readingVersion=2;
+ // The active story can change before a parent reads the journal.
+ // -1 records an ordinary math question. Older saves have no context.
+ if(q.subject==='math'&&!row.advanced){
+  const story=villageStory(s);
+  row.workshop=story.task.subject==='math'?story.episode:-1;
+ }
  if(rows.at(-1)?.serial===p.serial)rows.pop();
  rows.push(row);
  if(rows.length>historyLimit){
@@ -25,6 +33,9 @@ export function validPracticeHistory(s){
   r&&Number.isSafeInteger(r.serial)&&r.serial>=0&&r.serial<=s.serial&&(!i||rows[i-1].serial<r.serial)&&
   skills.has(r.skill)&&Number.isInteger(r.level)&&r.level>=0&&r.level<=3&&
   Number.isSafeInteger(r.at)&&r.at>=0&&r.at<=8640000000000000&&
+  (r.readingVersion===undefined||r.readingVersion===2&&r.skill==='vi-reading')&&
+  (r.workshop===undefined||(skills.get(r.skill).subject==='math'&&!r.advanced&&
+   Number.isInteger(r.workshop)&&r.workshop>=-1&&r.workshop<stories.length))&&
   [r.hint,r.retried,r.advanced].every(v=>typeof v==='boolean')&&
   (r.status==='correct'||r.status==='sample'&&r.hint||r.status==='open'&&(r.hint||r.retried)));
 }

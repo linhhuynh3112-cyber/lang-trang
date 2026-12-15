@@ -47,3 +47,9 @@ Trẻ vào sân, tìm Mầm rồi quay lại bài dở. Giữ nguyên không gia
 1. Lập bảng bao phủ môn, bài, kỹ năng, độ khó, nguồn và khoảng trống của lớp 4 Kết nối tri thức với cuộc sống. Rà đề, hình, đơn vị, lời giải và gợi ý cùng ngữ cảnh. Không gán nhãn SGK khi thiếu căn cứ.
 2. Tách dữ liệu khỏi cơ chế chơi. Thử thêm bộ dữ liệu lớp 5 trong môi trường kiểm thử, không ghi đè lịch ôn, thành tích hoặc bài dở lớp 4. Không công bố học liệu lớp 5 chưa duyệt.
 3. Với từng môn, thử sai, tự sửa, đổi tình huống, ôn lại, kiểm tra báo cáo và phần thưởng. Phân biệt nhớ vị trí với vận dụng. Tổng hợp bằng chứng, giới hạn và đề xuất đợt sau để duyệt.
+
+### Tự kiểm tra Mục 52 · 15/12/2026 · 13 giờ 08 · Chưa nghiệm thu
+
+1. [Bảng nguồn](52-bao-phu.md) đã có địa chỉ cho 18 kỹ năng Toán và 16 Tiếng Việt. [LT-023](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-023) đối chiếu kỹ năng với Bài 3, tập hai, trang 17. Chưa xác minh đủ biến thể, hình, đơn vị và độ khó. Tiếng Anh chỉ tham khảo Movers.
+2. [Đoạn đọc riêng của lớp 4](../../dist/reading-grade4.js) dùng phiên bản lưu trong bài dở và nhật ký. [Kiểm thử](../../checks/learning-packs.test.js) giữ được đề cũ, không thưởng hai lần, dữ liệu lớp 5 chỉ trong thử nghiệm.
+3. [Ảnh, kết quả và giới hạn](../../PROGRESS.md#doc-hieu-52) cho hai mức đọc hiểu, kể cả khi chọn lại vị trí và lí do cũ, sai, gợi ý, ôn, kiểm tra thưởng và nhật ký. Tiếp tục đối chiếu ba môn trước khi tổng kết. Đề xuất sau 52 để chủ dự án xem xét là thêm câu hỏi yêu cầu chỉ ra bằng chứng trong đoạn và thử với học sinh. Chưa triển khai đề xuất.

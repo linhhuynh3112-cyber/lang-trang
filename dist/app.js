@@ -1,3 +1,5 @@
+import {bookReference} from './grade4-pages.js';
+import {learningCoverage,learningSources,coverageGaps} from './learning-coverage.js';
 import {supper,reply as supperReply} from './supper.js';
 import {currentLetter} from './mail.js';
 import {appointment} from './meal-view.js';
@@ -56,7 +58,7 @@ import {guides,guideName,rank,takePath,readyToReturn,finishVisit,itemAt,closet,b
 import {garment} from './wardrobe-art.js';
 import {skies} from './climate.js';
 import {challenge,pieces,joinPieces,words,clean} from './challenges.js';
-import {SUBJECTS,SKILLS,SOURCES} from './questions.js';
+import {SUBJECTS,SKILLS,fractionCalculation,fractionRetry} from './questions.js';
 import {
  PLANETS,TERRAINS,RACES,ERAS,TIERS,BUILDINGS,CURRENCIES,activeVillage,buildCount,studyCount,dailyQuest,questList,
  getBuildName as baseBuildingName,getCost,capacity,upgrades,upgrade,canAfford,key,terrainWater,terrainAt,
@@ -995,11 +997,12 @@ function learningPanel(){
  const q=learn.result?.q??questionFrom(state);
  if(!q)return {title:sub.name,body:button('next-question','Mở câu hỏi','button primary')};
  const chapter=storyAt(story.index-story.part+subjects.indexOf(subject)),inStory=story.task.subject===subject;
+ const promptText=inStory&&subject==='math'?workshopPrompt(q,story.episode):q.prompt;
  const done=learn.result?.correct===true,wrong=learn.result?.correct===false;
  const pending=state.pending;
  if(!done&&pending?.help==='worked'){
   return {title:'Đã học mẫu · '+q.skillName,glyph:sub.icon,body:`<div class="question">
-   ${q.passage?'<blockquote>'+escape(q.passage)+'</blockquote>':''}<h3>${escape(q.prompt)}</h3>
+   ${q.passage?'<blockquote>'+escape(q.passage)+'</blockquote>':''}<h3>${escape(promptText)}</h3>
    <strong>Lời giải</strong><p>${escape(q.explain)}</p><p>Em hãy vận dụng cách làm vào một câu mới cùng kỹ năng để nhận thưởng.</p>
    ${button('lesson-replace','Làm câu cùng kỹ năng','button primary')}</div>`};
  }
@@ -1014,7 +1017,7 @@ function learningPanel(){
   guide=`<section class="feedback reaction ${done?'good':'try'}" tabindex="-1" aria-label="${title} ${line}">
    <div class="reaction-strip">${reactionStage(prop,mayorPortrait())}
     <div class="reaction-speech"><small>${title}</small><strong>${line}</strong></div></div>
-   <div class="reaction-detail"><p>${escape(detail+(done?q.explain:'Em hãy đọc lại yêu cầu và kiểm tra phần em vừa chọn.'))}</p>${done?price({[subject]:learn.result.amount}):''}</div></section>`;
+   <div class="reaction-detail"><p>${escape(detail+(done?q.explain:q.retry??fractionRetry(q)??'Em hãy đọc lại yêu cầu và kiểm tra phần em vừa chọn.'))}</p>${done?price({[subject]:learn.result.amount}):''}</div></section>`;
  }
  if(!done&&pending?.usedHint){
   guide+=`<div class="feedback try" role="status"><strong>Gợi ý</strong><p>${escape(q.hint)}</p></div>`;
@@ -1038,6 +1041,7 @@ function learningPanel(){
  const difficulty=q.difficulty??'standard';
  const automatic=!state.difficultyBySubject?.[subject];
  const payout=done?learn.result.amount:rewardQuote(state,subject,answerReward(sub.award,difficulty)).amount;
+ const reference=bookReference(q.skill,q.prompt);
  const levelPicker=`<label class="skill-control"><span>Mức bài</span><select id="study-difficulty"><option value="adaptive">Tự động</option><option value="standard"${!automatic&&difficulty==='standard'?' selected':''}>Cơ bản</option><option value="advanced"${!automatic&&difficulty==='advanced'?' selected':''}>Nâng cao</option></select></label>`;
  const skills=`<label class="skill-control"><span>Kỹ năng</span><select id="study-skill"><option value="">Luân phiên theo tiến trình</option>${SKILLS[subject].map(s=>`<option value="${s.id}"${s.id===learn.skill?' selected':''}>${escape(s.name)}</option>`).join('')}</select></label>`;
  let passage=q.passage?escape(q.passage):'';
@@ -1051,7 +1055,10 @@ function learningPanel(){
  const tools=subject==='math'?button('scratch-toggle',learn.pad?'Gấp giấy nháp':'Mở giấy nháp','text-button'):kind==='extract'?'<strong>Bắt đom đóm tìm manh mối! Chạm từ đầu rồi chạm từ cuối của cụm làm bằng chứng.</strong>':subject==='vi'&&q.passage?'<span class="reading-tip">Chạm vào từ để đánh dấu khi đọc.</span>':
  subject==='en'&&q.passage&&window.speechSynthesis?button('listen','Nghe câu tiếng Anh','text-button'):'';
  let response;
- if(kind==='choice')response=` <div class="answers" role="group" aria-label="Phương án trả lời">${q.options.map((o,i)=>`<button type="button" class="answer${learn.chosen===o?' active':''}${done&&o===q.answer?' correct':''}" aria-pressed="${learn.chosen===o}" data-act="pick-answer" data-value="${i}"${done?' disabled':''}><span>${String.fromCharCode(65+i)}</span><strong>${escape(o)}</strong></button>`).join('')}</div>`;
+ if(kind==='choice')response=` <div class="answers" role="group" aria-label="Phương án trả lời">${q.options.map((o,i)=>{
+  const retry=!done&&(q.skill==='vi-reading'||fractionCalculation(q.skill))&&pending?.wrongChoice===i&&learn.chosen===o;
+  return `<button type="button" class="answer${learn.chosen===o?' active':''}${done&&o===q.answer?' correct':''}" aria-pressed="${learn.chosen===o}" ${retry?'aria-invalid="true" ':''}data-act="pick-answer" data-value="${i}"${done?' disabled':''}><span>${String.fromCharCode(65+i)}</span><strong>${escape(o)}</strong>${retry?'<small>Thử lại</small>':''}</button>`;
+ }).join('')}</div>`;
  else{
   const lock=done?' disabled':'';
   let controls;
@@ -1081,10 +1088,11 @@ function learningPanel(){
  ${learn.guide!==undefined?artBand(chapter,guideName(state.race,learn.guide)+' · '+sub.name,guides[learn.guide].title,true):artBand(chapter,chapter.who+' · '+(inStory?story.book.title:sub.name),chapter.activity,true)}
  <div class="lesson-content">${state.cup&&state.cup.marks.length<rounds&&!done?`<div class="cup-ribbon">${icon('flag')} Hội làng · Lượt ${state.cup.marks.length+1}/5 <b>${state.cup.marks.reduce((sum,n)=>sum+n,0)} điểm</b></div>`:''}${inStory?storyTrack(story):''}
  <details class="study-settings" ${learn.settingsOpen?'open':''}><summary>${icon('settings')} Môn, mức bài và kỹ năng</summary><div class="learn-toolbar">${button('choose-subject','Đổi môn','text-button')}${levelPicker}${skills}</div>
+ ${reference?`<p class="book-page">Bài liên quan · ${escape(reference.label)}<br>${escape(reference.scope)}</p>`:''}
  <p>${automatic?'Đúng ngay hai lần liền cùng kỹ năng, em sẽ lên mức Nâng cao. Nếu em thử sai hoặc cần gợi ý, câu sau của kỹ năng đó sẽ ở mức Cơ bản.':'Em đang chọn một mức cho cả môn. Chọn Tự động để thay đổi mức theo từng kỹ năng.'}</p></details>
  <div class="lesson-bounty">${automatic?'Tự động · ':''}${difficulty==='advanced'?'Nâng cao (+50%)':'Cơ bản'} ${price({[subject]:payout})} · Làng +${bonusRates(state)[subject]}%</div>
  <div class="question"><span class="question-skill">${icon(sub.icon)} ${escape(q.skillName)}</span>
- ${passage?`<blockquote>${passage}</blockquote>`:''}<h3>${escape(inStory&&subject==='math'?workshopPrompt(q,story.episode):q.prompt)}</h3>
+ ${passage?`<blockquote>${passage}</blockquote>`:''}<h3>${escape(promptText)}</h3>
  ${model?`<details class="model-case" ${learn.modelOpen?'open':''}><summary>Thử bằng mô hình</summary>${model}</details>`:''}
  ${tools?`<div class="lesson-tool">${tools}</div>`:''}
  ${subject==='math'&&learn.pad?`<div class="scratchpad"><canvas aria-label="Giấy nháp để vẽ hoặc viết phép tính"></canvas>${button('erase-pad','Xóa nét','text-button')}</div>`:''}
@@ -1342,12 +1350,21 @@ function settingsPanel(){
   <label class="setting-row"><span><strong>Bầu trời trong làng</strong><br>Tự đổi theo ngày và mùa trong game.</span><select id="sky-preset"><option value="">Tự nhiên</option>${skies[state.active].map(([v,n])=>`<option value="${v}" ${scene.skyPreset===v?'selected':''}>${n}</option>`).join('')}</select></label>
   ${canSpaceVillage(activeVillage(state))?`<div class="setting-row"><div><strong>Làng mở đầu</strong><p>Giãn nhà, trường và vườn để chừa thêm lối đi.</p></div>${button('space-village','Giãn bố cục','button secondary')}</div>`:''}
   <div class="setting-row"><div><strong>Lưu và khôi phục</strong><p>${archiveWarning?'Chưa sao lưu được lịch sử. Hãy tải tệp về máy.':'Tạo mốc, tải bản sao hoặc mở lại làng cũ.'}</p></div>${button('saves','Sổ lưu làng','button secondary')}</div>
-  <div class="setting-row"><div><strong>Thông tin học tập</strong><p>Xem nguồn kỹ năng Toán, Tiếng Việt và Tiếng Anh.</p></div>${button('about','Xem nguồn','button secondary')}</div>
+  <div class="setting-row"><div><strong>Thông tin học tập</strong><p>Xem những kỹ năng có thể luyện và phần chưa có trong game.</p></div>${button('about','Xem học liệu','button secondary')}</div>
   <div class="setting-row"><div><strong>Thế giới mới</strong><p>Em có thể tải bản sao của thế giới đang chơi trước khi tạo thế giới mới.</p></div>${button('reset','Tạo thế giới mới','button secondary warning')}</div></div>`};
 }
 function aboutPanel(){
- return {title:'Nguồn học tập',glyph:'book',body:`<p>Các câu hỏi trong trò chơi được biên soạn lại theo kỹ năng và được tạo biến thể khi em luyện tập.</p>
- <ul class="sources">${Object.entries(SOURCES).filter(([key])=>key!=='E1').map(([,name])=>`<li>${name}</li>`).join('')}<li><a target="_blank" rel="noopener noreferrer" href="https://www.cambridgeenglish.org/vn/exams-and-tests/movers/preparation/">Cambridge English A1 Movers</a>, tài liệu từ vựng và cẩm nang giáo viên.</li></ul>
+ const labels={math:'Toán lớp 4',vi:'Tiếng Việt lớp 4',en:'Tiếng Anh · tham khảo A1 Movers'};
+ const details=Object.entries(labels).map(([key,label])=>{
+  const rows=learningCoverage(key);
+  const groups={};for(const row of rows)(groups[row.group]??=[]).push(row);
+  return `<details class="learn-coverage" name="curriculum-list"><summary>${label} · ${rows.length} kỹ năng</summary>
+  ${Object.entries(groups).map(([name,skills])=>`<h3>${name}</h3><ul>${skills.map(row=>`<li><span>${escape(row.name)}</span>${row.reference?`<small>${escape(row.reference.label)}<br>${escape(row.reference.scope)}</small>`:''}</li>`).join('')}</ul>`).join('')}
+  <p class="muted">${coverageGaps[key]}</p></details>`;
+ }).join('');
+ return {title:'Học liệu và nguồn',glyph:'book',body:`<p>Bài do Làng Trạng biên soạn. Mỗi kỹ năng có mức cơ bản và nâng cao. Số trang giúp em tìm lại kỹ năng trong bộ Kết nối tri thức với cuộc sống. Đề và độ khó trong game có thể khác sách.</p>
+ ${details}
+ <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
 function resetPanel(){
@@ -1376,13 +1393,22 @@ function useLessonHelp(action,index){
   }
   learn.result=null;
   renderDialog();
+  if(layer==='learn'&&dialog.open&&(action==='solution'||action==='replace')){
+   dialog.querySelector('.panel-body').scrollTop=0;
+   dialog.querySelector('h2').focus({preventScroll:true});
+  }
  });
 }
 function resumeLesson(pending){
  learn={subject:pending.subject,skill:pending.auto?'':pending.skill,level:pending.level,serial:pending.serial,settingsOpen:learn.settingsOpen??false,chosen:'',result:null};
- if(pending.subject==='en'&&pending.retried&&Number.isInteger(pending.wrongChoice)){
-  const q=questionFrom(state),chosen=q?.options[pending.wrongChoice];
-  if(chosen&&chosen!==q.answer)Object.assign(learn,{choice:true,chosen,retried:true,result:{q,correct:false},reaction:nextReaction(false,true)});
+ if((pending.subject==='en'||pending.skill==='vi-reading'||fractionCalculation(pending.skill))&&pending.retried){
+  const q=questionFrom(state),ids=pending.wrongPieces;
+  let chosen=q.options[pending.wrongChoice];
+  if(ids){
+   const kind=challenge(q),bank=pieces(q,kind);
+   chosen=joinPieces(q,kind,ids.map(i=>bank[i]));
+  }
+  if(chosen&&chosen!==q.answer)Object.assign(learn,{choice:!ids,ids:ids?.slice(),chosen,retried:true,result:{q,correct:false},reaction:nextReaction(false,true)});
  }
 }
 function ask(subject,skill='',fresh=false,selection,guide){
@@ -1790,7 +1816,7 @@ const menuActions={
   if(!q||!option||q.id!==learn.subject+'-'+learn.serial)return;
   transact(s=>{
    const before=dailyQuest(s).progress;
-   const result=submitLesson(s,q.id,option,Object.fromEntries(subjects.map(k=>[k,SUBJECTS[k].award])),!learn.choice&&challenge(q)!=='choice');
+   const result=submitLesson(s,q.id,option,Object.fromEntries(subjects.map(k=>[k,SUBJECTS[k].award])),!learn.choice&&challenge(q)!=='choice',lesson.ids);
    if(result.error)return result;
    result.advanced=dailyQuest(s).progress>before;
    result.cupChanged=recordCup(s,result.correct,q);return result;

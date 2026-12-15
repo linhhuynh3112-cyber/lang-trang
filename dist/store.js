@@ -1,3 +1,4 @@
+import {challenge,pieces,joinPieces} from './challenges.js';
 import {validStamps} from './seasonal-fairs.js';
 import {validKite} from './kite.js';
 import {validFront} from './plot-plan.js';
@@ -16,7 +17,7 @@ import {validCloset,validJournal} from './adventure.js';
 import {validProjects,noteExample} from './town-projects.js';
 import {guidedStep} from './guided-step.js';
 import {difficultyFor,finishPractice,noteSupport,rotatingSkill} from './skill-reviews.js';
-import {SKILLS,generate} from './questions.js';
+import {SKILLS,generate,fractionCalculation} from './questions.js';
 import {CURRENCIES, PLANETS, TERRAINS, RACES, BUILDINGS, checkEra, dailyQuest, key} from './world.js';
 
 export const STORAGE_KEY='lang-ba-hanh-tinh-save-v1';
@@ -47,6 +48,12 @@ function validate(s){
     !Object.keys(CURRENCIES).every(k=>record(s.progress?.[k])&&Object.values(s.progress[k]).every(amount)))return false;
  if(![s.active,s.origin,s.race].every(k=>typeof k==='string'))return false;
  if(s.pending?.wrongChoice!==undefined&&(!Number.isInteger(s.pending.wrongChoice)||s.pending.wrongChoice<0||s.pending.wrongChoice>15))return false;
+ if(s.pending?.wrongPieces!==undefined){
+  if(s.pending.subject!=='en'||s.pending.wrongChoice!==undefined||!s.pending.retried)return false;
+  if(!submittedText(questionFrom(s),s.pending.wrongPieces))return false;
+ }
+ if(s.pending?.readingVersion!==undefined&&(s.pending.readingVersion!==2||s.pending.subject!=='vi'||s.pending.skill!=='vi-reading'))return false;
+ if(s.pending?.fractionChoices!==undefined&&(s.pending.fractionChoices!==2||s.pending.subject!=='math'||!fractionCalculation(s.pending.skill)))return false;
  if(s.pending?.adaptive!==undefined&&typeof s.pending.adaptive!=='boolean')return false;
  if(s.pending&&(typeof s.pending.subject!=='string'||!Object.hasOwn(CURRENCIES,s.pending.subject)||s.pending.skill?.length>128))return false;
  if(s.savedAt!==undefined&&(!amount(s.savedAt)||s.savedAt>8640000000000000))return false;
@@ -115,6 +122,8 @@ export function nextQuestion(state,subject,skill,level,difficulty='standard'){
  if(prev?.subject===subject&&prev.skill===skill&&prev.level===level&&(prev.difficulty??'standard')===difficulty)return '';
  state.serial++;
  state.pending={subject,skill,level,serial:state.serial,difficulty};
+ if(skill==='vi-reading')state.pending.readingVersion=2;
+ if(fractionCalculation(skill))state.pending.fractionChoices=2;
  return '';
 }
 // The skill rotation and the per-subject difficulty setting are independent.
@@ -143,11 +152,13 @@ export function startPractice(s,subject,skill='',fresh=false,selection){
  return '';
 }
 function differentExample(a,b){
+ // Changing just the name or destination can leave the same verb in the blank.
+ if((a.skill==='en-present'||a.skill==='vi-reading')&&b.skill===a.skill)return a.answer!==b.answer;
  return a.prompt!==b.prompt||a.passage!==b.passage||a.answer!==b.answer;
 }
 export function questionFrom(state){
  const p=state.pending;
- return p?generate(p.subject,state.seed,p.serial,p.level,p.skill,p.difficulty):null;
+ return p?generate(p.subject,state.seed,p.serial,p.level,p.skill,p.difficulty,p.skill==='vi-reading'?p.readingVersion!==2:p.fractionChoices!==2):null;
 }
 // Transitions are bound to the visible question, including after a reload or a tab switch.
 export function lessonHelp(state,id,action,value){
@@ -180,6 +191,8 @@ export function lessonHelp(state,id,action,value){
    if(!differentExample(q,other))continue;
    state.serial=serial;
    state.pending={subject:q.subject,skill:q.skill,level:p.level,serial,difficulty,auto:p.auto,adaptive:p.adaptive};
+   if(q.skill==='vi-reading')state.pending.readingVersion=2;
+   if(fractionCalculation(q.skill))state.pending.fractionChoices=2;
    return '';
   }
   return 'Chưa tạo được câu mới cùng kỹ năng.';
@@ -212,11 +225,27 @@ export function grade(state,id,answer,awards,constructed=false){
  return {correct:true,amount,q,promoted};
 }
 
+// Persist indices only, never arbitrary input or a player's unsubmitted draft.
+function submittedText(q,ids){
+ if(!Array.isArray(ids)||!ids.length||ids.length>64)return '';
+ const kind=challenge(q);
+ if(kind!=='spell'&&kind!=='tiles')return '';
+ const bank=pieces(q,kind);
+ if(new Set(ids).size!==ids.length||!ids.every(i=>amount(i)&&i<bank.length))return '';
+ return joinPieces(q,kind,ids.map(i=>bank[i]));
+}
+
 // grade() leaves incorrect guesses untouched. Only a submitted attempt is saved.
-export function submitLesson(s,id,answer,awards,constructed=false){
+export function submitLesson(s,id,answer,awards,constructed=false,ids){
  const result=grade(s,id,answer,awards,constructed);
- if(result.correct===false&&result.q.subject==='en'){
+ if(result.correct===false&&(result.q.subject==='en'||result.q.skill==='vi-reading'||fractionCalculation(result.q.skill))){
   const index=constructed?undefined:result.q.options.indexOf(answer);
+  const attempt=constructed&&answer&&submittedText(result.q,ids)===answer?ids:undefined;
+  if(JSON.stringify(attempt)!==JSON.stringify(s.pending.wrongPieces)){
+   if(attempt)s.pending.wrongPieces=attempt.slice();
+   else delete s.pending.wrongPieces;
+   result.attemptSaved=true;
+  }
   if(index!==s.pending.wrongChoice){
    if(constructed)delete s.pending.wrongChoice;
    else s.pending.wrongChoice=index;

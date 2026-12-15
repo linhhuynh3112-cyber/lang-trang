@@ -1,6 +1,85 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+**15/12/2026 · Đồng bộ trước khi hợp nhất #85** · [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) đã hợp nhất tại `46b8dac`. [Nhật ký audit](AUDIT_BACKLOG.md) đã có trên main. Chủ dự án duyệt riêng việc hợp nhất #82 và #85 lần này, giữ nguyên các giới hạn của lịch. Sau khi GitHub xác nhận #85 đã hợp nhất, lấy main mới nhất, kiểm tra lại các mục đang chờ xác minh, tổng kết 47–52 và đề xuất kế hoạch để duyệt. Tiếp tục audit, chưa phát triển ngoài lộ trình. Vẫn cần rà hình, đơn vị và độ khó, chưa thử với học sinh thật. Các ghi chép bên dưới phản ánh thời điểm từng phiên.
+
+## Mục 52 · Học liệu và nguồn · 0.8.0
+
+<a id="doc-hieu-52"></a>
+**15/12/2026 · 13 giờ 08 · [LT-023](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-023) · Đọc hiểu thông tin** · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85), so main `faf9464` và nháp `8414740` với bản sửa. Chờ xác minh trên main.
+
+| Trong 60 giây đầu từ lúc mở từng bài, hạt 7 | Main 0.7.0 | Nhánh 0.8.0 |
+|---|---|---|
+| Tìm nơi nhận đồ | [Ngày mai nhưng hỏi việc đã làm](docs/47-52/52-reading-place-main.jpg) | [Minh đã mang đèn đến nhà văn hóa](docs/47-52/52-reading-place-pr.jpg) |
+| Suy ra mục đích | [Chi lấy vải không thấm nước](docs/47-52/52-reading-purpose-main.jpg) | [Lan mời các bạn kí tên](docs/47-52/52-reading-purpose-pr.jpg) |
+| Ôn khi đến hạn mô phỏng | [Đổi nhân vật, vẫn chọn bảo vệ tranh](docs/47-52/52-reading-review-main.jpg) | [Dời giá tranh khỏi chỗ dột](docs/47-52/52-reading-review-pr.jpg) |
+
+- **Mỹ thuật** · Khung giấy và tranh đầu bài giữ bản sắc hội làng. Ở 390, đoạn nâng cao mới ngắn hơn, thấy tranh đầu bài cùng cả bốn lựa chọn. Chưa có minh họa riêng cho manh mối, không đổi chuyển động sân 3D.
+- **UI** · Chạm đánh dấu từ, Enter bỏ dấu. Chọn sai, mở gợi ý, Escape, tải lại ngoại tuyến. [Ô đã chọn có chữ Thử lại](docs/47-52/52-reading-retry.jpg) và trạng thái cho công nghệ hỗ trợ. Còn phải cuộn để xem trọn phần giúp đỡ. Chưa thử trình đọc màn hình.
+- **Gameplay** · Ôn nâng cao trên main chọn lại cùng câu chữ từ D sang C vẫn nhận thưởng. Trên nhánh, thử ô D cũ rồi lí do cũ ở B đều giữ ví ở 36. Chọn C để tránh ướt mới lên 52. Hai câu cơ bản 20 → 30 → 41. Góc phụ huynh hiện đúng hai đoạn sau khi tải lại.
+- **Cốt truyện** · Trong hội làng, khách muốn biết nên khen ai, sau đó tranh có nguy cơ ướt. Trẻ suy ra tác dụng của hành động. Việc chọn đáp án chưa làm đổi triển lãm trong thế giới 3D.
+- **Học tập** · [Nguồn và giới hạn](docs/47-52/52-bao-phu.md). Bài 3 tập hai trang 17 liên quan đến tìm chi tiết và suy luận. 1.000 hạt mỗi mức, 158 đề cơ bản cũ dùng “Ngày mai”, nâng cao chỉ một đáp án đúng. Bản mới có 8 cảnh nâng cao và bốn mục đích, phân bố 265, 245, 245, 245. Khi làm đúng rồi ôn ngay cùng mức, không lặp nội dung đáp án đúng nhưng vị trí trùng 263 lần cơ bản và 271 lần nâng cao. Có thể đoán trúng hoặc nhớ tám cảnh, chưa chứng minh trẻ vận dụng độc lập.
+- **Kiểm tra** · Node 22.16.0, 322/322 main, 333/333 nhánh, chỉ mục ngoại tuyến khớp. [Chơi lại](tools/reading-smoke.mjs) với Chromium 131 Linux Canvas, hồ sơ thử ở thời kỳ 1, 390 × 844 và 768 × 1024, chạm mô phỏng, chuột và phím. Đặt `URL` trỏ đến dist và `BASELINE=1` cho main. Ôn theo đồng hồ mô phỏng. LT-022 cộng, nhân phân số và đổi bài sau lời giải vẫn đạt trên nhánh. Chưa đo máy thật hoặc quan sát học sinh. Tiếp tục rà độ khó, hình và đơn vị, chưa duyệt toàn bộ 45 kỹ năng.
+
+**15/12/2026 · 12 giờ 04 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) · Tra bài trong sách** · Nền main `faf9464`, nháp trước `602becc`. [LT-022 trong #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-022). Chưa nghiệm thu.
+
+Trong 60 giây đầu của bài nhân, mở **Môn, mức bài và kỹ năng** để thấy Tập 2 · Bài 63 · trang 86 ngay bên dưới lựa chọn. [Trước trên main](docs/47-52/52-page-main.jpg) · [Sau trên nhánh](docs/47-52/52-page-pr.jpg). Trong **Cài đặt → Xem học liệu**, so [danh sách cũ của #85](docs/47-52/52-index-old.jpg) với [danh sách có địa chỉ](docs/47-52/52-index-pr.jpg).
+
+- **Mỹ thuật** · Giữ tranh Giàn đèn trước sân. Chữ nhỏ màu xanh đậm trên nền kem phân biệt thông tin tra cứu với đề bài. LT-018 còn che người trong sân.
+- **Giao diện** · Đã dùng chạm, chuột, Enter, Escape. Bảng không tràn ngang, cần cuộn thêm ở khổ 390 khi mở tuỳ chọn. Đóng tuỳ chọn để trở về đề. Chưa thử trình đọc màn hình.
+- **Cách chơi** · Hồ sơ hạt 53 và 56, đặt thời kỳ 2, học mẫu không có thưởng → đổi bài → sai → thoát → quay lại ngoại tuyến → tự sửa → ôn → xem ba dòng nhật ký. Ví 28 → 40 → 52, hai câu tính điểm. Không thay thuật toán chấm, lưu hay thưởng.
+- **Cốt truyện** · Nhiệm vụ đèn tiếp tục sau khi trở lại. Địa chỉ sách chỉ giúp tra cứu, chưa thêm hệ quả trong làng.
+- **Học tập** · LT-022, nhân hai phân số cơ bản. Ở hạt 53 vị trí B lặp lại (10/80 rồi 2/56). Hạt 56 từ A (6/48) sang B (12/50), bấm lại A không được thưởng. Chưa chứng minh trẻ hiểu quy tắc. [Bảng nguồn](docs/47-52/52-bao-phu.md) và [dữ liệu riêng lớp 4](dist/grade4-pages.js) ghi 33 kỹ năng có liên hệ, gồm cả khớp một phần. Không lưu bản sách trong kho.
+- **Kiểm tra** · Node 22.16.0, main 322/322, nhánh 331/331, chỉ mục ngoại tuyến khớp. [Kịch bản thử](tools/book-review-smoke.mjs) chạy ở cổng 8000, dùng `BASELINE=1` cho main, Chromium 131 Linux Canvas 390 × 844 và 768 × 1024. Đặt đồng hồ mô phỏng qua hạn. Chưa đo hiệu năng máy thật hay quan sát học sinh. Cần rà tiếp từng biến thể trước khi nghiệm thu.
+
+**15/12/2026 · 10 giờ 59 · LT-022 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · Main `faf9464` và nháp `fa6ef4a` cho phép chọn theo thứ tự tử số. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-022). Chưa nghiệm thu.
+
+| 60 giây đầu sau khi mở bài, hạt 3 | Trước trên main | Sau trên nhánh |
+|---|---|---|
+| Cộng 5/20 + 5/20, chọn tử số nhỏ thứ hai | [10/20, nhận 12 vàng](docs/47-52/52-add-main.jpg) | [11/20, hiện Thử lại](docs/47-52/52-add-pr.jpg). Cộng hai tử số, chọn 10/20 mới được thưởng. |
+| Nhân 5/10 với 5/10, lấy tử số nhỏ thứ hai ở mức nâng cao | [25/100, nhận 19 vàng](docs/47-52/52-product-main.jpg) | [22/100, ví vẫn 40](docs/47-52/52-product-pr.jpg). Tự sửa 25/100, ví lên 59. |
+
+- **Mỹ thuật** · Giữ tranh đèn và nhân vật. Chỉ thay màu đáp án đã nộp sai sang cam, không can thiệp chuyển động 3D. Sân mưa vẫn chen người (LT-018).
+- **Giao diện** · Có chữ “Thử lại” và trạng thái sai cho công nghệ hỗ trợ, giữ lựa chọn đã nộp khi trở lại ngoại tuyến. Chưa nghe qua trình đọc màn hình.
+- **Cách chơi** · Mỗi phép một hồ sơ mới ở thời kỳ 2. Sai → gợi ý → thoát → tải lại → thử mẹo → sửa → đổi mức → đọc nhật ký hai câu. Ví 28 → 40 → 59 gồm một vàng cộng dồn của làng 4%. Hai thẻ cùng nhấn Enter cho 9/99 sau tải lại chỉ ghi một câu và một lần thưởng ở cả hai bản, một lần mỗi khổ.
+- **Cốt truyện** · Bài nâng cao đặt phép nhân trong vườn hoa. Phản hồi vẫn gắn với tiến độ làm đèn, chưa cho trẻ thấy phần vườn thay đổi trong sân.
+- **Học tập** · Cộng cùng mẫu, tính lượng sơn hai ngày và nhân phân số để tìm một phần của một phần. [Nguồn và giới hạn](docs/47-52/52-bao-phu.md). Với 1.000 hạt mỗi phép mỗi mức, trước sửa luôn đoán đúng bằng cùng thứ hạng trong một dạng. Sau sửa mẹo cũ đúng lần lượt 250, 237, 276, 259 trên 1.000 câu cộng cơ bản, cộng nâng cao, nhân cơ bản, nhân nâng cao. Hạt 82 vẫn có thể tình cờ đoán trúng cả hai phép nhân. Chưa chứng minh trẻ vận dụng độc lập.
+- **Kiểm tra** · Node 22.16.0 đạt 329/329, chỉ mục ngoại tuyến khớp. So lại câu cũ và kiểm tra bản lưu. Chromium 131 Linux Canvas mô phỏng 390 × 844 và 768 × 1024, chuột, phím, chạm. Chạy `tools/fraction-practice-smoke.mjs` với dist cổng 8000, `BASELINE=1` khi đối chiếu main. Đã chạy lại `tools/review-recovery-smoke.mjs` ba môn. Chưa đo hiệu năng thiết bị thật hoặc quan sát học sinh. Cần đối chiếu SGK trước nghiệm thu.
+
+**15/12/2026 · 10 giờ 06 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · So main `faf9464` và nháp `4dbd81d` với lần sửa này. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md). Chưa nghiệm thu.
+
+| Trong 60 giây đầu của từng tình huống | Trước trên main | Sau trên #85 |
+|---|---|---|
+| LT-015 · Mở Góc phụ huynh, lọc Toán sau khi cộng khung đèn | [25 chậu cây và 37 hộp bút](docs/47-52/52-report-main.jpg) | [Cả hai lần đều là khung đèn](docs/47-52/52-report-after.jpg). Lịch sử cũ thiếu cảnh sẽ ghi rõ giới hạn. |
+| LT-021 · Bấm Ôn ngay sau khi đã sửa run thành runs | [Lily vẫn dùng runs](docs/47-52/52-review-main.jpg) | [Peter cần cycles](docs/47-52/52-review-after.jpg). Đáp án chuyển từ C sang D trong mẫu này. |
+| LT-017 · Mở lại mốc sau khi ráp sai và xin gợi ý | Mất chữ và phản hồi | Còn run và phản hồi sai, thêm s để tự sửa. Ví trở về theo mốc. |
+
+- **Mỹ thuật** · Ở khổ 768, tranh Góc đón khách và chữ đọc được khi nền làng tối đi. Ô che mưa ở sân vẫn che người (LT-018). Chưa đổi chuyển động.
+- **Giao diện** · Nhật ký phân biệt “Tự sửa đúng” với “Đúng ngay”. Dùng chạm, chuột, Enter, Escape và lọc theo môn. Chưa thử trình đọc màn hình.
+- **Cách chơi** · Mỗi môn một hồ sơ riêng. Sai → quay lại → sửa → ôn đến hạn → đọc nhật ký. Ví lần lượt Toán 28 → 40 → 52, Việt 20 → 30 → 41 (cộng dồn thưởng làng), Anh 8 → 16 → 24. Thẻ thứ hai nhận thay đổi, chưa thử hai lần nộp đồng thời.
+- **Cốt truyện** · Phụ huynh đọc lại đúng vật trẻ làm ở xưởng kể cả khi đổi hồi trong kiểm thử. Chưa thêm hệ quả mới.
+- **Học tập** · Mức cơ bản, cộng có nhớ 25 + 28 rồi 37 + 44, nhận biết danh từ “chiếc bàn” rồi “ngọn đèn”, chia động từ ngôi ba số ít. Chưa loại trừ đoán theo đuôi từ. [Bảng nguồn](docs/47-52/52-bao-phu.md) chỉ dẫn sơ bộ Toán tập 1 bài 2 và Tiếng Việt tập 1 trang 9–10. Anh tham khảo A1 Movers. Thiếu đối chiếu SGK để duyệt.
+- **Kiểm tra** · Node 22.16.0 đạt 327/327, chỉ mục ngoại tuyến khớp. Chromium 131 Linux Canvas mô phỏng 390 × 844 và 768 × 1024, hạt 82, ảnh 768. Chạy `tools/review-recovery-smoke.mjs` và `tools/parent-report-smoke.mjs` với dist cổng 8000. Tải lại khi ngắt mạng, đặt đồng hồ thử qua hạn ôn nên ảnh có ngày 16/12. Chưa đo hiệu năng máy thật hoặc quan sát học sinh.
+
+**15/12/2026 · 09 giờ 12 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · So main `faf9464` và bản đầu `29e651f` với bản sửa trong PR. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md). Chưa hợp nhất.
+
+| Tình huống ở phút đầu | Trước trên main | Sau trên nhánh |
+|---|---|---|
+| LT-015, LT-002 · Toán, cộng cơ bản | [Mẫu đổi khung đèn thành chậu cây](docs/47-52/52-mau-8000.jpg), tiêu điểm rơi về BODY | [Cùng 25 và 28 khung đèn](docs/47-52/52-mau-8001.jpg), tiêu điểm ở tiêu đề. Xem mẫu vẫn 28 vàng. [Đổi câu, 37 + 44 = 81](docs/47-52/52-van-dung.jpg), vàng lên 40. |
+| LT-017 · Tiếng Anh, hiện tại đơn | [Trống sau khi tải lại](docs/47-52/52-rap-8000.jpg) | [Còn run](docs/47-52/52-rap-8001.jpg) và phản hồi sai trong bảng. Thêm s để được runs, ngoại giao 8 → 16, tải lại vẫn 16. |
+
+- Mỹ thuật và truyện. Giữ tranh, bản đồ và tuyến Mầm. Vật đếm ở xưởng xuyên suốt tới lời giải. LT-018 vẫn che người trong sân, không sửa chuyển động.
+- Giao diện. Chuột, chạm mô phỏng, Escape và Enter. Sau xem mẫu và đổi câu, tiêu điểm ở tiêu đề. Khổ 390 cần cuộn để đọc hết phản hồi Anh.
+- Cách chơi. Chỉ lưu chỉ số thẻ Anh đã nộp sai, độc lập với thao tác ráp tiếp. Giữ bản lưu chưa có trường mới và cách chấm. Chưa kiểm đủ khôi phục mốc hoặc hai thẻ trình duyệt đồng thời.
+- Học tập. Câu cộng mới yêu cầu nhập kết quả khác. Ở câu Anh trẻ sửa từ theo chủ ngữ, vẫn có thể thử lần lượt từng chữ. Đã thử thêm danh từ “chiếc bàn” qua trắc nghiệm. Chưa có quan sát trẻ tự vận dụng. [Bảng đối chiếu](docs/47-52/52-bao-phu.md) có 28 địa chỉ tra cứu sơ bộ, không dùng để gắn nhãn SGK.
+- Chromium 131 Linux, 390 × 844 và 768 × 1024, ảnh 390, hồ sơ Người 82, ngoại tuyến, mô phỏng. Node 22.16.0 đạt 325/325, chỉ mục ngoại tuyến khớp. Chưa đo tốc độ trên thiết bị thật, chưa thử trình đọc màn hình. Chờ kiểm chứng trên main trước khi đóng mã.
+
+Từ `faf9464` sau PR #84. Mở **Cài đặt → Xem học liệu** để thấy 18 kỹ năng Toán, 16 Tiếng Việt và 11 Tiếng Anh, hai mức luyện, nhóm kỹ năng và phần chưa bao phủ. [Bảng kiểm kê từng kỹ năng](docs/47-52/52-bao-phu.md) không gán nhãn bài SGK khi chưa xác minh. Học liệu Tiếng Anh hiện tham khảo A1 Movers, không phải chương trình Tiếng Anh 4 trọn vẹn.
+
+- Bộ tạo câu tách khỏi dữ liệu câu hỏi; so sánh 3.600 biến thể trước/sau khớp từng trường, giữ ID, đáp án và biến thể khi tải bản lưu. Mẫu lớp 5 chỉ nằm trong kiểm thử, dùng ID riêng và không sửa bài dở, lịch ôn, ví hay thành tích lớp 4.
+- Node 22.16.0: 324/324, chỉ mục ngoại tuyến khớp. Kịch bản Chromium 131 mô phỏng 390 × 844 và 768 × 1024 đã thử sai → tự sửa → nhận đúng loại thưởng cho từng môn và tải lại ngoại tuyến bảo toàn ví/lịch ôn. Thử tạo biến thể tiếp theo và chống thưởng lặp bằng kiểm thử tự động.
+- Chưa đối chiếu đủ bài/trang Kết nối tri thức, chưa nghiệm thu học liệu với giáo viên, thiết bị thật hoặc học sinh. Không mở lớp 5. LT-017: không ghi đã đóng khi chưa đủ đối chứng ráp chữ và mốc sao lưu. Sau 52, tổng kết và xin duyệt đợt tiếp theo theo lộ trình.
+
 **15/12/2026 · 13 giờ 11** · Main `faf9464` (0.7.0). Mục 52 · [#85 · bad4001](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/PROGRESS.md#doc-hieu-52) (0.8.0 nháp). [LT-023](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-023) đọc hiểu đã sửa trên nhánh, chờ main. LT-022 đã chơi lại cả hai mức. [LT-018](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-018) giữ đầu P2, sửa cần duyệt riêng. Rà tiếp hình, đơn vị, làm tròn và mức khó theo [bảng nguồn](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bad40018cafdf9502cf7e7de13bac51017cac9ea/docs/47-52/52-bao-phu.md). Đầu phiên đọc [nhật ký mới nhất](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md), đối chiếu main, cập nhật cùng [#82](https://github.com/linhhuynh3112-cyber/lang-trang/pull/82) khi còn mở. Chỉ chủ dự án hợp nhất #82. Không tự hợp nhất PR từng bị chặn.
 
 **15/12/2026 · 12 giờ 06** · Main `faf9464` (0.7.0), [Mục 52 · #85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) còn nháp tại [8414740](https://github.com/linhhuynh3112-cyber/lang-trang/blob/84147401d3d4279e5fb78912727c2e2386227c74/PROGRESS.md). Đã đối chiếu kỹ năng với trang in trong bốn sách, có địa chỉ cho 18 kỹ năng Toán và 15 Tiếng Việt. LT-022 đã thử đổi bài sau lời giải và ôn đến hạn, chờ main. Tiếp theo rà ngữ cảnh, hình, đơn vị và hai biến thể mỗi kỹ năng, nhất là đọc hiểu, làm tròn và đổi đơn vị. Chưa kết luận đủ chương trình. Đọc [nhật ký mới nhất](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md) trước khi đối chiếu main và cập nhật #82. LT-018 giữ đầu P2, sửa cần duyệt riêng. Chỉ chủ dự án hợp nhất #82. Không tự hợp nhất PR bị chặn ở tài khoản cũ.

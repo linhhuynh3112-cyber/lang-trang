@@ -1,3 +1,4 @@
+import {workshopPrompt} from './stories.js';
 import {mailReport} from './mail.js';
 import {balanceReport} from './basket-record.js';
 import {historyLimit,practiceReport} from './practice-history.js';
@@ -34,12 +35,15 @@ function nextPractice(s,subject,button,escape,now){
 }
 
 function questionRow(s,r,escape){
- const q=generate(r.subject,s.seed,r.serial,r.level,r.skill,r.advanced?'advanced':'standard');
+ const q=generate(r.subject,s.seed,r.serial,r.level,r.skill,r.advanced?'advanced':'standard',r.skill==='vi-reading'&&r.readingVersion!==2);
+ const prompt=r.workshop>=0?workshopPrompt(q,r.workshop):q.prompt;
+ const legacy=r.subject==='math'&&!r.advanced&&r.workshop===undefined;
  const label=r.status==='open'?(s.pending?.serial===r.serial?'Đang làm':'Chưa hoàn thành'):
   r.status==='sample'?outcomes.sample:r.hint?outcomes.hint:r.retried?outcomes.retry:outcomes.first;
  const detail=[r.retried&&(r.hint||r.status==='open')&&'Đã thử sai',r.hint&&r.status!=='correct'&&'Đã mở gợi ý'].filter(Boolean);
  return `<li><small>${date.format(r.at)} · ${time.format(r.at)} · ${SUBJECTS[r.subject].name} · ${r.advanced?'Nâng cao':'Cơ bản'}</small>
-  <strong>${r.name}</strong>${q.passage?'<p>'+escape(q.passage)+'</p>':''}<p>${escape(q.prompt)}</p>
+  <strong>${r.name}</strong>${q.passage?'<p>'+escape(q.passage)+'</p>':''}<p>${escape(prompt)}</p>
+  ${legacy?'<small>Bản lưu cũ chỉ có đề gốc. Vật trong truyện có thể khác.</small>':''}
   <b>${label}</b>${detail.length?' · '+detail.join(' · '):''}</li>`;
 }
 
