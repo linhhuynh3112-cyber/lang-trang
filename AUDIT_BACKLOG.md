@@ -4,12 +4,12 @@
 
 ## Việc còn mở
 
-Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. [Tổng kết và đề xuất 53–55](PROGRESS.md#sau-52) chờ duyệt. Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
+Ngày 15/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đang triển khai Mục 53 theo [thứ tự 53–55](PROGRESS.md#sau-52). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-018](#lt-018) | Cư dân chen nhau ngay khi tạo làng, trùng chỗ khi làng đông | Lỗi dễ thấy ngay trong phút đầu, cần duyệt sửa | 48, 51 |
+| P2 | [LT-018](#lt-018) | Cư dân chen nhau ngay khi tạo làng, trùng chỗ khi làng đông | Đã thử trên nhánh 0.8.1, chờ xác minh trên main | 48, 51, [Mục 53 · #87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87) |
 | P2 | [LT-002](#lt-002) | Nút “Thử xem” khuất khi chêm kệ sai trên điện thoại | Giữ tiêu điểm nhưng mất dấu nhìn thấy, cần duyệt sửa | Sân chung sau [44](docs/39-46/44.md) |
 | P2 | [LT-013](#lt-013) | Tên nút không phân biệt hai luống hoặc hai bàn | Lỗi trợ năng, cần duyệt | Tưới nước và chia bữa |
 | P2 | [LT-009](#lt-009) | Cốc lớn vẫn trong túi dù khách nói đã lấy ra | Lỗi phản hồi, cần duyệt | Túi hàng sau giao rau |
@@ -99,6 +99,23 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 **Thử lại 14/12/2026 trên main `52da3fa`**, Chromium 158 Linux ngoại tuyến, 768 × 1024 giảm chuyển động. [Cốc lớn ở đầu, giữa sau khi tải lại và cuối](docs/audit/2026-12-14/vi-tri-coc.jpg). Cả ba lần lời kể đều nói đã lấy cốc ra nhưng túi vẫn đủ ba chiếc. Thoát bằng Escape và tải lại giữ `[0,1,0]`. Bỏ dần rồi xếp đủ ba cốc nhỏ được “Thank you!”, chỉ một dấu hoàn tất đơn.
 
 ### LT-018
+
+**15/12/2026 · 15 giờ 29 · Chờ xác minh trên main** · [Mục 53 · #87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87) · [Phiếu, ảnh và chuỗi khung hình](https://github.com/linhhuynh3112-cyber/lang-trang/blob/7914a6b1237954ab4d9b9dae52ab3acacdaa3cda/docs/53.md). Thử trên main 0.8.0 `ca5e8bb` và nhánh 0.8.1 `7914a6b`. Cùng máy Chromium 131 Linux mô phỏng WebGL phần mềm, hạt 82, sáng nắng, giây 4, tâm (−1, 0), 144%, hai khổ, bốn hướng. Tọa độ lấy từ cảnh, không ước lượng theo ảnh.
+
+- Làng chưa xây thêm, 2 và 6 cách 0,414 ô trước sửa, 2,445 ô sau sửa. Ở mức chơi 106% nhìn thấy khoảng trống cạnh bếp.
+- Năm nhà cấp 2 như mẫu trước, cặp 5 và 27 cùng cặp 23 và 31 trùng chỗ trên main. Trên nhánh, cặp gần nhất 0 và 24 cách 0,573 ô. Quan sát riêng 390 × 844 khi chuyển sang mưa, ở 4,1 rồi 4,4 và 4,8 giây. Chưa thấy trùng lại, một số ô vẫn che nhau theo góc nhìn.
+- Điểm dừng cũ có thể lặp và hai người có thể né dọc cùng đường. Nhánh đặt chỗ khi lập chuyến và cho bước ngang khi gặp người đứng yên. Hai biểu hiện chưa đủ để khẳng định cùng nguyên nhân. Không đổi lịch, nghề hay dữ liệu sản xuất.
+
+Đo độc lập trên nhánh, mỗi cảnh chạy liên tục ít nhất 60 giây. Tạo làng qua giao diện, sau đó mở ngoại tuyến hồ sơ thử đông. Đếm ID không âm kể cả 800 và 801. Khoảng cách theo ô, mỗi lần lấy mẫu dùng một danh sách vị trí vừa vẽ. Không thấy trùng chính xác trong các mẫu dưới đây.
+
+| Hồ sơ và hạt | Rộng | Số ID | Số mẫu | Nhỏ nhất 2 và 6 | Cặp gần nhất và khoảng cách |
+|---|---:|---:|---:|---:|---|
+| Mới · 3407727025 | 390 | 8 | 188 | 2,445 | 6 và 801 · 0,823 |
+| Đông · 82 | 390 | 33 | 147 | 1,738 | 7 và 26 · 0,333 |
+| Mới · 1551457166 | 768 | 8 | 131 | 2,445 | 1 và 7 · 0,684 |
+| Đông · 82 | 768 | 33 | 72 | 1,738 | 7 và 26 · 0,267 |
+
+Mô phỏng logic riêng 10 lần/giây qua đổi ca vẫn có người đi sát nhau, có lúc khoảng 0,04 ô trong làng đông. Chưa suy ra đã hết che khuất. Thử bổ sung 216 cấu hình với 20.685 vị trí ở các buổi có giảm chuyển động không thấy trùng. Cần kiểm tra lại đúng bản trên main sau hợp nhất, cả lúc người đi ngang nhóm đang làm việc và khi chạm chọn dưới ô. [Nhật ký](#audit-cu-dan-53).
 
 **15/12/2026 · 15 giờ 03 · main 0.8.0 `10ff816`** · Hạ, chiều mưa, WebGL phần mềm, DPR 1, chỉ tính cư dân có ID không âm. Đo riêng hai tình huống, giữ đầu P2. Đề xuất 53 chờ duyệt.
 
@@ -578,3 +595,9 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 - Main [10ff816](https://github.com/linhhuynh3112-cyber/lang-trang/commit/10ff816f067a8bb558d3c2ea6f1ad9d0abbbe5fc) · [PR tài liệu #86](https://github.com/linhhuynh3112-cyber/lang-trang/pull/86). Chromium 131 Linux mô phỏng 390 × 844 và 768 × 1024, chuột, phím, chạm, giảm chuyển động ở khổ lớn khi chơi sân chung. Hồ sơ thử riêng Người, thung lũng, hạt 82, đã giao cà rốt, hẹn giỏ. Canvas ngoại tuyến, chọn việc qua giao diện, thử sai, xin gợi ý, Escape, tải lại, tự sửa và xem kết quả. WebGL phần mềm riêng cho [LT-018](#lt-018).
 - Trong phút đầu, lời nhờ của Mực nêu rõ số cm nhưng khi sai có thể khuất nút [LT-002](#lt-002), hình chưa giúp đo [LT-012](#lt-012). Tưới và chia bữa luyện đếm từng phần. Mầm khóa van, Vừng mời năm người. [LT-013](#lt-013) và [LT-014](#lt-014) còn mở. Chơi lại tưới vẫn chỉ có ba việc hoàn thành, ví 28 vàng, 20 năng lượng, 8 ngoại giao, kho và lô giao không đổi. Không thấy lỗi JavaScript trong tuyến này.
 - Node 22.16.0 đạt 333/333, chỉ mục ngoại tuyến khớp, [LT-016](#lt-016) còn chờ máy thật. Chưa đo hiệu năng thiết bị, nghe trình đọc màn hình hoặc quan sát trẻ. [Đánh giá và phạm vi học](PROGRESS.md#san-chung-080). Không sửa game, chờ duyệt 53–55.
+
+<a id="audit-cu-dan-53"></a>
+### 15/12/2026 · 15 giờ 29 · 0.8.0 → nhánh 0.8.1 · Cư dân và xe của Mầm
+
+- Main `ca5e8bb` và [Mục 53 · #87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Chơi cả hai khổ 390 × 844, 768 × 1024 bằng chuột, phím và chạm mô phỏng. Theo chân cư dân, đổi buổi, trở về sân rồi vào việc của Mầm. Cân lệch 1 và 5 kg, thấy bên phải nặng hơn 4 kg, thoát, mở lại ngoại tuyến, chuyển giỏ 2 kg sang trái, đạt 3 và 3 kg. Xe đi tiếp, ví vẫn 28/20/8.
+- [LT-018](#lt-018) giữ đầu P2, chờ main. 335/335 kiểm thử trên nhánh, chỉ mục và cập nhật ngoại tuyến đạt. Mục tiêu học là so sánh hai tổng. Chưa có căn cứ gắn mức khó với một bài cụ thể trong SGK. Chưa kiểm tra máy thật, người học hoặc trình đọc màn hình. LT-016 vẫn chờ iOS. Lượt kế tiếp kiểm tra PR và main trước khi chọn việc.
