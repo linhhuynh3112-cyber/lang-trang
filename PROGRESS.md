@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="xuong-58"></a>
+## 58 · Xưởng mộc của Mực · 0.8.7 · 16/12/2026
+
+Nhánh `codex/xuong-58` từ main `0b52d55`. [Phiếu, ảnh và kết quả](docs/58/README.md) · [LT-012](AUDIT_BACKLOG.md#lt-012). Đọc hai thước, chia một thanh gỗ cho hai kệ, đổi chỗ hoặc dời đường cắt. Dùng lại 3 + 4 khi đảo khe không còn đúng. Kiểm tra bốn lượt trên hai khổ, lưu cũ, ngoại tuyến, hai thẻ và Node 22 đạt 361/361. Chờ xác minh trên main. Chưa quan sát trẻ hay thử máy thật.
+
 <a id="thuoc-57"></a>
 ## 57 · Hai vạch thước của Mực · 0.8.6 · 16/12/2026
 

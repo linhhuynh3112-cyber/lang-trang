@@ -1,3 +1,4 @@
+import {validWood,woodMove,inWorkshop} from './wood.js';
 import {noteFor} from './supper.js';
 import {validMail,openLetter,currentLetter,directions,tip,checkLetter} from './mail.js';
 import {original} from './basket-lesson.js';
@@ -17,6 +18,7 @@ export function validTrip(t){
  return !!t&&validMail(t)&&natural(t.rev)&&natural(t.round)&&stages.includes(t.stage)&&Array.isArray(t.slots)&&t.slots.length===3&&t.slots.every(n=>[-1,0,1].includes(n))&&validRecords(t)&&
  [1,2,3].includes(t.force)&&[1,2,3].includes(t.catcher)&&[0,1].includes(t.sail)&&[0,1].includes(t.path)&&natural(t.steps)&&t.steps<=3&&typeof t.delivered==='boolean'&&
  (t.task===''||activities.includes(t.task))&&Array.isArray(t.pieces)&&t.pieces.length<=12&&t.pieces.every(n=>natural(n)&&n<8)&&
+ validWood(t)&&
  (t.task!=='shelf'||(t.pieces.length<=1||t.pieces.length===4)&&t.pieces.every((n,i)=>n<=[5,2,2,1][i]))&&
  Array.isArray(t.done)&&t.done.length<=activities.length&&new Set(t.done).size===t.done.length&&t.done.every(n=>activities.includes(n))&&
  [-1,0,1,2].includes(t.dish)&&['','basket','table'].includes(t.promise)&&Array.isArray(t.keepsakes)&&t.keepsakes.length<=2&&new Set(t.keepsakes).size===t.keepsakes.length&&t.keepsakes.every(n=>['basket','table'].includes(n))&&Object.hasOwn(loads,t.cargo)&&
@@ -104,6 +106,12 @@ export function cartMove(s,planet,revision,op,value){
  const t=trip(s);
  if(t.rev!==revision)return 'Chuyến xe đã thay đổi. Em hãy xem lại xe.';
  const n=Number(value),v=s.worlds[planet];
+ if(op==='workshop'||inWorkshop(t)){
+  const error=woodMove(s.seed,t,op,value);
+  if(error)return error;
+  if(op!=='hint')t.feedback='';
+  t.rev++;v.cartTrip=t;return '';
+ }
  const editingCup=t.task==='order'&&(op==='swap'||op==='remove');
  const measuring=t.task==='shelf'&&(op==='mark'||op==='slide');
  if(t.task&&!measuring&&!editingCup&&!['back','undo','remove','take','transfer','piece','check','hint'].includes(op))return 'Em hãy cất đồ trên bàn trước.';
@@ -166,6 +174,7 @@ export function cartMove(s,planet,revision,op,value){
  }else if(op==='supper'&&planet==='earth'&&t.delivered&&t.stage==='arrived'&&t.keepsakes.length&&t.supper!=='shared'&&['0','1'].includes(value)){
   t.supper=n===noteFor(s,t).target?'shared':'retry';
  }else if(op==='activity'&&t.delivered&&activities.includes(value)){
+  delete t.wood;
   t.task=value;t.pieces=[];
   if(value==='shelf'&&t.done.includes('shelf'))t.pieces=[0,2,0,1];
   if(value==='message'){
