@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='837db079c7243726';
+const version='85bf96784d1cf72f';
 const release={"version":"0.8.0","date":"2026-12-15","title":"Học liệu và nguồn","changes":["Mở Cài đặt → Xem học liệu để xem các kỹ năng Toán, Tiếng Việt và Tiếng Anh đang có trong game.","Thông tin học liệu nói rõ đâu là bài tự biên soạn và phần nào chưa được đối chiếu với sách.","Bài đang làm, lịch ôn và phần thưởng vẫn giữ như trước. Không mở lớp 5 trong bản này."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -8,7 +8,7 @@ const assets={
  "adventure-ui.css": "sha256-wtN1CSXWwQDy5/vXTAvvhttOSBuFPVFKK2QyoMB3+Zo=",
  "adventure.js": "sha256-lwYKJPsLnNhTDuIc5UOh7lz0MX8PJ+u6XaiVJw1+aqo=",
  "answer-reactions.js": "sha256-TmGP/vlfGtSC9n8n4+v5BqAXP8ceHACqWEDzMOA1wHQ=",
- "app.js": "sha256-iGqDufatdTWA1pbwdr4ZmqQsMSEw260v/Z7N7Ik6MKI=",
+ "app.js": "sha256-+sXG93Z7rkihSoLujoUKDTjzjRZpUijjk5QF7Z+VS+4=",
  "art.js": "sha256-F1U6HMHb9j7nltDw4HhKS3CG8l7dApp7NUU0hBSgXLA=",
  "assets/adviser-beast.webp": "sha256-L3BFk132DVDOc/VZ+futDJPrCLfCZ5FvIiqeK5acyMY=",
  "assets/adviser-demon.webp": "sha256-WvdWJwZgPDftxe5PEr1mQ4GOSHwY36qqppnwCmDvydQ=",
@@ -469,7 +469,7 @@ const assets={
  "space-panel.js": "sha256-JlZehJTXwHkdEaJ9pVfLBAmXoPsDA27Ocf6wdPZ5x0U=",
  "space-trade.js": "sha256-fNm40OKq7X+aVZMm/8xtd3/nlwHdSnTQoSsH+wxjWPA=",
  "square-comedy.js": "sha256-/+n3pZXsYajHoztcygnGekzD/p3Omx+O13DiwWOi9sI=",
- "store.js": "sha256-8Ss0VuKz2J0OGINmocIaC+vF20O3Kl6xU5eaylkeVu8=",
+ "store.js": "sha256-pHTP4TWdr0ofA3T5c6wm+W7hZAAvu5X2V60d3b8t+2k=",
  "stories.js": "sha256-/eyt6PLO/+y7tH+4rzP753e7gF2ThnxMVzKtq7zW5fo=",
  "style.css": "sha256-qxCAlmsBjM66w3mI4rC574SJr7kldox56MVugJ93+ec=",
  "supper-lesson.js": "sha256-fvxSxsN19gWa7gaI95lI3LQXJAIe69dHfjem5Lh/ss4=",

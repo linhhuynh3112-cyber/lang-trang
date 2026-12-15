@@ -996,11 +996,12 @@ function learningPanel(){
  const q=learn.result?.q??questionFrom(state);
  if(!q)return {title:sub.name,body:button('next-question','Mở câu hỏi','button primary')};
  const chapter=storyAt(story.index-story.part+subjects.indexOf(subject)),inStory=story.task.subject===subject;
+ const promptText=inStory&&subject==='math'?workshopPrompt(q,story.episode):q.prompt;
  const done=learn.result?.correct===true,wrong=learn.result?.correct===false;
  const pending=state.pending;
  if(!done&&pending?.help==='worked'){
   return {title:'Đã học mẫu · '+q.skillName,glyph:sub.icon,body:`<div class="question">
-   ${q.passage?'<blockquote>'+escape(q.passage)+'</blockquote>':''}<h3>${escape(q.prompt)}</h3>
+   ${q.passage?'<blockquote>'+escape(q.passage)+'</blockquote>':''}<h3>${escape(promptText)}</h3>
    <strong>Lời giải</strong><p>${escape(q.explain)}</p><p>Em hãy vận dụng cách làm vào một câu mới cùng kỹ năng để nhận thưởng.</p>
    ${button('lesson-replace','Làm câu cùng kỹ năng','button primary')}</div>`};
  }
@@ -1085,7 +1086,7 @@ function learningPanel(){
  <p>${automatic?'Đúng ngay hai lần liền cùng kỹ năng, em sẽ lên mức Nâng cao. Nếu em thử sai hoặc cần gợi ý, câu sau của kỹ năng đó sẽ ở mức Cơ bản.':'Em đang chọn một mức cho cả môn. Chọn Tự động để thay đổi mức theo từng kỹ năng.'}</p></details>
  <div class="lesson-bounty">${automatic?'Tự động · ':''}${difficulty==='advanced'?'Nâng cao (+50%)':'Cơ bản'} ${price({[subject]:payout})} · Làng +${bonusRates(state)[subject]}%</div>
  <div class="question"><span class="question-skill">${icon(sub.icon)} ${escape(q.skillName)}</span>
- ${passage?`<blockquote>${passage}</blockquote>`:''}<h3>${escape(inStory&&subject==='math'?workshopPrompt(q,story.episode):q.prompt)}</h3>
+ ${passage?`<blockquote>${passage}</blockquote>`:''}<h3>${escape(promptText)}</h3>
  ${model?`<details class="model-case" ${learn.modelOpen?'open':''}><summary>Thử bằng mô hình</summary>${model}</details>`:''}
  ${tools?`<div class="lesson-tool">${tools}</div>`:''}
  ${subject==='math'&&learn.pad?`<div class="scratchpad"><canvas aria-label="Giấy nháp để vẽ hoặc viết phép tính"></canvas>${button('erase-pad','Xóa nét','text-button')}</div>`:''}
@@ -1386,13 +1387,22 @@ function useLessonHelp(action,index){
   }
   learn.result=null;
   renderDialog();
+  if(layer==='learn'&&dialog.open&&(action==='solution'||action==='replace')){
+   dialog.querySelector('.panel-body').scrollTop=0;
+   dialog.querySelector('h2').focus({preventScroll:true});
+  }
  });
 }
 function resumeLesson(pending){
  learn={subject:pending.subject,skill:pending.auto?'':pending.skill,level:pending.level,serial:pending.serial,settingsOpen:learn.settingsOpen??false,chosen:'',result:null};
- if(pending.subject==='en'&&pending.retried&&Number.isInteger(pending.wrongChoice)){
-  const q=questionFrom(state),chosen=q?.options[pending.wrongChoice];
-  if(chosen&&chosen!==q.answer)Object.assign(learn,{choice:true,chosen,retried:true,result:{q,correct:false},reaction:nextReaction(false,true)});
+ if(pending.subject==='en'&&pending.retried){
+  const q=questionFrom(state),ids=pending.wrongPieces;
+  let chosen=q.options[pending.wrongChoice];
+  if(ids){
+   const kind=challenge(q),bank=pieces(q,kind);
+   chosen=joinPieces(q,kind,ids.map(i=>bank[i]));
+  }
+  if(chosen&&chosen!==q.answer)Object.assign(learn,{choice:!ids,ids:ids?.slice(),chosen,retried:true,result:{q,correct:false},reaction:nextReaction(false,true)});
  }
 }
 function ask(subject,skill='',fresh=false,selection,guide){
@@ -1800,7 +1810,7 @@ const menuActions={
   if(!q||!option||q.id!==learn.subject+'-'+learn.serial)return;
   transact(s=>{
    const before=dailyQuest(s).progress;
-   const result=submitLesson(s,q.id,option,Object.fromEntries(subjects.map(k=>[k,SUBJECTS[k].award])),!learn.choice&&challenge(q)!=='choice');
+   const result=submitLesson(s,q.id,option,Object.fromEntries(subjects.map(k=>[k,SUBJECTS[k].award])),!learn.choice&&challenge(q)!=='choice',lesson.ids);
    if(result.error)return result;
    result.advanced=dailyQuest(s).progress>before;
    result.cupChanged=recordCup(s,result.correct,q);return result;

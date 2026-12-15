@@ -1,3 +1,4 @@
+import {challenge,pieces,joinPieces} from './challenges.js';
 import {validStamps} from './seasonal-fairs.js';
 import {validKite} from './kite.js';
 import {validFront} from './plot-plan.js';
@@ -47,6 +48,10 @@ function validate(s){
     !Object.keys(CURRENCIES).every(k=>record(s.progress?.[k])&&Object.values(s.progress[k]).every(amount)))return false;
  if(![s.active,s.origin,s.race].every(k=>typeof k==='string'))return false;
  if(s.pending?.wrongChoice!==undefined&&(!Number.isInteger(s.pending.wrongChoice)||s.pending.wrongChoice<0||s.pending.wrongChoice>15))return false;
+ if(s.pending?.wrongPieces!==undefined){
+  if(s.pending.subject!=='en'||s.pending.wrongChoice!==undefined||!s.pending.retried)return false;
+  if(!submittedText(questionFrom(s),s.pending.wrongPieces))return false;
+ }
  if(s.pending?.adaptive!==undefined&&typeof s.pending.adaptive!=='boolean')return false;
  if(s.pending&&(typeof s.pending.subject!=='string'||!Object.hasOwn(CURRENCIES,s.pending.subject)||s.pending.skill?.length>128))return false;
  if(s.savedAt!==undefined&&(!amount(s.savedAt)||s.savedAt>8640000000000000))return false;
@@ -212,11 +217,27 @@ export function grade(state,id,answer,awards,constructed=false){
  return {correct:true,amount,q,promoted};
 }
 
+// Persist indices only, never arbitrary input or a player's unsubmitted draft.
+function submittedText(q,ids){
+ if(!Array.isArray(ids)||!ids.length||ids.length>64)return '';
+ const kind=challenge(q);
+ if(kind!=='spell'&&kind!=='tiles')return '';
+ const bank=pieces(q,kind);
+ if(new Set(ids).size!==ids.length||!ids.every(i=>amount(i)&&i<bank.length))return '';
+ return joinPieces(q,kind,ids.map(i=>bank[i]));
+}
+
 // grade() leaves incorrect guesses untouched. Only a submitted attempt is saved.
-export function submitLesson(s,id,answer,awards,constructed=false){
+export function submitLesson(s,id,answer,awards,constructed=false,ids){
  const result=grade(s,id,answer,awards,constructed);
  if(result.correct===false&&result.q.subject==='en'){
   const index=constructed?undefined:result.q.options.indexOf(answer);
+  const attempt=constructed&&answer&&submittedText(result.q,ids)===answer?ids:undefined;
+  if(JSON.stringify(attempt)!==JSON.stringify(s.pending.wrongPieces)){
+   if(attempt)s.pending.wrongPieces=attempt.slice();
+   else delete s.pending.wrongPieces;
+   result.attemptSaved=true;
+  }
   if(index!==s.pending.wrongChoice){
    if(constructed)delete s.pending.wrongChoice;
    else s.pending.wrongChoice=index;

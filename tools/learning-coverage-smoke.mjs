@@ -44,6 +44,66 @@ try{
    assert.deepEqual((await read()).wallet,corrected.wallet);assert.deepEqual((await read()).reviews,corrected.reviews);
    await ctx.setOffline(false);
   }
+  // LT-017. Restore the submitted attempt, then finish it without retyping.
+  {
+   const s=structuredClone(start);startPractice(s,'en','en-present');
+   await p.evaluate(([k,v])=>localStorage.setItem(k,v),[STORAGE_KEY,encodeSave(s)]);
+   await p.reload();await p.locator('#scene').waitFor();await ctx.setOffline(true);
+   await act('learn').click();
+   const spell=async letters=>{for(const letter of letters)await p.locator('[data-act=piece]:enabled').filter({hasText:letter}).first().tap()};
+   const line=p.locator('.work-line output');
+   await spell('run');await act('check-answer').tap();await p.locator('.reaction.try').waitFor();
+   await act('hint').tap();await close();await p.reload();await act('learn').tap();
+   const restored=await line.innerText();
+   assert.equal(restored,'run');
+   await p.locator('.reaction.try').waitFor();
+   assert.equal((await read()).wallet.en,8);
+   await spell('s');await act('check-answer').press('Enter');
+   await p.locator('.reaction.good').waitFor();assert.equal((await read()).wallet.en,16);
+   await close();await p.reload();assert.equal((await read()).wallet.en,16);
+   await ctx.setOffline(false);
+  }
+  // LT-015 / LT-002. The worked example must preserve the displayed story,
+  // including after an offline reload. Never award for opening the solution.
+  for(const index of [0,1,3,6])for(const level of ['standard','advanced']){
+   const s=structuredClone(start);
+   s.dynamic.index=index;
+   assert.equal(startPractice(s,'math','m-add',true,level),'');
+   const q=questionFrom(s);
+   await p.evaluate(([k,v])=>localStorage.setItem(k,v),[STORAGE_KEY,encodeSave(s)]);
+   await p.reload();await p.locator('#scene').waitFor();
+   await ctx.setOffline(true);
+   await act('learn').tap();
+   const prompt=p.locator('dialog[open] .question h3');
+   const original=await prompt.innerText();
+   if(index===1||level==='advanced')assert.equal(original,q.prompt);
+   else assert.ok(original.includes(['khung đèn','chậu cây','thẻ ngắm sao'][index/3]));
+   await act('hint').click();await act('lesson-step').tap();
+   const step=p.locator('[data-act=lesson-try]');
+   await step.filter({hasText:'Trừ'}).tap();
+   await step.filter({hasText:'Cộng'}).tap();
+   await act('lesson-solution').press('Enter');
+   await act('lesson-replace').waitFor();
+   assert.equal(await prompt.innerText(),original);
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'panel-title');
+   assert.ok((await p.locator('dialog[open]').innerText()).includes(q.explain));
+   const worked=await read();
+   assert.deepEqual(worked.wallet,s.wallet);
+   assert.deepEqual(worked.counts,s.counts);
+   assert.equal(worked.practiceLog['m-add'].outcome,'sample');
+   await close();await p.reload();await act('learn').click();
+   assert.equal(await prompt.innerText(),original);
+   assert.deepEqual((await read()).practiceLog,worked.practiceLog);
+   await act('lesson-replace').press('Enter');
+   await act('check-answer').waitFor();
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'panel-title');
+   const next=questionFrom(await read());
+   assert.equal(next.skill,q.skill);
+   assert.notEqual(next.id,q.id);
+   assert.notEqual(await prompt.innerText(),original);
+   await close();await ctx.setOffline(false);
+  }
+  console.log(width,'worked examples, focus and offline resume, 4 contexts × 2 levels');
   assert.deepEqual(errors,[]);console.log(width,'coverage, three retries, rewards, review and offline reload');
   await ctx.close();
  }

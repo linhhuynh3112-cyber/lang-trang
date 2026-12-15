@@ -3,6 +3,19 @@
 
 ## Mục 52 · Học liệu và nguồn · 0.8.0 (bản nháp)
 
+**15/12/2026 · 09 giờ 12 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · So main `faf9464` và bản đầu `29e651f` với bản sửa trong PR. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md). Chưa hợp nhất.
+
+| Tình huống ở phút đầu | Trước trên main | Sau trên nhánh |
+|---|---|---|
+| LT-015, LT-002 · Toán, cộng cơ bản | [Mẫu đổi khung đèn thành chậu cây](docs/47-52/52-mau-8000.jpg), tiêu điểm rơi về BODY | [Cùng 25 và 28 khung đèn](docs/47-52/52-mau-8001.jpg), tiêu điểm ở tiêu đề. Xem mẫu vẫn 28 vàng. [Đổi câu, 37 + 44 = 81](docs/47-52/52-van-dung.jpg), vàng lên 40. |
+| LT-017 · Tiếng Anh, hiện tại đơn | [Trống sau khi tải lại](docs/47-52/52-rap-8000.jpg) | [Còn run](docs/47-52/52-rap-8001.jpg) và phản hồi sai trong bảng. Thêm s để được runs, ngoại giao 8 → 16, tải lại vẫn 16. |
+
+- Mỹ thuật và truyện. Giữ tranh, bản đồ và tuyến Mầm. Vật đếm ở xưởng xuyên suốt tới lời giải. LT-018 vẫn che người trong sân, không sửa chuyển động.
+- Giao diện. Chuột, chạm mô phỏng, Escape và Enter. Sau xem mẫu và đổi câu, tiêu điểm ở tiêu đề. Khổ 390 cần cuộn để đọc hết phản hồi Anh.
+- Cách chơi. Chỉ lưu chỉ số thẻ Anh đã nộp sai, độc lập với thao tác ráp tiếp. Giữ bản lưu chưa có trường mới và cách chấm. Chưa kiểm đủ khôi phục mốc hoặc hai thẻ trình duyệt đồng thời.
+- Học tập. Câu cộng mới yêu cầu nhập kết quả khác. Ở câu Anh trẻ sửa từ theo chủ ngữ, vẫn có thể thử lần lượt từng chữ. Đã thử thêm danh từ “chiếc bàn” qua trắc nghiệm. Chưa có quan sát trẻ tự vận dụng. [Bảng đối chiếu](docs/47-52/52-bao-phu.md) có 28 địa chỉ tra cứu sơ bộ, không dùng để gắn nhãn SGK.
+- Chromium 131 Linux, 390 × 844 và 768 × 1024, ảnh 390, hồ sơ Người 82, ngoại tuyến, mô phỏng. Node 22.16.0 đạt 325/325, chỉ mục ngoại tuyến khớp. Chưa đo tốc độ trên thiết bị thật, chưa thử trình đọc màn hình. Chờ kiểm chứng trên main trước khi đóng mã.
+
 Từ `faf9464` sau PR #84. Mở **Cài đặt → Xem học liệu** để thấy 18 kỹ năng Toán, 16 Tiếng Việt và 11 Tiếng Anh, hai mức luyện, nhóm kỹ năng và phần chưa bao phủ. [Bảng kiểm kê từng kỹ năng](docs/47-52/52-bao-phu.md) không gán nhãn bài SGK khi chưa xác minh. Học liệu Tiếng Anh hiện tham khảo A1 Movers, không phải chương trình Tiếng Anh 4 trọn vẹn.
 
 - Bộ tạo câu tách khỏi dữ liệu câu hỏi; so sánh 3.600 biến thể trước/sau khớp từng trường, giữ ID, đáp án và biến thể khi tải bản lưu. Mẫu lớp 5 chỉ nằm trong kiểm thử, dùng ID riêng và không sửa bài dở, lịch ôn, ví hay thành tích lớp 4.

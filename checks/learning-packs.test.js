@@ -58,3 +58,34 @@ test('unpublished grade 5 fixture has its own IDs and never changes grade 4 save
  assert.equal(encodeSave(s),before);
  assert.ok(!JSON.stringify(SKILLS).includes('g5-test'));
 });
+
+test('LT-017 keeps submitted English pieces separate from edits and choice retries',async()=>{
+ const {pieces,challenge}=await import('../dist/challenges.js');
+ const {usable}=await import('../dist/store.js');
+ for(const skill of ['en-present','en-continuous']){
+  const s=newGame('earth','valley','human','female',82),awards={en:8};
+  startPractice(s,'en',skill,true,skill==='en-present'?'standard':'advanced');
+  const q=questionFrom(s),kind=challenge(q),bank=pieces(q,kind);
+  assert.equal(kind,skill==='en-present'?'spell':'tiles');
+  const ids=[0];
+  assert.equal(submitLesson(s,q.id,bank[0],awards,true,ids).attemptSaved,true);
+  ids.push(1);
+  const copy=decodeSave(encodeSave(s));
+  assert.deepEqual(copy.pending.wrongPieces,[0]);
+  for(const bad of [[0,0],[-1],[bank.length],[],['0'],null]){
+   const broken=structuredClone(copy);
+   broken.pending.wrongPieces=bad;
+   assert.equal(usable(broken),false);
+  }
+  const wrong=q.options.find(x=>x!==q.answer);
+  submitLesson(copy,q.id,wrong,awards);
+  assert.equal(copy.pending.wrongPieces,undefined);
+  submitLesson(copy,q.id,bank[1],awards,true,[1]);
+  assert.equal(copy.pending.wrongChoice,undefined);
+  assert.deepEqual(copy.pending.wrongPieces,[1]);
+  assert.equal(copy.wallet.en,8);
+  assert.equal(submitLesson(copy,q.id,q.answer,awards,true).correct,true);
+  assert.equal(copy.pending,null);
+  assert.ok(submitLesson(copy,q.id,q.answer,awards,true).error);
+ }
+});
