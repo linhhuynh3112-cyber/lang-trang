@@ -572,3 +572,14 @@ canvas.room-scene:active{cursor:grabbing}
 .cup-shop .cart-feedback+.cup-pair button:first-child{background:#215e51;color:white}
 .cup-bag em{position:absolute;top:.12rem;right:.12rem;background:#943818;color:white;border-radius:50%;font:bold 1rem/1.4rem sans-serif;width:1.4rem}
 .cup-bag button:has(em){box-shadow:inset 0 0 0 2px #943818}
+
+/* Kệ của Mực */
+.shelf-lab{text-align:center}
+.shelf-step,.shelf-adjust,.measure-keys{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.3rem}
+.shelf-step{color:#164f44;margin:.4rem 0}
+.shelf-step span:not(:empty){background:#f6dfab;border-radius:.4rem;padding:.15rem .4rem;color:#663919;font-weight:700}
+.measure-keys{gap:3px;margin-bottom:.55rem}
+.measure-keys button{background:#ffe5a4;flex:1}
+.shelf-adjust button{flex:auto}
+.shelf-lab .cart-btn:focus-visible{outline-offset:-3px}
+.shelf-lab+.cart-feedback{padding:.45rem .6rem}

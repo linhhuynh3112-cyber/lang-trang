@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="thuoc-57"></a>
+## 57 · Hai vạch thước của Mực · 0.8.6 · 16/12/2026
+
+Nhánh `codex/thuoc-57` từ main `a95cfbf`. [Phiếu và ảnh](docs/57/README.md) · [LT-012](AUDIT_BACKLOG.md#lt-012) chờ xác minh trên main. Đọc hai vạch, dịch thước, kê lại một kệ có khe khác. Hạt 82, dùng 3 cm ở kệ thứ hai không còn đúng. Sáu tổ hợp khe và màn hình, kiểm tra ngoại tuyến, bản lưu cũ, hai thẻ và Node 22 đạt 357/357. Chưa quan sát học sinh giải thích phép trừ, chưa thử máy thật. Lượt sau đối chiếu main và nhật ký trước khi chọn việc tiếp theo.
+
 <a id="tui-56"></a>
 ## 56 · Soạn túi theo lời khách · 0.8.5 · 15/12/2026
 

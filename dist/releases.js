@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.6',date:'2026-12-16',title:'Hai vạch thước của Mực',
+  changes:[
+   'Ở sân chung, tìm vạch sàn và vạch chân kệ trên thước. Lấy hiệu để chọn miếng chêm và nhìn sách nghiêng về bên nào.',
+   'Dịch thước để đo lại cùng một khe. Khi kệ đứng vững, quay lại giúp Mực kê chiếc kệ thứ hai.'
+  ]
+ },
+ {
   version:'0.8.5',date:'2026-12-15',title:'Soạn túi theo lời khách',
   changes:[
    'Ở sân chung, nghe hoặc đọc lời khách rồi xếp cốc. Chạm vào từng chiếc để đổi cỡ hoặc lấy riêng cốc thừa ra.',
