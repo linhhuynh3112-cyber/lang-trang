@@ -1,6 +1,14 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.0',date:'2026-12-15',title:'Học liệu và nguồn',
+  changes:[
+   'Mở Cài đặt → Xem học liệu để xem các kỹ năng Toán, Tiếng Việt và Tiếng Anh đang có trong game.',
+   'Thông tin học liệu nói rõ đâu là bài tự biên soạn và phần nào chưa được đối chiếu với sách.',
+   'Bài đang làm, lịch ôn và phần thưởng vẫn giữ như trước. Không mở lớp 5 trong bản này.'
+  ]
+ },
+ {
   version:'0.7.0',date:'2026-12-15',title:'Bên cánh bướm',
   changes:[
    'Trong Xây dựng, đi tìm dấu thiên nhiên hoặc thử đặt vườn gần đó. Xem đường đi và số vàng còn lại trước khi xây.',

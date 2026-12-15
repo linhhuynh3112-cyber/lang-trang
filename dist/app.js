@@ -1,3 +1,4 @@
+import {learningCoverage,learningSources,coverageGaps} from './learning-coverage.js';
 import {supper,reply as supperReply} from './supper.js';
 import {currentLetter} from './mail.js';
 import {appointment} from './meal-view.js';
@@ -56,7 +57,7 @@ import {guides,guideName,rank,takePath,readyToReturn,finishVisit,itemAt,closet,b
 import {garment} from './wardrobe-art.js';
 import {skies} from './climate.js';
 import {challenge,pieces,joinPieces,words,clean} from './challenges.js';
-import {SUBJECTS,SKILLS,SOURCES} from './questions.js';
+import {SUBJECTS,SKILLS} from './questions.js';
 import {
  PLANETS,TERRAINS,RACES,ERAS,TIERS,BUILDINGS,CURRENCIES,activeVillage,buildCount,studyCount,dailyQuest,questList,
  getBuildName as baseBuildingName,getCost,capacity,upgrades,upgrade,canAfford,key,terrainWater,terrainAt,
@@ -1342,12 +1343,21 @@ function settingsPanel(){
   <label class="setting-row"><span><strong>Bầu trời trong làng</strong><br>Tự đổi theo ngày và mùa trong game.</span><select id="sky-preset"><option value="">Tự nhiên</option>${skies[state.active].map(([v,n])=>`<option value="${v}" ${scene.skyPreset===v?'selected':''}>${n}</option>`).join('')}</select></label>
   ${canSpaceVillage(activeVillage(state))?`<div class="setting-row"><div><strong>Làng mở đầu</strong><p>Giãn nhà, trường và vườn để chừa thêm lối đi.</p></div>${button('space-village','Giãn bố cục','button secondary')}</div>`:''}
   <div class="setting-row"><div><strong>Lưu và khôi phục</strong><p>${archiveWarning?'Chưa sao lưu được lịch sử. Hãy tải tệp về máy.':'Tạo mốc, tải bản sao hoặc mở lại làng cũ.'}</p></div>${button('saves','Sổ lưu làng','button secondary')}</div>
-  <div class="setting-row"><div><strong>Thông tin học tập</strong><p>Xem nguồn kỹ năng Toán, Tiếng Việt và Tiếng Anh.</p></div>${button('about','Xem nguồn','button secondary')}</div>
+  <div class="setting-row"><div><strong>Thông tin học tập</strong><p>Xem những kỹ năng có thể luyện và phần chưa có trong game.</p></div>${button('about','Xem học liệu','button secondary')}</div>
   <div class="setting-row"><div><strong>Thế giới mới</strong><p>Em có thể tải bản sao của thế giới đang chơi trước khi tạo thế giới mới.</p></div>${button('reset','Tạo thế giới mới','button secondary warning')}</div></div>`};
 }
 function aboutPanel(){
- return {title:'Nguồn học tập',glyph:'book',body:`<p>Các câu hỏi trong trò chơi được biên soạn lại theo kỹ năng và được tạo biến thể khi em luyện tập.</p>
- <ul class="sources">${Object.entries(SOURCES).filter(([key])=>key!=='E1').map(([,name])=>`<li>${name}</li>`).join('')}<li><a target="_blank" rel="noopener noreferrer" href="https://www.cambridgeenglish.org/vn/exams-and-tests/movers/preparation/">Cambridge English A1 Movers</a>, tài liệu từ vựng và cẩm nang giáo viên.</li></ul>
+ const labels={math:'Toán lớp 4',vi:'Tiếng Việt lớp 4',en:'Tiếng Anh · tham khảo A1 Movers'};
+ const details=Object.entries(labels).map(([key,label])=>{
+  const rows=learningCoverage(key);
+  const groups={};for(const row of rows)(groups[row.group]??=[]).push(row);
+  return `<details class="learn-coverage" name="curriculum-list"><summary>${label} · ${rows.length} kỹ năng</summary>
+  ${Object.entries(groups).map(([name,skills])=>`<h3>${name}</h3><ul>${skills.map(row=>`<li>${escape(row.name)}</li>`).join('')}</ul>`).join('')}
+  <p class="muted">${coverageGaps[key]}</p></details>`;
+ }).join('');
+ return {title:'Học liệu và nguồn',glyph:'book',body:`<p>Bài do Làng Trạng biên soạn. Mỗi kỹ năng có mức cơ bản và nâng cao. Đây không phải đề chép từ sách hay danh sách phủ toàn bộ chương trình.</p>
+ ${details}
+ <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Chưa đối chiếu bài và trang của bộ Kết nối tri thức với cuộc sống.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
 function resetPanel(){

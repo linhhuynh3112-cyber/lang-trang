@@ -1,3 +1,5 @@
+import {createQuestionBank,hash} from './question-bank.js';
+export {hash,random} from './question-bank.js';
 import {advancedMath} from './advanced-math.js';
 import {advancedVietnamese} from './advanced-vi.js';
 import {advancedEnglish} from './advanced-en.js';
@@ -15,20 +17,6 @@ export const SOURCES = {
   V2:'Tiếng Việt 4, Kết nối tri thức với cuộc sống, tập 2',
   E1:'Cambridge English, A1 Movers preparation và Handbook for Teachers'
 };
-export function hash(value) {
-  let h=2166136261;
-  for(const ch of String(value)) h=Math.imul(h^ch.codePointAt(0),16777619);
-  return h>>>0;
-}
-export function random(seed) {
-  let state=seed>>>0;
-  return () => {
-    state=(state+0x6D2B79F5)>>>0;
-    let x=Math.imul(state^(state>>>15),state|1);
-    x^=x+Math.imul(x^(x>>>7),x|61);
-    return ((x^(x>>>14))>>>0)/4294967296;
-  };
-}
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const people=['An','Bình','Chi','Duy','Hoa','Lan','Mai','Minh','Nam','Phúc','Sơn','Vy'];
 const places=['sân trường','bến thuyền','nhà văn hóa','khu chợ','vườn hoa','thư viện','xưởng mộc','khu vui chơi'];
@@ -245,24 +233,5 @@ en('need','Need to và động từ',2,({p})=>{
  const name=p(englishNames),[base,s,ing,past,object]=p([['buy','buys','buying','bought','a ticket'],['find','finds','finding','found','the library'],['open','opens','opening','opened','the gate'],['carry','carries','carrying','carried','a box'],['visit','visits','visiting','visited','the school']]);
  return question('Em hãy chọn dạng động từ đúng.',`to ${base}`,[s,ing,past],`Sau “needs” trong câu này dùng “to ${base}”.`,'Cấu trúc là “need to” rồi đến động từ nguyên thể.',`${name} needs ____ ${object}.`);
 });
-export const SKILLS=Object.fromEntries(Object.entries(tasks).map(([subject,entries])=>[subject,entries.map(({id,name,source,rank})=>({id,name,source,rank}))]));
-export function generate(subject,seed,serial,level=0,requestedSkill='',difficulty='standard'){
-  const rng=random(hash(`${seed}|${subject}|${serial}`));
-  const n=(min,max)=>min+Math.floor(rng()*(max-min+1));
-  const p=(array)=>array[n(0,array.length-1)];
-  const shuffle=(array)=>{
-    const result=[...array];for(let i=result.length-1;i>0;i--){const j=n(0,i);[result[i],result[j]]=[result[j],result[i]];}
-    return result;
-  };
-  const available=tasks[subject];
-  if(!available)throw new Error('Môn học không hợp lệ.');
-  const eligible=available.filter(t=>t.rank<=Math.min(2,level+1));
-  const entry=available.find(t=>t.id===requestedSkill)??eligible[serial%eligible.length];
-  const params={n,p,shuffle,level};
-  const advanced=difficulty==='advanced';
-  const {wrong,...value}=advanced?advancedGenerators[subject](entry.id,params):entry.generate(params);
-  if(advanced)value.difficulty='advanced';
-  const options=shuffle([value.answer,...new Set(wrong.filter(x=>x!==value.answer))]).slice(0,4);
-  if(options.length!==4||!options.includes(value.answer))throw new Error(`Phương án chưa hợp lệ: ${entry.id}`);
-  return {...value,options,subject,skill:entry.id,skillName:entry.name,source:entry.source,id:`${subject}-${serial}`};
-}
+const grade4=createQuestionBank(tasks,advancedGenerators);
+export const SKILLS=grade4.skills,generate=grade4.generate;

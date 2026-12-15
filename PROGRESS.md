@@ -1,6 +1,14 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+## Mục 52 · Học liệu và nguồn · 0.8.0 (bản nháp)
+
+Từ `faf9464` sau PR #84. Mở **Cài đặt → Xem học liệu** để thấy 18 kỹ năng Toán, 16 Tiếng Việt và 11 Tiếng Anh, hai mức luyện, nhóm kỹ năng và phần chưa bao phủ. [Bảng kiểm kê từng kỹ năng](docs/47-52/52-bao-phu.md) không gán nhãn bài SGK khi chưa xác minh. Học liệu Tiếng Anh hiện tham khảo A1 Movers, không phải chương trình Tiếng Anh 4 trọn vẹn.
+
+- Bộ tạo câu tách khỏi dữ liệu câu hỏi; so sánh 3.600 biến thể trước/sau khớp từng trường, giữ ID, đáp án và biến thể khi tải bản lưu. Mẫu lớp 5 chỉ nằm trong kiểm thử, dùng ID riêng và không sửa bài dở, lịch ôn, ví hay thành tích lớp 4.
+- Node 22.16.0: 324/324, chỉ mục ngoại tuyến khớp. Kịch bản Chromium 131 mô phỏng 390 × 844 và 768 × 1024 đã thử sai → tự sửa → nhận đúng loại thưởng cho từng môn và tải lại ngoại tuyến bảo toàn ví/lịch ôn. Thử tạo biến thể tiếp theo và chống thưởng lặp bằng kiểm thử tự động.
+- Chưa đối chiếu đủ bài/trang Kết nối tri thức, chưa nghiệm thu học liệu với giáo viên, thiết bị thật hoặc học sinh. Không mở lớp 5. LT-017: không ghi đã đóng khi chưa đủ đối chứng ráp chữ và mốc sao lưu. Sau 52, tổng kết và xin duyệt đợt tiếp theo theo lộ trình.
+
 **15/12/2026 · 03 giờ 24** · [#80](https://github.com/linhhuynh3112-cyber/lang-trang/pull/80) đã hợp nhất Mục 49, main `fbece3d`. LT-011 đạt, LT-002 và LT-017 còn kiểm tra thêm. Xem [LT-019](AUDIT_BACKLOG.md#lt-019) và nhánh `codex/hen-50` trước khi tiếp tục [Mục 50](docs/47-52/phieu.md#50).
 
 <a id="tien-do-51"></a>
