@@ -62,7 +62,7 @@ const fragment=`
   float bend=sin(q.y*6.+q.x*2.-clock*.85);
   float ripple=sin(q.x*7.+q.y*3.+clock*.6)+bend*.64;
   shore+=.012*ripple;
-  vec3 water=mix(vec3(.018,.436,.54),vec3(.33,.86,.731),1.-smoothstep(.0,.37,shore));
+  vec3 water=mix(vec3(.018,.47,.656),vec3(.37,.912,.77),1.-smoothstep(.0,.37,shore));
   // Narrow reflected streaks trace the current. Keep the shoreline still.
   float current=sin(13.*(q.x+q.y)+ripple+clock*.82+sin(q.x*9.-q.y*5.));
   water+=vec3(.035,.077,.055)*ripple+vec3(.036,.061,.064)*current;
@@ -71,6 +71,9 @@ const fragment=`
   if(detail>0.){
    float foam=sin(q.x*26.+bend*1.7+clock*1.1);
    float glitter=smoothstep(.77,1.,foam)*smoothstep(.96,1.55,ripple);
+   // Paired curved bands under the surface, fixed to the riverbed.
+   float bands=abs(sin(q.x*11.+bend)+sin(q.y*13.-ripple*.55));
+   water+=vec3(.047,.122,.103)*(1.-smoothstep(.02,.135,bands))*detail;
    water+=vec3(.41,.32,.26)*glitter*detail;
    if(data.r>0.){
     vec2 pier=abs(data.r==1.?p:p.yx)-vec2(.29,.3);
@@ -105,7 +108,11 @@ const fragment=`
   if(material==8.)lit+=dark*vec3(.196,.167,.112);
   if(material==7.)lit+=dark*rgb*vec3(.19,.18,.13);
   if(material==6.)lit+=dark*rgb*vec3(.18,.15,.11);
-  if(material==3.)lit+=rgb*vec3(.16,.095,.02)*sunlit;
+  if(material==3.){
+   lit+=rgb*vec3(.18,.12,.025)*sunlit;
+   lit+=vec3(.075,.083,.028)*max(n.z,0.)*(1.-dark);
+  }
+  if(material==4.)lit+=vec3(-.035,.022,.032)*cover;
   if(material==1.)lit+=vec3(.05,.18,.19)*dark;
   if(night>0.){
    vec3 field=texture2D(lightMap,(world.xy-lightUV.xy)*lightUV.zw).rgb;

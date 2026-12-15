@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hoi-den-63"></a>
+## 63 · Hội đèn trăng · 0.9.0 · 16/12/2026
+
+Nhánh `codex/hoi-den-63` từ `3fcf48f`, chờ duyệt. [Phiếu, ảnh và kết quả](docs/63/README.md). Màn hình chính, Trâu Trắng, bốn bến, đua thuyền và đèn thưởng ngoài sân. Giữ các hoạt động của Mục 57–62. Node 22 đạt 376/376. Đã thử lại bến Cánh én với bản lưu hai đèn. Cần thử thêm trên máy cảm ứng và khi mất mạng. Sau hợp nhất, kiểm tra lại rồi xem tiếp [LT-029](AUDIT_BACKLOG.md#lt-029).
+
 <a id="hoi-62"></a>
 ## 62 · Hỏi khách trước khi dẫn đường · 0.8.11 · 16/12/2026
 

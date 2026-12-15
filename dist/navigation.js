@@ -1,3 +1,4 @@
+import {item} from './festival-art.js';
 import {icon} from './icons.js';
 import {capacity,activeVillage,PLANETS} from './world.js';
 import {availableTurns} from './village-economy.js';
@@ -19,8 +20,8 @@ const destinations=[
 ];
 
 export function dock(button){
- return '<nav class="dock" aria-label="Các chức năng chính">'+destinations.map(([act,label])=>
-  button(act,sign(act)+'<span>'+label+'</span>','dock-button')).join('')+'</nav>';
+ return '<nav class="dock" aria-label="Các chức năng chính">'+destinations.map(([act,label],i)=>
+  button(act,item(i)+'<span>'+label+'</span>','dock-button')).join('')+'</nav>';
 }
 
 export function villageMenu(state,name,button){

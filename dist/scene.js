@@ -1,3 +1,4 @@
+import {festivalCanvas} from './river-lights.js';
 import {advanceFocus,releaseCamera} from './mam-focus.js';
 import {identity} from './villagers.js';
 import {startWorld,terrainHit} from './world-view.js';
@@ -794,6 +795,7 @@ export class Scene {
   this.mapHints(c,time,cartBadge);
  }
  mapHints(c,time,cartBadge){
+  festivalCanvas(this,c,time);
   if(this.mamFocus){if(!this.world&&cartBadge)cartLabel(c,...cartBadge);return;}
   const u=this.unit();
   this.traceHits=this.traces&&!this.watch?paintTraces(this,c):[];
