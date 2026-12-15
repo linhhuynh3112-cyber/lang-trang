@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="can-cu-55"></a>
+## 55 · Vì sao em biết? · 0.8.4 · 15/12/2026
+
+Từ `5d67f75`, nhánh `codex/can-cu-55`. [Phiếu, ảnh và cách thử](docs/55/README.md) · [LT-024](AUDIT_BACKLOG.md#lt-024). Sáu đoạn và ba hình mới yêu cầu chọn căn cứ và giải thích. Ghi riêng lần đầu và sau gợi ý, giữ dấu cũ. Lặp vị trí đầu trên LT4-039 chưa thể qua cảnh mới. Hai khổ mô phỏng, sửa sau tải lại, hai thẻ, ngoại tuyến, 349/349. Chờ kiểm tra trên main. LT-016 còn cần iOS. Chưa quan sát học sinh. Sau hợp nhất tổng kết 53–55, chọn phiếu tiếp dựa trên kết quả chơi.
+
 <a id="hl4"></a>
 ## HL4 · Sổ khám phá · 0.8.3 · 15/12/2026
 

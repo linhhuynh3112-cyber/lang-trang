@@ -1,4 +1,6 @@
 import {questions} from './extra-grade4.js';
+import {scenes} from './evidence-grade4.js';
+import {validEvidence,evidenceBody,evidenceMove,evidenceSummary} from './evidence.js';
 import {sign} from './navigation.js';
 
 const missions=[
@@ -61,14 +63,24 @@ export function valid(deck,s){
  if(!s||!Array.isArray(s.order)||!s.order.length||!Number.isInteger(s.index)||s.index<0||s.index>s.order.length||typeof s.solved!=='boolean')return false;
  const subset=(list,all)=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(x=>all.includes(x));
  const q=current(deck,s);
- return subset(s.order,deck.items.map(q=>q.id))&&subset(s.missed,s.order.slice(0,s.index+1))&&
+ return validEvidence(s,q)&&subset(s.order,deck.items.map(q=>q.id))&&subset(s.missed,s.order.slice(0,s.index+1))&&
   subset(s.choices,[0,1,2])&&s.choices.length===3&&subset(s.tried,s.choices)&&
   (q?s.tried.every(i=>q.choices[i]!==q.answer)&&s.missed.includes(q.id)===!!s.tried.length:!s.solved&&!s.tried.length);
 }
 export function move(deck,s,token){
  const q=current(deck,s);
  if(!q)return s;
- if(token===q.id+'-next'&&s.solved)return {...s,index:s.index+1,tried:[],solved:false,choices:shuffle([0,1,2])};
+ const step=evidenceMove(q,s,token,shuffle);
+ if(step)return step;
+ if(token===q.id+'-next'&&s.solved){
+  const {proof,...rest}=s;
+  const next={...rest,index:s.index+1,tried:[],solved:false,choices:shuffle([0,1,2])};
+  if(proof){
+   next.results={...s.results,[q.id]:proof.help?'guided':'alone'};
+   if(proof.help&&!s.missed.includes(q.id))next.missed=[...s.missed,q.id];
+  }
+  return next;
+ }
  const i=s.choices.find(n=>token===q.id+'-'+n);
  if(i===undefined||s.solved||s.tried.includes(i))return s;
  if(q.choices[i]===q.answer)return {...s,solved:true};
@@ -119,7 +131,7 @@ export function explorationBook(state){
    body='<div class="hl-tabs">'+groups.map((label,i)=>btn((i===group?'✓ ':'')+label,i,'button '+(i===group?'primary':'secondary'))).join('')+'</div>'+
     '<p>Đã có '+stamped+'/'+list.length+' dấu · Luyện thêm, không cộng vào ví.</p><div class="hl-list">'+list.map(d=>{
      const {run,stamp}=read(d);
-     const sub=d.mission?d.mission[0]:group===2?d.items[0].difficulty:'';
+     const sub=scenes[d.id]?'Tìm căn cứ ở cảnh mới':d.mission?d.mission[0]:group===2?d.items[0].difficulty:'';
      const status=run?(current(d,run)?'Tiếp câu '+(run.index+1)+'/'+run.order.length:'Xem kết quả'):d.items.length+' câu';
      return btn('<span><strong>'+d.title+'</strong><small>'+[sub,status].filter(Boolean).join(' · ')+'</small></span>'+(stamp?'<b>✓ Có dấu</b>':'›'),d.id,'hl-route');
     }).join('')+'</div>';
@@ -130,14 +142,18 @@ export function explorationBook(state){
    body=back+'<div class="hl-banner">'+sign(m?m[4]:'learn')+'<div><strong>'+deck.title+'</strong>'+
     (m?'<small>'+(q?m[2]:m[3])+'</small>':'')+'</div></div>';
    if(!q){
-    body+='<h3>✓ '+(s.order.length===deck.items.length?'Đã có dấu '+deck.title:'Đã ôn xong')+'</h3><p>Đúng ngay '+(s.order.length-s.missed.length)+'/'+s.order.length+' câu · Tự sửa '+s.missed.length+' câu.</p>'+
+    body+='<h3>✓ '+(s.order.length===deck.items.length?'Dấu hoàn thành · '+deck.title:'Đã ôn xong')+'</h3><p>Đúng ngay '+(s.order.length-s.missed.length)+'/'+s.order.length+' câu · Tự sửa '+s.missed.length+' câu.</p>'+evidenceSummary(s)+
      (s.missed.length?btn('Ôn lại '+s.missed.length+' câu đã sửa','review','button primary'):'')+btn('Chơi lại cả lượt','again')+btn('Chọn thử thách khác',group);
+   }else if(s.proof){
+    body+='<p>Cảnh mới · '+(s.index+1)+'/'+s.order.length+' · Vận dụng</p><h3>'+escape(scenes[q.id].task)+'</h3>'+
+     evidenceBody(q,s.proof,btn,btn(s.index+1===s.order.length?'Xem kết quả':'Câu tiếp theo',q.id+'-next','button primary'));
    }else{
     const en=group===2?' lang="en"':'';
     body+='<p>Câu '+(s.index+1)+'/'+s.order.length+' · '+q.difficulty+'</p><h3'+en+'>'+escape(q.prompt)+'</h3>';
     if(s.solved){
      body+='<div class="hl-note" role="status"><strong>Đúng rồi! <span'+en+'>'+escape(q.answer)+'</span></strong><p>'+escape(q.explanation)+'</p><small>'+escape(group===2?'Tự soạn theo dạng đọc và viết · '+q.difficulty:q.source)+'</small></div>'+
-      btn(s.index+1===s.order.length?'Xem kết quả':'Câu tiếp theo',q.id+'-next','button primary');
+      (scenes[q.id]?btn('Thử cảnh mới · Tìm căn cứ',q.id+'-apply','button primary'):
+       btn(s.index+1===s.order.length?'Xem kết quả':'Câu tiếp theo',q.id+'-next','button primary'));
     }else{
      if(s.tried.length)body+='<div class="hl-note retry" role="status">Thử lại nhé. '+hint(q)+'</div>';
      body+=s.choices.map(i=>s.tried.includes(i)?'<div class="hl-miss">Chưa đúng · <s'+en+'>'+escape(q.choices[i])+'</s></div>':btn('<span'+en+'>'+escape(q.choices[i])+'</span>',q.id+'-'+i)).join('');

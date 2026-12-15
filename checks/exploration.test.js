@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {scenes} from '../dist/evidence-grade4.js';
 import {questions} from '../dist/extra-grade4.js';
 import {decks,hint,start,valid,current,move,explorationBook} from '../dist/exploration.js';
 import {newGame} from '../dist/world.js';
@@ -43,6 +44,14 @@ test('Every deck can be corrected, resumed and finished once, with just missed c
    s=move(d,s,right);
    assert.ok(s.solved&&valid(d,s));
    assert.equal(move(d,s,right),s);
+   if(scenes[id]){
+    assert.equal(move(d,s,next),s);
+    for(const part of ['apply','clue-'+scenes[id].key,'reason-0','check-'+scenes[id].key+'-0']){
+     s=move(d,s,id+'-'+part);
+     assert.ok(valid(d,s));
+    }
+    assert.ok(s.proof.done);
+   }
    s=move(d,s,next);
    assert.equal(move(d,s,next),s);
    assert.ok(valid(d,s));
