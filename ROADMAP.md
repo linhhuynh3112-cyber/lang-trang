@@ -14,6 +14,7 @@ Theo yêu cầu chủ động cải tiến ngày 15/12/2026, tiếp tục theo [
 | [58 · Xưởng mộc của Mực](docs/58/README.md) | LT-012 | Dự đoán hai phần của một thanh gỗ, thử cắt, đổi chỗ để kê hai kệ rồi đổi cặp khe. |
 | [59 · Hai ngả đường làng](docs/59/README.md) | LT-025 | Đọc hai chi tiết, ghép biển và đưa khách đến đúng nhà. Đổi lời nhờ, sửa riêng chặng sai. |
 | [60 · Đặt biển trên sa bàn 3D](docs/60/README.md) | LT-026 | Chạm mốc và nhà, theo chân khách, tìm lại cùng đích sau khi đổi cảnh. |
+| [61 · Kiểm tra biển cho bạn](docs/61/README.md) | LT-027 | Tìm hai căn cứ, giữ hoặc sửa từng chặng theo lời nhờ mới. |
 
 <a id="ke-hoach-47-52"></a>
 ## Mục 47–52 · Đã duyệt ngày 14/12/2026

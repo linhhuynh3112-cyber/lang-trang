@@ -45,7 +45,7 @@ function landmark(m,side,tree){
   }
  }
 }
-function makeBoard({place,roof,flipped}){
+function makeBoard({place,roof,flipped,roofFlipped}){
  const m=new Mesh();m.lights=[];
  const {box,round}=m.part({},0,0,0);
  box(0,0,-.31,20,24,.23,0x82b95d);
@@ -77,8 +77,8 @@ function makeBoard({place,roof,flipped}){
   path(0,5.7,fork,1.24,chosen);
   if(chosen)flag(fork-side*1.02,1.7,side);
   for(const branch of [-1,1]){
-   const x=fork+branch*1.5,selected=chosen&&roof&&sideOf(roof,flipped)===branch;
-   cottage(m,x,branch===sideOf(1,flipped));
+   const x=fork+branch*1.5,selected=chosen&&roof&&sideOf(roof,roofFlipped)===branch;
+   cottage(m,x,branch===sideOf(1,roofFlipped));
    path(fork,1.24,x,-2.86,selected);
    if(selected)flag(x-branch*1.05,-.39,branch);
   }
@@ -103,7 +103,7 @@ function gift(m,x,y,z,who){
  }
 }
 function walk(m,j,p,race){
- const fork=3*sideOf(j.place,j.flipped),branch=sideOf(j.roof,j.flipped);
+ const fork=3*sideOf(j.place,j.flipped),branch=sideOf(j.roof,j.roofFlipped);
  // Pause at the landmark, then approach the door and pass the object.
  const a=Math.min(1,p/.36),b=Math.max(0,Math.min(1,(p-.49)/.32));
  const pass=j.arrived?Math.max(0,(p-.81)/.19):0;
@@ -146,7 +146,7 @@ export function mountBoard(root,t,race,reduce){
   const j=journey(trip),fixed=makeBoard(j),start=performance.now();
   const note=root.querySelector('.sign-note'),result=note.textContent;
   restore=()=>{note.textContent=result;};
-  if(!j.tried&&!trip.feedback){
+  if(!j.tried&&!trip.feedback&&!trip.signCheck){
    const message=!j.place?'Chọn cây bàng hoặc ao sen trên sa bàn.':
     !j.roof?'Chọn một mái nhà ở lối vừa đặt biển.':'Theo dấu đỏ, kiểm tra hai biển rồi đi thử.';
    note.textContent=message;
