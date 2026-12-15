@@ -51,16 +51,22 @@ export function dayFrame(walkers,seconds,v,traffic,obstacles,day){
     squares=new Map(Object.values(v.buildings).filter(b=>b.type==='plaza').map(b=>[key(b.x,b.y),0]));
    }
    const from=old?[old.pose.x,old.pose.y]:w.points[0];
-   // A new wall can cover the resident or cut off their assigned entrance.
-   // Re-enter from home in that case, never interpolate through the wall.
+   // Reserve destinations, not current feet. Someone still on the way
+   // must keep their spot even when another resident changes shifts.
+   const occupied=obstacles.filter(p=>p.id!==w.id).map(p=>[p.x,p.y]);
+   for(const other of walkers){
+    if(other!==w&&other.daily)occupied.push(other.daily.points.at(-1));
+   }
    const start=origin=>{
-    let leg=dailyTrip(v,w,origin,plan.goal,squares);
+    let leg=dailyTrip(v,w,origin,plan.goal,squares,occupied);
     if(!leg&&plan.goal==='plaza'){
-     leg=dailyTrip(v,w,origin,'home');
+     leg=dailyTrip(v,w,origin,'home',null,occupied);
      if(leg)leg.blocked=true;
     }
     return leg;
    };
+   // A new wall can cover the resident or cut off their assigned entrance.
+   // Re-enter from home in that case, never interpolate through the wall.
    trip=start(from);
    if(!trip){traffic.delete(w.id);trip=start(w.points[0]);}
    if(reduce)traffic.delete(w.id);

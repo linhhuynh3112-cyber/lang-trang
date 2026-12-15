@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.1',date:'2026-12-15',title:'Mỗi người một góc sân',
+  changes:[
+   'Quanh bếp, trước lớp học và cạnh vườn, dân làng chọn chỗ trống để em dễ nhìn từng người.',
+   'Khi đổi ca, người đến sau nhường chỗ cho bạn đang trên đường tới.'
+  ]
+ },
+ {
   version:'0.8.0',date:'2026-12-15',title:'Học liệu và nguồn',
   changes:[
    'Mở Cài đặt → Xem học liệu để xem các kỹ năng Toán, Tiếng Việt và Tiếng Anh đang có trong game.',
