@@ -345,3 +345,24 @@ html:not(.expanded-map) #goal{display:flex;gap:6px;align-items:center}
  .game:not(.with-mam) .map-actions #camera-options{position:absolute;right:0;bottom:100%;grid-template-columns:repeat(3,44px);background:#154945;border-radius:18px;padding:4px}
  .game #life-notice{left:auto;right:76px;bottom:12px;max-width:calc(45% - 90px)}
 }
+
+/* Sổ khám phá */
+.hl-entry,.hl-route,.hl-banner { display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;text-align:left;line-height:1.35 }
+.hl-entry,.hl-route { font:inherit;font-weight:800;color:#284b3b;width:100%;border:1px solid #caac72;background:#fff8df;box-shadow:0 2px #d4ba89;cursor:pointer }
+.hl-entry { margin:12px 0;background:linear-gradient(105deg,#25564a,#337568);color:#fff8da;border-color:#224e44 }
+.hl-entry svg,.hl-banner svg { width:40px;height:40px;flex:none }
+.hl-entry small,.hl-book small { display:block;font-size:14px;font-weight:500;margin-top:3px;line-height:1.4;color:inherit }
+.hl-tabs,.hl-list { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px }
+.hl-book .button,.hl-book .text-button { min-height:46px;height:auto;white-space:normal;line-height:1.35 }
+.hl-book .panel-body>.button { display:flex;width:100%;margin:10px 0;padding:12px;font-size:17px }
+.hl-book .panel-body { line-height:1.5;color:#293f36;overflow-wrap:anywhere }
+.hl-book .panel-body h3 { font-size:19px;line-height:1.45;margin:10px 0 14px }
+.hl-book .panel-body p { margin:10px 0 }
+.hl-book .hl-route { justify-content:space-between;background:#fffaf0 }
+.hl-route b { color:#146348;font-size:14px;flex:none }
+.hl-banner { background:#28574b;color:#fff6da }
+.hl-note,.hl-miss { border-radius:14px;padding:12px;background:#e0f1d7;color:#194936;margin:10px 0 }
+.hl-note.retry,.hl-miss { background:#ffedc8;color:#733b19 }
+.hl-miss { text-align:center }
+.hl-entry:focus-visible,.hl-book :focus-visible { outline:3px solid #127165;outline-offset:2px }
+@media(max-width:600px){.hl-list{grid-template-columns:1fr}.hl-tabs .button{padding:7px;font-size:15px}}

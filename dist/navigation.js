@@ -28,6 +28,7 @@ export function villageMenu(state,name,button){
  const beds=plots.filter(b=>b.type==='house').reduce((sum,b)=>sum+capacity(b,state.race),0);
  const links=[
   ['commons','journal','Sổ làng','Xem kho, mở ca và giao hàng'],
+  ['explore-quests','book','Đố vui quanh làng','4 nhiệm vụ phụ · Sổ khám phá'],
   ['villagers','people','Cư dân','Trò chuyện và theo chân bạn'],
   ['development','flag','Phát triển làng','Tìm điều kiện mở thời kỳ mới'],
   ['coordinates','center','Chọn tọa độ','Tìm một ô trên bản đồ'],

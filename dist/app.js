@@ -1,3 +1,4 @@
+import {explorationBook} from './exploration.js';
 import {bookReference} from './grade4-pages.js';
 import {learningCoverage,learningSources,coverageGaps} from './learning-coverage.js';
 import {supper,reply as supperReply} from './supper.js';
@@ -548,6 +549,7 @@ function renderDialog(fromStep){
  const former=dialog.querySelector('.panel-body')?.scrollTop??0;
  const returnKey=focused?.dataset.act?{act:focused.dataset.act,value:focused.dataset.value}:null;
  const views={
+  explore:()=>book.panel(button,escape),
   village:()=>villageMenu(state,villageName(activeVillage(state)),button),
   room:()=>roomPanel(state,roomVisit,getBuildName(roomVisit.type,state.race),button,localPeople()),
   model:()=>modelPanel(activeVillage(state),villageName(activeVillage(state)),type=>getBuildName(type,state.race),button,round),
@@ -994,6 +996,7 @@ function learningPanel(){
    const x=SUBJECTS[k];
    return button('study-subject',icon(x.icon)+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
   }).join('')}</div>
+  ${button('explore',sign('learn')+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
   ${reviewList(state,button)}${storyCard(story)}
   ${button('kite','Diều đón bạn · Giúp Vy ở điểm hẹn','button secondary')}`};
  }
@@ -1090,7 +1093,7 @@ function learningPanel(){
  body:`
  ${learn.guide!==undefined?artBand(chapter,guideName(state.race,learn.guide)+' · '+sub.name,guides[learn.guide].title,true):artBand(chapter,chapter.who+' · '+(inStory?story.book.title:sub.name),chapter.activity,true)}
  <div class="lesson-content">${state.cup&&state.cup.marks.length<rounds&&!done?`<div class="cup-ribbon">${icon('flag')} Hội làng · Lượt ${state.cup.marks.length+1}/5 <b>${state.cup.marks.reduce((sum,n)=>sum+n,0)} điểm</b></div>`:''}${inStory?storyTrack(story):''}
- <details class="study-settings" ${learn.settingsOpen?'open':''}><summary>${icon('settings')} Môn, mức bài và kỹ năng</summary><div class="learn-toolbar">${button('choose-subject','Đổi môn','text-button')}${levelPicker}${skills}</div>
+ <details class="study-settings" ${learn.settingsOpen?'open':''}><summary>${icon('settings')} Môn, mức bài và kỹ năng</summary><div class="learn-toolbar">${button('choose-subject','Đổi môn','text-button')}${levelPicker}${skills}</div>${button('explore','Mở Sổ khám phá · 100 câu','button secondary')}
  ${reference?`<p class="book-page">Bài liên quan · ${escape(reference.label)}<br>${escape(reference.scope)}</p>`:''}
  <p>${automatic?'Đúng ngay hai lần liền cùng kỹ năng, em sẽ lên mức Nâng cao. Nếu em thử sai hoặc cần gợi ý, câu sau của kỹ năng đó sẽ ở mức Cơ bản.':'Em đang chọn một mức cho cả môn. Chọn Tự động để thay đổi mức theo từng kỹ năng.'}</p></details>
  <div class="lesson-bounty">${automatic?'Tự động · ':''}${difficulty==='advanced'?'Nâng cao (+50%)':'Cơ bản'} ${price({[subject]:payout})} · Làng +${bonusRates(state)[subject]}%</div>
@@ -1367,6 +1370,9 @@ function aboutPanel(){
  }).join('');
  return {title:'Học liệu và nguồn',glyph:'book',body:`<p>Bài do Làng Trạng biên soạn. Mỗi kỹ năng có mức cơ bản và nâng cao. Số trang giúp em tìm lại kỹ năng trong bộ Kết nối tri thức với cuộc sống. Đề và độ khó trong game có thể khác sách.</p>
  ${details}
+ <h3>Sổ khám phá · Lớp 4</h3>
+ <p>42 câu Toán, 20 câu Tiếng Việt, 16 câu A1 Movers và 6 câu thử sức <a target="_blank" rel="noopener noreferrer" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/format/">A2 Flyers</a>. Bài tiếng Anh luyện đọc và dùng từ, chưa đánh giá nghe và nói.</p>
+ <p>16 câu đố phụ về Lịch sử, Địa lí, Khoa học và Công nghệ. Phần Công nghệ là tài liệu bổ sung, chưa đối chiếu sách gốc. Dấu và câu đang làm lưu riêng trên trình duyệt này, không đi kèm tệp xuất làng.</p>
  <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
@@ -1431,7 +1437,23 @@ function refreshRoom(){
 function showError(message){
  toast(message,'error');
 }
+let book;
+function openBook(group){
+ book=explorationBook(state);
+ book.action(group);
+ show('explore');
+}
 const menuActions={
+ explore:()=>openBook('0'),
+ 'explore-quests':()=>openBook('3'),
+ 'explore-do':v=>{
+  if(layer!=='explore')return;
+  book.action(v);
+  renderDialog();
+  dialog.querySelector('.panel-body').scrollTop=0;
+  const target=dialog.querySelector('.hl-note')||dialog.querySelector('h3, .hl-tabs .primary');
+  if(target){if(target.tagName!=='BUTTON')target.tabIndex=-1;target.focus({preventScroll:true});}
+ },
  'reset-frames':()=>{scene.budget.reset();close();toast('Đang đo lại độ mượt bản đồ.');},
  'report-print':()=>window.print(),
  model:()=>show('model'),
