@@ -760,6 +760,11 @@ function actOnCart(encoded){
   }
   if(op==='mail-close'||travelling||after.stage!==before.stage||after.task!==before.task)show('cart',travelling?before.steps:undefined);
   else renderDialog();
+  if(op==='walk'){
+   dialog.querySelector('.sign-walk')?.classList.add('travelling');
+   dialog.querySelector('.sign-note')?.focus();
+  }
+  if(op==='guest')dialog.querySelector('.sign-letter')?.focus();
   if(inWorkshop(after)){
    if(op==='new-pair')dialog.querySelector('.wood-picks button')?.focus();
    if(['saw','flip','recut'].includes(op))dialog.querySelector('.wood-result')?.focus();

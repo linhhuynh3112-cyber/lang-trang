@@ -600,3 +600,27 @@ canvas.room-scene:active{cursor:grabbing}
 .wood-shop button:focus-visible,.wood-result:focus-visible{outline:3px solid #246491;outline-offset:-3px}
 .wood-shop .wood-adjust{margin-bottom:.45rem}
 .wood-shop .wood-adjust button.cart-btn{background:#ffe5a4;color:#543419;border-color:#9c7341}
+
+.cart-btn[data-guide]{width:100%;margin:.45rem 0;background:#235c53;color:#fff4c7}
+.sign-map svg{display:block;width:100%;max-width:28rem;margin:auto;border-radius:14px}
+.sign-map .sign-letter{line-height:1.4;margin:0 0 .55rem}
+.sign-map .sign-letter b{color:#843313}
+.sign-options{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.sign-map .sign-options button{min-height:46px;background:#ffebbe;color:#53301b;border-color:#b68042}
+.sign-map .sign-options button[aria-pressed=true]{background:#205544;color:white;border-color:#13382d}
+.sign-map [aria-pressed=true]::before{content:'✓ '}
+.sign-map button:disabled{opacity:.55}
+.sign-map :focus-visible{outline:3px solid #2686ab;outline-offset:-3px}
+.sign-map .sign-note{margin:.5rem 0;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.low-motion) .sign-walk.travelling>g{animation:sign-trip .85s linear}
+ @keyframes sign-trip{
+  0%{transform:translate(var(--start),118px)}
+  14%{transform:translate(var(--start),92px)}
+  60%{transform:translate(var(--fork),52px)}
+  76%{transform:translate(var(--fork),20px)}
+  100%{transform:translate(0,0)}
+ }
+}
+
+.sign-letter mark{background:#ffe099;color:#462c17;font-weight:bold}

@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+**16/12/2026 · 0.8.8** · [Mục 59](PROGRESS.md#bien-59) từ `334a62c`. [Phiếu và ảnh](docs/59/README.md). Chờ xác minh trên main. Đọc AUDIT_BACKLOG.md trên đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), đối chiếu main, cập nhật cùng PR. Sau hợp nhất bắt đầu đợt mới từ main, giữ lịch sử. Các mốc dưới là lịch sử.
+
 **16/12/2026 · 0.8.7** · [Mục 58](PROGRESS.md#xuong-58) từ `0b52d55`. Xem [phiếu và ảnh](docs/58/README.md). [#99](https://github.com/linhhuynh3112-cyber/lang-trang/pull/99) đã vào main `0d852da`. [Đã chơi lại](AUDIT_BACKLOG.md#xuong-087). Lượt sau đọc main mới và xem [LT-025](AUDIT_BACKLOG.md#lt-025). Đọc AUDIT_BACKLOG.md mới nhất ở đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), đối chiếu main và cập nhật cùng PR. Khi đã hợp nhất, mở đợt mới từ main, giữ lịch sử. Các mốc dưới là lịch sử.
 
 **16/12/2026 · 0.8.6** · [Mục 57](PROGRESS.md#thuoc-57) từ `a95cfbf`, [#97](https://github.com/linhhuynh3112-cyber/lang-trang/pull/97) đã vào main `bbb545b`. [LT-012](AUDIT_BACKLOG.md#thuoc-086) đã xác minh cơ chế, chờ quan sát trẻ. Chơi lại [kệ của Mực](docs/57/README.md) với khe 2, 3, 4 cm. Đọc AUDIT_BACKLOG.md trên đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), đối chiếu main và cập nhật cùng PR. Nếu đợt trước đã hợp nhất, mở đợt mới từ main và giữ lịch sử. Các mốc dưới là lịch sử.

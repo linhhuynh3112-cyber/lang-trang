@@ -1,3 +1,5 @@
+import {canGuide,guiding} from './sign-route.js';
+import {signPanel} from './sign-view.js';
 import {canBuild,inWorkshop} from './wood.js';
 import {woodPanel} from './wood-view.js';
 import {yardView} from './yard-view.js';
@@ -76,6 +78,7 @@ export function cartPanel(s,selected=-1){
   return panel;
  }
  const t=trip(s),btn=toolsFor(s,t),kg=weights(s,t),tilted=tilt(s,t);
+ if(guiding(t))return signPanel(t,btn,esc,reminder);
  if(inWorkshop(t))return woodPanel(s.seed,t,btn,esc,reminder);
  if(t.task==='order')return {title:names.order,glyph:'leaf',style:'cart-panel',body:reminder+cupCounter(s,t,btn,reminder)};
  if(t.task==='message'||t.mail?.receipt)return mailPanel(t,btn,esc);
@@ -104,7 +107,8 @@ export function cartPanel(s,selected=-1){
   const cards=Object.values(s.worlds).filter(v=>v.cartTrip?.card);
   const supper=earth?supperPanel(s,t,btn):'';
   const invite=canBuild(t)?btn('workshop','Xưởng mộc · Một thanh gỗ, hai kệ','',false,'data-workshop'):'';
-  content=invite+(t.dish>=0?supper:'')+'<h3>'+((t.dish<0)?'Vừng mời em đặt tên món':dishes[t.dish])+'</h3><p>“Nhìn củ cà rốt cong này! Đúng là rau Mầm trồng.”</p>'+dishes.map((name,i)=>btn('dish',name,i,t.dish===i)).join('')+
+  const guide=canGuide(t)?btn('guide','Hai ngả đường làng · Dẫn khách','',false,'data-guide'):'';
+  content=guide+invite+(t.dish>=0?supper:'')+'<h3>'+((t.dish<0)?'Vừng mời em đặt tên món':dishes[t.dish])+'</h3><p>“Nhìn củ cà rốt cong này! Đúng là rau Mầm trồng.”</p>'+dishes.map((name,i)=>btn('dish',name,i,t.dish===i)).join('')+
    (earth?(t.dish<0?supper:''):reminder?'':'<h3>Hẹn buổi sau</h3>'+(t.promise?'<p>'+(t.promise==='basket'?'Mầm đang chờ em đan lại đáy giỏ.':'Vừng để sẵn mặt bàn và chân gỗ.')+'</p>'+btn('keep',t.promise==='basket'?'Đan quai vào đáy giỏ':'Lắp chân bàn',t.promise):['basket','table'].filter(k=>!t.keepsakes.includes(k)).map(k=>btn('promise',k==='basket'?'Hẹn sửa giỏ với Mầm':'Hẹn làm bàn với Vừng',k)).join('')))+
    '<h3>Việc quanh sân</h3>'+activities.map(k=>btn('activity',(t.done.includes(k)?'✓ ':'')+names[k],k)).join('')+
    (s.active===s.origin&&Object.values(s.worlds).some(v=>v.planet!==s.origin&&!v.cartTrip?.card)?'<h3>Kiện quà tới làng mới</h3>'+Object.entries(loads).map(([k,n])=>btn('dispatch','Gửi 1 kiện '+n,k)).join(''):'')+

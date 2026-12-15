@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.8',date:'2026-12-16',title:'Hai ngả đường làng',
+  changes:[
+   'Gắn biển tới lớp rồi giúp bốn người bạn tìm đúng nhà. Đọc lời nhờ, chọn lối đi và màu mái.',
+   'Theo dấu chân khách trên bản đồ. Nếu lạc đường, em có thể sửa riêng một dòng trên biển rồi thử lại.'
+  ]
+ },
+ {
   version:'0.8.7',date:'2026-12-16',title:'Xưởng mộc của Mực',
   changes:[
    'Sau khi chêm kệ của Mực, vào Xưởng mộc ở sân chung. Đo hai khe rồi chia một thanh gỗ để kê cả hai kệ.',
