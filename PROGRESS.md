@@ -4,7 +4,10 @@
 <a id="sa-ban-60"></a>
 ## 60 · Đặt biển trên sa bàn 3D · 0.8.9 · 16/12/2026
 
-Nhánh `codex/sa-ban-60` từ main `5bb4f48`. [LT-026](AUDIT_BACKLOG.md#lt-026) · [Phiếu và ảnh](docs/60/README.md). Đặt biển trên hai mốc, đi thử và tìm lại cùng nhà khi đổi bên. Giữ sơ đồ 2D dự phòng. Hai hạt, hai khổ, tải lại ngoại tuyến, giảm chuyển động và mất WebGL. Node 22 đạt 367/367. Chưa thử máy thật hay quan sát trẻ. Chờ xác minh trên main trước khi chuyển mục.
+Nhánh `codex/sa-ban-60` từ main `5bb4f48`. [LT-026](AUDIT_BACKLOG.md#lt-026) · [Phiếu và ảnh](docs/60/README.md). Đặt biển trên hai mốc, đi thử và tìm lại cùng nhà khi đổi bên. Giữ sơ đồ 2D dự phòng. Hai hạt, hai khổ, tải lại ngoại tuyến, giảm chuyển động và mất WebGL. Node 22 đạt 367/367. Chưa thử máy thật hay quan sát trẻ. [#103](https://github.com/linhhuynh3112-cyber/lang-trang/pull/103) đã vào main `b4ef9b6`. [Đã chơi lại](AUDIT_BACKLOG.md#sa-ban-089). Lượt sau đọc main mới rồi xem [LT-027](AUDIT_BACKLOG.md#lt-027).
+
+<a id="sau-60"></a>
+**Sau 60** · Mục 59 cho trẻ đọc hai chi tiết, Mục 60 cho trẻ đặt biển và quan sát khách đi theo biển. [LT-027](AUDIT_BACKLOG.md#lt-027) cho thấy đảo cả hai bên đủ để vượt lượt thứ hai. Ứng viên 61 là kiểm tra đường cho bạn. Trẻ tìm căn cứ, quyết định giữ hay sửa từng biển rồi theo dõi hệ quả. Thử cả khi chỉ một mốc thay đổi. Lập phiếu trước khi triển khai, giữ luật thưởng và tiến độ.
 
 <a id="bien-59"></a>
 ## 59 · Hai ngả đường làng · 0.8.8 · 16/12/2026
