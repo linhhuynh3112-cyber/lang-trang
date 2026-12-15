@@ -105,3 +105,48 @@ test('present simple revisits change the correct verb while in-progress question
   }
  }
 });
+
+test('LT-022 fraction distractors vary the correct rank without changing the task',()=>{
+ for(const id of ['m-fraction-add','m-fraction-multiply'])for(const mode of ['standard','advanced']){
+  const counts=[0,0,0,0];
+  for(let seed=1;seed<=1000;seed++){
+   const args=['math',seed,1,2,id,mode];
+   const {options,...q}=generate(...args),{options:original,...old}=generate(...args,true);
+   assert.deepEqual(q,old);
+   assert.equal(options.indexOf(q.answer),original.indexOf(q.answer));
+   assert.equal(new Set(options).size,4);
+   const [top,den]=q.answer.split('/').map(Number);
+   let rank=0;
+   for(const choice of options){
+    const [a,b]=choice.split('/').map(Number);
+    assert.equal(b,den);
+    assert.ok(a>0&&a<b);
+    if(a<top)rank++;
+   }
+   counts[rank]++;
+  }
+  assert.ok(counts.every(n=>n>150&&n<350),id+' '+mode+' '+counts);
+ }
+});
+
+test('LT-022 old fraction choices survive a reload and new wrong choices survive retries',()=>{
+ for(const legacy of [true,false]){
+  const s=newGame('earth','valley','human','female',3);
+  s.era=2;
+  startPractice(s,'math','m-fraction-multiply',true,'standard');
+  if(legacy)delete s.pending.fractionChoices;
+  const q=questionFrom(s),awards={math:12};
+  assert.deepEqual(q,generate('math',3,1,2,q.skill,'standard',legacy));
+  const wrong=q.options.find(v=>v!==q.answer),wallet={...s.wallet};
+  assert.equal(submitLesson(s,q.id,wrong,awards).correct,false);
+  const copy=decodeSave(encodeSave(s));
+  assert.deepEqual(questionFrom(copy),q);
+  assert.equal(q.options[copy.pending.wrongChoice],wrong);
+  assert.deepEqual(copy.wallet,wallet);
+  assert.equal(submitLesson(copy,q.id,q.answer,awards).correct,true);
+  assert.ok(submitLesson(copy,q.id,q.answer,awards).error);
+  assert.equal(copy.wallet.math,wallet.math+12);
+  startPractice(copy,'math',q.skill,true,'advanced');
+  assert.equal(copy.pending.fractionChoices,2);
+ }
+});

@@ -57,7 +57,7 @@ import {guides,guideName,rank,takePath,readyToReturn,finishVisit,itemAt,closet,b
 import {garment} from './wardrobe-art.js';
 import {skies} from './climate.js';
 import {challenge,pieces,joinPieces,words,clean} from './challenges.js';
-import {SUBJECTS,SKILLS} from './questions.js';
+import {SUBJECTS,SKILLS,fractionCalculation,fractionRetry} from './questions.js';
 import {
  PLANETS,TERRAINS,RACES,ERAS,TIERS,BUILDINGS,CURRENCIES,activeVillage,buildCount,studyCount,dailyQuest,questList,
  getBuildName as baseBuildingName,getCost,capacity,upgrades,upgrade,canAfford,key,terrainWater,terrainAt,
@@ -1016,7 +1016,7 @@ function learningPanel(){
   guide=`<section class="feedback reaction ${done?'good':'try'}" tabindex="-1" aria-label="${title} ${line}">
    <div class="reaction-strip">${reactionStage(prop,mayorPortrait())}
     <div class="reaction-speech"><small>${title}</small><strong>${line}</strong></div></div>
-   <div class="reaction-detail"><p>${escape(detail+(done?q.explain:'Em hãy đọc lại yêu cầu và kiểm tra phần em vừa chọn.'))}</p>${done?price({[subject]:learn.result.amount}):''}</div></section>`;
+   <div class="reaction-detail"><p>${escape(detail+(done?q.explain:fractionRetry(q)??'Em hãy đọc lại yêu cầu và kiểm tra phần em vừa chọn.'))}</p>${done?price({[subject]:learn.result.amount}):''}</div></section>`;
  }
  if(!done&&pending?.usedHint){
   guide+=`<div class="feedback try" role="status"><strong>Gợi ý</strong><p>${escape(q.hint)}</p></div>`;
@@ -1053,7 +1053,10 @@ function learningPanel(){
  const tools=subject==='math'?button('scratch-toggle',learn.pad?'Gấp giấy nháp':'Mở giấy nháp','text-button'):kind==='extract'?'<strong>Bắt đom đóm tìm manh mối! Chạm từ đầu rồi chạm từ cuối của cụm làm bằng chứng.</strong>':subject==='vi'&&q.passage?'<span class="reading-tip">Chạm vào từ để đánh dấu khi đọc.</span>':
  subject==='en'&&q.passage&&window.speechSynthesis?button('listen','Nghe câu tiếng Anh','text-button'):'';
  let response;
- if(kind==='choice')response=` <div class="answers" role="group" aria-label="Phương án trả lời">${q.options.map((o,i)=>`<button type="button" class="answer${learn.chosen===o?' active':''}${done&&o===q.answer?' correct':''}" aria-pressed="${learn.chosen===o}" data-act="pick-answer" data-value="${i}"${done?' disabled':''}><span>${String.fromCharCode(65+i)}</span><strong>${escape(o)}</strong></button>`).join('')}</div>`;
+ if(kind==='choice')response=` <div class="answers" role="group" aria-label="Phương án trả lời">${q.options.map((o,i)=>{
+  const retry=!done&&fractionCalculation(q.skill)&&pending?.wrongChoice===i&&learn.chosen===o;
+  return `<button type="button" class="answer${learn.chosen===o?' active':''}${done&&o===q.answer?' correct':''}" aria-pressed="${learn.chosen===o}" ${retry?'aria-invalid="true" ':''}data-act="pick-answer" data-value="${i}"${done?' disabled':''}><span>${String.fromCharCode(65+i)}</span><strong>${escape(o)}</strong>${retry?'<small>Thử lại</small>':''}</button>`;
+ }).join('')}</div>`;
  else{
   const lock=done?' disabled':'';
   let controls;
@@ -1395,7 +1398,7 @@ function useLessonHelp(action,index){
 }
 function resumeLesson(pending){
  learn={subject:pending.subject,skill:pending.auto?'':pending.skill,level:pending.level,serial:pending.serial,settingsOpen:learn.settingsOpen??false,chosen:'',result:null};
- if(pending.subject==='en'&&pending.retried){
+ if((pending.subject==='en'||fractionCalculation(pending.skill))&&pending.retried){
   const q=questionFrom(state),ids=pending.wrongPieces;
   let chosen=q.options[pending.wrongChoice];
   if(ids){

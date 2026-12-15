@@ -1,4 +1,4 @@
-import {createQuestionBank,hash} from './question-bank.js';
+import {createQuestionBank,hash,random} from './question-bank.js';
 export {hash,random} from './question-bank.js';
 import {advancedMath} from './advanced-math.js';
 import {advancedVietnamese} from './advanced-vi.js';
@@ -234,4 +234,31 @@ en('need','Need to và động từ',2,({p})=>{
  return question('Em hãy chọn dạng động từ đúng.',`to ${base}`,[s,ing,past],`Sau “needs” trong câu này dùng “to ${base}”.`,'Cấu trúc là “need to” rồi đến động từ nguyên thể.',`${name} needs ____ ${object}.`);
 });
 const grade4=createQuestionBank(tasks,advancedGenerators);
-export const SKILLS=grade4.skills,generate=grade4.generate;
+export const SKILLS=grade4.skills;
+export const fractionCalculation=id=>id==='m-fraction-add'||id==='m-fraction-multiply';
+
+// Fixed offsets let children win by sorting numerators. Vary the rank within
+// the available positive proper fractions. Old pending choices retain their indices.
+export function generate(subject,seed,serial,level,skill,difficulty,legacy=false){
+ const q=grade4.generate(subject,seed,serial,level,skill,difficulty);
+ if(legacy||!fractionCalculation(q.skill))return q;
+ const [top,den]=q.answer.split('/').map(Number);
+ const rng=random(hash([seed,serial,q.skill,q.difficulty,'fractions'].join('|')));
+ const draw=pool=>pool.splice(Math.floor(rng()*pool.length),1)[0];
+ const minBelow=Math.max(0,3-(den-1-top)),maxBelow=Math.min(3,top-1);
+ const below=minBelow+Math.floor(rng()*(maxBelow-minBelow+1));
+ const alternatives=[];
+ for(const [direction,count] of [[-1,below],[1,3-below]]){
+  const pool=[1,2,3,4,5].map(i=>top+direction*i).filter(v=>v>0&&v<den);
+  for(let i=0;i<count;i++)alternatives.push(draw(pool)+'/'+den);
+ }
+ q.options=q.options.map(v=>v===q.answer?v:draw(alternatives));
+ return q;
+}
+
+export function fractionRetry(q){
+ if(q.skill==='m-fraction-multiply')return 'Các đáp án có cùng mẫu số. Em hãy nhân hai tử số rồi tìm phân số có tử số bằng tích vừa tính.';
+ if(q.skill==='m-fraction-add')return q.difficulty==='advanced'?
+  'Em đã tính phần ngày sau chưa? Cộng phần ngày đầu với phần sơn được trong ngày sau.':
+  'Mẫu số đã giống nhau. Em hãy cộng hai tử số và giữ nguyên mẫu số.';
+}

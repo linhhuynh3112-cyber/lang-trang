@@ -15,6 +15,8 @@ T là tập, B là bài, tr. là trang bắt đầu tham khảo. 14 kỹ năng T
 
 ## Toán
 
+**15/12/2026 · LT-022** · Đối chiếu thêm [bài 60, trang 74](https://loigiaihay.com/toan-lop-4-trang-74-bai-60-phep-cong-phan-so-sgk-ket-noi-tri-thuc-a139087.html) và [bài 63, trang 86–90](https://www.vietjack.com/toan-4-kn/bai-63-phep-nhan-phan-so.jsp) qua tài liệu giải bài tập. Chỉ xác nhận địa chỉ tham khảo. Dạng cơ bản giữ mẫu khi cộng, nhân hai tử và hai mẫu khi nhân. Dạng nâng cao thêm bước suy luận về diện tích đã sơn hoặc phần vườn trồng hoa. Chưa đối chiếu bản in, chưa xác nhận độ khó hoặc hình minh hoạ tương ứng. Câu do game tạo, không trích đề sách.
+
 Chưa phủ đầy đủ hình học, thống kê và xác suất; chưa có bảng đối chiếu từng bài/tập đã xác minh.
 
 | Nhóm | Mã · kỹ năng | Bài/trang | Độ khó · mức mở | Nguồn/độ chắc |

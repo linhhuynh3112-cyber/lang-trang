@@ -3,6 +3,20 @@
 
 ## Mục 52 · Học liệu và nguồn · 0.8.0 (bản nháp)
 
+**15/12/2026 · 10 giờ 59 · LT-022 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · Main `faf9464` và nháp `fa6ef4a` cho phép chọn theo thứ tự tử số. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md#lt-022). Chưa nghiệm thu.
+
+| 60 giây đầu sau khi mở bài, hạt 3 | Trước trên main | Sau trên nhánh |
+|---|---|---|
+| Cộng 5/20 + 5/20, chọn tử số nhỏ thứ hai | [10/20, nhận 12 vàng](docs/47-52/52-add-main.jpg) | [11/20, hiện Thử lại](docs/47-52/52-add-pr.jpg). Cộng hai tử số, chọn 10/20 mới được thưởng. |
+| Nhân 5/10 với 5/10, lấy tử số nhỏ thứ hai ở mức nâng cao | [25/100, nhận 19 vàng](docs/47-52/52-product-main.jpg) | [22/100, ví vẫn 40](docs/47-52/52-product-pr.jpg). Tự sửa 25/100, ví lên 59. |
+
+- **Mỹ thuật** · Giữ tranh đèn và nhân vật. Chỉ thay màu đáp án đã nộp sai sang cam, không can thiệp chuyển động 3D. Sân mưa vẫn chen người (LT-018).
+- **Giao diện** · Có chữ “Thử lại” và trạng thái sai cho công nghệ hỗ trợ, giữ lựa chọn đã nộp khi trở lại ngoại tuyến. Chưa nghe qua trình đọc màn hình.
+- **Cách chơi** · Mỗi phép một hồ sơ mới ở thời kỳ 2. Sai → gợi ý → thoát → tải lại → thử mẹo → sửa → đổi mức → đọc nhật ký hai câu. Ví 28 → 40 → 59 gồm một vàng cộng dồn của làng 4%. Hai thẻ cùng nhấn Enter cho 9/99 sau tải lại chỉ ghi một câu và một lần thưởng ở cả hai bản, một lần mỗi khổ.
+- **Cốt truyện** · Bài nâng cao đặt phép nhân trong vườn hoa. Phản hồi vẫn gắn với tiến độ làm đèn, chưa cho trẻ thấy phần vườn thay đổi trong sân.
+- **Học tập** · Cộng cùng mẫu, tính lượng sơn hai ngày và nhân phân số để tìm một phần của một phần. [Nguồn và giới hạn](docs/47-52/52-bao-phu.md). Với 1.000 hạt mỗi phép mỗi mức, trước sửa luôn đoán đúng bằng cùng thứ hạng trong một dạng. Sau sửa mẹo cũ đúng lần lượt 250, 237, 276, 259 trên 1.000 câu cộng cơ bản, cộng nâng cao, nhân cơ bản, nhân nâng cao. Hạt 82 vẫn có thể tình cờ đoán trúng cả hai phép nhân. Chưa chứng minh trẻ vận dụng độc lập.
+- **Kiểm tra** · Node 22.16.0 đạt 329/329, chỉ mục ngoại tuyến khớp. So lại câu cũ và kiểm tra bản lưu. Chromium 131 Linux Canvas mô phỏng 390 × 844 và 768 × 1024, chuột, phím, chạm. Chạy `tools/fraction-practice-smoke.mjs` với dist cổng 8000, `BASELINE=1` khi đối chiếu main. Đã chạy lại `tools/review-recovery-smoke.mjs` ba môn. Chưa đo hiệu năng thiết bị thật hoặc quan sát học sinh. Cần đối chiếu SGK trước nghiệm thu.
+
 **15/12/2026 · 10 giờ 06 · [#85](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85)** · So main `faf9464` và nháp `4dbd81d` với lần sửa này. [Nhật ký #82](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/audit-50-recheck/AUDIT_BACKLOG.md). Chưa nghiệm thu.
 
 | Trong 60 giây đầu của từng tình huống | Trước trên main | Sau trên #85 |
