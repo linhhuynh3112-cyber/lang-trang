@@ -4,7 +4,9 @@
 <a id="tui-56"></a>
 ## 56 · Soạn túi theo lời khách · 0.8.5 · 15/12/2026
 
-Nhánh `codex/tui-56` từ `1e39853`, chờ xác minh trên main. [Phiếu, ảnh và kết quả](docs/56/README.md). [LT-009](AUDIT_BACKLOG.md#lt-009) và [LT-010](AUDIT_BACKLOG.md#lt-010). Sửa cốc sai ở đầu hoặc giữa từ bốn thao tác còn một. Thử lại lời khách khi đổi số và đảo vị trí nút. Hai khổ mô phỏng, ngoại tuyến, hai thẻ, Node 22 đạt 353/353. Chưa thử máy thật, học sinh và giọng đọc. Sau khi hợp nhất, kiểm tra lại trên main rồi mới chọn việc tiếp theo từ nhật ký.
+[#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95) từ `1e39853`, nhánh `codex/tui-56` ở `d4dd85e`. Đã [xác minh trên main](AUDIT_BACKLOG.md#tui-085) `07563b8`. [Phiếu, ảnh và kết quả](docs/56/README.md). [LT-009](AUDIT_BACKLOG.md#lt-009) và [LT-010](AUDIT_BACKLOG.md#lt-010). Sửa cốc sai ở đầu hoặc giữa từ bốn thao tác còn một. Thử lại lời khách khi đổi số và đảo vị trí nút. Hai khổ mô phỏng, ngoại tuyến, hai thẻ, Node 22 đạt 353/353. Chưa thử máy thật, học sinh và giọng đọc.
+
+**Ứng viên 57 · Đo khe kệ của Mực** · [LT-012](AUDIT_BACKLOG.md#lt-012). Lượt sau thử khe 2, 3, 4 cm. Lập phiếu trước khi sửa để trẻ có thể đặt thước, đọc hai mốc và dùng hiệu để chêm một kệ khác. So với cách ghép số ghi sẵn, thử khi dịch điểm bắt đầu. Chưa triển khai, không đổi chương trình hoặc thưởng.
 
 <a id="sau-55"></a>
 ## Tổng kết 53–55 · 15/12/2026

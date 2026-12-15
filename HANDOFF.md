@@ -1,6 +1,6 @@
 # Bắt đầu phiên phát triển mới
 
-**15/12/2026 · 0.8.5 trên nhánh** · [Mục 56](PROGRESS.md#tui-56) từ main `1e39853` sau #94. Chờ xác minh LT-009 và LT-010 trên main. [Phiếu chơi thử](docs/56/README.md). Đọc [nhật ký](AUDIT_BACKLOG.md) trên đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), đối chiếu main rồi cập nhật cùng PR. Các mốc dưới đây là lịch sử.
+**15/12/2026 · 21 giờ 13 · 0.8.5** · [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95) đã vào main `07563b8`. Đã [xác minh LT-009 và LT-010](AUDIT_BACKLOG.md#tui-085). Lượt sau lấy main mới và xem [ứng viên 57](PROGRESS.md#tui-56) cho LT-012. LT-016 chờ iOS thật. [Phiếu chơi thử](docs/56/README.md). Đọc [nhật ký](AUDIT_BACKLOG.md) trên đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), đối chiếu main rồi cập nhật cùng PR. Các mốc dưới đây là lịch sử.
 
 **15/12/2026 · 20 giờ 05 · 0.8.4** · [#93](https://github.com/linhhuynh3112-cyber/lang-trang/pull/93) vào main `36b2d74`. [Kiểm tra lại LT-024](AUDIT_BACKLOG.md#can-cu-084) · [Tổng kết và hướng 56](PROGRESS.md#sau-55). Lượt sau lấy main mới, chơi lại túi hàng LT-009 và LT-010 rồi lập phiếu. LT-016 chờ iOS thật. Đọc AUDIT_BACKLOG.md ở đầu nhánh [PR nhật ký đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+%22Nh%E1%BA%ADt+k%C3%BD+audit%22), đối chiếu main, cập nhật cùng PR cho đến khi hợp nhất. Các mốc dưới đây là lịch sử.
 
