@@ -4,7 +4,10 @@
 <a id="hoi-62"></a>
 ## 62 · Hỏi khách trước khi dẫn đường · 0.8.11 · 16/12/2026
 
-Nhánh `codex/hoi-khach-62` từ main `4175edc`. [LT-028](AUDIT_BACKLOG.md#lt-028) · [Phiếu và ảnh](docs/62/README.md). Sáu lời cần hỏi để thu hai nhà về một, hai lời đã đủ. Thử Mây thiếu màu mái, Mực thiếu lối, đổi khách và vị trí. Hai khổ WebGL và 2D, ngoại tuyến, hai thẻ, nâng từ 0.8.10, Node 22 đạt 370/370. Chưa thử máy thật hoặc quan sát học sinh. Chờ xác minh trên main.
+Nhánh `codex/hoi-khach-62` từ main `4175edc`. [LT-028](AUDIT_BACKLOG.md#lt-028) · [Phiếu và ảnh](docs/62/README.md). Sáu lời cần hỏi để thu hai nhà về một, hai lời đã đủ. Thử Mây thiếu màu mái, Mực thiếu lối, đổi khách và vị trí. Hai khổ WebGL và 2D, ngoại tuyến, hai thẻ, nâng từ 0.8.10, Node 22 đạt 370/370. Chưa thử máy thật hoặc quan sát học sinh. [#107](https://github.com/linhhuynh3112-cyber/lang-trang/pull/107) đã vào main `ea203e4`. [Đã chơi lại](AUDIT_BACKLOG.md#hoi-0811). Lượt sau lấy main mới rồi xem [LT-029](AUDIT_BACKLOG.md#lt-029).
+
+<a id="sau-62"></a>
+**Sau 62** · Trẻ đã kiểm biển, hỏi thêm chi tiết và tự loại nhà không khớp. [LT-029](AUDIT_BACKLOG.md#lt-029) gợi ý Mục 63 đổi vai. Ghép lời chỉ đường cho bạn, quan sát bạn lưỡng lự hoặc đi nhầm, sửa riêng một cụm. So cùng đích trên hai bố cục và chuyển sang đích mới. Lập phiếu trước khi sửa, chưa triển khai.
 
 <a id="kiem-bien-61"></a>
 ## 61 · Kiểm tra biển cho bạn · 0.8.10 · 16/12/2026
