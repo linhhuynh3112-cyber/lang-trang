@@ -618,7 +618,10 @@ function renderDialog(fromStep){
    if(returnKey.act!=='cart-do')return b.dataset.value===returnKey.value;
    return key(b.dataset.value)===key(returnKey.value)&&b.dataset.house===focused.dataset.house;
   });
-  if(match&&!match.disabled)match.focus({preventScroll:true});
+  if(match&&!match.disabled){
+   match.focus({preventScroll:true});
+   if(match.closest('.yard-work'))match.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
   else if(layer==='learn'){
    const next=dialog.querySelector('.feedback:last-of-type, .answer:not(:disabled), .piece-bank button:not(:disabled), [data-act="check-answer"]:not(:disabled)');
    if(next?.matches('.feedback'))next.tabIndex=-1;
@@ -1875,6 +1878,7 @@ const menuActions={
 };
 app.addEventListener('click',e=>{
  const target=e.target.closest('button[data-act]');
+ if(target?.matches('.yard-work [aria-disabled=true]'))return;
  if(target)menuActions[target.dataset.act]?.(target.dataset.value);
 });
 app.addEventListener('dragstart',e=>{

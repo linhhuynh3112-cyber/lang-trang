@@ -530,3 +530,22 @@ canvas.room-scene:active{cursor:grabbing}
 .grove .button{min-height:44px}
 .grove-options small{margin:-4px 0 8px;font-size:.87rem;font-weight:700}
 .grove-meal button+button{margin-top:8px}
+
+/* Shared yard. Keep the action next to the object it changes. */
+.yard-work{padding:.7rem}
+.yard-work svg{display:block;width:100%;max-width:24rem;margin:.35rem auto}
+.yard-work .cart-houses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.yard-work .cart-houses>div{padding:.5rem;background:#f2e6c9;min-width:0;border:1px solid #d5be92}
+.yard-work .cart-houses svg{max-width:12rem}
+.yard-work .cart-houses b{display:block;margin:.4rem auto;padding:.2rem;border-radius:.5rem;font-size:.94rem}
+.yard-work .extra{color:#862c17;background:#ffdbc2}
+.yard-work .short{color:#583814;background:#fff4d3}
+.yard-work .enough{color:#164631;background:#cce7bf}
+.yard-work .cart-btn{scroll-margin:8px;margin:0;padding:.42rem .18rem;min-width:44px;line-height:1.25}
+.yard-work .cart-houses .cart-btn{width:100%;display:block;margin-top:.46rem}
+.yard-work .cart-houses .cart-btn:first-of-type,.yard-tools .cart-btn:first-child{background:#215e51;color:#fff;border-color:#1b5346}
+.yard-work .cart-btn[aria-disabled=true]{color:#635943;background:#ece6d7;border-color:#cfc7b5;box-shadow:none;cursor:default}
+.yard-tools,.yard-wedges{display:flex;flex-wrap:wrap;gap:.5rem}
+.yard-tools button,.yard-wedges button{flex:auto}
+.yard-wedges{margin-bottom:.5rem}
+.yard-work .cart-feedback{margin:.6rem 0;line-height:1.35}

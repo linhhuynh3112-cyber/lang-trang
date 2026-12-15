@@ -1,6 +1,21 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="san-54"></a>
+## 54 · Một gáo vừa đủ · 0.8.2 · 15/12/2026
+
+[Phiếu, ảnh đối chiếu và kết quả](docs/54.md) · Từ main `e776fc6`, nhánh `codex/san-chung-54`. LT-002, LT-013 và LT-014 chờ xác minh trên main. Chưa chuyển sang 55.
+
+- **Mỹ thuật** · Trong phút đầu, thay hình chuyến xe trong ba bảng việc bằng từng cây, lá chuối và kệ có chân, có thước. Khi thêm, bớt hoặc chuyển, vật đổi ngay. Ký hiệu cộng gom phần dư. Giữ nguyên bản đồ 3D.
+- **Giao diện** · Nút có tên riêng theo đích và số phần, cuộn vừa đủ để thấy viền. Cả hai khổ mô phỏng thấy nút kiểm tra sau khi chêm sai.
+- **Cách chơi** · Rút đúng bên, từ 7 xuống 1 thao tác nếu tưới trái trước, từ 1 vẫn còn 1 nếu tưới phải trước. Chuyển một phần giữa hai bên giữ tổng, có thể chuyển sai và tự sửa. Đảo đích khi chuyển từ tưới sang chia bữa.
+- **Truyện** · Giúp Mầm tưới cây, Vừng chia cơm và Mực kê sách. Kết quả vẫn là khóa van, mời cả bàn và xếp sách. Không viết thêm tuyến truyện.
+- **Học tập** · Ghép một với một, so sánh lượng và bảo toàn tổng. Đây là ôn nền, chưa có căn cứ gán trực tiếp cho bài đo lường lớp 4. Có thể dựa vào nhãn thừa thiếu, chưa chứng minh trẻ tự giải được bài mới.
+
+**Hiệu năng** · world-benchmark ở 135%, trung vị 9 lượt sau 4 lượt làm nóng. 3D và tiết kiệm, ms trước → sau. Khổ 390 đạt 87,2 → 69,5 và 121,7 → 78,1. Khổ 768 đạt 147,6 → 109,0 và 228,2 → 130,8. Khổ 390 CPU chậm 4 lần đạt 105,9 → 79,3 và 162,2 → 85,0. Hai phiên máy chủ khác thời điểm, phần vẽ bản đồ không đổi, không quy chênh lệch này cho Mục 54.
+
+Node 22.16.0, 335/335 trước, 342/342 sau. Chỉ mục ngoại tuyến và thử cập nhật đạt. Chưa thử máy thật, trình đọc màn hình hoặc học sinh. [Cách thử thiết bị](QUALITY_STANDARDS.md#thiet-bi). Xem CI và SHA trên PR. Các mốc bên dưới là lịch sử.
+
 <a id="cu-dan-53"></a>
 ## 53 · Mỗi người một góc sân · 0.8.1 · 15/12/2026 · 15 giờ 27
 

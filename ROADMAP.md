@@ -7,7 +7,7 @@ Theo yêu cầu chủ động cải tiến ngày 15/12/2026, tiếp tục theo [
 | Thứ tự | Phạm vi | Trải nghiệm cần kiểm tra |
 |---|---|---|
 | [53 · Chỗ đứng của cư dân](docs/53.md) | LT-018 · 0.8.1 | Tìm Mầm, nhìn rõ cư dân khi làm việc ở sân mới và làng đông. |
-| 54 · Tự sửa ở sân chung | LT-002, LT-013, LT-014 | Thấy nút đang chọn, phân biệt đích và chỉ bỏ phần thừa. |
+| [54 · Tự sửa ở sân chung](docs/54.md) | LT-002, LT-013, LT-014 | Thấy nút đang chọn, phân biệt đích và chỉ bỏ phần thừa. |
 | 55 · Nêu căn cứ khi học | Theo [tổng kết 47–52](PROGRESS.md#sau-52) | Dùng chi tiết trong bài hoặc hình để giải một tình huống mới. |
 
 <a id="ke-hoach-47-52"></a>

@@ -1,6 +1,13 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
  {
+  version:'0.8.2',date:'2026-12-15',title:'Một gáo vừa đủ',
+  changes:[
+   'Nhìn từng cây và từng chỗ ăn để tìm phần thiếu. Lấy lại một gáo, nhấc một bát hoặc chuyển sang bên kia mà vẫn giữ phần đúng.',
+   'Thử miếng chêm dưới chân kệ của Mực và nhìn sách nghiêng theo độ dày em chọn.'
+  ]
+ },
+ {
   version:'0.8.1',date:'2026-12-15',title:'Mỗi người một góc sân',
   changes:[
    'Quanh bếp, trước lớp học và cạnh vườn, dân làng chọn chỗ trống để em dễ nhìn từng người.',
