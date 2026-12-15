@@ -79,12 +79,12 @@ test('Chặn lệnh sai làng, lệnh thiếu dữ kiện và bản nháp hỏng
  assert.deepEqual(trip(s).route,[0,0,0,0]);
 });
 
-test('Đổi cảnh giữ lời nhờ và đảo cả hai mốc. Dùng lại vị trí cũ sẽ đi sai',()=>{
+test('Kiểm biển qua tám lời nhờ, hai căn cứ và bốn kiểu biển, không thưởng lại',()=>{
  let s=village();
- const before=structuredClone(s);
+ const before=structuredClone(s),errors=new Set(),changes=new Set();
  move(s,'guide');
  for(let i=0;i<8;i++){
-  const {guest,flipped}=journey(trip(s));
+  const {guest,layout}=journey(trip(s));
   assert.ok(cartMove(s,'earth',trip(s).rev,'remap',''));
   move(s,'fork',guest.place);move(s,'roof',guest.roof);move(s,'walk');
   const rev=trip(s).rev;
@@ -93,20 +93,48 @@ test('Đổi cảnh giữ lời nhờ và đảo cả hai mốc. Dùng lại v�
   s=reload(s);
   const j=journey(trip(s));
   assert.equal(j.guest,guest);
-  assert.equal(j.flipped,!flipped);
-  assert.deepEqual(trip(s).route,[i,0,0,0]);
+  changes.add(j.layout^layout);errors.add([j.way,j.home].join());
   assert.doesNotMatch(cartPanel(s).body,/<mark>/);
-  move(s,'fork',3-guest.place);move(s,'roof',3-guest.roof);move(s,'walk');
-  assert.match(cartPanel(s).body,/Cả lối/);
-  move(s,'fork',guest.place);s=reload(s);
-  assert.equal(journey(trip(s)).roof,3-guest.roof);
-  move(s,'roof',guest.roof);move(s,'walk');
+  for(const word of [...guest.clues,...guest.distractors.map(d=>d[0])])
+   assert.ok(guest.note.includes(word));
+  move(s,'walk');assert.equal(trip(s).route[3],0);
+  move(s,'clue',1);move(s,'clue',2);move(s,'walk');
+  assert.ok(trip(s).feedback.includes(guest.distractors[0][1]));
+  assert.equal(trip(s).route[3],0);
+  move(s,'clue',0);s=reload(s);
+  assert.deepEqual(trip(s).signCheck.picks,[1,2]);
+  move(s,'clue',2);move(s,'clue',0);move(s,'walk');
+  assert.equal(journey(trip(s)).arrived,j.way&&j.home);
+  if(!j.way)move(s,'fork',guest.place);
+  s=reload(s);assert.equal(journey(trip(s)).roof,j.roof);
+  if(!j.home)move(s,'roof',guest.roof);
+  if(!j.home||!j.way)move(s,'walk');
   assert.ok(journey(trip(s)).arrived);
-  move(s,'guest');assert.equal(trip(s).mirror,undefined);
+  assert.ok(cartMove(s,'earth',trip(s).rev,'clue','0'));
+  const fresh=reload(s);move(fresh,'inspect');
+  assert.equal(trip(fresh).route[0],(i+1)%8);
+  assert.deepEqual(trip(fresh).signCheck.picks,[]);
+  assert.doesNotMatch(cartPanel(fresh).body,/<mark>/);
+  move(s,'guest');assert.equal(trip(s).signCheck,undefined);
  }
+ assert.equal(errors.size,4);
+ assert.deepEqual(changes,new Set([1,2,3]));
  move(s,'back');
  Object.assign(trip(before),{rev:trip(s).rev,feedback:''});
  assert.deepEqual(s,before);
+});
+
+test('Giữ bản đảo hai phía 0.8.9, từ chối căn cứ giả, thiếu hoặc trùng',()=>{
+ const s=village();move(s,'guide');trip(s).mirror=true;
+ assert.equal(journey(trip(reload(s))).layout,3);
+ move(s,'fork',1);move(s,'roof',1);move(s,'walk');move(s,'remap');
+ for(const signCheck of [null,{layout:4,picks:[]},{layout:0,picks:[0,0]},
+  {layout:0,picks:[2,4]},{layout:0,picks:[0,1,2]},{layout:0,picks:['0']}])
+  assert.equal(validTrip({...trip(s),signCheck}),false);
+ assert.equal(validTrip({...trip(s),route:[0,1,1,1]}),false);
+ for(const [op,value] of [['clue','4'],['clue',''],['guest',''],['inspect','']])
+  assert.ok(cartMove(s,'earth',trip(s).rev,op,value));
+ move(s,'back');assert.equal(trip(s).signCheck,undefined);
 });
 
 test('Từ chối bố cục hỏng, nhận hành trình cũ và dọn bố cục khi về sân',()=>{

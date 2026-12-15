@@ -636,10 +636,13 @@ canvas.room-scene:active{cursor:grabbing}
 .sign-land .cart-btn[aria-pressed=true] span{background:#ffdc71;color:#48220f}
 .sign-land .cart-btn[aria-pressed=true] span::before{content:'✓ '}
 .sign-land .cart-btn:focus-visible,.sign-land .cart-btn:hover{outline:3px solid #ffed93;outline-offset:-3px;box-shadow:inset 0 0 0 5px #214936}
-.sign-board>.cart-btn{display:block;width:100%;margin-top:.42rem}
+.sign-map>.cart-btn{display:block;width:100%;margin-top:.42rem}
 .sign-map[data-phase=walking] .sign-letter mark{background:none;color:inherit}
 .sign-map[data-phase=walking] .sign-note{min-height:4.2rem}
-.sign-path,.sign-map[data-phase=walking] .sign-board>.cart-btn{display:none}
+.sign-path,.sign-map[data-phase=walking]>.cart-btn{display:none}
 .sign-map[data-phase=walking] .sign-path{display:grid;place-items:center;min-height:44px;margin-top:.42rem;background:#efe0b6;border-radius:.5rem;color:#55321e;font-weight:700}
 .sign-land .cart-btn[data-target=roof]:not(:hover):not(:focus-visible){box-shadow:inset 0 0 0 3px #ffe877}
 .sign-land .cart-btn[data-target=roof][aria-pressed=true]{background:linear-gradient(transparent 85%,#ffdc71 85%)}
+.sign-proof{margin:.4rem 0 .55rem;color:#563415}
+.sign-proof .sign-options button{padding:.3rem;font-size:.94rem;line-height:1.2}
+.sign-proof~.sign-board .sign-land{max-width:29rem}

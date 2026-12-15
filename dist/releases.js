@@ -1,5 +1,9 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:'0.8.10',date:'2026-12-16',title:'Kiểm tra biển cho bạn',changes:[
+  'Sau khi dẫn khách đến nhà, chọn Đổi cảnh. Tìm hai chi tiết trong lời nhờ, giữ biển đúng và sửa chặng sai.',
+  'Thử kiểm biển cho bạn khác trên sa bàn hoặc sơ đồ. Mái nhà và lối đi có thể đổi bên riêng.'
+ ]},
  {
   version:'0.8.9',date:'2026-12-16',title:'Đặt biển trên sa bàn 3D',
   changes:[

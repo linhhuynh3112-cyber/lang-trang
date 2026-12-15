@@ -771,7 +771,7 @@ function actOnCart(encoded){
    dialog.querySelector('.sign-walk')?.classList.add('travelling');
    dialog.querySelector('.sign-note')?.focus();
   }
-  if(op==='guest'||op==='remap')dialog.querySelector('.sign-letter')?.focus();
+  if(op==='guest'||op==='remap'||op==='inspect')dialog.querySelector('.sign-letter')?.focus();
   if(inWorkshop(after)){
    if(op==='new-pair')dialog.querySelector('.wood-picks button')?.focus();
    if(['saw','flip','recut'].includes(op))dialog.querySelector('.wood-result')?.focus();
