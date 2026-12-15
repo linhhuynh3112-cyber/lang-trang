@@ -4,7 +4,7 @@
 <a id="hl4"></a>
 ## HL4 · Sổ khám phá · 0.8.3 · 15/12/2026
 
-Theo yêu cầu tích hợp ngay sau 54, [phiếu HL4 và ảnh](docs/hoc-lieu/README.md) từ `aa678fc`, nhánh `codex/hoc-lieu-mo-rong`. 100 câu trong 21 nhóm, gồm bốn việc phụ. Tự sửa, ôn riêng, lưu trên máy, giữ nguyên bài dở và kinh tế. 346/346, qua thử cập nhật ngoại tuyến, hai khổ, hai thẻ. LT-016 còn chờ iOS. Chưa xác minh trên main. Sau khi hợp nhất, kiểm tra lại rồi tiếp tục 55 về nêu căn cứ. Xem nhật ký trên đầu PR audit mới nhất.
+Theo yêu cầu tích hợp ngay sau 54, [phiếu HL4 và ảnh](docs/hoc-lieu/README.md) từ `aa678fc`, nhánh `codex/hoc-lieu-mo-rong`. 100 câu trong 21 nhóm, gồm bốn việc phụ. Tự sửa, ôn riêng, lưu trên máy, giữ nguyên bài dở và kinh tế. 346/346, qua thử cập nhật ngoại tuyến, hai khổ, hai thẻ. LT-016 còn chờ iOS. Đã hợp nhất [#91](https://github.com/linhhuynh3112-cyber/lang-trang/pull/91) tại `86c31fc`, [xác minh trên main](AUDIT_BACKLOG.md#so-kham-pha) đủ 100 câu ở mỗi khổ. Tiếp tục 55 về nêu căn cứ với [LT-024](AUDIT_BACKLOG.md#lt-024). Xem nhật ký trên đầu PR audit mới nhất.
 
 <a id="san-54"></a>
 ## 54 · Một gáo vừa đủ · 0.8.2 · 15/12/2026
