@@ -1,3 +1,4 @@
+import {openPilot,signal} from "./pilot.js";
 import {showPuppets} from "./puppet.js";
 import {preferences} from './preferences.js';
 import {soundButton,toggleChimes} from './festival-art.js';
@@ -17,7 +18,7 @@ const won=k=>read('flag'+k)==='1';
 const total=()=>ports.reduce((n,_,i)=>n+Number(won(i))+Number(won(i+4)),0);
 export function marketEntry(home){
  const n=total();
- return `<button class="${home?'fair-play':'fm-invite'} fm-open" data-act="market">${ferry(n%4,1)}<span>Chợ nổi${n?' '+n+'/8':''}</span></button>`;
+ return `<button class="${home?'fair-play':'fm-invite'} fm-open" data-act="market">${ferry(n%4,1)}${signal()}<span>Chợ nổi${n?' '+n+'/8':''}</span></button>`;
 }
 const btn=(key,html,attrs='')=>`<button type="button" data-fm="${key}" ${attrs}>${html}</button>`;
 const prompts=['Chọn hàng theo thứ tự giỏ 1, 2, 3.','Chạm giỏ cần đổi rồi chọn món mới.','Chạm thuyền đúng màu cờ và số đèn.'];
@@ -77,7 +78,7 @@ export function openMarket(audio,scene){
  }
  function draw(focus){
   el.dataset.port=port;
-  el.innerHTML=`<header>${btn('exit','×','aria-label="Rời chợ nổi"')}${map?btn('back','Về thuyền'):btn('map','Các bến')}<button class="rp-link" data-fm="show">Rối nước</button><span>${total()}/8 cờ</span>${soundButton(audio)}</header>
+  el.innerHTML=`<header>${btn('exit','×','aria-label="Rời chợ nổi"')}${map?btn('back','Về thuyền'):btn('map','Các bến')}<button class="rp-link" data-fm="show">Rối nước</button><button data-fm="pilot">Hoa tiêu${signal()}</button><span>${total()}/8 cờ</span>${soundButton(audio)}</header>
   ${map?yard():play()}${memory.size?'<small>Máy chưa lưu được. Giữ thẻ này mở nhé.</small>':''}`;
   el.querySelector(focus?'[data-fm="'+focus+'"]':info&&!map?'[role=status]':'h2')?.focus({preventScroll:true});
  }
@@ -90,6 +91,7 @@ export function openMarket(audio,scene){
   const a=b.dataset.fm;
   if(!a)return;
   if(a==="show"){showPuppets(port,audio);return;}
+  if(a==="pilot"){openPilot(port,audio,()=>draw("pilot"));return;}
   if(a==='exit'){el.close();return;}
   if(a==='map'){map=true;draw();return;}
   if(a==='back'){load(key);return;}
