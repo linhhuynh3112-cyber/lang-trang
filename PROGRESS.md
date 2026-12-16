@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-66"></a>
+## Kiểm tra sau Hội diều · 16/12/2026
+
+[#113](https://github.com/linhhuynh3112-cyber/lang-trang/pull/113) đã vào main `147647f` 0.11.0. [Đã xác minh LT-030 ở Đầm sen](AUDIT_BACKLOG.md#cho-noi-66). Bước tiếp theo là [LT-031](AUDIT_BACKLOG.md#lt-031), Mục 66 Chợ nổi. Đã thử xếp, đổi và giao hàng bằng tiếng Anh trên bản phát triển. Chờ xác minh trên main. LT-016 còn thiếu thử trên iOS thật.
+
 <a id="hoi-dieu-65"></a>
 ## 65 · Hội diều bốn gió · 0.11.0 · 16/12/2026
 
