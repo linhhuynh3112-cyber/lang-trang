@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-68"></a>
+## Sau Phường rối nước · 16/12/2026
+
+[#119](https://github.com/linhhuynh3112-cyber/lang-trang/pull/119) đã vào main 0.13.0 `3a7eaf5`. [Đã xác minh LT-032](AUDIT_BACKLOG.md#det-co-68). Tiếp theo là [LT-033](AUDIT_BACKLOG.md#lt-033), Mục 68 Xưởng dệt cờ. Đã thử Sen hồng, Sen đôi và Lửa bếp, chờ kiểm chứng trên main.
+
 <a id="roi-nuoc-67"></a>
 ## 67 · Phường rối nước · 0.13.0 · 16/12/2026
 
