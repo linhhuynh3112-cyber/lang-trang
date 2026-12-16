@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:'0.12.0',date:'2026-12-16',title:'Chợ nổi',changes:['Đọc lời nhờ tiếng Anh và xếp giỏ lên thuyền.','Đổi hàng, tìm khách theo cờ và đèn.','Thử sức ở bốn bến, góp tám lá cờ.']},
  {version:'0.11.0',date:'2026-12-16',title:'Hội diều bốn gió',changes:['Chọn ba cổng, tính dây rồi nhìn diều bay theo đường em chọn.','Đổi đường khi gió đổi để sưu tầm bốn diều.','Thử săn sao với đường dùng hết dây.']},
  {version:'0.10.0',date:'2026-12-16',title:'Bưu trạm Cánh Én',changes:['Giúp Én Nhỏ đưa thư qua bốn miền để làm diều sáo.','Ghép lời chỉ đường, tự giao thư và sửa thư bị gió đảo.','Thu bốn tem hoặc thử bay tiếp sức với tám lời nhắn.']},
  {version:'0.9.0',date:'2026-12-16',title:'Hội đèn trăng',changes:['Chạm đèn đỏ bên phải sân để cùng Trâu Trắng lên thuyền.','Gom sen, đo khe và giải đố ở bốn bến để thắp sáng sân chung.','Thử Đua thuyền với bảng chia hoặc giúp Mực dịch thước và chêm kệ.']},
