@@ -1,3 +1,5 @@
+import {openPond,blooms} from './pond.js';
+import {lotus} from './pond-art.js';
 import {openParade,paradeCount} from './parade.js';
 import {barge} from './parade-art.js';
 import {openPilot,signal} from "./pilot.js";
@@ -67,7 +69,7 @@ export function openMarket(audio,scene){
    <div class="fm-ticket"><small>${name} · ${hard?'Thử sức':'Chợ sáng'} · ${['1/3 Xếp giỏ','2/3 Đổi hàng','3/3 Giao hàng','Đã giao'][phase]}</small>
     <h2 tabindex="-1">${done?'Cờ '+name:who+' · '+quest}</h2>
     <p lang="${done?'vi':'en'}">${letter}</p></div>
-   <div class="fm-water">${shore}${btn("parade",barge(0,paradeCount())+"Đoàn rước",'class="rr-open"')}<div class="fm-sampan">${sampan}</div>
+   <div class="fm-water">${shore}${btn("parade",barge(0,paradeCount())+"Đoàn rước",'class="rr-open"')}${btn("pond",lotus(port)+"Đom đóm"+(blooms()?" "+blooms()+"/4":""),'class="dd-entry"')}<div class="fm-sampan">${sampan}</div>
     <div class="fm-boat ${done?'fm-arrive':''}">
     ${done?'<div class="fm-banner" aria-hidden="true">★</div>':''}
     <div class="fm-slots">${slots.map((v,i)=>btn('slot'+i,'<b>'+ (i+1) + (wrong.includes(i)?' ?':'')+'</b>'+product(v),`aria-label="Giỏ ${i+1}, ${goods[v]??'trống'}" aria-pressed="${selected===i}" ${loaded?'disabled':''} class="${wrong.includes(i)?'fm-error':''}"`)).join('')}</div>
@@ -93,6 +95,7 @@ export function openMarket(audio,scene){
   const a=b.dataset.fm;
   if(!a)return;
   if(a==="show"){showPuppets(port,audio);return;}
+  if(a==="pond"){openPond(port,audio,()=>draw("pond"));return;}
   if(a==="parade"){openParade(port,audio,()=>draw("parade"),"Chợ nổi");return;}
   if(a==="pilot"){openPilot(port,audio,()=>draw("pilot"));return;}
   if(a==='exit'){el.close();return;}

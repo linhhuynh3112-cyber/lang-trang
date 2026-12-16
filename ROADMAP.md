@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 71 · [Đầm đom đóm](docs/71/README.md) · 0.17.0
+
+LT-036 · Sau Đoàn rước, dùng trung bình cộng để chia đều ba lá rồi đón đàn thứ tư. Bốn góc đầm, mỗi góc nở một hoa.
+
 ## Mục 70 · [Đoàn rước trên sông](docs/70/README.md) · 0.16.0
 
 LT-035 · Sau Hoa tiêu, chia đèn cho hai thuyền theo tổng và hiệu rồi chuyển đèn khi đổi đội hình. Bốn bến, hai đêm, tám sao riêng.
