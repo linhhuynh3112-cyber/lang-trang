@@ -9,7 +9,7 @@ Ngày 16/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-030](#lt-030) | Chọn lộ trình thả diều theo độ dài dây và đổi tuyến khi gió đổi | Đề xuất từ lượt 64, chưa triển khai | [Sau 64](PROGRESS.md#canh-en-64) |
+| P2 | [LT-030](#lt-030) | Chọn đường thả diều, đổi gió và tính dây cộng dồn | Đã thử trên nhánh, chờ xác minh trên main | [Mục 65 · #113](https://github.com/linhhuynh3112-cyber/lang-trang/pull/113) |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -21,6 +21,13 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
 ### LT-030
+
+**Đề xuất P2 · Đang mở · 16/12/2026 lúc 10 giờ 30 · [lượt 65](#hoi-dieu-0110)**. Trên main `cf3b9c7` vẫn chỉ có diều kết hội của Bưu trạm. [#113](https://github.com/linhhuynh3112-cyber/lang-trang/pull/113) thêm Hội diều bốn gió. [Phiếu, ảnh và số đo](https://github.com/linhhuynh3112-cyber/lang-trang/blob/d9194566ce5f99a80e783ff3e63cac602697b25b/docs/65/README.md). Ưu tiên vì tạo hoạt động Toán cho cả người chưa xây làng. Chờ xác minh trên main.
+
+- Chạm Hội diều, dự đoán phần thiếu, sửa một cổng, đón gió đổi, thoát và tải lại. Bãi sông 16 m, 7 + 7 + 3 dừng ở chặng ba dù dự đoán đúng. Đổi 7 đầu thành 4 còn 2 m. Gió đổi, đổi 11 thành 9 giữ 4 và 3. Đồi chè 28 m, đổi 13 thành 10 giữ 12 và 6. Đúng một lần chạm để sửa cổng, thêm hai thao tác dự đoán và thả. Trước đó không có thao tác điều khiển diều.
+- Săn sao yêu cầu dùng hết dây. 7 + 5 + 3, chọn 5 sau 7 bị nhắc cộng hai chặng. Thoát, tải lại ngoại tuyến vẫn ở cổng hai, chọn 12 rồi 15. Lần sau phải đổi đường và chọn 6, 16, 23. Toán 4 T1 B2 tr.9, cộng trừ số tự nhiên cơ bản, vận dụng qua số đo tích lũy. Đối chiếu [thư viện](docs/47-52/52-bao-phu.md), đề tự soạn, chưa mở lại sách gốc.
+- Mỹ thuật có bốn dáng diều và đuôi đung đưa trên nền hội 2D. Sân 3D giữ mô hình. Nút ở sân 106% thấy ngay, bảng dự đoán tới tám nút có thể gây phân vân. Chọn đường ảnh hưởng nơi diều dừng. Có thể đoán thử dần, đặc biệt đổi đúng cổng gió luôn cho vừa đủ. Việc Mây đón đò chỉ hiện bằng lời. Muốn xác nhận giá trị học, cho trẻ giải thích vì sao phải chọn 12 thay vì 5 rồi thử số mới. Chưa kết luận đạt AAA.
+- Tiếp tục cùng [#113](https://github.com/linhhuynh3112-cyber/lang-trang/pull/113), kiểm tra lại sau thay đổi main. Chủ dự án xử lý hợp nhất vì xét duyệt tự động đã chặn. Chỉ đóng LT-030 sau khi chơi lại trên main gồm hai tuyến, sửa riêng, săn sao, bản lưu cũ và thưởng không lặp. Không mở PR thay thế.
 
 **Đề xuất P2 · Phát hiện và kiểm tra 16/12/2026 lúc 09 giờ 18 · main `befd6c0` · [môi trường](#canh-en-0100)**. Diều kết nối bốn miền nhưng khi nhận đủ tem, trẻ chỉ xem diều và chơi lại các thư. Cơ hội vận dụng đo và tính sau nhiều lượt đọc. Không chặn chơi.
 
@@ -40,6 +47,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Kịch bản](tools/cart-load-smoke.mjs) trên Chromium 158 Linux, 390 × 844 và 768 × 1024. Kéo chuyển đúng một lần sang `[-1,0,0]`. Hủy, thả ngoài và ngón thứ hai chạm nền giữ nguyên bản lưu. Hai chạm và kéo chuột vẫn dùng được. [Xem trước và đổi góc](docs/39-46/xep-gio/thao-tac.jpg). Hạ thứ tự trong P2 vì chưa tái hiện sau sửa. Còn thử kéo nhanh, giữ và cuộn trên máy thật.
 
 ### LT-016
+
+**16/12/2026 · [Lượt 65](#hoi-dieu-0110)** · Chuyển 0.10.0 sang bản thử 0.11.0 trên máy chủ cục bộ, hai thẻ, mất mạng. 390 giữ câu dở số 2 và ví 40/20/8. 768 hoàn thành, ví 52/20/8. Còn chờ iOS thật.
 
 **16/12/2026 · [Lượt 64](#canh-en-0100)** · 0.9.0 → 0.10.0 qua máy chủ thử, hai khổ, hai thẻ, mất mạng. Giữ câu dở hoặc câu đã hoàn thành. Chưa xác minh iOS thật.
 
@@ -248,6 +257,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**16/12/2026 · [Lượt 65](#hoi-dieu-0110)** · Main `cf3b9c7`, Chromium 131 ngoại tuyến, SwiftShader, mưa 12 giây mỗi cảnh. 395 mẫu không trùng tọa độ. Làng mới qua giao diện chưa xây thêm, 8 người. 390 hạt 244569871 có 131 mẫu, gần nhất 0,994 ô (800/801). 768 hạt 1172250818 có 91 mẫu, 0,915 ô (6/801). Làng đông dựng sẵn 33 người, 5 nhà cấp 2, hạt 82. 390 có 108 mẫu và 768 có 65 mẫu, cùng gần nhất 0,573 ô (0/24). Có ô che nhau trên hình khi đông, chưa thấy hai người cùng điểm. Không suy chung nguyên nhân hoặc loại trừ lúc ngoài mẫu.
 
 **16/12/2026 · [Lượt 64](#canh-en-0100)** · Chromium 131 ngoại tuyến, WebGL SwiftShader, mưa 12 giây mỗi cảnh. Làng mới qua giao diện có 8 cư dân chưa xây thêm, làng đông dựng sẵn có 5 nhà cấp 2 và 33 cư dân. Ghi chiều rộng (hạt), số mẫu, khoảng cách nhỏ nhất và cặp mã.
 
@@ -854,3 +865,10 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 - Chromium 131 Linux, hồ sơ riêng, chạm mô phỏng 390 × 844 ngoại tuyến. Trên `82f573f` sau [#109](https://github.com/linhhuynh3112-cyber/lang-trang/pull/109) và [#110](https://github.com/linhhuynh3112-cyber/lang-trang/pull/110), Sen hồng báo thừa 1 với 9 + 3. Thay 9 bằng 8, dịch thước, đo 9 − 5 = 4 cm. Chọn nhầm đợi mưa rồi sửa thành cuộn chiếu lúc đường khô (LT4-039, Tiếng Việt 4 T1 B1 tr.8–9, đọc bằng chứng, vận dụng, đoạn tự soạn). Thắp đèn, tải lại đến Cá chép.
 - [#111](https://github.com/linhhuynh3112-cyber/lang-trang/pull/111) · [Ảnh và kết quả](docs/64/README.md). Trong phút đầu có thể dẫn Én đi nhầm và sửa lời. Trên main `befd6c0` tự chơi Đồng Vàng, gửi thuyền con còn hai nhà, nhầm nhà lá, thoát, tải lại và thay mái ngói. Giao bên ruộng, đọc “tránh thuyền con”, giữ mái đổi mốc, nhận Cuộn dây. Mở lại vẫn 1/4. Tiếng Việt 4 T2 B3 tr.17, đọc chi tiết mức cơ bản, khớp một phần. Lượt đầu có thể chép nhãn, lượt sửa cần loại mốc theo lời phủ định. Chưa quan sát học sinh.
 - [LT-029](#lt-029) đã xác minh. Kịch bản bổ sung chuột, phím, chạm trên cả hai khổ dọc, 12 chặng và 8 thư tiếp sức, giảm chuyển động ở 768. Node 22 đạt 379/379, chỉ mục ngoại tuyến và [Pages](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49699975404) đạt. Chưa thử máy thật. Giữ [LT-016](#lt-016), theo dõi [LT-018](#lt-018), xem [LT-030](#lt-030) ở lượt sau.
+
+<a id="hoi-dieu-0110"></a>
+### 16/12/2026 · 10 giờ 30 (Việt Nam) · 0.10.0 trên main và 0.11.0 trên nhánh
+
+- Sau [#112](https://github.com/linhhuynh3112-cyber/lang-trang/pull/112), main `cf3b9c7`, Chromium 131 Linux, hồ sơ riêng, chạm 768 × 1024 ngoại tuyến. Ở Phố Đèn chọn nhà lá còn hai nhà, thêm cầu gỗ bị báo nhầm mốc. Thoát và tải lại, thay bằng khóm sen. Tự giao đến nhà ngói cạnh sen. Sửa thư tránh sen, giữ cầu gỗ, thay mái nhà, được Sáo trúc 1/4. Tải lại còn tem. Tiếng Việt 4 T2 B3 tr.17, đọc chi tiết và loại mốc mức cơ bản, khớp một phần. [LT-018](#lt-018) đã kiểm cả hai làng.
+- [LT-030](#lt-030) · [#113](https://github.com/linhhuynh3112-cyber/lang-trang/pull/113), mã `e842f26`, chỉ sửa phiếu ở `d919456`. Tự chơi Bãi sông, Đồi chè và Săn sao. Kịch bản bổ sung 390 × 844, 768 × 1024, 1280 × 720, xoay ngang 844 × 390. Thử chạm, phím, chuột, hai thẻ, 2D, giảm chuyển động. Chơi lại đủ bốn diều và bốn sao không nhân thưởng. Node 22 đạt 379/379 trên main, 382/382 trên nhánh, chỉ mục và nâng ngoại tuyến đạt. Kết quả đo sân trong phiếu chưa cho phép suy ra tốc độ máy thật. [CI #113](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49710385865) đạt ở `d919456`. Chưa thử iOS, Android thật, trình đọc màn hình hay học sinh.
+- Xét duyệt tự động từ chối hợp nhất #113 vì thiếu PR audit và xác minh nhật ký trên main tại thời điểm yêu cầu. Giữ PR tính năng mở cho chủ dự án. Đợt này chỉ ghi audit, chưa phát hành 0.11.0. Tiếp tục [LT-016](#lt-016) và đối chiếu hai đầu nhánh trước khi thử lại.

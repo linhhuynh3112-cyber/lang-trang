@@ -6,6 +6,8 @@
 
 Nhánh `codex/buu-tram-canh-en-64` từ `82f573f`. Đổi vai để soạn chỉ dẫn, đọc và sửa thư, góp bốn tem làm diều rồi bay tiếp sức. Node 22 đạt 379/379. Đã thử chuyển từ 0.9.0 ngoại tuyến, hai thẻ và hai khổ. Chưa thử iOS, Android thật hay học sinh. [LT-029](AUDIT_BACKLOG.md#lt-029) · [Phiếu và ảnh](docs/64/README.md). [#111](https://github.com/linhhuynh3112-cyber/lang-trang/pull/111) đã vào main `befd6c0`. [Đã chơi lại](AUDIT_BACKLOG.md#canh-en-0100). Lượt sau lấy main mới, đối chiếu [LT-030](AUDIT_BACKLOG.md#lt-030) với chuẩn Hội đèn trước khi chọn mục.
 
+**Audit 16/12/2026 · Sau Mục 64** · Main `cf3b9c7` vẫn là 0.10.0. [Mục 65 · #113](https://github.com/linhhuynh3112-cyber/lang-trang/pull/113) đã thử trên nhánh, [LT-030](AUDIT_BACKLOG.md#lt-030) chờ xác minh trên main. [Nhật ký và việc tiếp theo](AUDIT_BACKLOG.md#hoi-dieu-0110). Để chủ dự án xử lý hợp nhất #113 đã bị chặn. Không làm trùng hoặc chuyển mục. Đọc bản mới nhất trên nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) trước khi cập nhật cùng PR.
+
 <a id="hoi-den-63"></a>
 ## 63 · Hội đèn trăng · 0.9.0 · 16/12/2026
 
