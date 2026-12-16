@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="dom-71"></a>
+## 71 · Đầm đom đóm · 0.17.0 · 17/12/2026
+
+[Phiếu và ảnh](docs/71/README.md) · [LT-036](AUDIT_BACKLOG.md#lt-036) · Nhánh `codex/dom-71` từ dec1378. Chia đều ba lá, tìm đàn thứ tư, đưa đom đóm soi đường. Cầu tre đón 7, Bến sách đón 2. Lùi một lần giữ nước đi đúng. Đạt năm tiêu chí Hội đèn trong mô phỏng. 398 kiểm thử và ngoại tuyến hai khổ qua. Chưa thử máy thật hay trẻ. Đối chiếu CI, kiểm lại trên main sau hợp nhất.
+
 <a id="audit-71"></a>
 ## 17/12 · Sau #125
 
