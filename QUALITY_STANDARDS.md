@@ -4,10 +4,27 @@
 
 Mục tiêu là độ chỉn chu của một game giáo dục Nintendo với mỹ thuật Việt nguyên bản. Đây là tiêu chí riêng của Làng Trạng. Trẻ lớp 4 cần nhìn ra ai đang cần giúp, biết thử cách khác khi sai và thấy việc mình làm thay đổi ngôi làng ra sao.
 
+<a id="chuan-hoi-den"></a>
+## Mức thay đổi tối thiểu từ sau Hội đèn trăng
+
+Theo yêu cầu ngày 16/12/2026, mỗi bản nâng cấp phải tạo ra trải nghiệm mới cho học sinh tiểu học ít nhất ngang **0.9.0 · Hội đèn trăng** ([PR #109](https://github.com/linhhuynh3112-cyber/lang-trang/pull/109), [ảnh và kết quả](docs/63/README.md)). So bản đang làm với `main` ngay trước khi sửa để thấy phần thực sự mới. Sau đó đối chiếu mức thay đổi đó với bước tiến của Hội đèn trăng. Các tính năng đã có sẵn không được tính lại.
+
+| Tiêu chí bắt buộc | Mốc đối chiếu ở 0.9.0 | Bằng chứng cần có cho bản mới |
+|---|---|---|
+| Đồ họa | Trâu Trắng, tranh mở đầu, sông đêm và đèn sáng ở sân | Đặt ảnh trước và sau cạnh nhau. Chỉ ra cảnh, nhân vật hoặc vật thể mới cùng chuyển động hay hiệu ứng mà trẻ thấy ngay trong game. |
+| Giao diện và thao tác | Lối vào hội từ màn đầu và từ làng, bố cục riêng cho màn hình dọc và ngang | Cho thấy thao tác được cải thiện rõ rệt khi tìm hoạt động, bắt đầu, sửa sai và quay về trên máy tính, điện thoại và máy tính bảng. Ghi khổ màn hình, chiều xoay và cách điều khiển đã thử. |
+| Cách chơi và khả năng chơi lại | Gom sen đúng tổng, dịch thước, đua thuyền theo bảng chia | Chơi trọn một cơ chế mới. Mô tả lựa chọn của trẻ, phản hồi, cách tự sửa và điều phải suy nghĩ khác khi chơi lại với dữ kiện mới. |
+| Nội dung, học tập và phần thưởng | Bốn bến với các thử thách nối tiếp, đèn thắp sáng trong làng | Nêu nhiệm vụ và thử thách mới, kỹ năng trẻ dùng để giải quyết, phần thưởng nhận được và thay đổi nhìn thấy khi trở lại. |
+| Chất lượng và tiến trình | Tiếp tục làng cũ, nhận đèn riêng, giữ nguyên kho chung | Ghi kết quả kiểm thử, ảnh hoặc clip từ game chạy thật, thử mở bản lưu cũ, thoát rồi vào lại, kiểm tra không mất tiến độ hoặc nhận thưởng lặp. Nêu rõ phần chưa thử. |
+
+**Cách kết luận.** Mỗi tiêu chí cần có bằng chứng riêng. Trong 60 giây đầu, người chơi nhận ra điều gì mới và bắt đầu khám phá bằng cách nào? Sau một lượt, điều gì khiến lượt sau đáng chơi? Đánh giá cả hành trình. Số tệp, dòng mã, số màn và số bài kiểm thử không quyết định mức thay đổi. Có thể chọn chủ đề và cơ chế hoàn toàn khác bốn bến của Hội đèn trăng.
+
+Nếu chỉ đổi màu, thêm vài câu hỏi hoặc sửa một thao tác, hãy gộp các phần liên quan thành một trải nghiệm đủ lớn. Ví dụ, một câu thoại chỉ đường mới có thể là một phần của nhiệm vụ trẻ tự đặt biển, quan sát bạn đi nhầm, sửa lời chỉ dẫn và thử lại khi đường làng đổi. Vẫn cần đối chiếu đủ năm tiêu chí trước khi đề nghị phát hành.
+
 <a id="trai-nghiem"></a>
 ## Nghiệm thu trải nghiệm từ Mục 47
 
-- Đọc [phiếu tương ứng](docs/47-52/phieu.md). Đặt ảnh hoặc clip từ hai bản chạy thật cạnh nhau theo cùng điều kiện ở phần 2. Ghi việc người chơi có thể nhận ra trong 60 giây đầu của tình huống, kèm thao tác và kết quả quan sát được. Không suy đoán hành vi của trẻ từ mô phỏng.
+- Đọc phiếu tương ứng trong [lộ trình](ROADMAP.md). Đặt ảnh hoặc clip từ hai bản chạy thật cạnh nhau theo cùng điều kiện ở phần 2. Ghi việc người chơi có thể nhận ra trong 60 giây đầu của tình huống, kèm thao tác và kết quả quan sát được. Không suy đoán hành vi của trẻ từ mô phỏng.
 - Chấm riêng mỹ thuật, giao diện, cách chơi, cốt truyện và hiệu quả học tập trong phiếu PR. Với phần không thay đổi, nêu phạm vi và rủi ro hồi quy. Đưa khoảng cách còn lại vào nhật ký theo mã, không nhân đôi việc đã có. CI xanh không thay thế chơi thử.
 - Đối chiếu lớp, môn, bài, kỹ năng, độ khó với thư viện. Ghi rõ khi chưa có căn cứ đối chiếu sách. Thử dữ kiện khác để phân biệt vận dụng với nhớ vị trí. Giữ dữ liệu học tách khỏi cơ chế chơi và bảo toàn tiến độ lớp 4.
 
@@ -101,13 +118,16 @@ Nếu trẻ lạc hướng hoặc chỉ nhớ vị trí giỏ, ghi điểm vư�
 <a id="phieu-duyet"></a>
 ## 6. Mẫu bàn giao và duyệt PR
 
-Dùng tiêu đề **Mục N · Tên thay đổi**. Ghi commit gốc, nhánh, commit đã thử, người chơi thấy gì, cách tái hiện và giới hạn. Chép bảng dưới vào PR, thay ba dòng đầu bằng đầy đủ tiêu chí của phiếu. Chọn **Đạt**, **Cần sửa**, **Chưa thử** hoặc **Không áp dụng** kèm lý do.
+Dùng tiêu đề **Mục N · Tên thay đổi**. Ghi commit gốc, nhánh, commit đã thử, người chơi thấy gì, cách tái hiện và giới hạn. Với PR nâng cấp, chép bảng dưới vào PR, giữ năm dòng đầu và bổ sung tiêu chí riêng của mục. Ghi kết luận so với [chuẩn Hội đèn trăng](#chuan-hoi-den) kèm lý do. Chỉ đề nghị phát hành khi cả năm tiêu chí đều đạt và có bằng chứng. Tách rõ kết quả mô phỏng, máy thật và quan sát học sinh. Chọn **Đạt**, **Cần sửa** hoặc **Chưa thử**. Chỉ dùng **Không áp dụng** cho dòng bổ sung ngoài năm tiêu chí bắt buộc và ghi lý do.
 
 | Tiêu chí | Kết quả | Ảnh, clip, dữ liệu hoặc lệnh đã chạy | Việc còn lại |
 |---|---|---|---|
-| 1. … | | | |
-| 2. … | | | |
-| 3. … | | | |
+| 1. Đồ họa và hiệu ứng mới nhìn thấy ngay | | | |
+| 2. Giao diện và thao tác trên máy tính và di động | | | |
+| 3. Cơ chế mới, chiều sâu và lý do chơi lại | | | |
+| 4. Nhiệm vụ, kỹ năng, thử thách và phần thưởng | | | |
+| 5. Kiểm thử, bản lưu cũ và bảo toàn tiến trình | | | |
+| Tiêu chí riêng của mục | | | |
 | Đúng phạm vi, tài liệu và giới hạn | | | |
 | Khác biệt ở tầm chơi, kể cả 106% | | | |
 | Thử, sai, sửa, quay lại bằng nhiều cách điều khiển | | | |

@@ -12,7 +12,7 @@ Bản web chơi đơn. Người chơi chọn hành tinh, địa hình, chủng t
 
 ## Phát triển tiếp qua từng phiên
 
-Đọc [quy tắc](AGENTS.md) và [hướng dẫn bàn giao](HANDOFF.md). Xem [kế hoạch Mục 39–46](ROADMAP.md#ke-hoach-39-46), [tiến độ](PROGRESS.md#tien-do-39-46), [tranh định hướng](GAME_DESIGN.md#san-lang) và [chuẩn nghiệm thu](QUALITY_STANDARDS.md). Mỗi mục có một phiếu chi tiết và một PR riêng để người phụ trách duyệt.
+Bắt đầu từ [AGENTS.md](AGENTS.md), [bàn giao](HANDOFF.md), [tiến độ](PROGRESS.md#tien-do-47-52) và [lộ trình](ROADMAP.md). Mỗi phiên bản nâng cấp sau 0.9.0 phải đạt ít nhất [chuẩn Hội đèn trăng](QUALITY_STANDARDS.md#chuan-hoi-den). Lập một phiếu cho cả trải nghiệm, đối chiếu đủ năm tiêu chí và mở một PR riêng để người phụ trách duyệt.
 
 ## Chạy và kiểm tra
 

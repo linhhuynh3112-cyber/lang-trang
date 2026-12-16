@@ -1,6 +1,12 @@
 # Bắt đầu phiên phát triển mới
 
-**16/12/2026 · 0.9.0** · [Mục 63 · Hội đèn trăng](PROGRESS.md#hoi-den-63) tích hợp bản Hội đèn trên `3fcf48f`. [Kết quả và ảnh](docs/63/README.md). Kiểm tra trạng thái PR trước khi tiếp tục. Đề xuất đổi vai LT-029 vẫn chờ xem xét. Các mốc dưới là lịch sử.
+## Việc đầu tiên của mỗi phiên
+
+Đọc [AGENTS.md](AGENTS.md), [chuẩn Hội đèn trăng](QUALITY_STANDARDS.md#chuan-hoi-den) và [tiến độ mới nhất](PROGRESS.md#tien-do-47-52). Áp dụng chuẩn này cho mọi bản nâng cấp sau 0.9.0, kể cả khi tiếp tục một đề xuất cũ. Đối chiếu GitHub trước khi chọn việc. Nếu phiên trước còn thiếu bằng chứng hoặc chưa đủ mức thay đổi, tiếp tục cùng mục và cùng PR nếu đã mở.
+
+Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
+
+**16/12/2026 · 0.9.0** · [Mục 63 · Hội đèn trăng](PROGRESS.md#hoi-den-63) đã vào `main` qua [#109](https://github.com/linhhuynh3112-cyber/lang-trang/pull/109) tại `a1f382b`. [Kết quả và ảnh](docs/63/README.md). Đề xuất đổi vai [LT-029](AUDIT_BACKLOG.md#lt-029) vẫn chờ xem xét trong phạm vi một bản đủ lớn.
 
 **16/12/2026 · 0.8.11** · [Mục 62](PROGRESS.md#hoi-62) từ `4175edc`. [Phiếu và ảnh](docs/62/README.md). Dẫn Mực trả sách rồi hỏi Mây về mái, đổi sang Mực trả vở để hỏi lối. [LT-028](AUDIT_BACKLOG.md#lt-028). [#107](https://github.com/linhhuynh3112-cyber/lang-trang/pull/107) đã vào main `ea203e4`. [Đã chơi lại](AUDIT_BACKLOG.md#hoi-0811). Lượt sau lấy main mới rồi xem [LT-029](AUDIT_BACKLOG.md#lt-029). Đọc AUDIT_BACKLOG.md ở đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), đối chiếu main và cập nhật cùng PR. Sau hợp nhất mới bắt đầu đợt khác từ main. Các mốc dưới là lịch sử.
 
@@ -130,9 +136,9 @@ Mở [danh sách PR audit](https://github.com/linhhuynh3112-cyber/lang-trang/pul
 
 ## Câu lệnh có thể dán vào phiên mới
 
-> Tiếp tục phát triển Làng Trạng tại https://github.com/linhhuynh3112-cyber/lang-trang. Đọc AGENTS.md trên main mới nhất và làm theo toàn bộ tài liệu được dẫn, gồm QUALITY_STANDARDS.md và phiếu chi tiết trong ROADMAP.md. Đối chiếu GitHub. Làm trọn một mục kế tiếp, kiểm thử và tự duyệt từng tiêu chí, cập nhật PROGRESS.md, mở một PR riêng cho tôi duyệt. Không tự merge. Nếu đã có PR cho mục đó, kiểm tra và xử lý trên PR hiện tại.
+> Tiếp tục phát triển Làng Trạng tại https://github.com/linhhuynh3112-cyber/lang-trang. Đọc AGENTS.md trên main mới nhất và làm theo toàn bộ tài liệu được dẫn, gồm QUALITY_STANDARDS.md và phiếu chi tiết trong ROADMAP.md. Đối chiếu GitHub. Làm trọn một mục kế tiếp theo chuẩn tối thiểu 0.9.0 Hội đèn trăng. Gộp các cải tiến nhỏ liên quan, kiểm thử và đối chiếu đủ năm tiêu chí với ảnh chụp từ game đang chạy, cập nhật PROGRESS.md, mở một PR riêng cho tôi duyệt. Không tự merge. Nếu đã có PR cho mục đó, kiểm tra và xử lý trên PR hiện tại.
 
-Nếu muốn chỉ định mục, thay “một mục kế tiếp” bằng “Mục 39 · Sân làng bên suối” hoặc tên tương ứng trong [bảng 39–46](ROADMAP.md#ke-hoach-39-46). Khi có phản hồi, dùng “Tiếp tục Mục N trên PR hiện tại, xử lý các tiêu chí chưa đạt và kiểm thử lại. Không tự merge.”
+Nếu muốn chỉ định mục, thay “một mục kế tiếp” bằng tên mục trong [lộ trình](ROADMAP.md). Khi có phản hồi, dùng “Tiếp tục Mục N trên PR hiện tại, xử lý các tiêu chí chưa đạt và kiểm thử lại. Không tự merge.”
 
 ## Chơi thử và bàn giao sau mỗi lần audit
 
@@ -148,7 +154,7 @@ Nếu muốn chỉ định mục, thay “một mục kế tiếp” bằng “M
 2. Kiểm tra `git status --short`, `git fetch origin main` và `git log --first-parent -10 --oneline origin/main`. Đối chiếu tiêu đề, mô tả và kết quả hợp nhất trên GitHub. Với bản sao nông, xem danh sách PR đã hợp nhất để bù lịch sử thiếu.
 3. Nếu PR trước còn mở, kiểm tra phản hồi và CI. Báo phần còn chờ duyệt, tránh mở PR trùng hoặc phát triển chồng lên thay đổi chưa hợp nhất. Nếu PR đóng mà chưa hợp nhất, xác minh phần nào thực sự đã có trong main.
 4. Khi PR trước đã hợp nhất, chọn mục kế tiếp theo số trong lộ trình. Tạo nhánh từ `origin/main`. Ví dụ cho Mục 39 dùng `git switch -c codex/39-san-lang origin/main` trong thư mục làm việc sạch. Giữ nguyên mọi thay đổi đang có của người khác.
-5. Với [47–52](ROADMAP.md#ke-hoach-47-52), mở [phiếu tương ứng](docs/47-52/phieu.md) và [chuẩn trải nghiệm](QUALITY_STANDARDS.md#trai-nghiem). Mục 39–46 đã kết thúc. Sau 52, đề xuất kế hoạch mới để duyệt rồi tiếp tục audit.
+5. Với mỗi bản nâng cấp sau 0.9.0, mở [chuẩn tối thiểu](QUALITY_STANDARDS.md#chuan-hoi-den) và [phiếu tham chiếu](docs/63/README.md). Gom các đề xuất liên quan thành một mục đủ lớn trong phạm vi đã duyệt. Các phiếu 39–52 là tài liệu lịch sử.
 6. Đọc mã và kiểm thử hiện có. Ghi rõ phần bản thử đã làm được, khoảng trống cần xử lý và tình huống người chơi dùng để nghiệm thu.
 
 <a id="kiem-thu"></a>
@@ -182,7 +188,7 @@ git status --short
 ## Bàn giao lại sau mỗi mục
 
 - Điền [phiếu duyệt từng tiêu chí](QUALITY_STANDARDS.md#phieu-duyet) vào PR. So ảnh trước và sau, trả lời câu hỏi cuối phiếu thực hiện. Nếu chưa đạt, sửa trong cùng nhánh và thử lại.
-- Ở [bảng tiến độ](PROGRESS.md#tien-do-39-46), cập nhật hàng đúng số mục với nhánh, trạng thái và bằng chứng. Ghi mã PR khi đã có. Trong phiên sau, xác nhận việc hợp nhất trên GitHub rồi mới chuyển hàng đó sang “Đã hợp nhất”.
+- Ở [bảng tiến độ](PROGRESS.md#tien-do-47-52), ghi nhánh, trạng thái, bằng chứng và phần còn thiếu so với [chuẩn Hội đèn trăng](QUALITY_STANDARDS.md#chuan-hoi-den). Ghi mã PR khi đã có. Chỉ ghi “Đã hợp nhất” sau khi xác nhận trên GitHub.
 
 - Cập nhật [tiến độ](PROGRESS.md) trong cùng nhánh. Kiểm tra danh sách tệp, loại trừ dữ liệu cá nhân, bản lưu thử và tệp tạm.
 - Mở một PR vào main. Ghi số mục, thay đổi người chơi thấy, cách thử, ảnh nếu sửa giao diện, kết quả tự động và môi trường chưa thử. Kiểm tra CI rồi gửi người phụ trách liên kết PR. Không tự hợp nhất.
