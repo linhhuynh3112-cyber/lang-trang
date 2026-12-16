@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="co-72"></a>
+## 72 · Ruộng cò bay · 0.18.0 · 17/12/2026
+
+[Phiếu và ảnh](docs/72/README.md) · [LT-037](AUDIT_BACKLOG.md#lt-037) · Nhánh `codex/co-72` trên b54ad54 sau #128. Cùng 16 m tre, tăng từ 12 lên 16 m². Giữ 12 m², giảm từ 16 xuống 14 m tre. Đổi mùa làm thay đổi cả hai mục tiêu. Sửa lỗi đề cũ khi đổi mùa và tràn 13 px trên máy tính bảng. Đạt năm tiêu chí Hội đèn trong mô phỏng. 400 kiểm thử qua. Chưa thử máy thật và học sinh. Đối chiếu CI và xác minh LT-037 trên main sau hợp nhất.
+
 <a id="audit-72"></a>
 ## 17/12 · Sau #127
 
