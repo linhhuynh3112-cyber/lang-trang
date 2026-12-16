@@ -1,6 +1,13 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hoa-tieu-69"></a>
+## 69 · Hoa tiêu nhí · 0.15.0 · 16/12/2026
+
+[LT-034](AUDIT_BACKLOG.md#lt-034) · [Phiếu và ảnh](docs/69/README.md). Nhánh `codex/hoa-tieu-69` từ `ebbfbad` sau [#122](https://github.com/linhhuynh3112-cyber/lang-trang/pull/122). Chợ nổi → Hoa tiêu. Từ góc chọn phao và lý do, đổi mốc rồi suy ngược ở lượt về. Cờ dệt đi theo thuyền. Tám đèn riêng, giữ kho và làng cũ. Không yêu cầu đo góc.
+
+Chơi Rạch Dừa, sửa từng phần, đổi luồng từ vuông và bẹt sang tù và nhọn, còn 2/8 đèn. Đã sửa thứ tự lý do lộ đáp án. Đạt năm tiêu chí Hội đèn trong mô phỏng, 392 kiểm thử đạt. Cần thử bến khác trên main sau hợp nhất, xem trẻ giải thích và kiểm tra trên máy thật.
+
 <a id="audit-69"></a>
 ## Sau Xưởng dệt cờ · 16/12/2026
 

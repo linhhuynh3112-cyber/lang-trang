@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 69 · [Hoa tiêu nhí](docs/69/README.md) · 0.15.0
+
+LT-034 · Dùng góc để dẫn đoàn thuyền qua hai cửa, mang cờ từ xưởng dệt và thắp đèn ở bốn bến.
+
 ## Mục 68 · [Xưởng dệt cờ](docs/68/README.md) · 0.14.0
 
 LT-033 · Sau Phường rối nước, tự thiết kế cờ cho thủy đình bằng cách chọn sợi và tính phần diện tích có hoa.
