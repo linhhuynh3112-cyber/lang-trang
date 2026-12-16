@@ -1,6 +1,13 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="den-73"></a>
+## 17/12 · Mục 73 · [Phố đèn của Mây](docs/73/README.md) · 0.19.0
+
+Trên codex/den-73 từ dde9686 sau [#130](https://github.com/linhhuynh3112-cyber/lang-trang/pull/130). [LT-039](AUDIT_BACKLOG.md#lt-039) cho trẻ bó và tháo để giao hàng ở bốn phố. Giao 68 thay vì 67, lấy lại một đèn. Chuyến 85 giao 36 còn 49. Sửa 146 thành 156 giảm từ bốn xuống hai chạm. [LT-038](AUDIT_BACKLOG.md#lt-038) là bảo trì ô nhập số.
+
+Tự đánh giá đủ năm mặt theo [phiếu](docs/73/README.md). 403/403, chỉ mục, ngoại tuyến mặc định hai khổ và thử phố bốn khổ qua. Khôi phục qua sau khi điều chỉnh cách đợi ở bản thử phụ. Cần theo dõi thời gian vẽ tiết kiệm 768, chưa thử phần cứng thật và học sinh. Chờ CI, xác minh hợp nhất và thử trên main mới nhất ở lượt sau. Chưa đóng hai mã audit.
+
 <a id="audit-73"></a>
 ## 17/12 · Sau #129
 

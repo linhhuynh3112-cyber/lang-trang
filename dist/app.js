@@ -1,3 +1,4 @@
+import {openStreet,streetEntry} from './street.js';
 import {openMarket,marketEntry} from "./market.js";
 import {inWorkshop} from './wood.js';
 import {logo,item,motes,soundButton,toggleChimes} from './festival-art.js';
@@ -1022,7 +1023,8 @@ function storyCard(story){
  <div class="letter-body"><p class="speaker">${story.who} nhắn em</p><p class="dialogue">“${story.line}”</p>
  <div class="letter-footer">${storyTrack(story)}${task.done?button('claim','Hoàn thành và nhận thưởng','button primary',task.id):button('story-start',task.progress?'Tiếp tục giúp '+story.who[0].toLocaleLowerCase('vi')+story.who.slice(1):story.verb,'button primary')}</div></div></article>`;
 }
-function lanternDigits(value){
+function lanternDigits(value,editable=true){
+ if(editable&&value)return [...value].map((d,i)=>`<button type="button" data-act="edit-lamp" data-value="${i}" aria-pressed="false" aria-label="Sửa số ${escape(d)} ở vị trí ${i+1}">${escape(d)}</button>`).join('');
  return [...(value||'·')].map(d=>'<b>'+escape(d)+'</b>').join('');
 }
 function learningPanel(){
@@ -1033,6 +1035,7 @@ function learningPanel(){
    const x=SUBJECTS[k];
    return button('study-subject',item({math:7,vi:2,en:4}[k])+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
   }).join('')}</div>
+  ${button('street',streetEntry(),'hl-entry pd-entry')}
   ${button('explore',item(5)+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
   ${reviewList(state,button)}${storyCard(story)}
   ${button('kite','Diều đón bạn · Giúp Vy ở điểm hẹn','button secondary')}`};
@@ -1110,8 +1113,8 @@ function learningPanel(){
    controls=`<strong>${q.difficulty==='advanced'?'Đánh dấu số ô còn trống':'Đánh dấu số ô đã trồng'}</strong><span>Chạm một ô để tô đến ô đó.</span><div class="garden-tiles">${Array.from({length:count},(_,i)=>`<button type="button" data-act="fill-garden" data-value="${i+1}" class="${i<filled?'planted':''}" aria-label="Tô ${i+1} trên ${count} ô"${lock}>${i<filled?'✿':'·'}</button>`).join('')}</div><output>${filled} / ${count}</output>`;
   }else if(kind==='number'){
    controls=`<strong>Dây đèn mật mã</strong>
-    ${done?'':'<label>Gõ kết quả hoặc chạm các số<input id="lesson-number" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="12" pattern="[0-9]*" value="'+escape(learn.chosen)+'" aria-describedby="number-error"></label><small id="number-error" role="status"></small>'}
-    <div class="lantern-wire" aria-live="polite" aria-label="Số đã ghép">${lanternDigits(learn.chosen)}</div><div class="digit-rack">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" data-act="hang-digit" data-value="${d}" aria-label="Treo số ${d}"${lock}>${d}</button>`).join('')}</div>${done?'':button('unhang','Gỡ đèn cuối','text-button')}`;
+    ${done?'':'<label>Gõ kết quả hoặc treo số. Chạm đèn để sửa.<input id="lesson-number" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="12" pattern="[0-9]*" value="'+escape(learn.chosen)+'" aria-describedby="number-error"></label><small id="number-error" role="status"></small>'}
+    <div class="lantern-wire" aria-live="polite" aria-label="Số đã ghép">${lanternDigits(learn.chosen,!done)}</div><div class="digit-rack">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" data-act="hang-digit" data-value="${d}" aria-label="Treo số ${d}"${lock}>${d}</button>`).join('')}</div>${done?'':button('unhang','Gỡ đèn cuối','text-button')}`;
   }
   else if(kind==='pair'){
    const labels={'vi-noun':['Nơi chốn','Đồ vật'],'vi-adj':['Đặc điểm đồ vật','Phẩm chất người thợ'],'vi-verb':['Việc làm trước','Việc làm sau']}[q.skill];
@@ -1140,6 +1143,7 @@ function learningPanel(){
  ${tools?`<div class="lesson-tool">${tools}</div>`:''}
  ${subject==='math'&&learn.pad?`<div class="scratchpad"><canvas aria-label="Giấy nháp để vẽ hoặc viết phép tính"></canvas>${button('erase-pad','Xóa nét','text-button')}</div>`:''}
  ${response}</div>
+ ${subject==='math'&&!done?button('street',streetEntry(),'hl-entry pd-entry'):''}
  ${guide}${done?reviewFeedback(state,q,button,!!learn.skill):''}${done&&learn.result.cupChanged?cupFeedback():''}${done?guides.map((_,i)=>readyToReturn(state,i)&&guides[i].paths[state.journal[i].path][1]===subject?button('visit-guide','Báo tin cho '+guideName(state.race,i),'button secondary',i):'').join(''):''}${done?`<div class="actions learn-actions">${button('close','Về làng','button secondary')}${nextLesson}${claimReady?button('claim','Hoàn thành và nhận thưởng','button primary',story.task.id):''}</div>`:''}</div>`};
 }
 const meter=(now,total)=>`<span class="meter" role="progressbar" aria-valuenow="${Math.min(now,total)}" aria-valuemin="0" aria-valuemax="${total}"><i style="--fill:${Math.min(now/total,1)*100}%"></i></span>`;
@@ -1492,6 +1496,10 @@ const menuActions={
  market:()=>openMarket(audio,mode==='game'?scene:null),
  post:()=>openPost(audio,mode==='game'?scene:null),
  river:()=>openFestival(audio,mode==='game'?scene:null),
+ street:()=>openStreet(audio,()=>{
+  const entry=dialog.querySelector('[data-act=street]');
+  if(entry){entry.innerHTML=streetEntry();entry.focus({preventScroll:true});}
+ }),
  explore:()=>openBook('0'),
  'explore-quests':()=>openBook('3'),
  'explore-do':v=>{
@@ -1854,9 +1862,20 @@ const menuActions={
   learn.chosen=learn.baskets.every(Boolean)?joinPieces(q,'pair',learn.baskets):'';
   learn.result=null;renderDialog();
  },
+ 'edit-lamp':v=>{
+  const selected=dialog.querySelector('.lantern-wire [aria-pressed=true]');
+  const lamp=dialog.querySelector('.lantern-wire [data-value="'+v+'"]');
+  selected?.setAttribute('aria-pressed','false');
+  if(lamp!==selected)lamp.setAttribute('aria-pressed','true');
+ },
  'hang-digit':v=>{
-  if(learn.result?.correct||learn.chosen.length>=12)return;
-  learn.chosen+=v;learn.result=null;renderDialog();
+  const lamp=dialog.querySelector('.lantern-wire [aria-pressed=true]');
+  if(learn.result?.correct||(!lamp&&learn.chosen.length>=12))return;
+  if(lamp){
+   const i=Number(lamp.dataset.value);
+   learn.chosen=learn.chosen.slice(0,i)+v+learn.chosen.slice(i+1);
+  }else learn.chosen+=v;
+  learn.result=null;renderDialog();
  },
  'unhang':()=>{if(!learn.result?.correct){learn.chosen=learn.chosen.slice(0,-1);learn.result=null;renderDialog();}},
  'fill-garden':v=>{

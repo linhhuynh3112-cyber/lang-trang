@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**17/12/2026 · [Mục 73](PROGRESS.md#den-73)** · [Phiếu và ảnh](docs/73/README.md) · [Nhật ký #130](AUDIT_BACKLOG.md#lt-038) đã vào dde9686. Đọc bản mới nhất trên nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+audit) trước khi ghi. Kiểm tra codex/den-73. Nếu đã hợp nhất, thử lại ô nhập số và giao 67 ở Bến Hội trên main trước khi chuyển LT-038, LT-039 sang lịch sử. Nếu còn mở, tiếp tục đúng PR.
+
 **17/12/2026 · [Sau #129](PROGRESS.md#audit-73)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-038) ở đầu nhánh PR audit đang mở. LT-037 đã xác minh. Kiểm tra PR trước khi tiếp tục Mục 73, gồm thử lại nhập số ở cấu hình mặc định.
 
 **17/12/2026 · [Mục 72](PROGRESS.md#co-72)** · [Phiếu và ảnh](docs/72/README.md) · [LT-037](AUDIT_BACKLOG.md#lt-037). Nhật ký #128 đã vào main. Đọc bản trên nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) trước khi ghi. Nếu Ruộng cò bay còn mở, tiếp tục cùng PR. Sau hợp nhất, kiểm trên main ở Xóm Cau và Vườn Tre, đổi mùa, lùi sau tải lại và đối chiếu số dấu. Xem giới hạn phông chữ khi thử nhập số trong phiếu.
