@@ -45,7 +45,7 @@ Mỗi ảnh đọc theo hàng từ trái sang phải, trên là 0.15.0, dưới 
 
 ![Hai khung khi thuyền chạy, đổi đề tổng 14 giữ một sao, đêm hai sửa hướng rồi mở lại ngoại tuyến](hoi.jpg)
 
-![Hàng trên 844 × 390, hàng dưới 1280 × 720. Mỗi hàng có cảnh sai, kết quả và danh sách hội](ngang.jpg)
+![Đọc từ trái sang phải từng hàng. Ba khung đầu 844 × 390, ba khung sau 1280 × 720. Mỗi khổ có cảnh sai, kết quả và danh sách hội](ngang.jpg)
 
 ### Kiểm tra
 
@@ -54,3 +54,4 @@ Mỗi ảnh đọc theo hàng từ trái sang phải, trên là 0.15.0, dưới 
 - Bản lưu mô phỏng có 3 sách, 2 đồ thủ công, 4 thức ăn, bản máy tính bảng bỏ trường history. Mở hội qua Hoa tiêu rồi thoát, hai chuỗi lưu làng y nguyên. Sao lưu riêng trong trình duyệt, không đi theo tệp làng. Chưa thử iOS thật, trình đọc màn hình và học sinh.
 - Node 22, `node checks/offline.mjs --check`, `npm test` qua 395 kiểm thử, kể cả vét cạn lựa chọn trên 8 × 24 đề. `node tools/offline-smoke.mjs` qua hai khổ dọc.
 - Đo riêng sân 3D hạt 82, nắng, 135%, SwiftShader. Trung vị 9 lượt vẽ sau 4 lượt đầu, đồng bộ đọc điểm ảnh, mili giây chi tiết và tiết kiệm. So a4d7554 với bản thử trước chỉnh nền nước, cùng mã sân làng. 390 × 844 từ 67,4 và 63,1 sang 61,3 và 80,2. 768 × 1024 từ 102,5 và 134,2 sang 100,5 và 129,4. CPU chậm 4 lần ở điện thoại từ 90,9 và 90,3 sang 73,3 và 99,4. Mẫu tiết kiệm trên điện thoại chậm hơn, cần đo thêm trên thiết bị. Không suy ra FPS hay tốc độ trò chơi từ phép đo này.
+- Đo lại cùng cách trên dist cuối 3e674fd. Điện thoại từ 68,9 và 78,2 sang 62,2 và 75,9. Máy tính bảng từ 113,3 và 150,2 sang 105,2 và 120,3. Điện thoại giảm tốc CPU từ 76,7 và 91,2 sang 81,8 và 72,6. Mức chậm của chế độ tiết kiệm không lặp lại. Kết quả dao động, chưa kết luận thay đổi tốc độ.
