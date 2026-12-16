@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hoi-dieu-65"></a>
+## 65 · Hội diều bốn gió · 0.11.0 · 16/12/2026
+
+Nhánh `codex/hoi-dieu-65` từ `cf3b9c7`. Chọn đường, tính dây còn hoặc thiếu, sửa một cổng khi đổi gió. Săn sao bằng số mét cộng dồn. Bốn diều và bốn sao độc lập với kho làng. Node 22 đạt 382/382. Hai khổ dọc, ngang và máy tính mô phỏng, hai thẻ, nâng ngoại tuyến từ 0.10.0. Chưa thử máy thật và học sinh. [LT-030](AUDIT_BACKLOG.md#lt-030) · [Phiếu và ảnh](docs/65/README.md). Chờ xác minh trên main.
+
 <a id="canh-en-64"></a>
 ## 64 · Bưu trạm Cánh Én · 0.10.0 · 16/12/2026
 
