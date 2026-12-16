@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**16/12/2026 · [Mục 68](PROGRESS.md#det-co-68)** · [Phiếu và ảnh](docs/68/README.md). Đọc [LT-033](AUDIT_BACKLOG.md#lt-033) và [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit). Cập nhật đúng nhánh nếu còn mở. Nếu Mục 68 đã hợp nhất, xác minh Sóng biếc và Sóng xa trên main, đổi sợi, thử sai tử hoặc mẫu, mở lại, kiểm tra cờ và tiến độ rối. Nếu chưa, tiếp tục cùng PR.
+
 **16/12/2026 · [Sau Phường rối nước](PROGRESS.md#audit-68)** · [LT-032 đã xác minh](AUDIT_BACKLOG.md#det-co-68). Đối chiếu main và [nhánh PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), cập nhật cùng PR nếu còn mở. Tiếp tục Mục 68, kiểm tra LT-033 sau khi hợp nhất.
 
 **16/12/2026 · [Mục 67](PROGRESS.md#roi-nuoc-67)** · [Phiếu và ảnh](docs/67/README.md). Đọc [LT-032](AUDIT_BACKLOG.md#lt-032) trên main và trên đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit). Cập nhật cùng PR nếu còn mở. Tiếp tục Mục 67 nếu chưa hợp nhất. Sau hợp nhất thử Bếp nhà bè từ Sổ dấu, đổi vai, sửa động tác, giải thích căn cứ và tải lại. Kiểm tra cả chợ và làng cũ.

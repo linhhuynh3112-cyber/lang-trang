@@ -1,6 +1,13 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="det-co-68"></a>
+## 68 · Xưởng dệt cờ · 0.14.0 · 16/12/2026
+
+[LT-033](AUDIT_BACKLOG.md#lt-033) · [Phiếu và 22 ảnh](docs/68/README.md). Nhánh `codex/hoi-det-68` từ `690079c` sau [#120](https://github.com/linhhuynh3112-cyber/lang-trang/pull/120), cùng game với 3a7eaf5. Chợ nổi → Rối nước → Dệt cờ. Chọn sợi, đếm phần giao, tìm hàng còn thiếu và treo sản phẩm lên sân rối. Tám mẫu, hai kiểu đơn. Dùng lại m-fraction-multiply.
+
+Chơi Sen hồng, Sen đôi, Lửa bếp. Sửa một sợi bằng một chạm, giữ mẫu khi tải lại và không thưởng lặp. Đạt năm tiêu chí Hội đèn trong mô phỏng. 390 kiểm thử đạt. Cần xác minh trên main với mẫu khác, thử iOS và quan sát trẻ giải thích phân số.
+
 <a id="audit-68"></a>
 ## Sau Phường rối nước · 16/12/2026
 
