@@ -22,6 +22,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-032
 
+**16/12/2026 · Chờ xác minh trên main.** [Chơi lại Cồn Mây](#thuy-dinh-15) sau Rạch Dừa. Bản thử giữ vai và đạo cụ khi mở lại, nhưng lời nhắc sai biến mất. Trẻ có thể diễn thử lại để nghe trống và đọc phản hồi. Cần quan sát trẻ có tự suy ra việc từ “ba tiếng tùng” hay tiếp tục dò.
+
 **Đề xuất P2 · 16/12/2026 · [Phát hiện và thử lại](#roi-nuoc-67)**. Sau LT-031, đóng góp của trẻ cho lớp học ở Rạch Dừa dừng ở lời kể. Trên main `abc7be5` 0.12.0, Chromium 131 ngoại tuyến 768 × 1024, giao hàng cho thuyền xanh lá một đèn. Thấy Mầm chia quà nhưng chỉ có thể tiếp tục giao. Ưu tiên do cả bốn bến đều thiếu cách chơi tiếp câu chuyện, có thể tận dụng cảnh chợ để luyện đọc hiểu.
 
 - Mục 67, `codex/roi-nuoc-67`, cây dist thử `38a5fde`. Vào Chợ nổi, chọn Rối nước rồi Sổ dấu. Tìm vai và việc qua lời kể. Hồi hai đổi nhân vật, phải suy ra hành động. Chọn sai nguyên nhân hoặc mục đích thì đọc lại dấu hiệu. Nhánh thử cho sửa riêng bằng một chạm, vẫn có thể dò. Hai hồi mỗi bến, không đòi có cờ.
@@ -279,6 +281,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+16/12/2026 · `90141cc`, Chromium 131 SwiftShader, mưa 12 giây. Làng mới chưa xây thêm có 8 người. Khoảng cách nhỏ nhất 0,360 ô ở 768 × 1024 (hạt 2736877760) và 0,992 ô ở 390 × 844 (hạt 2471770693). Làng thử 33 người, 5 nhà cấp 2, hạt 82, gần nhất 0,573 ô ở cả hai khổ. Không thấy cặp trùng tọa độ trong 399 mẫu cộng lại. Đứng sát khi nhìn từ sân vẫn có thể che nhau. Chưa kết luận cùng nguyên nhân.
 
 16/12/2026 · `abc7be5`, Chromium 131 SwiftShader, mưa 12 giây. Làng chưa xây thêm 8 người, 768 × 1024 hạt 3430609917 và 390 × 844 hạt 4123427831, khoảng cách nhỏ nhất 1 và 0,811 ô. Làng thử 5 nhà cấp 2, 33 người, hạt 82, gần nhất 0,573 ô ở cả hai khổ. Không có cặp trùng tọa độ trong 313 mẫu. Chen gần qua góc nhìn vẫn khác trùng tọa độ, chưa quy chung nguyên nhân.
 
@@ -911,3 +915,10 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 - Main `abc7be5` 0.12.0, 385 kiểm thử đạt. Tự chơi ngoại tuyến trên Chromium 131 cảm ứng mô phỏng 768 × 1024. Đơn thử sức yêu cầu diều trước táo, cam ở giữa. Xếp táo, cam, diều. Hai dấu hỏi chỉ đúng giỏ 1 và 3, đổi chỗ bằng hai chạm. Sau Esc và tải lại vẫn ở bước thay cam bằng bánh. Chọn nhầm xanh lá hai đèn rồi sửa về một đèn, nhận cờ, tải lại còn 1/8. Luyện đọc thứ tự và phủ định.
 - Bản thử Mục 67, 387 kiểm thử đạt. Cùng đơn, mở sân khấu từ chợ. Giữ chèo thuyền khi đổi Vịt thành Rùa, sửa câu trả lời từ nguyên nhân cầu đang sửa sang mục đích đưa bạn đi học. Hồi hai giữ Ếch qua tải lại rồi thay gõ trống bằng treo đèn. Diễn lại vẫn 2/8 dấu. Đọc hiểu T2 bài 3 và trạng ngữ T2 bài 15 theo thư viện Tiếng Việt 4. Truyện tự viết. Nhận ra nguyên nhân và mục đích qua gợi ý chưa chứng minh trẻ tự giải thích được.
 - Mái chèo từng vướng mặt rối, hiệu ứng kết màn làm dư 4 px ở 844 × 390. Đã sửa trên nhánh. Sân khấu 2D có vai phụ ra chào, dấu nằm ở sổ trong chợ, sân làng 3D chưa phản ánh kết quả. Lối vào phụ thuộc người chơi tìm thấy Chợ nổi. Cần đo máy thật, nghe trình đọc màn hình, quan sát học sinh trước khi kết luận về độ khó và mức hoàn thiện.
+
+<a id="thuy-dinh-15"></a>
+### 16/12/2026 · 15:07 giờ Việt Nam · Cồn Mây, Bếp nhà bè
+
+- Main `90141cc` 0.12.0, Chromium 131 Linux, hồ sơ riêng, 390 × 844 cảm ứng mô phỏng, ngoại tuyến. Đọc thứ tự tiếng Anh, sửa chuối thành bánh ở giỏ đầu, đổi theo thư rồi chọn sai số đèn. Game nhắc đếm lại, chọn thuyền xanh lá một đèn, tải lại giữ 1/8 cờ. Mây dọn bữa tối, chỉ có thể nhận đơn hoặc đi bến tiếp.
+- [LT-032](#lt-032), bản thử 0.13.0, cây dist `38a5fde`. Cùng đơn, mở thủy đình qua Chợ nổi. Trong phút đầu, nhận ra mỏ vàng, đổi Rùa sang Vịt một chạm giữ đèn rồi diễn. Chọn trời tối bị nhắc tìm mục đích. Hồi hai, thoát hai lần rồi tải lại vẫn có Rùa và đèn. Đổi đèn thành trống một chạm, diễn và chọn nguyên nhân các bè xa nhau. Diễn lại vẫn 2/8 dấu. Tiếng Việt 4 tập 2 bài 3 và 15, từ đọc chi tiết đến suy ra hành động và phân biệt nguyên nhân với mục đích.
+- Sân khấu 2D có cử động và đạo cụ riêng, truyện nối được việc giao hàng. Nút vào còn nằm trong chợ. Chưa thấy dấu ở sân 3D. [LT-018](#lt-018) đo riêng trên WebGL. Main đạt 385 kiểm thử, bản thử 387. Không phát hiện P0/P1 mới trong tuyến này. Chưa đo trên iOS thật, chưa thử trình đọc màn hình hay quan sát học sinh. Chưa xác nhận AAA.
