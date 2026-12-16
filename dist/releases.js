@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:'0.10.0',date:'2026-12-16',title:'Bưu trạm Cánh Én',changes:['Giúp Én Nhỏ đưa thư qua bốn miền để làm diều sáo.','Ghép lời chỉ đường, tự giao thư và sửa thư bị gió đảo.','Thu bốn tem hoặc thử bay tiếp sức với tám lời nhắn.']},
  {version:'0.9.0',date:'2026-12-16',title:'Hội đèn trăng',changes:['Chạm đèn đỏ bên phải sân để cùng Trâu Trắng lên thuyền.','Gom sen, đo khe và giải đố ở bốn bến để thắp sáng sân chung.','Thử Đua thuyền với bảng chia hoặc giúp Mực dịch thước và chêm kệ.']},
  {version:'0.8.11',date:'2026-12-16',title:'Hỏi khách trước khi dẫn đường',changes:[
   'Dẫn khách đến nhà rồi thử nghe lời nhờ mới. Đặt cờ ở mọi nhà có thể đúng.',

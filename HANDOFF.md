@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**16/12/2026 · [Mục 64 · Bưu trạm Cánh Én](PROGRESS.md#canh-en-64)** · Đọc [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+audit) trước khi cập nhật nhật ký trên cùng nhánh. [LT-029](AUDIT_BACKLOG.md#lt-029) · [Phiếu và ảnh](docs/64/README.md). Chờ xác minh trên main.
+
 **16/12/2026 · 0.9.0** · [Mục 63 · Hội đèn trăng](PROGRESS.md#hoi-den-63) đã vào `main` qua [#109](https://github.com/linhhuynh3112-cyber/lang-trang/pull/109) tại `a1f382b`. [Kết quả và ảnh](docs/63/README.md). Đề xuất đổi vai [LT-029](AUDIT_BACKLOG.md#lt-029) vẫn chờ xem xét trong phạm vi một bản đủ lớn.
 
 **16/12/2026 · 0.8.11** · [Mục 62](PROGRESS.md#hoi-62) từ `4175edc`. [Phiếu và ảnh](docs/62/README.md). Dẫn Mực trả sách rồi hỏi Mây về mái, đổi sang Mực trả vở để hỏi lối. [LT-028](AUDIT_BACKLOG.md#lt-028). [#107](https://github.com/linhhuynh3112-cyber/lang-trang/pull/107) đã vào main `ea203e4`. [Đã chơi lại](AUDIT_BACKLOG.md#hoi-0811). Lượt sau lấy main mới rồi xem [LT-029](AUDIT_BACKLOG.md#lt-029). Đọc AUDIT_BACKLOG.md ở đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), đối chiếu main và cập nhật cùng PR. Sau hợp nhất mới bắt đầu đợt khác từ main. Các mốc dưới là lịch sử.

@@ -1,5 +1,6 @@
 import {inWorkshop} from './wood.js';
 import {logo,item,motes,soundButton,toggleChimes} from './festival-art.js';
+import {openPost,postEntry} from './post.js';
 import {openFestival,litCount} from './festival.js';
 import {explorationBook} from './exploration.js';
 import {bookReference} from './grade4-pages.js';
@@ -284,6 +285,7 @@ function startScreen(action,value){
    <div class="sky-play">
     ${state?button('resume-village',item(0)+'Về làng của em','fair-play'):button('step',item(0)+'Bắt đầu xây làng','fair-play','1')}
     ${button('river',item(5)+'Chơi Hội đèn','fair-play blue')}
+    ${postEntry(true)}
     ${warning?'<p class="save-warning">'+escape(warning)+'</p>':''}
    </div>
    <div class="sky-foot">${button('saves',icon('book')+' Sổ lưu làng · Khôi phục','sky-save')}${offlinePanel()}</div>`:
@@ -311,6 +313,7 @@ function enterGame(){
   <canvas id="scene" tabindex="0" aria-label="Bản đồ xây làng. Chụm hoặc tách hai ngón để thu nhỏ hoặc phóng to. Em dùng các phím mũi tên để di chuyển và nhấn Enter để chọn ô giữa. Khi theo dấu, nhấn Enter để quan sát. Nhấn Escape để dừng quan sát hoặc hủy quy hoạch."></canvas>
   ${dock(button)}
   ${button('river',item(5)+'<span>Hội đèn</span>','fair-invite')}
+  ${postEntry(false)}
   <header class="hud"><div class="village-head"></div><div class="hud-right"><div id="wallet"></div>${round('settings','settings','Cài đặt')}</div><section id="goal" aria-label="Việc cần làm"></section></header>
   <aside id="life-notice" aria-live="polite"></aside>
   <div class="map-actions" role="group" aria-label="Điều khiển bản đồ">
@@ -1483,6 +1486,7 @@ const menuActions={
   const b=app.querySelector('[data-act=chimes]');
   b.outerHTML=soundButton(audio);app.querySelector('[data-act=chimes]').focus();
  },
+ post:()=>openPost(audio,mode==='game'?scene:null),
  river:()=>openFestival(audio,mode==='game'?scene:null),
  explore:()=>openBook('0'),
  'explore-quests':()=>openBook('3'),
@@ -2060,7 +2064,7 @@ window.addEventListener('storage',e=>{
 // A transaction persists synchronously before its UI result. Never save a stale tab
 // over another one, or discard a form/placement that exists only on this page.
 function canRestart(manual){
- if(busy||warning||plan||document.querySelector('.save-panel[open],.river[open]'))return false;
+ if(busy||warning||plan||document.querySelector('.save-panel[open],.river[open],.post[open]'))return false;
  if(mode==='setup'&&setup.phase!==0)return false;
  if(layer&&!(manual&&layer==='settings'))return false;
  if(!manual&&(state?.pending||picked||scene?.watch||scene?.visit||scene?.production||scene?.mamFocus))return false;

@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 64 · [Bưu trạm Cánh Én](docs/64/README.md) · 0.10.0
+
+LT-029 · Soạn, đọc và sửa lời chỉ đường qua bốn miền, thu tem, thả diều và tiếp sức cùng Én Nhỏ.
+
 ## Mục 53–63 · Lịch sử các lượt cải tiến
 
 Theo yêu cầu chủ động cải tiến ngày 15/12/2026, tiếp tục theo [thứ tự đã đề xuất](PROGRESS.md#sau-52). Mỗi lượt xử lý một mục, có bằng chứng trước và sau, PR riêng và nhật ký audit. Kiểm tra main và các PR trước khi bắt đầu. Giữ giới hạn hợp nhất, xin duyệt riêng khi đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.

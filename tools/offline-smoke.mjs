@@ -11,7 +11,7 @@ import {newGame} from '../dist/world.js';
 import {STORAGE_KEY,encodeSave,questionFrom} from '../dist/store.js';
 
 const root='/lang-trang/';
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
+const types={'.txt':'text/plain','.woff2':'font/woff2','.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
  '.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
 const files=new Map();
 for(const path of readdirSync('dist',{recursive:true})){
@@ -80,7 +80,9 @@ try{
    await p.screenshot({path:process.env.SHOTS+'/'+width+'-'+name+'.jpg',quality:88});
   };
   await p.goto(url);
+  await p.locator('.sky .offline-panel summary').press('Enter');
   await status('Sẵn sàng');
+  await p.locator('.sky .offline-panel summary').press('Enter');
   assert.equal(await p.title(),'Làng Trạng');
   await capture('lang-trang');
   if(width===390){
