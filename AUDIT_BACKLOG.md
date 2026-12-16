@@ -9,7 +9,8 @@ Ngày 17/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-037](#lt-037) | Đổi hình thửa ruộng để giữ chu vi hoặc diện tích | Đề xuất đang triển khai | 72 · Ruộng cò bay |
+| P2 | [LT-038](#lt-038) | Ô nhập số không nhận phím trên một cấu hình Chromium | Lỗi có đường thay thế, chờ kiểm lại | Bảo trì dây đèn trong 73 |
+| P2 | [LT-039](#lt-039) | Chưa thể đổi chục, trả lẻ và thay riêng chữ số trên dây | Đề xuất đang làm | 73 · Phố đèn của Mây |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,12 +21,17 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
-### LT-037
+### LT-038
 
-**Đề xuất P2 · 17/12/2026 · Chromium 131 Linux ngoại tuyến, main 1bd6888** · Từ Chợ nổi vào Đom đóm, chọn Vạt lúa và giúp cò mẹ tìm con. Chuyện dừng ở bờ ruộng. Phần luyện cho số đo để tính chu vi hoặc diện tích. Trẻ chưa thể thử xem cùng vòng tre có quây được hai mảnh đất khác diện tích hay không. Ưu tiên vì dễ nhầm độ dài với số ô và có thể kiểm chứng bằng thao tác.
+**Lỗi P2 · 17/12/2026 · ghi nhận ở [phiếu 72](docs/72/README.md), kiểm lại da5bc93** · Chromium 131 Linux 390 × 844, system-ui ánh xạ OpenAI Sans. Chạy node tools/offline-smoke.mjs với Chromium mặc định của hồ sơ thử. Luyện tập → Toán, nhập số và Enter. Đáng ra thấy phản hồi nhưng ô vẫn rỗng và chờ quá 15 giây tại dòng 116. Có thể chạm số trên dây. Chưa thấy ảnh hưởng đến chấm điểm hay mất dữ liệu. Phạm vi ảnh hưởng trên thiết bị thật chưa rõ.
 
-- Mục 72 · Ruộng cò bay · `codex/co-72`. Dời bờ bằng chính số tre ban đầu, rồi giữ số ô cũ khi nhường tre cho xóm. So hai hình, trả lời phần dư, giữ hình khi sai, đổi kích thước, tải lại và kiểm tra mỗi xóm chỉ nhận một dấu. Chờ thử nhánh và xác minh trên main.
-- Phụ thuộc Chợ nổi và [Toán 4](docs/47-52/52-bao-phu.md) tập một bài 4 tr.16, bài 36 tr.126, m-perimeter và m-area. Bài toán ngược tự soạn. Không đổi kinh tế, chương trình hay bản lưu làng. Thay đổi lớn cần duyệt riêng.
+- Bảo trì trong Mục 73. Dùng phông dự phòng cho riêng ô nhập số. Cần qua bài ngoại tuyến nguyên bản ở cả hai khổ với cấu hình từng lỗi, thử phím và chạm trên cùng câu. Chưa kết luận nguyên nhân nằm ở tệp phông. Chờ xác minh trên main.
+
+### LT-039
+
+**Đề xuất P2 · 17/12/2026 · da5bc93** · Chromium 131 Linux 768 × 1024, chạm mô phỏng ngoại tuyến. Luyện tập → Toán, treo 146 cho 88 + 68. Game chỉ nhắc đọc lại. Gỡ hai đèn rồi treo hai đèn để sửa đúng một hàng. Trẻ có thể dò số mà không hiểu đổi 10 đơn vị thành một chục. Ưu tiên vì gặp ngay đầu hành trình học.
+
+- Mục 73 · Phố đèn của Mây · `codex/den-73`. Ghép dây, đóng hòm, tách lại để giao, sửa mỗi phần sai, thử bộ số khác. Mục tiêu hai chạm thay hàng chục, bảo toàn số đèn khi đổi, lùi sau tải lại, bốn cảnh có kết quả, không nhân thưởng. Phụ thuộc Luyện tập và [Toán 4](docs/47-52/52-bao-phu.md) tập một bài 2 tr.9 và bài 11 tr.37. Chờ thử nhánh và kiểm trên main. Đổi luật thưởng, chương trình hay tệp làng cần duyệt riêng.
 
 ### LT-003
 
@@ -112,6 +118,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-037
+
+**Đề xuất P2 · 17/12/2026 · Chromium 131 Linux ngoại tuyến, main 1bd6888** · Từ Chợ nổi vào Đom đóm, chọn Vạt lúa và giúp cò mẹ tìm con. Chuyện dừng ở bờ ruộng. Phần luyện cho số đo để tính chu vi hoặc diện tích. Trẻ chưa thể thử xem cùng vòng tre có quây được hai mảnh đất khác diện tích hay không. Ưu tiên vì dễ nhầm độ dài với số ô và có thể kiểm chứng bằng thao tác.
+
+- Mục 72 · Ruộng cò bay · `codex/co-72`. Dời bờ bằng chính số tre ban đầu, rồi giữ số ô cũ khi nhường tre cho xóm. So hai hình, trả lời phần dư, giữ hình khi sai, đổi kích thước, tải lại và kiểm tra mỗi xóm chỉ nhận một dấu. Chờ thử nhánh và xác minh trên main.
+- Phụ thuộc Chợ nổi và [Toán 4](docs/47-52/52-bao-phu.md) tập một bài 4 tr.16, bài 36 tr.126, m-perimeter và m-area. Bài toán ngược tự soạn. Không đổi kinh tế, chương trình hay bản lưu làng. Thay đổi lớn cần duyệt riêng.
+
+**Đã xác minh · 17/12/2026 · da5bc93 sau [#129](https://github.com/linhhuynh3112-cyber/lang-trang/pull/129)** · [Xóm Cau và Vườn Tre](#ruong-018) giữ số dấu và đề đổi mùa đúng. Chưa quan sát trẻ giải thích.
 
 ### LT-036
 
@@ -326,6 +341,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026 · da5bc93** · Hạt 87, mưa WebGL phần mềm, 12 giây mỗi ca. Chưa xây thêm 8 người và thêm 5 nhà cấp hai 33 người. 390 × 844 lấy 73 và 112 khung, 768 × 1024 lấy 75 và 68. Gần nhất 0,362 đến 0,363 đơn vị, không trùng tọa độ. Chưa loại trừ che nhau do góc nhìn, không quy chung nguyên nhân.
 
 **17/12/2026 · 1bd6888** · Hạt 86, mưa WebGL phần mềm, 12 giây mỗi ca. Làng vừa tạo 8 người và làng thêm 5 nhà cấp hai 33 người. 390 × 844 lấy 158 và 106 khung, 768 × 1024 lấy 75 và 60. Khoảng cách nhỏ nhất lần lượt 0,661 và 0,573 đơn vị ở cả hai khổ. Có đứng gần, không ghi nhận trùng tọa độ. Không gộp nguyên nhân hay loại trừ che khuất khi chiếu lên màn hình.
 
@@ -1015,3 +1032,10 @@ Thuyền phụ đã ở trong vùng nước, dấu cộng giúp đếm phần h�
 Chromium 131 Linux, hồ sơ riêng 768 × 1024 chạm mô phỏng ngoại tuyến. Vạt lúa 6, 7, 2. Chuyển A sang C rồi chuyển nhầm ngược. Thoát, tải lại, lùi một lần giữ A đủ 5. Chia đều rồi đón 1 để có 4 mỗi lá. Đổi đàn thành 5, 4, 9. Đầm sen 3, 2, 7 đón 8 để có 5 mỗi lá. Đổi đàn, tải lại giữ 2/4 hoa. Đối chiếu Toán 4 tập hai bài 46 tr.29. LT-036 đã xác minh, kiểm lại LT-018, chọn LT-037. Không còn phần ghi dở sau #126.
 
 Lá báo rõ thừa thiếu và hoa ghi kết quả. Cò gặp mẹ qua lời kể, chưa thấy ruộng đổi theo việc trẻ làm. 398 kiểm thử và chỉ mục qua. Hai làng 106% và 165% giữ nguyên khi ghé chợ, Hoa tiêu và Đầm. Chưa thử iOS LT-016, máy thật, trình đọc màn hình hoặc quan sát trẻ. Chưa kết luận đạt AAA.
+
+<a id="ruong-018"></a>
+## 17/12/2026 · 05 giờ 04 · Xóm Cau và Vườn Tre · 0.18.0 · da5bc93
+
+Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 × 2, thử 6 × 4 thiếu một ô, sửa 5 × 5. Giảm dọc quá tay, thoát, tải lại, lùi một lần về 5 × 4. Giữ 16 ô bằng 4 × 4. Đáp 2 m rồi sửa 4 m, bè chở mạ. Đổi mùa thành 8 × 3. Vườn Tre 9 × 2 sang 6 × 5 rồi 6 × 3, dư 4 m làm diều. Tải lại 2/4 dấu. Đường đứt giúp so bờ, chưa biết trẻ có giải thích được hai hình. LT-037 đã xác minh. Không còn ghi dở sau #128.
+
+400 kiểm thử và chỉ mục qua. Làng 106% và 165% giữ tệp khi ghé chợ. Kiểm lại LT-018. Bài ngoại tuyến gặp LT-038. Qua giao diện treo 146 rồi sửa 156 nhận 12 vàng, chọn LT-039. Chưa thử iOS, nhiệt, trình đọc màn hình hay học sinh. Chưa đạt căn cứ kết luận AAA.
