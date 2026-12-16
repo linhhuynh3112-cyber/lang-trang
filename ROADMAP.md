@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 65 · [Hội diều bốn gió](docs/65/README.md) · 0.11.0
+
+LT-030 · Chọn đường, tính dây, sửa chặng khi đổi gió và săn sao.
+
 ## Mục 64 · [Bưu trạm Cánh Én](docs/64/README.md) · 0.10.0
 
 LT-029 · Soạn, đọc và sửa lời chỉ đường qua bốn miền, thu tem, thả diều và tiếp sức cùng Én Nhỏ.
