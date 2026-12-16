@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-70"></a>
+## 17/12 · Sau #123
+
+Đã xác minh [LT-034](AUDIT_BACKLOG.md#lt-034) trên 0.15.0. Tiếp theo chỉ [LT-035](AUDIT_BACKLOG.md#lt-035), Mục 70. Ghép đôi rồi chuyển đèn khi Vừng đổi đội hình. Đang kiểm tra cảnh ngang và khả năng tự sửa. Chưa nghiệm thu.
+
 <a id="hoa-tieu-69"></a>
 ## 69 · Hoa tiêu nhí · 0.15.0 · 16/12/2026
 
