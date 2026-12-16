@@ -1,6 +1,13 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="roi-nuoc-67"></a>
+## 67 · Phường rối nước · 0.13.0 · 16/12/2026
+
+[LT-032](AUDIT_BACKLOG.md#lt-032) · [Phiếu và 29 ảnh](docs/67/README.md). Nhánh `codex/roi-nuoc-67` từ main `9ccbc31` sau [#118](https://github.com/linhhuynh3112-cyber/lang-trang/pull/118). Game gốc giống `abc7be5`. Sau khi giao hàng tại Rạch Dừa, mở Rối nước ngay trong Chợ nổi. Bốn vở gồm tám hồi, đọc lời kể, chọn rối và việc, phân biệt nguyên nhân và mục đích. Sửa một lựa chọn giữ phần đúng.
+
+Tự chơi hai hồi Lớp dưới dừa, giữ đúng 2/8 dấu khi diễn lại. Đủ năm tiêu chí Hội đèn trong mô phỏng, 388 kiểm thử đạt. Sau [lượt Cồn Mây](AUDIT_BACKLOG.md#thuy-dinh-15), đã khôi phục gợi ý khi quay lại cảnh dở, giảm từ một lần bấm xuống không. Thử Bếp nhà bè và Rước trăng, giữ 3/8 dấu sau tải lại. [Nhật ký](AUDIT_BACKLOG.md#roi-nuoc-67). Cần xác minh lại trên main, chưa có iOS thật, trình đọc màn hình hoặc quan sát học sinh.
+
 <a id="audit-con-may"></a>
 ## Kiểm tra Cồn Mây · 16/12/2026
 

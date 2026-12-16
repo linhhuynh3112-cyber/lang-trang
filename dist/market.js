@@ -1,3 +1,4 @@
+import {showPuppets} from "./puppet.js";
 import {preferences} from './preferences.js';
 import {soundButton,toggleChimes} from './festival-art.js';
 import {lesson,request} from './market-grade4.js';
@@ -76,7 +77,7 @@ export function openMarket(audio,scene){
  }
  function draw(focus){
   el.dataset.port=port;
-  el.innerHTML=`<header>${btn('exit','×','aria-label="Rời chợ nổi"')}${map?btn('back','Về thuyền'):btn('map','Các bến')}<span>${total()}/8 cờ</span>${soundButton(audio)}</header>
+  el.innerHTML=`<header>${btn('exit','×','aria-label="Rời chợ nổi"')}${map?btn('back','Về thuyền'):btn('map','Các bến')}<button class="rp-link" data-fm="show">Rối nước</button><span>${total()}/8 cờ</span>${soundButton(audio)}</header>
   ${map?yard():play()}${memory.size?'<small>Máy chưa lưu được. Giữ thẻ này mở nhé.</small>':''}`;
   el.querySelector(focus?'[data-fm="'+focus+'"]':info&&!map?'[role=status]':'h2')?.focus({preventScroll:true});
  }
@@ -88,6 +89,7 @@ export function openMarket(audio,scene){
   }
   const a=b.dataset.fm;
   if(!a)return;
+  if(a==="show"){showPuppets(port,audio);return;}
   if(a==='exit'){el.close();return;}
   if(a==='map'){map=true;draw();return;}
   if(a==='back'){load(key);return;}

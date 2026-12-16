@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 67 · [Phường rối nước](docs/67/README.md) · 0.13.0
+
+LT-032 · Đọc chuyện sau chuyến chợ, điều khiển rối, giải thích nguyên nhân và mục đích.
+
 ## Mục 66 · [Chợ nổi](docs/66/README.md) · 0.12.0
 
 LT-031 · Xếp hàng theo lời nhờ tiếng Anh, đổi giỏ và giao đúng thuyền.
