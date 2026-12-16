@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-con-may"></a>
+## Kiểm tra Cồn Mây · 16/12/2026
+
+Sau [#117](https://github.com/linhhuynh3112-cyber/lang-trang/pull/117), main `90141cc` vẫn là 0.12.0. [Bếp nhà bè](AUDIT_BACKLOG.md#thuy-dinh-15) đã thử trên bản làm dở của Mục 67, chưa có trên main khi ghi nhật ký. Chờ xác minh [LT-032](AUDIT_BACKLOG.md#lt-032) bằng một vở khác sau khi hợp nhất.
+
 <a id="audit-67"></a>
 ## Kiểm tra sau Chợ nổi · 16/12/2026
 
