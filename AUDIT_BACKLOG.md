@@ -9,7 +9,7 @@ Ngày 16/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-033](#lt-033) | Dùng mô hình nhân phân số để tự dệt cờ cho sân rối | Đề xuất đã thử, chờ xác minh trên main | 68 · Xưởng dệt cờ |
+| P2 | [LT-034](#lt-034) | Dẫn thuyền bằng góc và mang cờ đã dệt | Đề xuất đã thử, chờ xác minh trên main | 69 · Hoa tiêu nhí |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,12 +20,12 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
-### LT-033
+### LT-034
 
-**Đề xuất P2 · 16/12/2026 · 3a7eaf5 · [Sau Phường rối nước](#det-co-68)**. 768 × 1024, Chromium 131, ngoại tuyến. Diễn hai hồi Hội sen, mở sổ rồi về sân khấu. Sổ có dấu nhưng trẻ chưa thể tự tạo đồ trang trí cho vở. [Thư viện Toán 4](docs/47-52/52-bao-phu.md) cũng còn thiếu mô hình chia ô cho phép nhân phân số. Ưu tiên vì có thể dùng sản phẩm Toán làm đạo cụ cho cả bốn vở mà không đổi ví hoặc kho.
+**Đề xuất P2 · 16/12/2026 · Sau Xưởng dệt cờ**. Trên main 43eca15, Chromium 131 Linux, 768 × 1024, ngoại tuyến, vào Chợ nổi → Rạch Dừa → Rối nước → Dệt cờ. Treo Sóng biếc và trở ra chợ. Hiện cờ chỉ ở thủy đình. Trẻ chưa thể mang cờ dẫn thuyền và dùng góc để chọn luồng. Ưu tiên vì mở cách vận dụng hình học ở cả bốn bến và dùng lại sản phẩm LT-033. Đây là khoảng trống trải nghiệm, không phải mất cờ.
 
-- Mục 68, dự kiến nhánh `codex/hoi-det-68`. Dệt cờ từ các dải dọc và ngang. Sai một sợi phải tháo được đúng sợi đó. Cùng phân số cho phép nhiều cách xếp. Phụ thuộc LT-032 và kỹ năng m-fraction-multiply tập 2 bài 63 trang 86.
-- Cây dist thử `0ea6821` đã có tám mẫu. Chờ thử lại trên main với đơn khác. Cần thấy phần giao thay đổi, biết vì sao tử hoặc mẫu sai, vào lại còn nguyên cờ, không tăng số lượng khi đổi mẫu, không mất tiến độ sân rối. Chưa có quan sát học sinh. Đổi chương trình, kinh tế hoặc bản lưu làng cần duyệt riêng.
+- Mục 69 · Hoa tiêu nhí · `codex/hoa-tieu-69`. Phụ thuộc Chợ nổi, LT-033 cho cờ tùy chọn, [Toán 4](docs/47-52/52-bao-phu.md) m-angles. Chọn phao theo tia mốc, dùng ê ke và giải thích, đổi mốc ở cửa thứ hai. Đường về suy từ tính chất ra tên góc. Mỗi lần chỉ đổi một phần sai, nhìn thuyền đi đúng hướng, không mất tiến độ hay lặp đèn.
+- Kiểm tra 16/12, cây dist thử `682a48a`. Đạt mô phỏng sau khi sửa vị trí lý do dễ đoán. Chờ xác minh trên main. Thử bến khác, kèm trường hợp chưa dệt cờ, đổi luồng và vào lại. Đổi lớn về chương trình, kho hoặc bản lưu cần duyệt riêng.
 
 ### LT-003
 
@@ -112,6 +112,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-033
+
+**Đã xác minh ngày 16/12/2026** · Main 43eca15 sau [#121](https://github.com/linhhuynh3112-cyber/lang-trang/pull/121). [Sóng biếc và Sóng xa](#audit-69). Giữ lịch sử dưới đây.
+
+**Đề xuất P2 · 16/12/2026 · 3a7eaf5 · [Sau Phường rối nước](#det-co-68)**. 768 × 1024, Chromium 131, ngoại tuyến. Diễn hai hồi Hội sen, mở sổ rồi về sân khấu. Sổ có dấu nhưng trẻ chưa thể tự tạo đồ trang trí cho vở. [Thư viện Toán 4](docs/47-52/52-bao-phu.md) cũng còn thiếu mô hình chia ô cho phép nhân phân số. Ưu tiên vì có thể dùng sản phẩm Toán làm đạo cụ cho cả bốn vở mà không đổi ví hoặc kho.
+
+- Mục 68, dự kiến nhánh `codex/hoi-det-68`. Dệt cờ từ các dải dọc và ngang. Sai một sợi phải tháo được đúng sợi đó. Cùng phân số cho phép nhiều cách xếp. Phụ thuộc LT-032 và kỹ năng m-fraction-multiply tập 2 bài 63 trang 86.
+- Cây dist thử `0ea6821` đã có tám mẫu. Chờ thử lại trên main với đơn khác. Cần thấy phần giao thay đổi, biết vì sao tử hoặc mẫu sai, vào lại còn nguyên cờ, không tăng số lượng khi đổi mẫu, không mất tiến độ sân rối. Chưa có quan sát học sinh. Đổi chương trình, kinh tế hoặc bản lưu làng cần duyệt riêng.
 
 ### LT-032
 
@@ -290,6 +299,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+16/12/2026 · 43eca15, Chromium 131 SwiftShader, hạt 82, mưa, 12 giây mỗi cảnh. Theo thứ tự 390 × 844 và 768 × 1024, làng mới chưa xây thêm 8 người (128 và 86 mẫu), gần nhất 1 ô. Mô phỏng làng đông 33 người với 5 nhà thêm (127 và 63 mẫu), gần nhất 0,573 ô. Không có cặp trùng x,y trong mẫu. Vẫn có thể che nhau theo góc chiếu. Chưa kết luận hai cảnh cùng nguyên nhân hoặc mọi thời điểm đều tách.
 
 16/12/2026 · `3a7eaf5`, Chromium 131 SwiftShader, mưa 12 giây. Làng mới 8 người chưa xây thêm, 768 × 1024 hạt 2347696986 và 390 × 844 hạt 1845194006, gần nhất 0,373 và 0,969 ô. Làng 33 người 5 nhà cấp 2 hạt 82 gần nhất 0,573 ô cả hai khổ. Trong 267 mẫu không thấy trùng tọa độ. Có thể đứng sát, chưa quy chung nguyên nhân.
 
@@ -939,3 +950,10 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 
 - Main 0.13.0 `3a7eaf5` sau #119. Tự chơi Chromium 131 Linux, 768 × 1024 cảm ứng mô phỏng, Esc, tải lại ngoại tuyến. Sửa Vịt thành Ếch giữ trống, phân biệt gió át tiếng gọi với mục đích mời bạn. Hồi hai thoát lúc Vịt gõ trống, vào lại có gợi ý quả bưởi trôi xa. Chọn thuyền và mục đích vớt quả, diễn lại hồi một giữ 2/8. Vào Bếp nhà bè từ giỏ đang đổi, treo đèn rồi về giao hàng, tải lại giữ 3/8 dấu và 1/8 cờ chợ. [LT-032](#lt-032) đạt, Tiếng Việt 4 tập 2 bài 3 và 15. Kiểm thử 388/388. [LT-018](#lt-018) đo riêng.
 - [LT-033](#lt-033) bản thử 0.14.0. Sen hồng, bỏ cột thừa một chạm, đổi 1/3 tương đương sang 4/12 theo lưới. Sen đôi tải lại còn gợi ý, suy ra ba hàng cho sáu ô. Đổi vị trí cột vẫn 2/8 cờ dệt. Lửa bếp mở đúng sân. Khung 2D, hoa ở giao điểm và cờ trên mái giúp kiểm tra kết quả. Vẫn phải đi qua Chợ nổi và Rối nước. Chưa có cờ ở sân 3D. Lời kể ngắn, vẫn có thể đếm ô thay vì tính nhẩm. Chưa thể kết luận AAA hay mức hiểu của trẻ. Chưa thử iOS thật và trình đọc màn hình. LT-016 còn chờ máy thật.
+
+<a id="audit-69"></a>
+### 16/12/2026 · 21:07 giờ Việt Nam · Từ sân rối ra sông
+
+- Main 0.14.0 `43eca15` sau #121, 390/390 kiểm thử. [LT-033](#lt-033) · Chromium 131, hồ sơ riêng, cảm ứng mô phỏng, Esc, ngoại tuyến. 390 × 844 sửa cột thừa, sai tử 5, sai mẫu 9, treo 6/20, tìm hàng cho 9/20 sau tải lại. 768 × 1024 chọn cột 1, 3, 5 rồi hàng 4, 2, 1, gỡ riêng hàng 2, treo Sóng biếc, đưa bạn sang lớp. Tải lại còn mẫu 1/8. Toán 4 tập 2 bài 63 theo bảng học liệu. [LT-018](#lt-018) đo riêng.
+- [LT-034](#lt-034) · Bản thử 0.15.0. Rạch Dừa mang cờ lên thuyền, mốc 5 giờ chọn C sai, tải lại còn ê ke và lý do đúng, đổi A một chạm. Mốc 8 giờ giữ phao, sửa lý do thành hai góc vuông. Đưa sách về, đổi luồng sang tù và nhọn vẫn 2/8 đèn. Thử thêm tám chuyến mỗi khổ 390 × 844, 768 × 1024, 844 × 390, 1280 × 720. Toán 4 tập 1 bài 8 trang 26, so sánh góc, chưa đo. Đọc trực tiếp sách. Phần suy ngược là vận dụng tự soạn.
+- Cung và ê ke phản hồi trực tiếp, đèn đếm riêng ở chợ. Sân 3D giữ nguyên, thuyền đi trong hình 2D, lời kể ngắn, cờ ở tầm chơi nhỏ. Vẫn có thể thử lần lượt. Chưa thể suy ra trẻ hiểu góc hay đạt AAA. Chưa thử trẻ thật, trình đọc màn hình hoặc iOS thật cho LT-016.

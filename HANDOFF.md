@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**16/12/2026 · [Sau Xưởng dệt cờ](PROGRESS.md#audit-69)** · Đọc [nhật ký](AUDIT_BACKLOG.md#audit-69) và kiểm tra [PR audit mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit). Khi còn mở, đọc và cập nhật đúng nhánh đó. #121 đã xác minh. Tiếp tục [LT-034](AUDIT_BACKLOG.md#lt-034) trên nhánh Mục 69 nếu đang mở, không làm trùng.
+
 **16/12/2026 · [Mục 68](PROGRESS.md#det-co-68)** · [Phiếu và ảnh](docs/68/README.md). Đọc [LT-033](AUDIT_BACKLOG.md#lt-033) và [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit). Cập nhật đúng nhánh nếu còn mở. Nếu Mục 68 đã hợp nhất, xác minh Sóng biếc và Sóng xa trên main, đổi sợi, thử sai tử hoặc mẫu, mở lại, kiểm tra cờ và tiến độ rối. Nếu chưa, tiếp tục cùng PR.
 
 **16/12/2026 · [Sau Phường rối nước](PROGRESS.md#audit-68)** · [LT-032 đã xác minh](AUDIT_BACKLOG.md#det-co-68). Đối chiếu main và [nhánh PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), cập nhật cùng PR nếu còn mở. Tiếp tục Mục 68, kiểm tra LT-033 sau khi hợp nhất.

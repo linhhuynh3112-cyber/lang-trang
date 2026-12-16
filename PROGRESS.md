@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-69"></a>
+## Sau Xưởng dệt cờ · 16/12/2026
+
+[#121](https://github.com/linhhuynh3112-cyber/lang-trang/pull/121) đã vào main 0.14.0 `43eca15`. [Xác minh LT-033](AUDIT_BACKLOG.md#audit-69) ở Rạch Dừa, 390 kiểm thử đạt. Kết thúc Mục 68. Tiếp tục duy nhất [LT-034](AUDIT_BACKLOG.md#lt-034) · Mục 69, dùng góc dẫn đoàn qua hai cửa. Bản thử giữ cờ, kho và tiến độ riêng. Chờ kiểm tra PR và xác minh trên main.
+
 <a id="det-co-68"></a>
 ## 68 · Xưởng dệt cờ · 0.14.0 · 16/12/2026
 
