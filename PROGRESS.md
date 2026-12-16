@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-71"></a>
+## 17/12 · Sau #125
+
+Đã xác minh [LT-035](AUDIT_BACKLOG.md#lt-035) trên 0.16.0 ở Rạch Dừa. Tiếp theo chỉ [LT-036](AUDIT_BACKLOG.md#lt-036), Mục 71. Chia đều ba nhóm rồi thêm nhóm thứ tư khi trung bình thay đổi. Cần thử cả hai hướng và đối chiếu năm tiêu chí Hội đèn.
+
 <a id="ruoc-70"></a>
 ## 70 · Đoàn rước trên sông · 0.16.0 · 17/12/2026
 
