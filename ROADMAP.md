@@ -1,6 +1,12 @@
 # Lộ trình nâng cấp Làng Trạng
 
-## Sau Mục 52 · Cải tiến từng lượt
+## Từ sau Mục 63 · Lập kế hoạch theo trải nghiệm
+
+Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0.9.0 · Hội đèn trăng](docs/63/README.md). Dùng [năm tiêu chí](QUALITY_STANDARDS.md#chuan-hoi-den) để chọn phạm vi trước khi lập phiếu. Gom các cải tiến nhỏ liên quan vào một trải nghiệm có mục tiêu, thử thách, phản hồi và lý do chơi lại. Giữ một PR riêng cho mỗi mục. Đối chiếu [tiến độ](PROGRESS.md#tien-do-47-52) trước khi dùng đề xuất cũ.
+
+Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
+
+## Mục 53–63 · Lịch sử các lượt cải tiến
 
 Theo yêu cầu chủ động cải tiến ngày 15/12/2026, tiếp tục theo [thứ tự đã đề xuất](PROGRESS.md#sau-52). Mỗi lượt xử lý một mục, có bằng chứng trước và sau, PR riêng và nhật ký audit. Kiểm tra main và các PR trước khi bắt đầu. Giữ giới hạn hợp nhất, xin duyệt riêng khi đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
@@ -16,6 +22,7 @@ Theo yêu cầu chủ động cải tiến ngày 15/12/2026, tiếp tục theo [
 | [60 · Đặt biển trên sa bàn 3D](docs/60/README.md) | LT-026 | Chạm mốc và nhà, theo chân khách, tìm lại cùng đích sau khi đổi cảnh. |
 | [61 · Kiểm tra biển cho bạn](docs/61/README.md) | LT-027 | Tìm hai căn cứ, giữ hoặc sửa từng chặng theo lời nhờ mới. |
 | [62 · Hỏi khách trước khi dẫn đường](docs/62/README.md) | LT-028 | Đánh dấu mọi nhà còn có thể đúng, hỏi đúng điều thiếu rồi thu hẹp đích. |
+| [63 · Hội đèn trăng](docs/63/README.md) | 0.9.0 · [#109](https://github.com/linhhuynh3112-cyber/lang-trang/pull/109) | Từ màn hình mới, cùng Trâu Trắng ghé bốn bến, đua thuyền và thắp đèn ở sân làng. |
 
 <a id="ke-hoach-47-52"></a>
 ## Mục 47–52 · Đã duyệt ngày 14/12/2026
