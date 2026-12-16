@@ -9,7 +9,7 @@ Ngày 17/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-035](#lt-035) | Chia đèn và chuyển đèn giữa hai thuyền | Đề xuất đang thử, chờ xác minh trên main | 70 · Đoàn rước trên sông |
+| P2 | [LT-036](#lt-036) | Chia đều nhiều nhóm và dự đoán đàn mới | Đề xuất đang triển khai | 71 · Đầm đom đóm |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,12 +20,12 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
-### LT-035
+### LT-036
 
-**Đề xuất P2 · 16/12/2026 · kiểm lại 17/12**. Chromium 131 Linux, ngoại tuyến, 768 × 1024 và 390 × 844. Main a4d7554, Chợ nổi → Các bến → Bến Trăng → Hoa tiêu. Vừng dẫn đoàn rước nhưng trẻ chỉ điều khiển một thuyền và đếm đèn. Muốn tự chia đèn trên hai thuyền và điều chỉnh khi đoàn đổi chỗ. Ưu tiên vì dùng lại cả bốn bến, tạo cơ hội áp dụng bài tổng và hiệu ở một tình huống khác.
+**Đề xuất P2 · phát hiện và kiểm tra 17/12/2026** · Main 50c4c51, Chromium 131 Linux ngoại tuyến, 768 × 1024. Chợ nổi → Các bến → Rạch Dừa → Đoàn rước. Khi Mầm đưa bạn về xóm, trẻ đổi được số và hướng giữa hai thuyền. Chưa có cách thử chia đều nhiều nhóm, xem riêng nhóm thừa và thiếu rồi thêm nhóm mới. Ưu tiên vì có thể dùng cùng vật thể để nối bài trung bình với bài tìm số chưa biết, giảm lợi thế nhớ vị trí.
 
-- Mục 70 · Đoàn rước trên sông · `codex/ruoc-70`. Phụ thuộc Chợ nổi, Toán 4 m-sum-diff. Dành phần hơn, ghép đôi, chuyển đèn khi đổi yêu cầu, thấy từng thuyền đổi ngay. Nghiệm thu khi sửa riêng thuyền hoặc số, tổng không đổi lúc chuyển, tám chuyến có hệ quả trong hội, đổi đề và tải lại không nhân sao. Không đổi kho hay bản lưu làng. Đổi lớn cần duyệt riêng.
-- Bản thử dist bafb02b ngày 17/12 đạt ca Bến Trăng hai đêm. Còn chỉnh cảnh thuyền nhỏ ở ngang và kiểm lại trên main sau hợp nhất. Chưa đo với trẻ.
+- Mục 71 · Đầm đom đóm · `codex/dom-71`. Phụ thuộc Chợ nổi và Toán 4 m-average. Dự đoán trung bình của ba lá, chuyển từng con, thêm lá và chọn đàn tới theo trung bình mới. Bốn góc đầm, mỗi góc có một hệ quả nhìn thấy. Đo một lần hoàn tác, bảo toàn tổng khi chuyển, chơi lại tăng và giảm, tải lại không nhân thưởng. Không đổi kho hay bản lưu làng. Chờ thử nhánh và xác minh trên main.
+- Căn cứ [thư viện](docs/47-52/52-bao-phu.md), tập hai bài 46 trang 29. Chia đều theo tổng thuộc bài học. Đàn thứ tư là vận dụng tự soạn. Chưa quan sát học sinh. Thay đổi lớn về chương trình hoặc tiến độ cần duyệt riêng.
 
 ### LT-003
 
@@ -112,6 +112,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-035
+
+**Đề xuất P2 · 16/12/2026 · kiểm lại 17/12**. Chromium 131 Linux, ngoại tuyến, 768 × 1024 và 390 × 844. Main a4d7554, Chợ nổi → Các bến → Bến Trăng → Hoa tiêu. Vừng dẫn đoàn rước nhưng trẻ chỉ điều khiển một thuyền và đếm đèn. Muốn tự chia đèn trên hai thuyền và điều chỉnh khi đoàn đổi chỗ. Ưu tiên vì dùng lại cả bốn bến, tạo cơ hội áp dụng bài tổng và hiệu ở một tình huống khác.
+
+- Mục 70 · Đoàn rước trên sông · `codex/ruoc-70`. Phụ thuộc Chợ nổi, Toán 4 m-sum-diff. Dành phần hơn, ghép đôi, chuyển đèn khi đổi yêu cầu, thấy từng thuyền đổi ngay. Nghiệm thu khi sửa riêng thuyền hoặc số, tổng không đổi lúc chuyển, tám chuyến có hệ quả trong hội, đổi đề và tải lại không nhân sao. Không đổi kho hay bản lưu làng. Đổi lớn cần duyệt riêng.
+- Bản thử dist bafb02b ngày 17/12 đạt ca Bến Trăng hai đêm. Còn chỉnh cảnh thuyền nhỏ ở ngang và kiểm lại trên main sau hợp nhất. Chưa đo với trẻ.
+
+**Đã xác minh 17/12 · 03:01 · main 50c4c51** · Sau [#125](https://github.com/linhhuynh3112-cyber/lang-trang/pull/125), Rạch Dừa hai đêm và đổi đề. Khi tải lại, số và hướng còn, lời nhắc lỗi trở về hướng dẫn chung. Tự sửa được, 2/8 sao, Hoa tiêu 0/8. [Phiếu 70](docs/70/README.md).
 
 ### LT-034
 
@@ -308,6 +317,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12 · 03:01 · 50c4c51** · Chromium 131 Linux, mưa, hạt 85, 12 giây mỗi cảnh. Làng mới 8 người và làng thêm 5 nhà cấp 2 có 33 người. 390 × 844 lấy 123/109 mẫu, 768 × 1024 lấy 71/59. Cả hai làng đều có khoảng cách gần 0,36 ô. Không gặp trùng tọa độ. Không suy ra cùng nguyên nhân hay loại trừ che khuất theo góc nhìn.
 
 **17/12 · a4d7554** · Mưa mô phỏng, hạt 84, 12 giây mỗi cảnh. Làng mới chưa xây thêm 8 người và làng thêm 5 nhà cấp 2 có 33 người. 390 × 844 lấy 124/124 mẫu, 768 × 1024 lấy 74/67. Khoảng cách nhỏ nhất 1 và 0,573 ô, không trùng tọa độ. Ngày 16/12 hạt 83 có lúc gần 0,362 ô. Chen gần trong hình chiếu vẫn cần quan sát riêng.
 
@@ -980,3 +991,9 @@ Main 0.15.0 a4d7554, Chromium 131 Linux ngoại tuyến, cảm ứng 768 × 1024
 - Main a4d7554, 0.15.0. Hồ sơ mới 390 × 844 chạm ngoại tuyến. Mây chở rau, mốc 10 giờ chọn A thay vì C. Ê ke và lời nhắc còn sau thoát và tải lại. Đổi C giữ lý do góc tù, mốc 1 chọn A nhọn. Thấy nồi canh đã sẵn sàng, tải lại vẫn 1/8. Xác minh LT-034 và đo LT-018 như trên. 392 kiểm thử qua.
 - Thử 0.16.0 bafb02b cùng môi trường. Bến Trăng tổng 19, sửa một chạm từ Sen sang Sao giữ 7 đôi. Chuyển 1 rồi thoát, vào lại, thử 2 và 3 thấy 9–10 thành 10–9. Gợi ý đã sửa thành bên bớt và bên thêm. Chuyển 4 mới khởi hành. Đổi đề tổng 14 vẫn một sao. Đêm hai cũng tổng 19, sửa ngược hướng giữ 1 đèn, tải lại 2/8. Toán 4 Kết nối tập một bài 25 trang 86–87, tách phần hơn rồi chia đôi. Chuyển đèn là vận dụng tự soạn, có thể thử dần nên chưa chứng minh trẻ biết giải thích.
 - 395 kiểm thử qua. Hồi quy ngoại tuyến 8 chuyến × 4 khổ, nút từ 44 px, đã sửa thuyền biến mất khi nằm ngang. Tranh sông còn thuyền phụ trông như ở trên mái nhà. Chưa đạt bằng chứng hoàn thiện AAA. Chưa thử máy thật, iOS LT-016, trẻ, trình đọc màn hình hay tốc độ GPU. Chỉ tiếp tục 70.
+
+### 03:03 · 17/12/2026 · Rạch Dừa · 0.16.0 · 50c4c51
+
+Chromium 131 Linux, hồ sơ riêng ngoại tuyến, chạm mô phỏng 768 × 1024. Đêm một thiếu hai đèn, sửa 6 thành 7 đôi. Chuyển ngược 3, thoát và tải lại, đổi riêng nơi nhận thành Sen. Mầm đưa bạn về xóm. Đổi đề tổng 16 giữ một sao. Đêm hai tổng 17 như lần đầu nhưng Sao cần hơn 5, chuyển 1 sang Sao để soi bến sách. Mở lại Hội thuyền 2/8, Hoa tiêu 0/8. Xác minh LT-035 và đo lại LT-018. Không có phần ghi dở sau #124.
+
+Thuyền phụ đã ở trong vùng nước, dấu cộng giúp đếm phần hơn. Lời nhờ còn ngắn, trẻ vẫn có thể dò bằng thử dần. Chọn LT-036 để trẻ phải tính lại với nhóm mới. Đã đối chiếu Toán 4 tập một bài 25 tr.86–87 và tập hai bài 46 tr.29. 395 kiểm thử và chỉ mục qua. Hai bản làng giữ nguyên sau vào chợ và Hoa tiêu. Chưa đo máy thật, iOS LT-016, trình đọc màn hình và khả năng giải thích của trẻ. Chưa kết luận đạt AAA.
