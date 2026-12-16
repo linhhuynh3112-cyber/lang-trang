@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**17/12/2026 · [Mục 70](PROGRESS.md#ruoc-70)** · [Phiếu](docs/70/README.md) · [LT-035](AUDIT_BACKLOG.md#lt-035). Nhật ký #124 đã vào main. Nếu PR Đoàn rước còn mở, chỉ tiếp tục trên PR đó. Khi đã hợp nhất, chơi lại ở Rạch Dừa, đổi hướng và số, thoát, tải lại, kiểm sao và đèn Hoa tiêu riêng. Xác minh trước khi chọn mục mới. Đọc bản mới nhất trên [PR audit mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit), cập nhật đúng nhánh nếu có.
+
 **17/12/2026 · [Sau #123](PROGRESS.md#audit-70)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-035) trên nhánh của [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) trước khi ghi. Đã bổ sung lượt tối 16/12. Tiếp tục duy nhất Mục 70 trên `codex/ruoc-70`. Kiểm cảnh ngang, sửa riêng hướng, đổi đề và vào lại. Giữ LT-016 chờ iOS thật.
 
 **16/12/2026 · [Mục 69](PROGRESS.md#hoa-tieu-69)** · [Phiếu và ảnh](docs/69/README.md) · [LT-034](AUDIT_BACKLOG.md#lt-034). Kiểm tra [PR nhật ký đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) và đọc bản trên đúng nhánh. #122 đã hợp nhất. Nếu Mục 69 còn mở, tiếp tục cùng PR. Nếu đã vào main, thử Hoa tiêu ở bến khác khi chưa có cờ, đổi mốc, sửa riêng góc và lý do, tải lại, kiểm tra đèn trước khi chọn việc tiếp.

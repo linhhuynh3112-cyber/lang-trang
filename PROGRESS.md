@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="ruoc-70"></a>
+## 70 · Đoàn rước trên sông · 0.16.0 · 17/12/2026
+
+[Phiếu, ảnh và tự duyệt](docs/70/README.md) · [LT-035](AUDIT_BACKLOG.md#lt-035) · Nhánh `codex/ruoc-70` từ c83ac9f. Chia đèn theo tổng và hiệu, đổi đội hình ở bốn bến qua hai đêm, sửa một phần, góp tám sao riêng. Bến Trăng cùng 19 đèn cần chuyển 4 hoặc 1. Đã sửa gợi ý khi hai bên đổi vai và cảnh ngang. Đạt năm tiêu chí Hội đèn trong mô phỏng, 395 kiểm thử, chỉ mục và ngoại tuyến hai khổ qua. Chưa thử máy thật hay trẻ. Kiểm tra CI và xác minh lại trên main sau hợp nhất.
+
 <a id="audit-70"></a>
 ## 17/12 · Sau #123
 

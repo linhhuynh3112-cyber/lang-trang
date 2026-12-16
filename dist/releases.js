@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.16.0",date:"2026-12-17",title:"Đoàn rước trên sông",changes:["Từ Chợ nổi, vào Hoa tiêu rồi chọn Đoàn rước.","Chia đèn cho thuyền Sen và Sao theo tổng và hiệu.","Chuyển đèn khi đoàn đổi đội hình, góp tám sao vào Hội thuyền."]},
  {version:"0.15.0",date:"2026-12-16",title:"Hoa tiêu nhí",changes:["Vào Chợ nổi, chọn Hoa tiêu để dẫn thuyền qua hai cửa.","Đặt ê ke, chọn phao và giải thích góc từ tia mốc.","Mang cờ đã dệt, đổi luồng và thắp tám đèn dẫn đường."]},
  {version:"0.14.0",date:"2026-12-16",title:"Xưởng dệt cờ",changes:["Từ Rối nước, chọn Dệt cờ để trang trí thủy đình.","Chọn sợi dọc và ngang, tính phần vải có hoa.","Dệt tám mẫu, đổi cách xếp sợi và treo cờ tự làm."]},
  {version:"0.13.0",date:"2026-12-16",title:"Phường rối nước",changes:["Từ Chợ nổi, mở thủy đình để diễn tám hồi.","Đọc chuyện, chọn rối, thử động tác và sửa riêng vai hoặc việc.","Tìm nguyên nhân hay mục đích để in dấu vào sổ."]},

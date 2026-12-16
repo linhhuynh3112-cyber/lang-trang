@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 70 · [Đoàn rước trên sông](docs/70/README.md) · 0.16.0
+
+LT-035 · Sau Hoa tiêu, chia đèn cho hai thuyền theo tổng và hiệu rồi chuyển đèn khi đổi đội hình. Bốn bến, hai đêm, tám sao riêng.
+
 ## Mục 69 · [Hoa tiêu nhí](docs/69/README.md) · 0.15.0
 
 LT-034 · Dùng góc để dẫn đoàn thuyền qua hai cửa, mang cờ từ xưởng dệt và thắp đèn ở bốn bến.
