@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-72"></a>
+## 17/12 · Sau #127
+
+Đã xác minh [LT-036](AUDIT_BACKLOG.md#dam-017) trên 1bd6888. Mục 71 đã hợp nhất. Chọn [LT-037](AUDIT_BACKLOG.md#lt-037) cho Mục 72, so chu vi và diện tích bằng cách dời bờ tre. Chưa nghiệm thu.
+
 <a id="dom-71"></a>
 ## 71 · Đầm đom đóm · 0.17.0 · 17/12/2026
 
