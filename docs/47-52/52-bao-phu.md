@@ -17,6 +17,8 @@
 
 ## Toán
 
+**Bổ sung Mục 68** · [Xưởng dệt cờ](../68/README.md) bổ sung mô hình chia ô cho m-fraction-multiply, Toán 4 tập 2 bài 63 trang 86. Chọn sợi hai chiều rồi tìm phần giao. Tìm số hàng là biến thể tự soạn. Bảng và khoảng trống dưới đây ghi tình trạng khi kiểm kê ở Mục 52.
+
 **LT-022** · Tập hai, bài 60 trang 74 giới thiệu cộng hai phân số cùng mẫu, bài 63 trang 86 dùng hình chữ nhật minh hoạ phép nhân. Câu cơ bản trong game luyện quy tắc tương ứng. Mức nâng cao thêm bước tính phần tường sơn hai ngày và phần diện tích vườn trồng hoa. Chưa có mô hình chia ô như sách cho bài nhân. Chưa có phép cộng khác mẫu, phép trừ và phép chia phân số. Cần rà thêm hình học, thống kê và xác suất.
 
 | Nhóm | Mã · kỹ năng | Bài/trang | Độ khó · mức mở | Nguồn/độ chắc |

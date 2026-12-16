@@ -1,3 +1,4 @@
+import {flags,openLoom} from './loom.js';
 import {acts,cast,cues,traits,results,plays,question} from './puppet-grade4.js';
 import {theatre,doll,props} from './puppet-art.js';
 import {preferences} from './preferences.js';
@@ -38,7 +39,7 @@ export function showPuppets(port,audio){
  }
  function stage(){
   const [actor,cue]=pair;
-  return `<div class="rp-water">${theatre}
+  return `<div class="rp-water">${theatre}${flags(id%4)}
     ${view==='end'?`<div class="rp-guests">${[1,2].map(d=>doll((actor+d)%3)).join('')}</div>`:''}
     <div class="rp-actor move${cue}">${actor===3?'':doll(actor)}
     ${cue===3?'':'<div class="rp-prop">'+props[cue]+'</div>'}</div>
@@ -56,7 +57,7 @@ export function showPuppets(port,audio){
  }
  function paint(focus){
   const list=view==='list';
-  box.innerHTML=`<header>${btn('exit','‹ Chợ nổi')}${btn(list?'back':'list',list?'Về sân khấu':'Sổ dấu')}<b>${count()}/8 dấu</b>${soundButton(audio)}</header>
+  box.innerHTML=`<header>${btn('exit','‹ Chợ nổi')}${btn(list?'back':'list',list?'Về sân khấu':'Sổ dấu')}${btn('loom','Dệt cờ')}<b>${count()}/8 dấu</b>${soundButton(audio)}</header>
   ${memory.size?'<small>Máy chưa lưu được, hãy giữ thẻ này mở.</small>':''}
   ${list?`<section class="rp-book"><h2 tabindex="-1">Phường rối nước</h2>
     <p>Chọn một hồi để diễn. Mỗi hồi có một dấu riêng.</p>
@@ -74,6 +75,13 @@ export function showPuppets(port,audio){
    toggleChimes(audio);b.outerHTML=soundButton(audio);box.querySelector('[data-act=chimes]').focus();return;
   }
   const key=b.dataset.rp,n=Number(key.at(-1));
+  if(key==='loom'){
+   openLoom(id%4,audio,target=>{
+    if(target===null||target===id%4&&view!=='list')paint('loom');
+    else enter(get('last'+target)===String(target+4)?target+4:target);
+   });
+   return;
+  }
   if(key==='exit'){box.close();return;}
   if(key==='list'){previous=view;view='list';paint();return;}
   if(key.startsWith('act')){enter(n);return;}
