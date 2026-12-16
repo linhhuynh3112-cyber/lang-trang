@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**17/12/2026 · [Mục 72](PROGRESS.md#co-72)** · [Phiếu và ảnh](docs/72/README.md) · [LT-037](AUDIT_BACKLOG.md#lt-037). Nhật ký #128 đã vào main. Đọc bản trên nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) trước khi ghi. Nếu Ruộng cò bay còn mở, tiếp tục cùng PR. Sau hợp nhất, kiểm trên main ở Xóm Cau và Vườn Tre, đổi mùa, lùi sau tải lại và đối chiếu số dấu. Xem giới hạn phông chữ khi thử nhập số trong phiếu.
+
 **17/12/2026 · [Sau #127](PROGRESS.md#audit-72)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-037) trên nhánh PR audit mới nhất trước khi ghi. LT-036 đã xác minh. Tiếp tục riêng Ruộng cò bay, kiểm tra nhánh và PR trước khi làm.
 
 **17/12/2026 · [Mục 71](PROGRESS.md#dom-71)** · [Phiếu](docs/71/README.md) · [LT-036](AUDIT_BACKLOG.md#lt-036). Nhật ký #126 đã vào main. Kiểm tra [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) và đọc đúng nhánh trước khi ghi. Nếu Đầm đom đóm còn mở, tiếp tục cùng PR. Sau hợp nhất, thử Vạt lúa và Đầm sen, lùi sau tải lại, đổi đàn và so số hoa trước khi chọn việc tiếp.

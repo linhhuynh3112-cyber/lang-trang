@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 72 · [Ruộng cò bay](docs/72/README.md) · 0.18.0
+
+LT-037 · Sau Đầm đom đóm, theo cò về bốn xóm. Đổi bờ giữ vòng tre, cứu mạ giữ diện tích rồi tính phần tre còn lại.
+
 ## Mục 71 · [Đầm đom đóm](docs/71/README.md) · 0.17.0
 
 LT-036 · Sau Đoàn rước, dùng trung bình cộng để chia đều ba lá rồi đón đàn thứ tư. Bốn góc đầm, mỗi góc nở một hoa.
