@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="audit-67"></a>
+## Kiểm tra sau Chợ nổi · 16/12/2026
+
+[#116](https://github.com/linhhuynh3112-cyber/lang-trang/pull/116) đã vào main `abc7be5` 0.12.0. [Đã xác minh LT-031 tại Rạch Dừa](AUDIT_BACKLOG.md#roi-nuoc-67). Tiếp theo là [LT-032](AUDIT_BACKLOG.md#lt-032), Mục 67 Phường rối nước. Đã thử hai hồi Lớp dưới dừa trên nhánh, chờ xác minh trên main. LT-016 còn chờ iOS thật.
+
 <a id="cho-noi-66"></a>
 ## 66 · Chợ nổi · 0.12.0 · 16/12/2026
 

@@ -9,7 +9,7 @@ Ngày 16/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-031](#lt-031) | Tự giao hàng bằng lời nhờ tiếng Anh sau Đầm sen | Đề xuất đã chơi trên bản thử, chờ xác minh trên main | 66 · Chợ nổi |
+| P2 | [LT-032](#lt-032) | Dùng chi tiết truyện để diễn tiếp sau khi giao quà | Đề xuất đã thử trên nhánh, chờ xác minh trên main | 67 · Phường rối nước |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,12 +20,12 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
-### LT-031
+### LT-032
 
-**Đề xuất P2 · 16/12/2026 · [Lần đầu và kiểm tra gần nhất](#cho-noi-66)**. Sau Đầm sen trên `147647f` (0.11.0, Chromium 131 ngoại tuyến 390 × 844), Mực đưa thuyền hoa về bến qua lời kể. Trẻ chưa thể tự giúp Mực giao hàng. Ưu tiên vì có thể luyện đọc chỉ dẫn tiếng Anh trong một chuyến đi ngay cả trước khi tạo làng. Phụ thuộc bối cảnh Hội diều, không yêu cầu đã thắng.
+**Đề xuất P2 · 16/12/2026 · [Phát hiện và thử lại](#roi-nuoc-67)**. Sau LT-031, đóng góp của trẻ cho lớp học ở Rạch Dừa dừng ở lời kể. Trên main `abc7be5` 0.12.0, Chromium 131 ngoại tuyến 768 × 1024, giao hàng cho thuyền xanh lá một đèn. Thấy Mầm chia quà nhưng chỉ có thể tiếp tục giao. Ưu tiên do cả bốn bến đều thiếu cách chơi tiếp câu chuyện, có thể tận dụng cảnh chợ để luyện đọc hiểu.
 
-- Mục 66, nhánh dự kiến `codex/cho-noi-66`, cây dist thử `071090d`. Mở Chợ nổi, chọn sai thứ tự, sửa giỏ, đổi hàng theo yêu cầu và chọn đúng thuyền bằng hai dấu hiệu. Ở Bến Sen, đổi táo và xoài chỉ hai chạm, giữ chuối. Khách đổi táo thành cam, hai chạm nữa. Chọn cờ đỏ hai đèn bị nhắc đếm, một đèn được cờ. Tại Bến Trăng thử sức, đơn sau đổi cả quan hệ trước sau và vị trí thuyền.
-- Chờ kiểm tra lại trên main bằng đơn khác, đủ hai mức ở bốn bến, giữ phần đúng qua tải lại ngoại tuyến, không nhân cờ khi chơi lại, kiểm ví và làng cũ. Đối chiếu phiếu docs/66/README.md khi nhánh xuất hiện. Không đổi chương trình hoặc thưởng kinh tế. Cần quan sát trẻ giải thích căn cứ trước khi kết luận hiệu quả học.
+- Mục 67, `codex/roi-nuoc-67`, cây dist thử `38a5fde`. Vào Chợ nổi, chọn Rối nước rồi Sổ dấu. Tìm vai và việc qua lời kể. Hồi hai đổi nhân vật, phải suy ra hành động. Chọn sai nguyên nhân hoặc mục đích thì đọc lại dấu hiệu. Nhánh thử cho sửa riêng bằng một chạm, vẫn có thể dò. Hai hồi mỗi bến, không đòi có cờ.
+- Nghiệm thu trên main bằng vở khác, không lặp dấu, giữ giỏ và cờ, thử hai thẻ, thoát và tải lại. Chờ đối chiếu ảnh và số đo ở docs/67/README.md khi có trên main. Chưa có quan sát trẻ. Giữ giới hạn duyệt riêng nếu thay tiến độ làng, chương trình hoặc kinh tế.
 
 ### LT-003
 
@@ -39,6 +39,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · [#55](https://github.com/linhhuynh3112-cyber/lang-trang/pull/55), [main 5ab370c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/5ab370c8856683c8ed3c06934058958826fdc059)** · [Kịch bản](tools/cart-load-smoke.mjs) trên Chromium 158 Linux, 390 × 844 và 768 × 1024. Kéo chuyển đúng một lần sang `[-1,0,0]`. Hủy, thả ngoài và ngón thứ hai chạm nền giữ nguyên bản lưu. Hai chạm và kéo chuột vẫn dùng được. [Xem trước và đổi góc](docs/39-46/xep-gio/thao-tac.jpg). Hạ thứ tự trong P2 vì chưa tái hiện sau sửa. Còn thử kéo nhanh, giữ và cuộn trên máy thật.
 
 ### LT-016
+
+16/12/2026 · Thử hai thẻ Chromium 131 từ `abc7be5` lên bản phát triển 0.13.0, giữ lượt dở số 2 với ví 40/20/8 ở 390 × 844, ví 52/20/8 sau hoàn thành ở 768 × 1024. Chờ iOS thật.
 
 16/12/2026 · Chromium 131 hai thẻ, từ `147647f` lên bản thử Chợ nổi. Qua thông báo cập nhật, giữ lượt dở số 2 và ví 40/20/8 trên điện thoại mô phỏng, giữ ví 52/20/8 sau khi hoàn thành trên máy tính bảng mô phỏng. Vẫn cần iOS thật.
 
@@ -110,6 +112,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-031
+
+**Đã xác minh ngày 16/12/2026 trên main `abc7be5` sau [#116](https://github.com/linhhuynh3112-cyber/lang-trang/pull/116)**. [Rạch Dừa và tải lại](#roi-nuoc-67). Đủ tám tuyến, mở lại vẫn tám cờ, hai thẻ phát hiện giỏ đã đổi. Làng cũ giữ tiến độ, ví và kho. [Phiếu 66](docs/66/README.md). Giữ bản ghi trước hợp nhất bên dưới.
+
+**Đề xuất P2 · 16/12/2026 · [Lần đầu và kiểm tra gần nhất](#cho-noi-66)**. Sau Đầm sen trên `147647f` (0.11.0, Chromium 131 ngoại tuyến 390 × 844), Mực đưa thuyền hoa về bến qua lời kể. Trẻ chưa thể tự giúp Mực giao hàng. Ưu tiên vì có thể luyện đọc chỉ dẫn tiếng Anh trong một chuyến đi ngay cả trước khi tạo làng. Phụ thuộc bối cảnh Hội diều, không yêu cầu đã thắng.
+
+- Mục 66, nhánh dự kiến `codex/cho-noi-66`, cây dist thử `071090d`. Mở Chợ nổi, chọn sai thứ tự, sửa giỏ, đổi hàng theo yêu cầu và chọn đúng thuyền bằng hai dấu hiệu. Ở Bến Sen, đổi táo và xoài chỉ hai chạm, giữ chuối. Khách đổi táo thành cam, hai chạm nữa. Chọn cờ đỏ hai đèn bị nhắc đếm, một đèn được cờ. Tại Bến Trăng thử sức, đơn sau đổi cả quan hệ trước sau và vị trí thuyền.
+- Chờ kiểm tra lại trên main bằng đơn khác, đủ hai mức ở bốn bến, giữ phần đúng qua tải lại ngoại tuyến, không nhân cờ khi chơi lại, kiểm ví và làng cũ. Đối chiếu phiếu docs/66/README.md khi nhánh xuất hiện. Không đổi chương trình hoặc thưởng kinh tế. Cần quan sát trẻ giải thích căn cứ trước khi kết luận hiệu quả học.
 
 ### LT-030
 
@@ -268,6 +279,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+16/12/2026 · `abc7be5`, Chromium 131 SwiftShader, mưa 12 giây. Làng chưa xây thêm 8 người, 768 × 1024 hạt 3430609917 và 390 × 844 hạt 4123427831, khoảng cách nhỏ nhất 1 và 0,811 ô. Làng thử 5 nhà cấp 2, 33 người, hạt 82, gần nhất 0,573 ô ở cả hai khổ. Không có cặp trùng tọa độ trong 313 mẫu. Chen gần qua góc nhìn vẫn khác trùng tọa độ, chưa quy chung nguyên nhân.
 
 16/12/2026 · `147647f`, Chromium 131, SwiftShader, mưa 12 giây, 390 × 844 rồi 768 × 1024. Làng mới chưa xây thêm, 8 người, hạt 3117275944 và 1306068986, gần nhất 0,362 và 1 ô. Làng thử 5 nhà cấp 2, 33 người, hạt 82, cả hai khổ gần nhất 0,573 ô. Không có cặp trùng tọa độ trong 407 mẫu. Vẫn có thể nhìn chen nhau qua góc chiếu, chưa suy ra chung nguyên nhân.
 
@@ -891,3 +904,10 @@ Không thấy khoảng cách bằng 0 trong các mẫu động. Thử độc l�
 
 - Main `147647f` 0.11.0. Tự chơi Đầm sen, Chromium 131 cảm ứng mô phỏng 390 × 844 ngoại tuyến. Dây 51 m, 14 + 23 + 20 = 57, đoán dư 3 m bị dừng. Đổi 23 thành 17, đón gió đổi, thoát và tải lại. 18 + 17 + 20 thiếu 4 m, đổi 18 về 14 rồi chọn vừa đủ, thả được Chim lạc. Tải lại vẫn 1/4. Luyện cộng trừ số đo và đối chiếu dự đoán. 382 kiểm thử đạt.
 - Bản thử 0.12.0, LT-031, 385 kiểm thử đạt. Thuyền và hàng phản hồi ngay khi đổi giỏ. Nút có cả chữ và hình. Chuyến đêm buộc đọc lại đơn khi đổi thứ tự, nhưng vẫn có thể thử dần. Kết thúc bằng cờ và lời kể, chưa thấy người nhận dùng quà trong sân 3D. Đối chiếu en-before-after, en-how-many và en-meaning lớp 4, chưa có trang sách xác nhận độ khó. Chưa quan sát trẻ, chưa đo máy thật hoặc xác minh trình đọc màn hình. Thời gian vẽ sân chi tiết 135% mô phỏng 390 tăng từ 70,5 lên 81,1 ms ở một cặp đo, cần đo lặp trước khi quy nguyên nhân. Chưa kết luận đạt AAA.
+
+<a id="roi-nuoc-67"></a>
+### 12 giờ 15 · 16/12/2026 · Giờ Việt Nam · Rạch Dừa và Phường rối nước
+
+- Main `abc7be5` 0.12.0, 385 kiểm thử đạt. Tự chơi ngoại tuyến trên Chromium 131 cảm ứng mô phỏng 768 × 1024. Đơn thử sức yêu cầu diều trước táo, cam ở giữa. Xếp táo, cam, diều. Hai dấu hỏi chỉ đúng giỏ 1 và 3, đổi chỗ bằng hai chạm. Sau Esc và tải lại vẫn ở bước thay cam bằng bánh. Chọn nhầm xanh lá hai đèn rồi sửa về một đèn, nhận cờ, tải lại còn 1/8. Luyện đọc thứ tự và phủ định.
+- Bản thử Mục 67, 387 kiểm thử đạt. Cùng đơn, mở sân khấu từ chợ. Giữ chèo thuyền khi đổi Vịt thành Rùa, sửa câu trả lời từ nguyên nhân cầu đang sửa sang mục đích đưa bạn đi học. Hồi hai giữ Ếch qua tải lại rồi thay gõ trống bằng treo đèn. Diễn lại vẫn 2/8 dấu. Đọc hiểu T2 bài 3 và trạng ngữ T2 bài 15 theo thư viện Tiếng Việt 4. Truyện tự viết. Nhận ra nguyên nhân và mục đích qua gợi ý chưa chứng minh trẻ tự giải thích được.
+- Mái chèo từng vướng mặt rối, hiệu ứng kết màn làm dư 4 px ở 844 × 390. Đã sửa trên nhánh. Sân khấu 2D có vai phụ ra chào, dấu nằm ở sổ trong chợ, sân làng 3D chưa phản ánh kết quả. Lối vào phụ thuộc người chơi tìm thấy Chợ nổi. Cần đo máy thật, nghe trình đọc màn hình, quan sát học sinh trước khi kết luận về độ khó và mức hoàn thiện.
