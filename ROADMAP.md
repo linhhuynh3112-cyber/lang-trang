@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 66 · [Chợ nổi](docs/66/README.md) · 0.12.0
+
+LT-031 · Xếp hàng theo lời nhờ tiếng Anh, đổi giỏ và giao đúng thuyền.
+
 ## Mục 65 · [Hội diều bốn gió](docs/65/README.md) · 0.11.0
 
 LT-030 · Chọn đường, tính dây, sửa chặng khi đổi gió và săn sao.

@@ -1,0 +1,112 @@
+.fm-links{display:flex;gap:6px;justify-content:center;width:min(94vw,22em)}
+.sky .sky-play .fm-links .fair-play{font-size:clamp(15px,4vw,20px);width:auto;min-height:48px;padding:3px 10px}
+.fm-open svg{width:3em;filter:drop-shadow(0 2px 0 #fff4c3)}
+.sky .fm-open{background:linear-gradient(#43d1b1,#0b9485);box-shadow:inset 0 0 0 2px #ccffab,0 4px #10464c,0 6px #542927;color:white;text-shadow:0 2px #064a50}
+.fm-invite{position:absolute;left:9px;top:max(252px,34%);display:grid;justify-items:center;border:none;background:none;padding:0;color:white;z-index:1;font:800 14px/1.1 var(--round)}
+.fm-invite svg{width:60px;animation:fm-float 2s ease-in-out infinite alternate}
+.fm-invite span{background:#07615b;border:2px solid #ffdc85;border-radius:22px;padding:4px}
+.game.with-mam .fm-invite,.expanded-map .fm-invite,.game:has(.map-compass[aria-expanded=true],.build-inspector) .fm-invite{display:none}
+@media(max-width:575px) and (orientation:portrait){
+ .fm-invite{left:26%;top:max(160px,22%)}
+ .fm-invite svg{width:52px}
+}
+.fm[open]{--sky:#ffbd79;--river:#007c8f;--ink:#123956;--edge:#ffdd84;
+ position:fixed;inset:0;background:linear-gradient(var(--sky),#fff1b7 42%,#59d6cc 43%,var(--river) 80%);margin:0;border:0;border-radius:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;
+ padding:max(9px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));color:white;text-align:center;font:800 clamp(16px,2.3vmin,22px)/1.15 var(--round);display:flex;flex-direction:column;align-items:center;isolation:isolate}
+.fm[data-port="1"]{--sky:#64d9fd;--river:#008781}
+.fm[data-port="2"]{--sky:#ff9f91;--river:#216bad}
+.fm[data-port="3"]{background:linear-gradient(#212466,#9953a0 42%,#336595 43%,#092756)}
+.fm[open]:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 32%,#fffbde 0 6vmin,#fffcad44 6.2vmin 8vmin,transparent 8.2vmin),repeating-linear-gradient(177deg,transparent 0 44px,#ffffff24 45px 47px);mask-image:linear-gradient(transparent 16%,black 28%)}
+.fm :is(h2,h3,p){margin:0;font:inherit;color:inherit}
+.fm button{font:inherit;min-width:44px;min-height:44px;border-radius:16px;cursor:pointer;touch-action:manipulation;color:white;background:linear-gradient(#16698b,#123456);border:2px solid var(--edge);box-shadow:0 3px #542b37;padding:4px 9px}
+.fm header{display:flex;gap:8px;align-items:center;width:min(100%,1100px)}
+.fm header span{margin-left:auto;border-radius:22px;background:var(--ink);padding:6px 12px}
+.fm header button:first-child,.fm header .fair-round{border-radius:50%;font-size:25px;width:44px;height:44px;padding:0}
+.fm-trip{display:flex;flex-direction:column;flex:1;gap:10px;padding-top:10px;width:min(100%,700px)}
+.fm-ticket,.fm-pad,.fm-map{border:3px solid #8e4432;background:#fff4d8;color:var(--ink);padding:12px;border-radius:24px;box-shadow:inset 0 0 0 3px #f6c475,0 5px #572b31,0 8px 12px #19334944}
+.fm-ticket small{color:#8d412d}
+.fm h2{font-size:1.15em;margin:5px 0}
+.fm-ticket p{font-size:1.24em;line-height:1.17;color:#064d48;border-top:2px dashed #dca75c;padding-top:7px}
+.fm-water{position:relative;flex:1;min-height:216px;container-type:size;display:grid;align-items:end}
+.fm-water>svg{position:absolute;top:0;width:100%;height:41%;left:0}
+.fm-boat{position:relative;margin:0 auto;width:min(98%,126cqh)}
+.fm-boat>svg{animation:fm-float 2.3s ease-in-out infinite alternate;width:100%;margin-top:-5%;position:relative;pointer-events:none}
+.fm-slots{display:flex;justify-content:center;gap:3%}
+.fm-slots button{position:relative;border:3px solid #713620;width:24%;aspect-ratio:1;padding:5px;background:repeating-linear-gradient(40deg,#edac53 0 5px,#ffd785 5px 9px);border-radius:16px 16px 40% 40%;box-shadow:0 0 0 3px #ffc96e}
+.fm-slots button[aria-pressed=true]{background:#fff9ce;box-shadow:0 0 0 5px #ffe746,0 0 0 8px #244463}
+.fm-slots button:disabled{opacity:1;cursor:default}
+.fm-slots b{position:absolute;top:-19px;left:50%;translate:-50%;padding:3px 10px;border-radius:20px;background:var(--ink);white-space:nowrap}
+.fm-slots svg{width:92%;animation:fm-drop .28s ease-out}
+.fm-pad p{min-height:2.4em;display:grid;align-items:center}
+.fm-stock,.fm-actions,.fm-fleet,.fm-map>div{display:flex;gap:6px;justify-content:center;margin-top:9px}
+.fm-stock button,.fm-fleet button,.fm-actions button,.fm-map button{flex:1;padding:4px 1px}
+.fm-stock button,.fm-fleet button{font-size:.95em}
+.fm-stock svg,.fm-fleet svg,.fm-map svg,.fm-winner svg{width:min(94%,12dvh);height:clamp(36px,8dvh,95px);display:block;margin:0 auto}
+.fm-stock svg{height:clamp(36px,7dvh,80px)}
+.fm-fleet svg,.fm-map svg{animation:fm-float 1.8s infinite alternate ease-in-out}
+.fm-actions button:last-child{background:var(--sun);color:#53251d;border-color:#ad481a}
+.fm button.fm-aboard{background:#06685f}
+.fm button.fm-error,.fm-error b{background:#942841;color:white}
+.fm button:focus-visible{outline:4px solid white;box-shadow:0 0 0 8px #92295d}
+.fm-map{margin:auto;width:min(100%,850px)}
+.fm-map h3{margin:15px 0 4px;color:#86391d}
+.fm-map button{font-size:.88em}
+.fm-winner svg{animation:fm-sail .8s ease-out}
+@keyframes fm-float{from{transform:translateY(-2px) rotate(-1deg)}to{transform:translateY(2px) rotate(1deg)}}
+@keyframes fm-drop{from{transform:translateY(-20%) scale(.8)}}
+@keyframes fm-sail{from{transform:translateX(-90%) rotate(-5deg)}}
+@media(orientation:landscape) and (min-width:650px){
+ .fm-links{width:45vw}
+ .fm-trip{display:grid;width:min(100%,1280px);grid-template-columns:1.1fr 1fr;grid-template-rows:1fr auto}
+ .fm-water{grid-column:1;grid-row:1/3;align-items:center}
+ .fm-water>svg{top:12%}
+ .fm-boat{margin-top:26%}
+ .fm-ticket{align-self:center}
+}
+@media(orientation:landscape) and (max-height:650px){
+ .fm-links{width:100%}
+ .sky .sky-play .fm-links .fair-play{font-size:15px;min-height:44px;padding:2px 6px}
+ .fm-invite{left:auto;right:263px;top:66px}
+ .fm-invite svg{width:44px}
+ .fm[open]{font-size:15px;padding:5px 10px}
+ .fm-trip{padding-top:5px;gap:6px}
+ .fm-ticket,.fm-pad,.fm-map{padding:6px 9px}
+ .fm-ticket p{font-size:1.07em;padding-top:3px}
+ .fm h2,.fm-map h3{margin:2px 0}
+ .fm-map>div,.fm-actions,.fm-stock,.fm-fleet{margin-top:5px}
+ .fm-map p{display:none}
+}
+@media(prefers-reduced-motion:reduce){.fm *,.fm-invite svg{animation:none!important}}
+.low-motion .fm *,.low-motion .fm-invite svg{animation:none!important}
+.fm-sampan{position:absolute;top:32%;left:8%;width:min(37%,43cqh);animation:fm-cross 17s ease-in-out infinite alternate;pointer-events:none}
+.fm-oar{transform-origin:128px 51px;animation:fm-row 1.5s infinite alternate ease-in-out}
+@keyframes fm-row{to{transform:rotate(26deg)}}
+@keyframes fm-cross{to{left:56%}}
+@media(orientation:landscape){.fm-sampan{top:21%}}
+.fm-slots button[aria-pressed=true] b{background:#8c3923}
+.fm [role=status]:focus,.fm h2:focus{outline:none}
+.fm-banner{position:absolute;bottom:44%;left:4%;height:75%;border-left:4px solid #713324;color:#ffe362;font-size:1.2em;padding:2px 6px;text-shadow:0 1px #8f2819;animation:fm-hoist .7s ease-out;isolation:isolate}
+.fm-banner:before{content:'';position:absolute;inset:0 -8px auto 0;height:1.4em;background:#c3314d;clip-path:polygon(0 0,100% 0,80% 50%,100% 100%,0 100%);z-index:-1}
+@keyframes fm-hoist{from{transform:translateY(30%);opacity:0}}
+.fm-map button:not(.fm-flagged) svg{filter:grayscale(1);opacity:.68}
+.fm-map button.fm-flagged{background:linear-gradient(#0a8475,#005358)}
+.fm-arrive{animation:fm-dock .8s ease-out}
+@keyframes fm-dock{from{transform:translateX(-5%)}}
+@media(orientation:landscape) and (min-width:650px){
+ .fm-water>svg{top:0;height:26%}
+ .fm-sampan{top:20%;width:min(30%,27cqh)}
+ .fm-boat{align-self:end;margin-bottom:3%;width:min(96%,116cqh);margin-top:0}
+ .fm[open]:not([data-port="3"]){background:linear-gradient(var(--sky),#fff1b7 32%,#59d6cc 33%,var(--river) 80%)}
+ .fm[open][data-port="3"]{background:linear-gradient(#212466,#9953a0 32%,#336595 33%,#092756)}
+}
+@media(orientation:landscape) and (max-height:440px){
+ .sky .fair-logo,.sky .sky-play{translate:0 -6vh}
+ .sky .sky-play .kd-links .fair-play{width:auto;font-size:15px}
+ .fm-map h3{margin-top:7px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .fm-invite{left:25%}
+ .fm-invite span{font-size:12px;padding:3px}
+ .game .post-invite{right:72px}
+ .game .post-invite span{font-size:12px}
+}

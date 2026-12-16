@@ -1,6 +1,13 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="cho-noi-66"></a>
+## 66 · Chợ nổi · 0.12.0 · 16/12/2026
+
+[LT-031](AUDIT_BACKLOG.md#lt-031) · [Phiếu, ảnh cùng cảnh và kết quả](docs/66/README.md). Nhánh `codex/cho-noi-66` từ main 7404645 sau [#115](https://github.com/linhhuynh3112-cyber/lang-trang/pull/115), cùng game gốc `147647f`. Chọn sau khi chơi Đầm sen. Mở chợ từ màn đầu hoặc sân. Đọc yêu cầu tiếng Anh, xếp ba giỏ, đổi hàng và tìm người nhận theo cờ cùng số đèn. Chạm hai lần sửa hai giỏ đảo chỗ hoặc thay riêng một món. Bốn bến, hai mức và tám cờ, giữ tiến độ riêng.
+
+Tự chơi ngoại tuyến Bến Sen và hai đơn Bến Trăng, đổi thứ tự và thuyền đích, giữ hai cờ sau khi chơi lại. Đạt năm tiêu chí Hội đèn trong mô phỏng, 385 kiểm thử. Chưa có iOS thật, trình đọc màn hình hoặc quan sát trẻ. Chờ xác minh trên main bằng đơn mới. [Nhật ký](AUDIT_BACKLOG.md#cho-noi-66).
+
 <a id="audit-66"></a>
 ## Kiểm tra sau Hội diều · 16/12/2026
 
