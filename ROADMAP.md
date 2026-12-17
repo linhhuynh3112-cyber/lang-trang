@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 74 · [Chợ Mây](docs/74/README.md) · 0.20.0
+
+Sau #131, từ Luyện tập cân cả sọt, trừ bì rồi chọn kiện cho chuyến cáp tre. LT-041, bốn điểm nhận, giữ nguyên kho làng.
+
 ## Mục 73 · [Phố đèn của Mây](docs/73/README.md) · 0.19.0
 
 Sau Ruộng cò bay, từ Luyện tập mở xưởng đèn. Bó dây, đóng hòm rồi tháo để giao đủ, tính phần còn lại, thắp sáng bốn phố. [LT-039](AUDIT_BACKLOG.md#lt-039) kèm bảo trì [LT-038](AUDIT_BACKLOG.md#lt-038). Giữ luật thưởng và dữ liệu làng.
