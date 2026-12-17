@@ -23,6 +23,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-038
 
+**17/12/2026** · [Ngõ Học](#ngo-hoc-73) · Gõ 53 và Enter ở 768 × 1024 đều có phản hồi trên 4fa75f3 và bcebccf. Chưa đủ kết luận lỗi đã hết trên main.
+
 **Kiểm lại 17/12/2026** · [Nhánh #131](#gom-73) qua nhập phím và Enter hai khổ mặc định. Dùng phông dự phòng cục bộ cho ô số. Nguyên nhân sâu hơn chưa rõ, chờ kiểm lại trên main.
 
 **Lỗi P2 · 17/12/2026 · ghi nhận ở [phiếu 72](docs/72/README.md), kiểm lại da5bc93** · Chromium 131 Linux 390 × 844, system-ui ánh xạ OpenAI Sans. Chạy node tools/offline-smoke.mjs với Chromium mặc định của hồ sơ thử. Luyện tập → Toán, nhập số và Enter. Đáng ra thấy phản hồi nhưng ô vẫn rỗng và chờ quá 15 giây tại dòng 116. Có thể chạm số trên dây. Chưa thấy ảnh hưởng đến chấm điểm hay mất dữ liệu. Phạm vi ảnh hưởng trên thiết bị thật chưa rõ.
@@ -30,6 +32,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Bảo trì trong Mục 73. Dùng phông dự phòng cho riêng ô nhập số. Cần qua bài ngoại tuyến nguyên bản ở cả hai khổ với cấu hình từng lỗi, thử phím và chạm trên cùng câu. Chưa kết luận nguyên nhân nằm ở tệp phông. Chờ xác minh trên main.
 
 ### LT-039
+
+**17/12/2026** · [Ngõ Học](#ngo-hoc-73) · bcebccf giữ hàng đơn vị khi sửa và lưu được 35 đèn giữa hai bước lấy lại phần thừa. Chờ xác minh trên main.
 
 **Kiểm lại 17/12/2026** · [Phố Gốm](#gom-73) trên 720c318 luôn có đáp án giữa theo giá trị dù đổi vị trí. Tác động cả 64 bộ. Trên bcebccf đã thay đổi thứ hạng và nhắc đúng một hoặc hai chục. Kiểm lại cả hai bước ở mỗi phố khi lên main. Giữ mã vì cùng mục tiêu ngăn dò đáp án.
 
@@ -345,6 +349,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026** · 4fa75f3 · Chromium 131 Linux, WebGL phần mềm, nắng cố định, hạt 88, 12 giây mỗi cảnh. Làng mới 8 người và làng thêm 5 nhà cấp hai 33 người lần lượt có 183 và 139 khung ở 390 × 844, 52 và 43 ở 768 × 1024. Khoảng cách nhỏ nhất mỗi cảnh xấp xỉ 0,36 đơn vị. Không thấy trùng tọa độ trong mẫu. Chưa loại trừ che nhau theo góc máy.
 
 **17/12/2026 · dde9686** · Mưa, hạt 87, Chromium 131 Linux WebGL phần mềm, 12 giây mỗi cảnh. Làng mới 8 người và thêm 5 nhà cấp hai 33 người. Lần lượt 152 và 136 khung ở 390 × 844, 60 và 44 ở 768 × 1024. Gần nhất 0,3619–0,3624 đơn vị, không trùng tọa độ trong mẫu. Vẫn có thể che nhau khi chiếu ra màn hình. Không gộp nguyên nhân.
 
@@ -1053,3 +1059,11 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - [Phiếu và ảnh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bcebccf2d4a7e89ce337579b018a5219eafd8e04/docs/73/README.md). Phố Gốm 57 + 46, đóng hòm quá sớm, bó dây, chọn 83 thấy thiếu hai chục. Xếp lẻ trước, giao 34 thay vì 24. Thoát rồi lấy lại một dây, giữ bốn đèn lẻ. Sửa 99 thành 79, xe chạy, phố sáng và hiện bình gốm. Tải lại, đổi thứ tự, 79 + 46 giao 47 còn 78, giữ một dấu. Bến Hội giao 68, trả một chiếc lấy dấu thứ hai. Dấu lưu theo trình duyệt, không theo tệp xuất.
 - Toán 4 Kết nối tập một bài 2 tr.9 và bài 11 tr.37, ôn cộng trừ số nhỏ và đổi hàng. Chọn giá trị giữa còn đúng 24/64. Vẫn có thể thử lần lượt. Cảnh phố 2D có phản hồi rõ khi đổi kho, chưa thay đổi chuyển động sân 3D. Chưa thử học sinh, máy thật, trình đọc màn hình hay đo lại tốc độ vẽ sân sau chỉnh phương án. Chưa kết luận AAA.
 - bcebccf qua 404/404, chỉ mục, offline-smoke mặc định hai khổ dọc, cả bốn phố ở bốn khổ bằng chuột, phím và chạm mô phỏng, cỡ nút tối thiểu 44 px. [CI PR](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49947313814) và [CI nhánh](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49947306064) ban đầu đang chạy, sau đó thành công. Xét duyệt tự động từ chối hợp nhất vì kết quả đang chạy trước đó. Đã xác nhận #131 vẫn mở, giữ cho chủ dự án. Không chuyển mục, chưa đóng hai mã.
+
+<a id="ngo-hoc-73"></a>
+## 17/12/2026 · 09 giờ 05 · Ngõ Học · 0.18.0 và [0.19.0 trên #131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131)
+
+- Chromium 131 Linux, hai hồ sơ thử riêng, ngoại tuyến 768 × 1024, 2D, chuột, phím và chạm mô phỏng. Hạt 71 cho cùng phép tính 39 + 24. Nhập 53, lời nhắc đọc lại chưa chỉ ra hàng sai. Trên main 4fa75f3 gỡ hai số rồi treo 6 và 3. Trên bcebccf sau khi ghé phố, chọn 5 rồi treo 6, giữ số 3. Cả hai nhận đúng 12 vàng, từ 28 lên 40.
+- Ngõ Học cần đèn để Vy đọc sách. Bó 13 chiếc lẻ thành một dây và 3 chiếc. Chọn 83 thấy thừa hai chục, sửa thành 63. Hết lẻ phải tháo dây. Xếp 16, thoát rồi trở lại, lùi còn 15. Sửa 28 thành 48, thấy xe chạy, cửa sáng, Vy đọc sách. Đổi chuyến 67 + 25, xếp lẻ trước, xếp dư 11. Lấy lại một dây từ 45, tải lại còn 35, lấy lại một chiếc rồi giao 34, kho còn 58. Vẫn một dấu và ví 40/20/8.
+- Toán 4 Kết nối tập một, bài 2 trang 9 và bài 11 trang 37. Số tự tạo mức ôn cơ bản, luyện cộng trừ, đổi chục và giữ hàng đúng. Vẫn có thể dò đáp án. Cảnh 2D cho thấy hệ quả khi giao, chưa chứng minh trẻ tự vận dụng. LT-018 đo riêng ở sân 3D. Chưa thử máy thật, trình đọc màn hình, học sinh hay hiệu năng dài hạn.
+- Main 400/400, nhánh 404/404, chỉ mục ngoại tuyến đều đạt. offline-smoke qua cả hai khổ dọc trên hai bản. Kiểm tra thêm bốn khổ trên nhánh, nút từ 44 px, không ghi nhận tràn ngang hay lỗi trang. Chưa có mã mới. LT-038 và LT-039 chờ xác minh sau khi chủ dự án hợp nhất #131.

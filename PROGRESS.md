@@ -6,6 +6,11 @@
 
 Đã xác minh [LT-037](AUDIT_BACKLOG.md#ruong-018) sau hợp nhất Mục 72 trên da5bc93. Chọn [LT-039](AUDIT_BACKLOG.md#lt-039) đổi hàng trong Phố đèn của Mây. Bảo trì riêng ô nhập số [LT-038](AUDIT_BACKLOG.md#lt-038) trong cùng màn học. Chưa nghiệm thu.
 
+<a id="ngo-hoc-73"></a>
+## 17/12 · Mục 73 · Ngõ Học
+
+[Đối chiếu sau #132](AUDIT_BACKLOG.md#ngo-hoc-73) · Sửa 53 thành 63 trên dây mất bốn thao tác ở 4fa75f3 và hai ở [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) bcebccf. Chuyến khác, lấy lại 11 đèn qua hai lần mở, giữ một dấu và ví. LT-038 chưa tái hiện trong lần thử này. Chờ chủ dự án hợp nhất #131 rồi mới xác minh cả hai mã trên main. Chưa chuyển mục.
+
 <a id="kiem-gom-73"></a>
 ## 17/12 · Kiểm tra Mục 73 · [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131)
 
