@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 76 · [Tàu tre chở thư](docs/76/README.md) · 0.22.0
+
+Sau 75, [LT-043](AUDIT_BACKLOG.md#lt-043) · Từ bưu ảnh, gạt ghi và tính số thư. Khi một nhánh đóng, tìm cách xếp khác đạt cùng đích. Chuyển từ thư lẻ sang túi hai màu, giải tám chuyến ở bốn ga. Vé riêng trên máy, giữ nguyên tệp làng.
+
 ## Mục 75 · [Bưu ảnh Chợ Mây](docs/75/README.md) · 0.21.0
 
 Sau 74, [LT-042](AUDIT_BACKLOG.md#lt-042) · Dùng bốn phần câu để dựng cảnh, chứng minh bằng chi tiết rồi sửa theo tin mới. Tám bưu ảnh của bốn bản. Giữ nguyên kho và tiến độ lớp 4.

@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**17/12 · [Mục 76](PROGRESS.md#tau-76)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-043) trên nhánh PR audit mới nhất nếu còn mở. [#141](https://github.com/linhhuynh3112-cyber/lang-trang/pull/141) đã vào 0094478. Kiểm tra codex/tau-tre-76. Nếu đã hợp nhất, chơi lại [Tàu tre](docs/76/README.md) trên main, đi hai đường theo thứ tự ngược, đổi sang túi hai màu, tải lại giữa chuyến và kiểm tra vé, ví trước khi đóng LT-043. LT-016 còn chờ iOS thật.
+
 **17/12 · [Audit 15 giờ](AUDIT_BACKLOG.md#tranh-main)** · Xác minh LT-042 trên c2c8b48 sau [#140](https://github.com/linhhuynh3112-cyber/lang-trang/pull/140). Đọc [LT-043](AUDIT_BACKLOG.md#lt-043) và kiểm tra PR codex/tau-tre-76 trước khi tiếp tục. Các ghi chú chờ Mục 75 là lịch sử.
 
 **17/12 · [Mục 75](PROGRESS.md#tranh-75)** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#lt-042) và kiểm tra cả nhánh PR nhật ký đang mở trước khi viết. [#139](https://github.com/linhhuynh3112-cyber/lang-trang/pull/139) đã vào fb61af6. Kiểm tra PR codex/tranh-75. Nếu đã hợp nhất, chơi lại [Bản Đào và Suối Vàng](docs/75/README.md) trên main mới, thử tin thay chủ ngữ và vị ngữ, tải lại sổ, đối chiếu ví trước khi đóng LT-042. Chưa có máy thật hay học sinh.
