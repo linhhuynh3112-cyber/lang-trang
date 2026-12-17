@@ -6,6 +6,11 @@
 
 Đã xác minh [LT-037](AUDIT_BACKLOG.md#ruong-018) sau hợp nhất Mục 72 trên da5bc93. Chọn [LT-039](AUDIT_BACKLOG.md#lt-039) đổi hàng trong Phố đèn của Mây. Bảo trì riêng ô nhập số [LT-038](AUDIT_BACKLOG.md#lt-038) trong cùng màn học. Chưa nghiệm thu.
 
+<a id="cap-nhat-73"></a>
+## 17/12 · Mục 73 · Hai thẻ và Bến Hội
+
+[Bảo trì LT-040](AUDIT_BACKLOG.md#lt-040) trong LT-039 trên [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) ở 4e48385. Phân biệt thừa đèn lẻ với thiếu dây, giữ đúng sáu dây khi sửa 69 thành 67. [Phiếu và ảnh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4e483855abdb8b78e65513f66a859e60b841fbfc/docs/73/README.md#kết-quả-bảo-trì-lt-039). 405/405, ngoại tuyến và CI qua. LT-038 còn tái hiện trên dd59626. [LT-016](AUDIT_BACKLOG.md#cap-nhat-73) giữ câu dở khi thử cập nhật cục bộ. Chưa chuyển mục.
+
 <a id="dinh-73"></a>
 ## 17/12 · Mục 73 · Sân Đình
 
