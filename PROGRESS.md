@@ -6,6 +6,8 @@
 
 Sau [#138](https://github.com/linhhuynh3112-cyber/lang-trang/pull/138), LT-041 đã xác minh. Chọn [LT-042](AUDIT_BACKLOG.md#lt-042) để nối chuyện bốn bản với kỹ năng Tiếng Việt. Nhánh codex/tranh-75 cập nhật fb61af6 sau [#139](https://github.com/linhhuynh3112-cyber/lang-trang/pull/139). Từ Luyện tập hoặc kết quả giao hàng, dựng tranh, chỉ căn cứ, sửa theo tin mới. Chơi Bản Đào và Suối Vàng, giữ ba phần đúng, tải lại và in lại không tăng thưởng. Đạt năm mặt trong mô phỏng, 418/418, ngoại tuyến hai khổ và tám tin bốn khổ. Chưa đo trên máy thật hoặc quan sát trẻ. Kiểm tra CI đầu PR và xác minh lại trên main trước khi đóng LT-042.
 
+**17/12 · [Audit 15 giờ](AUDIT_BACKLOG.md#tranh-main)** · Xác minh LT-042 trên c2c8b48 sau [#140](https://github.com/linhhuynh3112-cyber/lang-trang/pull/140). Đọc [LT-043](AUDIT_BACKLOG.md#lt-043) và kiểm tra PR codex/tau-tre-76 trước khi tiếp tục. Các ghi chú chờ Mục 75 là lịch sử.
+
 <a id="may-74"></a>
 ## 17/12 · Mục 74 · [Chợ Mây](docs/74/README.md) · 0.20.0
 

@@ -9,7 +9,7 @@ Ngày 17/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-042](#lt-042) | Kể tiếp chuyện sau khi nhận hàng bằng câu và tranh | Đề xuất · Đang làm, chờ xác minh | 75 · Bưu ảnh Chợ Mây |
+| P2 | [LT-043](#lt-043) | Tự lập đường gửi bưu ảnh bằng biểu thức | Đề xuất · Chờ kiểm tra | 76 · Tàu tre chở thư |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-043
+
+**Đề xuất P2 · Phát hiện và kiểm tra 17/12/2026** · c2c8b48, Chromium ngoại tuyến mô phỏng 390 × 844. Luyện tập → Bưu ảnh → in tin 2 Bản Đào. Có thể kể lại hoặc đổi tin, chưa có cách tổ chức gửi thư. Trong Toán, m-order hỏi giá trị biểu thức nhưng kết quả chưa điều khiển chuyến đi. Ưu tiên vì nối được việc vừa làm với một quyết định mới mà không đổi kho hay tệp làng.
+
+- [Phiếu 76](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/tau-tre-76/docs/76/README.md) · Dùng ba ghi để chọn số thư, gói và cách tính, tự nhập kết quả, thấy tàu đi theo ray. Khi nhánh cũ đóng, cần tìm đường khác đạt cùng số. Đổi cách gói để chuyển từ nhân trước sang cộng trong ngoặc trước. Cần thử sửa một ghi, giữ hai ghi kia, tải lại, chơi lại không tăng thưởng. Phụ thuộc lối Bưu ảnh và m-order, chờ kiểm tra trên nhánh rồi main. Cần quan sát trẻ giải thích thứ tự tính.
+
 ### LT-042
+
+**Đã xác minh trên main c2c8b48 sau [#140](https://github.com/linhhuynh3112-cyber/lang-trang/pull/140)** · [Lượt 15 giờ](#tranh-main) và [phiếu](docs/75/README.md). Giữ lịch sử trước hợp nhất.
 
 **Đề xuất P2 · Phát hiện và kiểm tra 17/12/2026** · 7cffdc4, Chromium ngoại tuyến 768 × 1024 mô phỏng. Vào Luyện tập → Chợ Mây, giao đủ 6 yến mận rồi 1 tạ gạo. Dù động cơ khác nhau, cả hai kết thúc ở cùng cảnh núi với cờ và một dòng kết. Khoảng cách với Hội đèn là thiếu cảnh tiếp nối để chính trẻ kể lại hệ quả. Ưu tiên sau LT-041 để vận dụng tiếng Việt ngay tại bốn bản.
 
@@ -390,6 +398,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026 · 15:06 · c2c8b48** · Chromium SwiftShader, mưa hạt 147, 12 giây mỗi cảnh. Làng mới chưa xây thêm 8 người và mẫu thêm năm nhà 33 người. 390 × 844 lấy 158 và 58 mẫu, 768 × 1024 lấy 50 và 39. Khoảng cách nhỏ nhất 0,888 và 0,573 ở điện thoại, 0,886 và 0,573 ở máy tính bảng mô phỏng. Làng đông vẫn che hình gần sân. Không có cặp trùng tọa độ trong mẫu, chưa quy chung nguyên nhân.
 
 **17/12/2026 · 7cffdc4** · Chromium SwiftShader, hạt 146, mưa, 12 giây mỗi ca. Làng mới chưa xây thêm và mẫu thêm năm nhà, 8 và 33 cư dân. 390 × 844 lấy 173 và 58 mẫu, 768 × 1024 lấy 50 và 38. Khoảng cách nhỏ nhất trên mặt đất lần lượt 1 và 0,573 ở cả hai khổ. Làng đông có che hình ở sân. Không thấy trùng tọa độ trong mẫu, chưa suy ra cùng nguyên nhân với hiện tượng chen gần.
 
@@ -1155,3 +1165,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 
 - LT-041 · Chơi trực tiếp qua Chromium ngoại tuyến mô phỏng 768 × 1024. Bản Đào, bớt 1 kg khi cân 26, nhập nhầm 25 được nhắc trừ sọt, gỡ 5 nhập 3 thành 23. Thiếu 2 kg, thoát và tải lại vẫn có A và F. Gỡ F, thêm C, giữ A, kéo cáp đủ 60. Đỉnh Gió thiếu 20 kg, đổi B và D lấy C và F thành 41 + 12 + 25 + 22 = 100. Hai cờ, ví 28/20/8 không đổi. Cân nghiêng rõ, nút dễ chạm, Enter hoạt động. Đổi yến và tạ, trừ bì theo Toán 4 Kết nối tập một B17 tr.56 và B2 tr.9. Phối hợp ba kiện khó hơn, vẫn có thể thử dần. Chưa quan sát học sinh.
 - Bổ sung tự động tám chuyến ở bốn khổ, cờ sau tải lại, thẻ cũ, giảm chuyển động và dữ liệu làng. Node 22 đạt 414/414, thử ngoại tuyến hai khổ. Đo cảnh 3D SwiftShader 390 và 768 ở tốc độ thường khoảng 98–172 ms, mẫu tiết kiệm chậm hơn chi tiết, chưa đo máy thật. Xem LT-018. LT-016 còn chờ iOS. Tiếp theo LT-042, chỉ làm Mục 75.
+
+<a id="tranh-main"></a>
+### 17/12/2026 · 15:06 giờ Việt Nam · 0.21.0 · c2c8b48
+
+- LT-042 · Chơi trực tiếp Chromium ngoại tuyến mô phỏng 390 × 844, hạt 147. Bản Đào tin 2, chọn Mây đi một mình bị nhắc đó là Ai, chọn ánh nến để giải thích rước đèn. Thoát và tải lại còn tin mới. Chạm Ai rồi đổi sang hai bạn, ba phần đúng giữ nguyên. Suối Vàng chuyển từ bờ suối tới gốc đào. Đồi Chè đổi thả diều thành đánh trống. Ba dấu còn sau tải lại, ví 28/20/8. Nút và phản hồi rõ, đèn hiện thành đôi. Tiếng Việt 4 Kết nối tập hai B5 tr.26, B7 tr.32, B13 tr.57. Trẻ có thể thử lần lượt, chưa đo được khả năng giải thích độc lập.
+- Node 22 đạt 418/418, kiểm tra ngoại tuyến hai khổ, thử bổ sung tám tin và in lặp. Xem LT-018, LT-016 chờ iOS thật. Khoảng cách với Hội đèn là câu chuyện dừng ở sổ. Tiếp theo chỉ làm LT-043 với Toán 4 tập một B2 tr.11.
