@@ -24,6 +24,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-038
 
+**17/12/2026** · [Khay đèn](#khay-73) · Gõ 107 rồi Enter ở 390 × 844. Dây trống trên f6324a2, hiện đủ ba chữ số và báo sai trên 4e48385. Chạm số vẫn dùng được trên main.
+
 **17/12/2026** · [Hai thẻ](#cap-nhat-73) · dd59626 ở 768 × 1024 cũng để trống khi gõ 109. Chạm số được. Nhánh 4e48385 nhận phím, chờ main.
 
 **17/12/2026** · [Tái hiện trên 6e2ef3a](#dinh-73) · 390 × 844, gõ 107 rồi Enter, ô trống. Bản bcebccf nhận đủ. Kiểm lại sau hợp nhất trên cả hai khổ với phông mặc định.
@@ -38,11 +40,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-040
 
+**17/12/2026** · [Khay đèn](#khay-73) · Xe 19/24 báo thiếu dây và thừa lẻ khi thử thêm chiếc thứ mười. Tải lại ở 27/24, bấm giao được nhắc giữ dây, trả ba lẻ thì giao được. Vẫn chờ xác minh trên main.
+
 **Lỗi P2 · phát hiện và kiểm lại 17/12/2026** · [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) bcebccf, Chromium 131 Linux 768 × 1024 ngoại tuyến. Trong Bến Hội, gói 88 + 68, kiểm 156, mở hòm, tháo dây. Xe cần 67. Xếp 6 dây và 9 lẻ, bấm thêm lẻ. Game chặn chiếc thứ mười nhưng bảo xếp thêm dây, khiến trẻ có thể tăng từ 69 lên 79. Ảnh hưởng trực tiếp đến việc so sánh hàng chục, hàng đơn vị. Vẫn trả lại được, chưa thấy mất đèn hay sai thưởng.
 
 - [Ảnh trước, sau và biến thể](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4e483855abdb8b78e65513f66a859e60b841fbfc/docs/73/README.md#kết-quả-bảo-trì-lt-039) · Bảo trì của LT-039, phụ thuộc Mục 73. Đã so từng hàng ở 4e48385. Sau khi chủ dự án hợp nhất, kiểm trên main cả hai khổ. Xe 69 phải nhắc giữ dây, trả hai lẻ được 67. Xe 59 phải nhận ra thiếu dây nhưng thừa lẻ. Thử lẻ trước, tải lại, giữ tổng kho và xe, không thưởng lặp.
 
 ### LT-039
+
+**17/12/2026** · [Khay đèn](#khay-73) · Hai chuyến Phố Gốm, đảo thứ tự gói kho. Khi khay đủ 19 chiếc, trả thêm bị chặn. Bó một dây rồi trả được. Sau tải lại vẫn một phố sáng.
 
 **17/12/2026** · [Bến Hội](#cap-nhat-73) · Sửa 109 thành 129 trong hai chạm ở 4e48385. Tách lỗi chỉ sai cách xếp xe thành [LT-040](#lt-040).
 
@@ -366,6 +372,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026** · [Khay đèn](#khay-73) · f6324a2, Chromium 131 Linux, WebGL phần mềm, mưa, hạt 115, 12 giây mỗi cảnh. Làng mới 8 người và làng 33 người thêm 5 nhà cấp hai. Đo lần lượt 93 và 58 khung ở 390 × 844, 46 và 32 ở 768 × 1024. Khoảng cách nhỏ nhất 1 và 0,573 đơn vị ở cả hai khổ. Không trùng tọa độ trong mẫu. Mũ cư dân che nhau ở góc nhìn làng đông, chưa kết luận nguyên nhân.
 
 **17/12/2026** · dd59626 · Chromium 131 Linux, WebGL phần mềm, nắng, hạt 93, 12 giây mỗi cảnh. Làng mới 8 người và làng thêm 5 nhà cấp hai 33 người có 105 và 65 khung ở 390 × 844, 43 và 45 ở 768 × 1024. Khoảng cách nhỏ nhất lần lượt 0,661 và 0,573 đơn vị ở cả hai khổ. Không trùng tọa độ trong mẫu, chưa loại trừ che nhau theo góc máy.
 
@@ -1104,3 +1112,11 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Chromium 131 Linux, hạt 103, 2D ngoại tuyến, phím, chuột và chạm mô phỏng. Luyện tập Toán 79 + 50, sửa 109 thành 129 trên dây mất bốn chạm ở dd59626 và hai trên #131. Cùng nhận 12 vàng. Để dở 92 − 51 ở thẻ thứ hai. Bản mới tải xong vẫn đợi đóng thẻ phụ. Ngắt mạng, thử lại, chỉ còn một bộ đệm, dữ liệu làng nguyên vẹn, ví 40/20/8. Gõ 41 lên 52 vàng. Thử ở 768 × 1024 với bcebccf và 390 × 844 với 4e48385.
 - [LT-040](#lt-040) · Làm theo lời nhắc cũ tại 69 mất ba lần trả thay vì hai. Trên nhánh sửa, trả một lẻ, tải lại còn 68, trả thêm một rồi giao 67, còn 89. Bến sáng, thuyền về. Đổi chuyến 85, xếp lẻ trước, giao 36 còn 49, vẫn một dấu và ví 40/20/8 trên hồ sơ chơi phố. Toán 4 Kết nối tập một bài 2 trang 9 và bài 11 trang 37, ôn cộng trừ và đổi hàng. Câu chọn số vẫn có thể dò. Chưa thử học sinh, thiết bị thật, trình đọc màn hình hoặc hiệu năng dài hạn.
 - Node 22 trên main 400/400, chỉ mục đạt, offline-smoke dừng ở dòng 116 tại 390 × 844 do LT-038. [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) 4e48385 đạt 405/405, chỉ mục, ngoại tuyến hai khổ, bốn khổ giao diện và [CI](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49972900979). Giữ quyền hợp nhất cho chủ dự án.
+
+<a id="khay-73"></a>
+## 17/12/2026 · 12 giờ 08 · Khay đèn Phố Gốm · 0.18.0 và 0.19.0 thử cục bộ
+
+- Chromium 131 Linux, hạt 115, hồ sơ riêng, 2D ngoại tuyến 390 × 844, chuột, phím và chạm mô phỏng. 70 + 77, sửa 107 thành 147 trên dây mất bốn chạm ở f6324a2 và hai ở [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) 4e48385. Cả hai giữ 40/20/8 sau khi nhận 12 vàng và tải lại. [LT-038](#lt-038) còn trên main.
+- [LT-039](#lt-039) và [LT-040](#lt-040) trên nhánh. Ông cần đèn bày gốm. Từ 57 + 46, xếp lẻ trước, thử trả vào khay đầy, sửa xe 19 → 29 → 27, tải lại còn 76 trong kho. Giao 24, chọn nhầm 89 được nhắc thừa một chục, sửa 79 thì phố sáng. Đổi chuyến 79 + 46, đóng hòm trước khi bó dây, xe 45 hết lẻ, tháo dây để giao 47, còn 78. Tải lại vẫn 1/4 phố, ví không đổi.
+- Toán 4 Kết nối tập một bài 2 tr.9 và bài 11 tr.37. Số nhỏ tự soạn, ôn cộng trừ và đổi hàng. Phải tự chia dây để giao hàng. Khay cho đếm từng chiếc, còn số trên xe phải đọc dòng chữ nhỏ. Câu kiểm kho vẫn có thể dò. Chưa đo mức hiểu của trẻ, trình đọc màn hình, thiết bị thật hay hiệu năng dài hạn. Xem thêm [mẫu 3D LT-018](#lt-018).
+- Node 22 đạt 400/400 và 405/405, hai chỉ mục ngoại tuyến đạt. offline-smoke trên main dừng tại dòng 116 sau 15 giây ở 390 × 844, chưa tới 768 × 1024. Nhánh qua cả hai khổ. Chưa thấy lỗi mới trong tuyến này. Chờ chủ dự án hợp nhất #131.

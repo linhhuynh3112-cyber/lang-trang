@@ -6,6 +6,11 @@
 
 Đã xác minh [LT-037](AUDIT_BACKLOG.md#ruong-018) sau hợp nhất Mục 72 trên da5bc93. Chọn [LT-039](AUDIT_BACKLOG.md#lt-039) đổi hàng trong Phố đèn của Mây. Bảo trì riêng ô nhập số [LT-038](AUDIT_BACKLOG.md#lt-038) trong cùng màn học. Chưa nghiệm thu.
 
+<a id="khay-73"></a>
+## 17/12 · Mục 73 · Khay đèn Phố Gốm
+
+[Đã chơi hai chuyến](AUDIT_BACKLOG.md#khay-73) trên [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) 4e48385. LT-039 giữ đúng tổng khi khay đầy, LT-040 nhắc đúng hàng cần sửa. LT-038 vẫn tái hiện trên main f6324a2. Node 22 đạt 400/400 trên main và 405/405 trên nhánh. Chỉ nhánh qua thử ngoại tuyến cả hai khổ. Giữ Mục 73 cho chủ dự án hợp nhất, sau đó xác minh lại cả ba mã trên main.
+
 <a id="cap-nhat-73"></a>
 ## 17/12 · Mục 73 · Hai thẻ và Bến Hội
 
