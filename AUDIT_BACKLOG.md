@@ -9,7 +9,7 @@ Ngày 17/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-038](#lt-038) | Ô nhập số không nhận phím trên một cấu hình Chromium | Lỗi · Qua trên #131, chờ main | Bảo trì dây đèn trong 73 |
+| P2 | [LT-038](#lt-038) | Ô nhập số không nhận phím trên một cấu hình Chromium | Lỗi · Tái hiện trên main, qua trên #131 | Bảo trì dây đèn trong 73 |
 | P2 | [LT-039](#lt-039) | Chưa thể đổi chục, trả lẻ và thay riêng chữ số trên dây | Đề xuất · Đã sửa trên #131, chờ main | 73 · Phố đèn của Mây |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
@@ -23,6 +23,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-038
 
+**17/12/2026** · [Tái hiện trên 6e2ef3a](#dinh-73) · 390 × 844, gõ 107 rồi Enter, ô trống. Bản bcebccf nhận đủ. Kiểm lại sau hợp nhất trên cả hai khổ với phông mặc định.
+
 **17/12/2026** · [Ngõ Học](#ngo-hoc-73) · Gõ 53 và Enter ở 768 × 1024 đều có phản hồi trên 4fa75f3 và bcebccf. Chưa đủ kết luận lỗi đã hết trên main.
 
 **Kiểm lại 17/12/2026** · [Nhánh #131](#gom-73) qua nhập phím và Enter hai khổ mặc định. Dùng phông dự phòng cục bộ cho ô số. Nguyên nhân sâu hơn chưa rõ, chờ kiểm lại trên main.
@@ -32,6 +34,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - Bảo trì trong Mục 73. Dùng phông dự phòng cho riêng ô nhập số. Cần qua bài ngoại tuyến nguyên bản ở cả hai khổ với cấu hình từng lỗi, thử phím và chạm trên cùng câu. Chưa kết luận nguyên nhân nằm ở tệp phông. Chờ xác minh trên main.
 
 ### LT-039
+
+**17/12/2026** · [Sân Đình](#dinh-73) · bcebccf giữ 35 đèn sau khi ghé Bến Hội. Chuyến mới trả một dây, giữ sáu chiếc lẻ. Chờ xác minh trên main.
 
 **17/12/2026** · [Ngõ Học](#ngo-hoc-73) · bcebccf giữ hàng đơn vị khi sửa và lưu được 35 đèn giữa hai bước lấy lại phần thừa. Chờ xác minh trên main.
 
@@ -349,6 +353,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026** · 6e2ef3a · Chromium 131 Linux, WebGL phần mềm, mưa, hạt 92, 12 giây mỗi cảnh. Làng mới 8 người và làng thêm 5 nhà cấp hai 33 người có 88 và 83 khung ở 390 × 844, 53 và 39 ở 768 × 1024. Khoảng cách nhỏ nhất tương ứng 0,613 và 0,573 rồi 0,617 và 0,573 đơn vị. Không thấy trùng tọa độ trong mẫu. Chưa loại trừ che nhau trên màn hình.
 
 **17/12/2026** · 4fa75f3 · Chromium 131 Linux, WebGL phần mềm, nắng cố định, hạt 88, 12 giây mỗi cảnh. Làng mới 8 người và làng thêm 5 nhà cấp hai 33 người lần lượt có 183 và 139 khung ở 390 × 844, 52 và 43 ở 768 × 1024. Khoảng cách nhỏ nhất mỗi cảnh xấp xỉ 0,36 đơn vị. Không thấy trùng tọa độ trong mẫu. Chưa loại trừ che nhau theo góc máy.
 
@@ -1067,3 +1073,12 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Ngõ Học cần đèn để Vy đọc sách. Bó 13 chiếc lẻ thành một dây và 3 chiếc. Chọn 83 thấy thừa hai chục, sửa thành 63. Hết lẻ phải tháo dây. Xếp 16, thoát rồi trở lại, lùi còn 15. Sửa 28 thành 48, thấy xe chạy, cửa sáng, Vy đọc sách. Đổi chuyến 67 + 25, xếp lẻ trước, xếp dư 11. Lấy lại một dây từ 45, tải lại còn 35, lấy lại một chiếc rồi giao 34, kho còn 58. Vẫn một dấu và ví 40/20/8.
 - Toán 4 Kết nối tập một, bài 2 trang 9 và bài 11 trang 37. Số tự tạo mức ôn cơ bản, luyện cộng trừ, đổi chục và giữ hàng đúng. Vẫn có thể dò đáp án. Cảnh 2D cho thấy hệ quả khi giao, chưa chứng minh trẻ tự vận dụng. LT-018 đo riêng ở sân 3D. Chưa thử máy thật, trình đọc màn hình, học sinh hay hiệu năng dài hạn.
 - Main 400/400, nhánh 404/404, chỉ mục ngoại tuyến đều đạt. offline-smoke qua cả hai khổ dọc trên hai bản. Kiểm tra thêm bốn khổ trên nhánh, nút từ 44 px, không ghi nhận tràn ngang hay lỗi trang. Chưa có mã mới. LT-038 và LT-039 chờ xác minh sau khi chủ dự án hợp nhất #131.
+
+<a id="dinh-73"></a>
+## 17/12/2026 · 10 giờ 00 · Sân Đình · 0.18.0 và [0.19.0 trên #131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131)
+
+- LT-038 · Chromium 131 Linux ngoại tuyến, hai hồ sơ riêng, 390 × 844, 2D, hạt 92. Luyện tập → Toán, câu thứ hai 91 − 45. Bấm vào ô, gõ 107. [Main 6e2ef3a](docs/audit/2026-12-17/lt038-main.jpg) vẫn trống, Enter không chấm. [Nhánh bcebccf](docs/audit/2026-12-17/lt038-pr131.jpg) hiện 107 và báo sai khi nhấn Enter. Chạm 4 và 6 trên main, gõ lại 46 trên nhánh, cả hai từ 40 lên 52 vàng.
+- Kiểm riêng 107 ở 390 × 844 bằng Playwright, mỗi cách 5 lần trên cùng ô, cả điền trực tiếp và gõ tuần tự. Phông gốc trên main đạt 0/5 mỗi cách, đổi riêng ô sang Arial, sans-serif đạt 5/5. Nhánh đạt 5/5, ép system-ui còn 0/5, trả phông gốc lại đạt 5/5. Có liên hệ với cấu hình phông trong môi trường này, chưa xác định nguyên nhân sâu hơn.
+- LT-039 · Câu đầu 29 + 49. Treo 68, lời nhắc chung chưa chỉ ra chục nhớ. Main gỡ hai treo hai. Trên nhánh ghé Sân Đình, 48 + 37, xe thiếu một chiếc, tháo dây rồi sang Bến Hội đóng hòm. Quay lại còn 35 trên xe, thêm một chiếc. Chọn 59 thấy thừa một chục, sửa 49, cửa sáng và xe lân chạy. Về bài vẫn 68, chạm 6 rồi 7, giữ 8. Cả hai nhận 12 vàng. Tải lại, đổi chuyến 46 + 28, xếp lẻ trước, trả một dây từ 36 còn 26, kho 48. Vẫn một dấu, ví 40/20/8.
+- Toán 4 Kết nối tập một, bài 2 trang 9 và bài 11 trang 37. Ôn cộng trừ có nhớ, đổi chục với số nhỏ tự soạn. Trẻ còn có thể dò số. Cảnh 2D cho thấy đèn sáng khi giao đúng, chưa đo được khả năng tự giải thích. LT-018 đo riêng trên sân 3D. Chưa thử học sinh, máy thật, trình đọc màn hình hay hiệu năng dài hạn.
+- Node 22 đạt 400/400 trên main và 404/404 trên nhánh. Hai chỉ mục đạt. offline-smoke trên main dừng ở dòng 116 sau 15 giây tại 390 × 844, chưa chạy đến 768 × 1024. Nhánh qua cả hai khổ. Giữ #131 cho chủ dự án.

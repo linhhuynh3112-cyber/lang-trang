@@ -6,6 +6,11 @@
 
 Đã xác minh [LT-037](AUDIT_BACKLOG.md#ruong-018) sau hợp nhất Mục 72 trên da5bc93. Chọn [LT-039](AUDIT_BACKLOG.md#lt-039) đổi hàng trong Phố đèn của Mây. Bảo trì riêng ô nhập số [LT-038](AUDIT_BACKLOG.md#lt-038) trong cùng màn học. Chưa nghiệm thu.
 
+<a id="dinh-73"></a>
+## 17/12 · Mục 73 · Sân Đình
+
+[Chơi lại sau #133, kèm ảnh](AUDIT_BACKLOG.md#dinh-73) · LT-038 tái hiện trên main 6e2ef3a, nhập bằng phím không được nhưng chạm số vẫn đúng thưởng. [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) bcebccf nhận 107. LT-039 giữ xe khi đổi phố và giữ một dấu sau hai chuyến Sân Đình. Chưa đóng mã hay chuyển mục.
+
 <a id="ngo-hoc-73"></a>
 ## 17/12 · Mục 73 · Ngõ Học
 

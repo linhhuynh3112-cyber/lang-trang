@@ -8,6 +8,8 @@ Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu,
 
 **17/12/2026 · [Sau #129](PROGRESS.md#audit-73)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-038) ở đầu nhánh PR audit đang mở. LT-037 đã xác minh. Kiểm tra PR trước khi tiếp tục Mục 73, gồm thử lại nhập số ở cấu hình mặc định.
 
+**17/12/2026 · [Sân Đình](AUDIT_BACKLOG.md#dinh-73)** · [Tiến độ](PROGRESS.md#dinh-73). LT-038 tái hiện trên 6e2ef3a ở 390 × 844. Chờ chủ dự án xử lý #131. Sau hợp nhất, gõ 107 rồi Enter trên hồ sơ mới, kiểm cả hai khổ và đối chiếu với cách chạm từng số.
+
 **17/12/2026 · [Ngõ Học](AUDIT_BACKLOG.md#ngo-hoc-73)** · [Tiến độ](PROGRESS.md#ngo-hoc-73). Khi #131 đã vào main, kiểm lại nhập phím với hồ sơ mới và cảnh giao 34 đèn sau khi tải lại ở 35. Giữ LT-038 và LT-039 mở đến lúc đó.
 
 **17/12/2026 · Mục 73 đang chờ chủ dự án** · [Bàn giao](PROGRESS.md#kiem-gom-73) · [Nhật ký](AUDIT_BACKLOG.md#gom-73). Đọc AUDIT_BACKLOG.md tại đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) trước khi cập nhật. Thao tác hợp nhất [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) bị từ chối. Giữ PR mở cho chủ dự án, không tạo bản thay thế. Sau khi hợp nhất, kiểm lại LT-038 và LT-039 trên main mới nhất.
