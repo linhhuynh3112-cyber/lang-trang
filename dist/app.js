@@ -1,3 +1,4 @@
+import {cloudEntry,openCloud} from './cloud.js';
 import {openStreet,streetEntry} from './street.js';
 import {openMarket,marketEntry} from "./market.js";
 import {inWorkshop} from './wood.js';
@@ -1036,6 +1037,7 @@ function learningPanel(){
    return button('study-subject',item({math:7,vi:2,en:4}[k])+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
   }).join('')}</div>
   ${button('street',streetEntry(),'hl-entry pd-entry')}
+  ${button('cloud',cloudEntry(),'hl-entry cm-entry')}
   ${button('explore',item(5)+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
   ${reviewList(state,button)}${storyCard(story)}
   ${button('kite','Diều đón bạn · Giúp Vy ở điểm hẹn','button secondary')}`};
@@ -1496,6 +1498,10 @@ const menuActions={
  market:()=>openMarket(audio,mode==='game'?scene:null),
  post:()=>openPost(audio,mode==='game'?scene:null),
  river:()=>openFestival(audio,mode==='game'?scene:null),
+ cloud:()=>openCloud(audio,()=>{
+  const entry=dialog.querySelector('[data-act=cloud]');
+  if(entry){entry.innerHTML=cloudEntry();entry.focus({preventScroll:true});}
+ }),
  street:()=>openStreet(audio,()=>{
   const entry=dialog.querySelector('[data-act=street]');
   if(entry){entry.innerHTML=streetEntry();entry.focus({preventScroll:true});}

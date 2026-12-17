@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="may-74"></a>
+## 17/12 · Mục 74 · [Chợ Mây](docs/74/README.md) · 0.20.0
+
+Nhánh codex/can-may-74 từ 96ccec2, cập nhật 0202928 sau [#137](https://github.com/linhhuynh3112-cyber/lang-trang/pull/137). [LT-041](AUDIT_BACKLOG.md#lt-041) · Cân sọt, trừ bì rồi ghép kiện theo đơn. Hai cách giao 6 yến, đổi chuyến sang 7 yến. Tự duyệt năm mặt trên mô phỏng. Node 22 đạt 414/414, ngoại tuyến hai khổ, giao diện bốn khổ. Theo dõi chế độ tiết kiệm khi CPU chậm, chưa có máy thật hay học sinh. Xem CI và xác minh sau hợp nhất trước khi đóng mã.
+
 <a id="den-73"></a>
 ## 17/12 · Mục 73 · [Phố đèn của Mây](docs/73/README.md) · 0.19.0
 

@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.20.0",date:"2026-12-17",title:"Chợ Mây",changes:["Từ Luyện tập, mở Chợ Mây và đặt quả cân cho hai đĩa ngang nhau.","Trừ sọt rỗng rồi ghép các kiện đủ đơn hàng. Kéo cáp tre để gửi hàng lên bốn bản.","Đổi chuyến để thử số mới. Mỗi bản có một cờ riêng trên máy."]},
  {version:"0.19.0",date:"2026-12-17",title:"Phố đèn của Mây",changes:["Vào Luyện tập, chọn Phố đèn để giúp Mây thắp sáng bốn phố.","Bó mười đèn thành một dây. Tháo dây để giao đủ đèn lẻ rồi tính số còn trong kho.","Trên dây đèn mật mã, chạm chữ số cần sửa rồi chọn số thay thế."]},
  {version:"0.18.0",date:"2026-12-17",title:"Ruộng cò bay",changes:["Chọn Ruộng trong Chợ nổi để theo cò về bốn xóm.","Dời bờ tre để ươm thêm mạ, rồi tìm cách giữ đủ đất khi nước lên.","Tính số tre dư để bắc cầu, làm bè, dựng chòi và làm diều."]},
  {version:"0.17.0",date:"2026-12-17",title:"Đầm đom đóm",changes:["Vào Chợ nổi, chọn Đom đóm để gặp ếch Cốm.","Dự đoán số trung bình rồi đưa đom đóm sang từng lá.","Đón đàn mới và làm nở bốn hoa trong vườn sen."]},
