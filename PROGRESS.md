@@ -6,6 +6,8 @@
 
 Nhánh codex/can-may-74 từ 96ccec2, cập nhật 0202928 sau [#137](https://github.com/linhhuynh3112-cyber/lang-trang/pull/137). [LT-041](AUDIT_BACKLOG.md#lt-041) · Cân sọt, trừ bì rồi ghép kiện theo đơn. Hai cách giao 6 yến, đổi chuyến sang 7 yến. Tự duyệt năm mặt trên mô phỏng. Node 22 đạt 414/414, ngoại tuyến hai khổ, giao diện bốn khổ. Theo dõi chế độ tiết kiệm khi CPU chậm, chưa có máy thật hay học sinh. Xem CI và xác minh sau hợp nhất trước khi đóng mã.
 
+**17/12 · 14:08 · [Audit 0.20.0](AUDIT_BACKLOG.md#cho-may-main)** · Đã xác minh LT-041 sau [#138](https://github.com/linhhuynh3112-cyber/lang-trang/pull/138) trên 7cffdc4. Giữ phần chờ trong phiếu cũ làm lịch sử. Đọc [LT-042](AUDIT_BACKLOG.md#lt-042), kiểm tra PR mở và nhánh codex/tranh-75 trước khi tiếp tục Mục 75. LT-016 chờ máy thật.
+
 <a id="den-73"></a>
 ## 17/12 · Mục 73 · [Phố đèn của Mây](docs/73/README.md) · 0.19.0
 

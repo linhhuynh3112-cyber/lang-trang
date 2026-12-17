@@ -9,7 +9,7 @@ Ngày 17/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-041](#lt-041) | Cân hàng, trừ sọt rồi tự ghép kiện theo yến, tạ | Đề xuất · Đã thử trên nhánh, chờ main | 74 · Chợ Mây |
+| P2 | [LT-042](#lt-042) | Kể tiếp chuyện sau khi nhận hàng bằng câu và tranh | Đề xuất · Đang làm, chờ xác minh | 75 · Bưu ảnh Chợ Mây |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-042
+
+**Đề xuất P2 · Phát hiện và kiểm tra 17/12/2026** · 7cffdc4, Chromium ngoại tuyến 768 × 1024 mô phỏng. Vào Luyện tập → Chợ Mây, giao đủ 6 yến mận rồi 1 tạ gạo. Dù động cơ khác nhau, cả hai kết thúc ở cùng cảnh núi với cờ và một dòng kết. Khoảng cách với Hội đèn là thiếu cảnh tiếp nối để chính trẻ kể lại hệ quả. Ưu tiên sau LT-041 để vận dụng tiếng Việt ngay tại bốn bản.
+
+- [Phiếu 75](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/tranh-75/docs/75/README.md) · Dùng lời kể để dựng cảnh, chỉ căn cứ, nhận tin đổi và sửa riêng một phần câu. Cần thấy thời gian, nơi, người và việc thay đổi, chuyển sang tin khác, tải lại vẫn giữ phần đúng và dấu duy nhất cho từng tranh. Tiếng Việt 4 Kết nối tập hai, B5 tr.26, B7 tr.32, B13 tr.57. Không đổi chương trình, kho hay tệp làng. Chờ thử nhánh và xác minh trên main. Cần quan sát trẻ giải thích.
+
 ### LT-041
+
+**Đã xác minh trên main 7cffdc4 sau [#138](https://github.com/linhhuynh3112-cyber/lang-trang/pull/138)** · [Lượt 14 giờ](#cho-may-main) và [phiếu 74](docs/74/README.md). Giữ bản ghi trước hợp nhất dưới đây.
 
 **Đề xuất P2 · 17/12/2026** · Trên 96ccec2, Luyện tập → Sổ khám phá, LT4-083 và LT4-084 cho chọn số. Trẻ có thể đoán khi đổi đơn vị, chưa thể dùng cân để thử và sửa từng kiện. Ưu tiên sau LT-039 vì phép đổi phục vụ trực tiếp quyết định giao hàng, không cần đổi cách chấm hay tệp làng.
 
@@ -382,6 +390,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026 · 7cffdc4** · Chromium SwiftShader, hạt 146, mưa, 12 giây mỗi ca. Làng mới chưa xây thêm và mẫu thêm năm nhà, 8 và 33 cư dân. 390 × 844 lấy 173 và 58 mẫu, 768 × 1024 lấy 50 và 38. Khoảng cách nhỏ nhất trên mặt đất lần lượt 1 và 0,573 ở cả hai khổ. Làng đông có che hình ở sân. Không thấy trùng tọa độ trong mẫu, chưa suy ra cùng nguyên nhân với hiện tượng chen gần.
 
 **17/12/2026 · 96ccec2** · Chromium 131 Linux, WebGL phần mềm, nắng, hạt 137, 12 giây mỗi mẫu. Làng mới 8 người và làng 33 người có thêm 5 nhà cấp hai. Lần lượt 135/136 khung ở 390 × 844 và 52/44 khung ở 768 × 1024. Khoảng cách nhỏ nhất 0,360 và 0,361 đơn vị. Có đứng gần ở cả hai, không thấy trùng tọa độ trong mẫu. Chưa suy ra cùng nguyên nhân.
 
@@ -1139,3 +1149,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - 96ccec2 sau [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) · Chromium 131 Linux, ngoại tuyến, hồ sơ riêng hạt 137, chuột, phím và chạm mô phỏng. LT-038, LT-039 và LT-040 đạt hai khổ dọc. Bến Hội 156 − 67 = 89, đảo thứ tự xếp, sau đó 85 − 36 = 49 ở 768. Ví sau bài Toán 40/20/8, không thưởng lại. Xem thêm [LT-018](#lt-018).
 - [LT-041](#lt-041) · Ở 390, sửa quả cân 26 → 25 bằng một chạm. Thử tính cả sọt bị nhắc trừ bì. Giao thiếu 2 kg, thoát và tải lại vẫn có A và F. Giữ A, đổi F lấy C bằng hai chạm. Bản Đào nhận 23 + 20 + 17 kg. Ở 768, giao 23 + 7 + 30 rồi đổi sang 34 + 20 + 16 kg. Một cờ, ví 28/20/8. Cân nghiêng và cáp chạy cho thấy hệ quả. Các bản còn dùng chung cảnh núi, câu chuyện dừng ở lời cảm ơn và cờ.
 - Đối chiếu Toán 4 Kết nối tập một B17 tr.56 và B2 tr.9. Đổi yến, tạ ra kg và trừ sọt. Câu tự soạn không có đáp án gợi sẵn, vẫn có thể thử dần. Node 22 đạt 405/405 trên main và 414/414 trên nhánh. Hai chỉ mục, thử ngoại tuyến hai khổ đạt. Kịch bản bổ sung qua tám chuyến ở bốn khổ. Chưa thử máy thật, trình đọc màn hình hay quan sát học sinh.
+
+<a id="cho-may-main"></a>
+### 17/12/2026 · 14:08 giờ Việt Nam · 0.20.0 · 7cffdc4
+
+- LT-041 · Chơi trực tiếp qua Chromium ngoại tuyến mô phỏng 768 × 1024. Bản Đào, bớt 1 kg khi cân 26, nhập nhầm 25 được nhắc trừ sọt, gỡ 5 nhập 3 thành 23. Thiếu 2 kg, thoát và tải lại vẫn có A và F. Gỡ F, thêm C, giữ A, kéo cáp đủ 60. Đỉnh Gió thiếu 20 kg, đổi B và D lấy C và F thành 41 + 12 + 25 + 22 = 100. Hai cờ, ví 28/20/8 không đổi. Cân nghiêng rõ, nút dễ chạm, Enter hoạt động. Đổi yến và tạ, trừ bì theo Toán 4 Kết nối tập một B17 tr.56 và B2 tr.9. Phối hợp ba kiện khó hơn, vẫn có thể thử dần. Chưa quan sát học sinh.
+- Bổ sung tự động tám chuyến ở bốn khổ, cờ sau tải lại, thẻ cũ, giảm chuyển động và dữ liệu làng. Node 22 đạt 414/414, thử ngoại tuyến hai khổ. Đo cảnh 3D SwiftShader 390 và 768 ở tốc độ thường khoảng 98–172 ms, mẫu tiết kiệm chậm hơn chi tiết, chưa đo máy thật. Xem LT-018. LT-016 còn chờ iOS. Tiếp theo LT-042, chỉ làm Mục 75.
