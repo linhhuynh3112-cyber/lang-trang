@@ -1,3 +1,4 @@
+import {printEntry,openPrints} from './prints.js';
 import {cloudEntry,openCloud} from './cloud.js';
 import {openStreet,streetEntry} from './street.js';
 import {openMarket,marketEntry} from "./market.js";
@@ -1028,6 +1029,10 @@ function lanternDigits(value,editable=true){
  if(editable&&value)return [...value].map((d,i)=>`<button type="button" data-act="edit-lamp" data-value="${i}" aria-pressed="false" aria-label="Sửa số ${escape(d)} ở vị trí ${i+1}">${escape(d)}</button>`).join('');
  return [...(value||'·')].map(d=>'<b>'+escape(d)+'</b>').join('');
 }
+function refreshPrints(){
+ const entry=dialog.querySelector('[data-act=prints]');
+ if(entry){entry.innerHTML=printEntry();entry.focus({preventScroll:true});}
+}
 function learningPanel(){
  const subject=learn.subject,sub=SUBJECTS[subject],story=villageStory(state);
  if(!sub){
@@ -1036,6 +1041,7 @@ function learningPanel(){
    const x=SUBJECTS[k];
    return button('study-subject',item({math:7,vi:2,en:4}[k])+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
   }).join('')}</div>
+  ${button('prints',printEntry(),'hl-entry bp-entry')}
   ${button('street',streetEntry(),'hl-entry pd-entry')}
   ${button('cloud',cloudEntry(),'hl-entry cm-entry')}
   ${button('explore',item(5)+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
@@ -1498,7 +1504,9 @@ const menuActions={
  market:()=>openMarket(audio,mode==='game'?scene:null),
  post:()=>openPost(audio,mode==='game'?scene:null),
  river:()=>openFestival(audio,mode==='game'?scene:null),
+ prints:()=>openPrints(audio,refreshPrints),
  cloud:()=>openCloud(audio,()=>{
+  refreshPrints();
   const entry=dialog.querySelector('[data-act=cloud]');
   if(entry){entry.innerHTML=cloudEntry();entry.focus({preventScroll:true});}
  }),

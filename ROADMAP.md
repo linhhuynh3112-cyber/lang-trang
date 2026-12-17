@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 75 · [Bưu ảnh Chợ Mây](docs/75/README.md) · 0.21.0
+
+Sau 74, [LT-042](AUDIT_BACKLOG.md#lt-042) · Dùng bốn phần câu để dựng cảnh, chứng minh bằng chi tiết rồi sửa theo tin mới. Tám bưu ảnh của bốn bản. Giữ nguyên kho và tiến độ lớp 4.
+
 ## Mục 74 · [Chợ Mây](docs/74/README.md) · 0.20.0
 
 Sau #131, từ Luyện tập cân cả sọt, trừ bì rồi chọn kiện cho chuyến cáp tre. LT-041, bốn điểm nhận, giữ nguyên kho làng.
