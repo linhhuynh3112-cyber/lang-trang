@@ -1,3 +1,4 @@
+import {openRail} from './rail.js';
 import {preferences} from './preferences.js';
 import {roles,stories} from './print-grade4.js';
 import {draft,restorePrint,checkPrint} from './print-game.js';
@@ -46,7 +47,7 @@ export function openPrints(audio,refresh,start){
  function draw(focus){
   const {stage,picks}=s;
   const caption=stage===2?q.news:stage===0?q.clues.join(' '):stage===1?'Đọc lại câu dưới tranh và tìm bằng chứng.':q.village+' · Tin '+(id%2+1);
-  box.innerHTML=`<header>${button('exit','‹ Trở về')}<b>Bưu ảnh</b>${album?button('back','Về tranh'):button('album','Sổ · '+total()+'/8')}</header>`+
+  box.innerHTML=`<header>${button('exit','‹ Trở về')}${button('rail','Tàu tre')}${album?button('back','Về tranh'):button('album','Sổ · '+total()+'/8')}</header>`+
    (album?`<section class="bp-book"><h2 tabindex="-1">Sổ bưu ảnh · ${total()}/8 dấu</h2><div class="bp-grid">
     ${stories.map((t,i)=>button('v'+i,(earned(i)?printScene(t.final,i):'<span>✉</span>')+t.village+' · '+(i%2+1)+(earned(i)?' ✓':''))).join('')}
    </div></section>`:
@@ -57,6 +58,7 @@ export function openPrints(audio,refresh,start){
   (box.querySelector('[data-bp="'+focus+'"]')||box.querySelector('h2')).focus({preventScroll:true});
  }
  function act(k){
+  if(k==='rail'){openRail(!album&&s.stage===3?id:undefined);return;}
   if(k==='exit'){box.close();return;}
   if(k==='album'||k==='back'){album=k==='album';draw();return;}
   if(k[0]==='v'){load(+k[1]);draw();return;}

@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.22.0",date:"2026-12-17",title:"Tàu tre chở thư",changes:["Từ Bưu ảnh Chợ Mây, chọn Tàu tre để gửi thư đến bốn ga.","Gạt ghi, chọn phép tính làm trước rồi nhập số thư trên tàu.","Khi đường cũ đóng, tìm cách chở đủ thư qua đường khác. Sưu tầm tám vé trên máy."]},
  {version:"0.21.0",date:"2026-12-17",title:"Bưu ảnh Chợ Mây",changes:["Từ Luyện tập hoặc sau khi kéo cáp, kể tiếp chuyện bốn bản bằng tranh.","Ghép câu để đổi trời, cảnh, người và việc. Tìm căn cứ rồi sửa câu khi có tin mới.","In tám bưu ảnh để mở sổ tranh riêng trên máy."]},
  {version:"0.20.0",date:"2026-12-17",title:"Chợ Mây",changes:["Từ Luyện tập, mở Chợ Mây và đặt quả cân cho hai đĩa ngang nhau.","Trừ sọt rỗng rồi ghép các kiện đủ đơn hàng. Kéo cáp tre để gửi hàng lên bốn bản.","Đổi chuyến để thử số mới. Mỗi bản có một cờ riêng trên máy."]},
  {version:"0.19.0",date:"2026-12-17",title:"Phố đèn của Mây",changes:["Vào Luyện tập, chọn Phố đèn để giúp Mây thắp sáng bốn phố.","Bó mười đèn thành một dây. Tháo dây để giao đủ đèn lẻ rồi tính số còn trong kho.","Trên dây đèn mật mã, chạm chữ số cần sửa rồi chọn số thay thế."]},

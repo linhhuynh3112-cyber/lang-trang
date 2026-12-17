@@ -44,3 +44,20 @@
 .bp button,.game .bp-entry{-webkit-tap-highlight-color:transparent}
 .bp button:active{filter:brightness(1.22)}
 .bp h2:focus{outline:0;box-shadow:none}
+
+.bp.rt[open]{background:radial-gradient(ellipse at top,#37776c,#11445a 62%,#142743)}
+.rt header [data-rt]{background:#153850}
+.bp [data-bp=rail],.rt [data-rt=send],.rt [data-rt=detour]{background:#00645b}
+.rt strong{background:#12364b;font-size:1.28em}
+.rt .rt-points button{background:#1c4755}
+.rt .rt-points b{color:#ffe68c}
+.rt .rt-points button:disabled{background:#665366;opacity:1;cursor:default}
+.rt .rt-pad{display:grid;grid-template-columns:repeat(5,1fr)}
+.rt .bp-book .rt-ticket{background:#067264;border-style:dashed}
+@media(max-height:500px){
+ .rt main{gap:8px}
+ .rt main svg{height:39vh}
+ .rt .bp-panel{gap:4px}
+ .rt .bp-panel button{padding-block:2px}
+ .rt .bp-panel p[role]{min-height:0}
+}

@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tau-76"></a>
+## 17/12 · Mục 76 · [Tàu tre chở thư](docs/76/README.md) · 0.22.0
+
+Sau 75, LT-042 đã xác minh. Chọn [LT-043](AUDIT_BACKLOG.md#lt-043) để dùng biểu thức điều khiển cách gửi bưu ảnh. Nhánh codex/tau-tre-76 từ c2c8b48 cập nhật 0094478 sau [#141](https://github.com/linhhuynh3112-cyber/lang-trang/pull/141). Tại Bản Đào, sửa một ghi giữ hai ghi, gửi đủ 14 thư bằng hai đường rồi đổi sang cộng trong ngoặc để giao 24 thư. Vé lưu riêng, ví không đổi. Tự đánh giá đạt năm mặt trong mô phỏng. 421/421, tải lại ngoại tuyến, tám chuyến và tám tin ở bốn khổ. Chưa thử máy thật hoặc quan sát trẻ. Đối chiếu CI trên đầu PR và xác minh lại trên main trước khi đóng LT-043.
+
 <a id="tranh-75"></a>
 ## 17/12 · Mục 75 · [Bưu ảnh Chợ Mây](docs/75/README.md) · 0.21.0
 
