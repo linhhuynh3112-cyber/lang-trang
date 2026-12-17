@@ -8,6 +8,8 @@ Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu,
 
 **17/12/2026 · [Sau #129](PROGRESS.md#audit-73)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-038) ở đầu nhánh PR audit đang mở. LT-037 đã xác minh. Kiểm tra PR trước khi tiếp tục Mục 73, gồm thử lại nhập số ở cấu hình mặc định.
 
+**17/12/2026 · Mục 73 đang chờ chủ dự án** · [Bàn giao](PROGRESS.md#kiem-gom-73) · [Nhật ký](AUDIT_BACKLOG.md#gom-73). Đọc AUDIT_BACKLOG.md tại đầu nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) trước khi cập nhật. Thao tác hợp nhất [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) bị từ chối. Giữ PR mở cho chủ dự án, không tạo bản thay thế. Sau khi hợp nhất, kiểm lại LT-038 và LT-039 trên main mới nhất.
+
 **17/12/2026 · [Mục 72](PROGRESS.md#co-72)** · [Phiếu và ảnh](docs/72/README.md) · [LT-037](AUDIT_BACKLOG.md#lt-037). Nhật ký #128 đã vào main. Đọc bản trên nhánh [PR audit đang mở](https://github.com/linhhuynh3112-cyber/lang-trang/pulls?q=is%3Apr+is%3Aopen+in%3Atitle+audit) trước khi ghi. Nếu Ruộng cò bay còn mở, tiếp tục cùng PR. Sau hợp nhất, kiểm trên main ở Xóm Cau và Vườn Tre, đổi mùa, lùi sau tải lại và đối chiếu số dấu. Xem giới hạn phông chữ khi thử nhập số trong phiếu.
 
 **17/12/2026 · [Sau #127](PROGRESS.md#audit-72)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-037) trên nhánh PR audit mới nhất trước khi ghi. LT-036 đã xác minh. Tiếp tục riêng Ruộng cò bay, kiểm tra nhánh và PR trước khi làm.

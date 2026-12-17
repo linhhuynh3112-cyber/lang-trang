@@ -9,8 +9,8 @@ Ngày 17/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-038](#lt-038) | Ô nhập số không nhận phím trên một cấu hình Chromium | Lỗi có đường thay thế, chờ kiểm lại | Bảo trì dây đèn trong 73 |
-| P2 | [LT-039](#lt-039) | Chưa thể đổi chục, trả lẻ và thay riêng chữ số trên dây | Đề xuất đang làm | 73 · Phố đèn của Mây |
+| P2 | [LT-038](#lt-038) | Ô nhập số không nhận phím trên một cấu hình Chromium | Lỗi · Qua trên #131, chờ main | Bảo trì dây đèn trong 73 |
+| P2 | [LT-039](#lt-039) | Chưa thể đổi chục, trả lẻ và thay riêng chữ số trên dây | Đề xuất · Đã sửa trên #131, chờ main | 73 · Phố đèn của Mây |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -23,11 +23,15 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-038
 
+**Kiểm lại 17/12/2026** · [Nhánh #131](#gom-73) qua nhập phím và Enter hai khổ mặc định. Dùng phông dự phòng cục bộ cho ô số. Nguyên nhân sâu hơn chưa rõ, chờ kiểm lại trên main.
+
 **Lỗi P2 · 17/12/2026 · ghi nhận ở [phiếu 72](docs/72/README.md), kiểm lại da5bc93** · Chromium 131 Linux 390 × 844, system-ui ánh xạ OpenAI Sans. Chạy node tools/offline-smoke.mjs với Chromium mặc định của hồ sơ thử. Luyện tập → Toán, nhập số và Enter. Đáng ra thấy phản hồi nhưng ô vẫn rỗng và chờ quá 15 giây tại dòng 116. Có thể chạm số trên dây. Chưa thấy ảnh hưởng đến chấm điểm hay mất dữ liệu. Phạm vi ảnh hưởng trên thiết bị thật chưa rõ.
 
 - Bảo trì trong Mục 73. Dùng phông dự phòng cho riêng ô nhập số. Cần qua bài ngoại tuyến nguyên bản ở cả hai khổ với cấu hình từng lỗi, thử phím và chạm trên cùng câu. Chưa kết luận nguyên nhân nằm ở tệp phông. Chờ xác minh trên main.
 
 ### LT-039
+
+**Kiểm lại 17/12/2026** · [Phố Gốm](#gom-73) trên 720c318 luôn có đáp án giữa theo giá trị dù đổi vị trí. Tác động cả 64 bộ. Trên bcebccf đã thay đổi thứ hạng và nhắc đúng một hoặc hai chục. Kiểm lại cả hai bước ở mỗi phố khi lên main. Giữ mã vì cùng mục tiêu ngăn dò đáp án.
 
 **Đề xuất P2 · 17/12/2026 · da5bc93** · Chromium 131 Linux 768 × 1024, chạm mô phỏng ngoại tuyến. Luyện tập → Toán, treo 146 cho 88 + 68. Game chỉ nhắc đọc lại. Gỡ hai đèn rồi treo hai đèn để sửa đúng một hàng. Trẻ có thể dò số mà không hiểu đổi 10 đơn vị thành một chục. Ưu tiên vì gặp ngay đầu hành trình học.
 
@@ -341,6 +345,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026 · dde9686** · Mưa, hạt 87, Chromium 131 Linux WebGL phần mềm, 12 giây mỗi cảnh. Làng mới 8 người và thêm 5 nhà cấp hai 33 người. Lần lượt 152 và 136 khung ở 390 × 844, 60 và 44 ở 768 × 1024. Gần nhất 0,3619–0,3624 đơn vị, không trùng tọa độ trong mẫu. Vẫn có thể che nhau khi chiếu ra màn hình. Không gộp nguyên nhân.
 
 **17/12/2026 · da5bc93** · Hạt 87, mưa WebGL phần mềm, 12 giây mỗi ca. Chưa xây thêm 8 người và thêm 5 nhà cấp hai 33 người. 390 × 844 lấy 73 và 112 khung, 768 × 1024 lấy 75 và 68. Gần nhất 0,362 đến 0,363 đơn vị, không trùng tọa độ. Chưa loại trừ che nhau do góc nhìn, không quy chung nguyên nhân.
 
@@ -1039,3 +1045,11 @@ Lá báo rõ thừa thiếu và hoa ghi kết quả. Cò gặp mẹ qua lời k�
 Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 × 2, thử 6 × 4 thiếu một ô, sửa 5 × 5. Giảm dọc quá tay, thoát, tải lại, lùi một lần về 5 × 4. Giữ 16 ô bằng 4 × 4. Đáp 2 m rồi sửa 4 m, bè chở mạ. Đổi mùa thành 8 × 3. Vườn Tre 9 × 2 sang 6 × 5 rồi 6 × 3, dư 4 m làm diều. Tải lại 2/4 dấu. Đường đứt giúp so bờ, chưa biết trẻ có giải thích được hai hình. LT-037 đã xác minh. Không còn ghi dở sau #128.
 
 400 kiểm thử và chỉ mục qua. Làng 106% và 165% giữ tệp khi ghé chợ. Kiểm lại LT-018. Bài ngoại tuyến gặp LT-038. Qua giao diện treo 146 rồi sửa 156 nhận 12 vàng, chọn LT-039. Chưa thử iOS, nhiệt, trình đọc màn hình hay học sinh. Chưa đạt căn cứ kết luận AAA.
+
+<a id="gom-73"></a>
+## 17/12/2026 · 08 giờ 06 · Toán và Phố Gốm · 0.18.0 → 0.19.0 trên [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131)
+
+- Sau #130, main dde9686. Chromium 131 Linux ngoại tuyến, chạm mô phỏng 390 × 844. Luyện tập → Toán, 26 + 81, treo 117. Lời nhắc đọc lại chưa chỉ ra hàng sai. Gỡ hai và treo hai thành 107, nhận 12 vàng. Trên nhánh, ghé xưởng rồi về vẫn 117, chạm số 1 thứ hai rồi 0, nhận đúng 12 vàng. Kiểm thêm 768 × 1024. LT-018 có mẫu mới ở cả hai làng.
+- [Phiếu và ảnh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bcebccf2d4a7e89ce337579b018a5219eafd8e04/docs/73/README.md). Phố Gốm 57 + 46, đóng hòm quá sớm, bó dây, chọn 83 thấy thiếu hai chục. Xếp lẻ trước, giao 34 thay vì 24. Thoát rồi lấy lại một dây, giữ bốn đèn lẻ. Sửa 99 thành 79, xe chạy, phố sáng và hiện bình gốm. Tải lại, đổi thứ tự, 79 + 46 giao 47 còn 78, giữ một dấu. Bến Hội giao 68, trả một chiếc lấy dấu thứ hai. Dấu lưu theo trình duyệt, không theo tệp xuất.
+- Toán 4 Kết nối tập một bài 2 tr.9 và bài 11 tr.37, ôn cộng trừ số nhỏ và đổi hàng. Chọn giá trị giữa còn đúng 24/64. Vẫn có thể thử lần lượt. Cảnh phố 2D có phản hồi rõ khi đổi kho, chưa thay đổi chuyển động sân 3D. Chưa thử học sinh, máy thật, trình đọc màn hình hay đo lại tốc độ vẽ sân sau chỉnh phương án. Chưa kết luận AAA.
+- bcebccf qua 404/404, chỉ mục, offline-smoke mặc định hai khổ dọc, cả bốn phố ở bốn khổ bằng chuột, phím và chạm mô phỏng, cỡ nút tối thiểu 44 px. [CI PR](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49947313814) và [CI nhánh](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/49947306064) ban đầu đang chạy, sau đó thành công. Xét duyệt tự động từ chối hợp nhất vì kết quả đang chạy trước đó. Đã xác nhận #131 vẫn mở, giữ cho chủ dự án. Không chuyển mục, chưa đóng hai mã.
