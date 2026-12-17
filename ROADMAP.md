@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 73 · [Phố đèn của Mây](docs/73/README.md) · 0.19.0
+
+Sau Ruộng cò bay, từ Luyện tập mở xưởng đèn. Bó dây, đóng hòm rồi tháo để giao đủ, tính phần còn lại, thắp sáng bốn phố. [LT-039](AUDIT_BACKLOG.md#lt-039) kèm bảo trì [LT-038](AUDIT_BACKLOG.md#lt-038). Giữ luật thưởng và dữ liệu làng.
+
 ## Mục 72 · [Ruộng cò bay](docs/72/README.md) · 0.18.0
 
 LT-037 · Sau Đầm đom đóm, theo cò về bốn xóm. Đổi bờ giữ vòng tre, cứu mạ giữ diện tích rồi tính phần tre còn lại.
