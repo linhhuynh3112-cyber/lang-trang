@@ -8,6 +8,8 @@ Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu,
 
 **17/12/2026 · [Sau #129](PROGRESS.md#audit-73)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-038) ở đầu nhánh PR audit đang mở. LT-037 đã xác minh. Kiểm tra PR trước khi tiếp tục Mục 73, gồm thử lại nhập số ở cấu hình mặc định.
 
+**17/12/2026 · [Hai thẻ và Bến Hội](AUDIT_BACKLOG.md#cap-nhat-73)** · [Tiến độ](PROGRESS.md#cap-nhat-73). Chờ chủ dự án hợp nhất #131. Sau đó kiểm LT-038, LT-039 và LT-040 trên main. Bến Hội cần 67, thử bấm thêm lẻ khi xe có 69 rồi 59. LT-016 còn chờ iOS thật.
+
 **17/12/2026 · [Sân Đình](AUDIT_BACKLOG.md#dinh-73)** · [Tiến độ](PROGRESS.md#dinh-73). LT-038 tái hiện trên 6e2ef3a ở 390 × 844. Chờ chủ dự án xử lý #131. Sau hợp nhất, gõ 107 rồi Enter trên hồ sơ mới, kiểm cả hai khổ và đối chiếu với cách chạm từng số.
 
 **17/12/2026 · [Ngõ Học](AUDIT_BACKLOG.md#ngo-hoc-73)** · [Tiến độ](PROGRESS.md#ngo-hoc-73). Khi #131 đã vào main, kiểm lại nhập phím với hồ sơ mới và cảnh giao 34 đèn sau khi tải lại ở 35. Giữ LT-038 và LT-039 mở đến lúc đó.
