@@ -16,11 +16,30 @@ const blocked={
  units:'Hết đèn lẻ. Tháo một dây để lấy 10 đèn.',
  backT:'Chưa xếp dây nào lên xe.',backU:'Chưa xếp đèn lẻ nào lên xe.'
 };
-export function move(p,k){
+// A short delivery can still have too many loose lamps. Compare columns separately.
+export function deliveryHint(p,need){
+ const diff=sent(p)-need;
+ if(!diff)return 'Xe đã đủ đèn. Em chọn Giao xe nhé.';
+ const tens=p[3]-Math.floor(need/10),units=p[4]-need%10;
+ const total='Xe '+(diff>0?'thừa ':'thiếu ')+Math.abs(diff)+' đèn. ';
+ if(units>0&&p[2]===19)return total+'Bó 10 đèn trong kho để có chỗ trả lẻ.';
+ if(!tens)return total+'Giữ dây, '+(units>0?'trả bớt':'thêm')+' đèn lẻ.';
+ if(!units)return total+'Giữ đèn lẻ, '+(tens>0?'trả bớt':'thêm')+' dây.';
+ return total+(tens>0?'Thừa':'Thiếu')+' dây, '+(units>0?'thừa':'thiếu')+' đèn lẻ.';
+}
+export function move(p,k,need){
  const next=p.map((n,i)=>n+moves[k][i]);
- if(next.some(n=>n<0))return blocked[k];
+ if(next[4]>9){
+  return need===undefined?'Xe chỉ chở 9 đèn lẻ.':'Tối đa 9 đèn lẻ. '+deliveryHint(p,need);
+ }
+ if(next.some(n=>n<0)){
+  if(need!==undefined){
+   if(k==='units'&&p[4]>=need%10)return deliveryHint(p,need);
+   if(k==='tens'&&p[3]>=Math.floor(need/10))return deliveryHint(p,need);
+  }
+  return blocked[k];
+ }
  if(next[2]>19)return 'Khay chỉ đủ chỗ cho 19 đèn. Bó 10 đèn trước nhé.';
- if(next[4]>9)return 'Xe chỉ chở 9 đèn lẻ. Hãy xếp thêm dây.';
  return next;
 }
 export function restore(q,raw){

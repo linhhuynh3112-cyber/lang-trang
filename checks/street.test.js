@@ -75,3 +75,15 @@ test('Không thể dựa vào một vị trí hay luôn chọn giá trị giữa
   assert.equal(slots.size,3);
  }
 });
+
+test('Khi đủ chín đèn lẻ, so từng hàng trước khi khuyên chỉnh xe',()=>{
+ const p=Object.freeze([0,8,7,6,9]);
+ assert.match(move(p,'units',67),/thừa 2 đèn.*Giữ dây, trả bớt đèn lẻ/);
+ assert.match(move([0,9,7,5,9],'units',67),/thiếu 8 đèn.*Thiếu dây, thừa đèn lẻ/);
+ assert.match(move([0,8,0,6,9],'units',67),/Giữ dây/);
+ assert.match(move([0,0,9,6,7],'tens',67),/đã đủ/);
+ assert.match(move([0,1,19,6,9],'units',67),/Bó 10/);
+ const fixed=move(move(p,'backU',67),'backU',67);
+ assert.deepEqual(fixed,[0,8,9,6,7]);
+ assert.equal(sent(fixed)+count(fixed),156);
+});

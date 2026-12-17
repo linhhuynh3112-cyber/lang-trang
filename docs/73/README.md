@@ -89,3 +89,20 @@ Trước, với 4 phố × 8 chuyến × 2 bước, số đúng luôn có giá t
 - Tải lại, đổi thứ tự, đóng hòm trước ở chuyến 79 + 46. Giao 47 còn 78, vẫn 1/4. Bến Hội 156 giao 68, lấy lại một đèn rồi giao 67, còn 89 và đạt 2/4.
 - Cùng phép 26 + 81 ở hai khổ dọc, hạt 2245. Sửa 117 thành 107 từ bốn xuống hai chạm, giữ 12 vàng. [LT-038](../../AUDIT_BACKLOG.md#lt-038) qua lại bài ngoại tuyến nguyên bản. 404/404 kiểm thử Node, chỉ mục ngoại tuyến và bốn khổ qua. Các số đo sân ở trên dùng bản trước điều chỉnh câu hỏi, mã sân vẫn giữ nguyên.
 - Chưa thử iPhone và Android tầm trung. Theo [quy trình 10 phút](../../QUALITY_STANDARDS.md#thiet-bi), ghi khoảng khung khi kéo, xoay và theo Mầm. Thử thêm gõ 107, quay lại phố, kiểm tra dấu sau tải lại ngoại tuyến.
+
+### Bảo trì LT-039 · Phiếu trước sửa ngày 17/12
+
+Trong phút đầu xếp xe ở Bến Hội, trẻ cần 67 đèn. Khi xe có 6 dây và 9 lẻ, chạm thêm đèn lẻ bị chặn nhưng lời nhắc lại bảo xếp thêm dây. Làm theo thành 79, phải trả một dây và hai chiếc. Đích là nhận ra hàng nào cần sửa, giữ nguyên sáu dây, về 67 bằng hai lần trả lẻ. Chỉ sửa phản hồi khi xếp và giao xe. Không tự đổi kho, không đổi bài, thưởng hay dữ liệu lưu.
+
+So cùng cảnh 768 × 1024 ở bcebccf và bản sửa. Thử thêm 59 trên xe cần 67 để phân biệt thiếu tổng với thừa lẻ, thử xe đã đủ, tải lại, đổi thứ tự và đổi chuyến. Kiểm số lần trả, bảo toàn kho và dấu. Đây là bảo trì trong Mục 73.
+
+#### Kết quả bảo trì LT-039
+
+| Trước · xe 69/67 | Sau · xe 69/67 | Đổi cách xếp · xe 59/67 |
+|---|---|---|
+| ![Lời nhắc xếp thêm dây dù xe thừa](xe-truoc.jpg) | ![Giữ dây, trả bớt đèn lẻ](xe-sau.jpg) | ![Thiếu dây và thừa lẻ](xe-59.jpg) |
+
+- Chromium 131 Linux, ngoại tuyến 768 × 1024. 88 + 68, bó dây, đóng hòm rồi mở hòm và tháo dây. Trước, làm theo lời nhắc tại 69 thành 79. Cần ba lần trả. Sau, giữ sáu dây, trả hai chiếc, tải lại ở 68 rồi giao 67, còn 89. Số lần trả giảm do tránh thao tác sai. Trước sửa vẫn trả được hai chiếc nếu bỏ qua lời nhắc.
+- Biến thể 59 thiếu tám đèn nhưng thừa hai chiếc lẻ. Phản hồi chỉ rõ cả hai hàng, trẻ tự chọn thao tác. Chuyến tiếp theo 85 giao 36, xếp lẻ trước, còn 49. Bến sáng, thuyền về. Vẫn một dấu, ví 40/20/8. Chưa quan sát trẻ tự giải thích phép đổi.
+- Chỉ đổi lời nhắc theo hàng. Giữ mỹ thuật, chuyển động, truyện, nút, kho, cách chấm và tệp lưu. 405/405 kiểm thử Node 22 và chỉ mục đạt. Kiểm thêm 3.268 cách xếp với kho gói gọn ở 32 chuyến trên máy thử. Bốn khổ, chuột, phím và chạm mô phỏng, nút từ 44 px, không thấy tràn. Bài ngoại tuyến mặc định qua hai khổ dọc.
+- Thử cập nhật cục bộ từ dd59626 với hai thẻ. Khổ 768 × 1024 lên bcebccf, khổ 390 × 844 lên bản sửa. Đóng thẻ phụ, ngắt mạng, thử lại. Dữ liệu làng trước và sau giống nhau. Câu 92 − 51 vẫn chờ, nhập 41 được 12 vàng. Chưa thử iOS thật, trình đọc màn hình hay hiệu năng dài hạn. Chờ chủ dự án hợp nhất #131 và xác minh trên main.

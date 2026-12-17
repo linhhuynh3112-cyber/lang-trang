@@ -10,6 +10,8 @@ Tự đánh giá đủ năm mặt theo [phiếu](docs/73/README.md). 403/403, ch
 
 Bổ sung [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) · LT-039. Mẹo chọn số giữa đúng 64/64 trên 720c318. Sau sửa còn 24/64. Chơi Phố Gốm giao thừa một dây, quay lại trả một dây, đổi chuyến vẫn một dấu. 404/404 và ngoại tuyến hai khổ qua. Xem [ảnh](docs/73/gom.jpg). Cần xác minh trên main.
 
+Bảo trì LT-039 · [Ảnh và kết quả tại Bến Hội](docs/73/README.md#kết-quả-bảo-trì-lt-039). Xe 69/67 giữ sáu dây, xe 59/67 báo thiếu dây và thừa lẻ. 405/405, chỉ mục và ngoại tuyến đạt. Chờ chủ dự án hợp nhất #131, chưa chuyển mục.
+
 <a id="audit-73"></a>
 ## 17/12 · Sau #129
 

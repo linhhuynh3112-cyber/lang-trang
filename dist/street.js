@@ -1,6 +1,6 @@
 import {places,order} from './street-grade4.js';
 import {street,seal,emblem} from './street-art.js';
-import {count,move,options,packed,restore,sent} from './street-stock.js';
+import {count,deliveryHint,move,options,packed,restore,sent} from './street-stock.js';
 import {preferences} from './preferences.js';
 
 const cache=new Map();
@@ -94,8 +94,7 @@ export function openStreet(audio,refresh){
   }else if(k==='undo'){
    s.p=s.last;s.last=null;note='Đã lùi một bước.';
   }else if(k==='send'){
-   const diff=sent(s.p)-q.need;
-   if(diff)return retry('Xe '+(diff>0?'thừa ':'thiếu ')+Math.abs(diff)+' đèn. Chỉnh riêng dây hoặc đèn lẻ.');
+   if(sent(s.p)!==q.need)return retry(deliveryHint(s.p,q.need));
    s.step=2;s.last=null;audio.feedback('cheer');
   }else if(k.startsWith('n')){
    const delta=+k.slice(1)-count(s.p);
@@ -104,7 +103,7 @@ export function openStreet(audio,refresh){
    if(s.step===3)write('light'+id,'1');
    audio.feedback(s.step===3?'festival':'cheer');
   }else{
-   const next=move(s.p,k);
+   const next=move(s.p,k,q.need);
    if(typeof next==='string')return retry(next);
    s.last=s.p;s.p=next;focus=k;
    note=feedback[k]||'Xe đã có '+sent(next)+' đèn.';
