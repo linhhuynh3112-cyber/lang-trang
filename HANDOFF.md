@@ -12,6 +12,8 @@ Bảo trì LT-039 · Trên [#131](https://github.com/linhhuynh3112-cyber/lang-tr
 
 Khi kiểm lại [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131), thử thêm Phố Gốm 57 + 46, chọn 83, kiểm tra lời nhắc thiếu hai chục rồi giao 24. Thử đổi chuyến, giữ một dấu. Đối chiếu [phiếu](docs/73/README.md) trước khi xử lý LT-039.
 
+**17/12 · [Sau #131](AUDIT_BACKLOG.md#cho-may-74)** · Đã xác minh LT-038, LT-039 và LT-040 trên 96ccec2. [Tiến độ](PROGRESS.md#sau-den-73). Kiểm tra PR Mục 74 và đọc đầu nhánh PR nhật ký còn mở trước khi làm tiếp. Khi Chợ Mây vào main, kiểm LT-041 với hai cách xếp Bản Đào và một đơn tính theo tạ. LT-016 vẫn cần iOS thật.
+
 **17/12/2026 · [Sau #129](PROGRESS.md#audit-73)** · Đọc [nhật ký](AUDIT_BACKLOG.md#lt-038) ở đầu nhánh PR audit đang mở. LT-037 đã xác minh. Kiểm tra PR trước khi tiếp tục Mục 73, gồm thử lại nhập số ở cấu hình mặc định.
 
 **17/12/2026 · [Khay đèn Phố Gốm](AUDIT_BACKLOG.md#khay-73)** · [Tiến độ](PROGRESS.md#khay-73). Chờ chủ dự án hợp nhất #131. Sau đó thử nhập số mặc định ở cả hai khổ, thử trả vào khay 19 chiếc và tải lại khi xe có 27/24. LT-016 vẫn cần iOS thật.
