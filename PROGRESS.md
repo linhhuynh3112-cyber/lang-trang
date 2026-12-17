@@ -8,6 +8,8 @@ Trên codex/den-73 từ dde9686 sau [#130](https://github.com/linhhuynh3112-cybe
 
 Tự đánh giá đủ năm mặt theo [phiếu](docs/73/README.md). 403/403, chỉ mục, ngoại tuyến mặc định hai khổ và thử phố bốn khổ qua. Khôi phục qua sau khi điều chỉnh cách đợi ở bản thử phụ. Cần theo dõi thời gian vẽ tiết kiệm 768, chưa thử phần cứng thật và học sinh. Chờ CI, xác minh hợp nhất và thử trên main mới nhất ở lượt sau. Chưa đóng hai mã audit.
 
+Bổ sung [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) · LT-039. Mẹo chọn số giữa đúng 64/64 trên 720c318. Sau sửa còn 24/64. Chơi Phố Gốm giao thừa một dây, quay lại trả một dây, đổi chuyến vẫn một dấu. 404/404 và ngoại tuyến hai khổ qua. Xem [ảnh](docs/73/gom.jpg). Cần xác minh trên main.
+
 <a id="audit-73"></a>
 ## 17/12 · Sau #129
 

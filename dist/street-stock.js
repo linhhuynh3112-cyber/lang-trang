@@ -35,3 +35,14 @@ export function restore(q,raw){
  }catch{/* Ignore an unreadable draft, not other streets. */}
  return initial;
 }
+
+// Cycle the correct value through all three ranks. Keep the same options
+// after a retry or reload, even if the child has unpacked the stock differently.
+export function options(q,step,round){
+ const answer=q.a+q.b-(step?q.need:0);
+ const rank=(1+(step?1:-1)*(q.index%3)+3)%3;
+ const choices=[0,1,2].filter(i=>i!==rank).map(i=>answer+10*(i-rank));
+ if((q.index+round)%2)choices.reverse();
+ choices.splice((q.index+step+round)%3,0,answer);
+ return choices;
+}

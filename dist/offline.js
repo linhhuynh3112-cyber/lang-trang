@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='3edfc9c7a7a751ae';
+const version='be0586e541be620f';
 const release={"version":"0.19.0","date":"2026-12-17","title":"Phố đèn của Mây","changes":["Vào Luyện tập, chọn Phố đèn để giúp Mây thắp sáng bốn phố.","Bó mười đèn thành một dây. Tháo dây để giao đủ đèn lẻ rồi tính số còn trong kho.","Trên dây đèn mật mã, chạm chữ số cần sửa rồi chọn số thay thế."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -535,9 +535,9 @@ const assets={
  "stories.js": "sha256-/eyt6PLO/+y7tH+4rzP753e7gF2ThnxMVzKtq7zW5fo=",
  "street-art.js": "sha256-MGsU4yYcE7Dkc7jeC/dF6XFo+GifsQREUkSaGfo1umk=",
  "street-grade4.js": "sha256-pzVySmDlaQJgpcXUn4PF86CL2dxUktHWTaV/opdWCoA=",
- "street-stock.js": "sha256-P6Q1nJJGZbX5Meu+04gufu2g3AGq5HP3XNdJFLmwy7k=",
+ "street-stock.js": "sha256-LrbM7SJROAyJkq62uQyF0sGZCaIH+OspwrWHlrzqtaI=",
  "street.css": "sha256-zh/gF50QEiiDhjm90x7/Lw2TNAS1tHsPIQ12QIAnFmw=",
- "street.js": "sha256-vEQCoqQGBRhoyzeaO3mDcODi7aiTeRFVfptpI93kzz0=",
+ "street.js": "sha256-QSnbcf78hBVzEsookqKlVO9TMJ+Kg31S9K8LZ+Ip3YM=",
  "style.css": "sha256-UdNIqBALeLH/0/8KLf4Pp96cymn391kT4LGjUQ7y/qs=",
  "supper-lesson.js": "sha256-fvxSxsN19gWa7gaI95lI3LQXJAIe69dHfjem5Lh/ss4=",
  "supper.js": "sha256-2pw+aKjPimegyZLnLgZfTjt3NZ2b53wc6eBejQfmNO0=",

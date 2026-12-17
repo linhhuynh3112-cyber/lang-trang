@@ -1,6 +1,6 @@
 import {places,order} from './street-grade4.js';
 import {street,seal,emblem} from './street-art.js';
-import {count,move,packed,restore,sent} from './street-stock.js';
+import {count,move,options,packed,restore,sent} from './street-stock.js';
 import {preferences} from './preferences.js';
 
 const cache=new Map();
@@ -22,10 +22,7 @@ function warehouse(p){
   `<div><b>${name} · ${p[i]}</b><div aria-hidden="true">${'<i></i>'.repeat(p[i])}</div><small>${[100,10,1][i]} đèn</small></div>`).join('')+'</div>';
 }
 function answers(q,step,round){
- const correct=q.a+q.b-(step?q.need:0);
- const choices=[correct-10,correct+10];
- choices.splice((q.index+step+round)%3,0,correct);
- return choices.map(n=>btn('n'+n,n+' đèn')).join('');
+ return options(q,step,round).map(n=>btn('n'+n,n+' đèn')).join('');
 }
 export function openStreet(audio,refresh){
  const box=document.createElement('dialog');
@@ -102,7 +99,7 @@ export function openStreet(audio,refresh){
    s.step=2;s.last=null;audio.feedback('cheer');
   }else if(k.startsWith('n')){
    const delta=+k.slice(1)-count(s.p);
-   if(delta)return retry((delta<0?'Thiếu':'Thừa')+' một chục. '+(s.step?'Khi tháo dây, bớt một dây và thêm 10 đèn lẻ.':'Khi bó 10 đèn lẻ, nhớ tính thêm một dây.'));
+   if(delta)return retry((delta<0?'Thiếu':'Thừa')+(Math.abs(delta)===10?' một chục. ':' hai chục. ')+(s.step?'Khi tháo dây, bớt một dây và thêm 10 đèn lẻ.':'Khi bó 10 đèn lẻ, nhớ tính thêm một dây.'));
    s.step++;s.last=null;
    if(s.step===3)write('light'+id,'1');
    audio.feedback(s.step===3?'festival':'cheer');

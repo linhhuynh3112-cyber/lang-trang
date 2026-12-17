@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {order,places} from '../dist/street-grade4.js';
-import {start,packed,sent,count,move,restore} from '../dist/street-stock.js';
+import {start,packed,sent,count,move,options,restore} from '../dist/street-stock.js';
 
 test('Mỗi phố có tám chuyến, phải đổi hàng và giao đủ theo cả hai thứ tự',()=>{
  assert.equal(places.length,4);
@@ -55,4 +55,23 @@ test('Lùi sau mở lại và từ chối kho hỏng, sai số hàng hoặc giao
   assert.deepEqual(restore(q,JSON.stringify({...draft,...patch})),initial);
  }
  assert.deepEqual(restore(q,'{'),initial);
+});
+
+test('Không thể dựa vào một vị trí hay luôn chọn giá trị giữa để qua các chuyến',()=>{
+ for(const id of places.keys())for(const step of [0,2]){
+  const ranks=new Set(),slots=new Set();
+  for(let round=0;round<8;round++){
+   const q=order(id,round),n=q.a+q.b-(step?q.need:0);
+   const choices=options(q,step,round);
+   assert.deepEqual(choices,options(q,step,round));
+   assert.equal(new Set(choices).size,3);
+   assert.equal(choices.length,3);
+   assert.ok(choices.includes(n));
+   assert.ok(choices.every(v=>v>0&&[0,10,20].includes(Math.abs(v-n))));
+   ranks.add(choices.filter(v=>v<n).length);
+   slots.add(choices.indexOf(n));
+  }
+  assert.equal(ranks.size,3);
+  assert.equal(slots.size,3);
+ }
 });

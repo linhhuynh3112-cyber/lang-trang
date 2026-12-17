@@ -74,3 +74,18 @@ Thử thêm khôi phục mốc xe hàng. Bản chạy đầu của basket-smoke 
 world-benchmark trên cùng Linux, SwiftShader, đọc điểm ảnh đồng bộ, bỏ bốn lần đầu, lấy chín mẫu mỗi cấu hình. Chế độ tiết kiệm ở 768 chậm hơn trong hai lượt. Trang đo chỉ nạp scene và world, không nạp Phố đèn. Mã kết xuất không đổi, chưa xác định nguyên nhân dao động. Cần đo trên máy thật. Chưa thử iOS, trình đọc màn hình, nhiệt, pin hay học sinh. Không suy FPS hoặc mức AAA.
 
 **Kết luận** · Đủ năm tiêu chí trong phạm vi thử. Người chơi tự thực hiện phép đổi hai chiều để giao đúng, nhìn thấy phần giữ lại, rồi dùng lại quy tắc khi không còn hòm. Chưa suy ra trẻ tự giải thích được phép nhớ. Chờ CI trên commit cuối và xác minh lại trên main.
+
+### Kiểm tra bổ sung trước khi sửa 720c318 · 17/12/2026
+
+Ở cả hai bước chọn số, cứ lấy giá trị giữa là đúng dù chưa đọc kho. Trong phút đầu ở Phố Gốm, thử chọn theo mẹo đó rồi kiểm lại từng dây. Giữ nguyên quy tắc đổi hàng, lượt và thưởng. Đích là từng phố có cả đáp án nhỏ nhất, ở giữa và lớn nhất ở mỗi bước qua tám chuyến, không có một vị trí cố định. Phản hồi phải nói đúng số chục lệch. Đo số lần mẹo chọn giữa đúng trên 64 bộ lựa chọn trước và sau. Thử thêm Bến Hội và giữ quyền sửa một dây sau khi thoát.
+
+### Kết quả bổ sung · LT-039 · [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131)
+
+Trước, với 4 phố × 8 chuyến × 2 bước, số đúng luôn có giá trị giữa (64/64). Sau khi sửa, số đúng nhỏ nhất 20 lần, ở giữa 24 lần, lớn nhất 20 lần. Vị trí nút đúng từ trái sang phải lần lượt 21, 21 và 22 lần. Mỗi phố có đủ ba trường hợp ở từng bước. Lùi hoặc tải lại cùng lượt giữ thứ tự. Vẫn có thể thử lần lượt, chưa biết trẻ có tự lý giải được khi thiếu vật mẫu.
+
+![Phố Gốm, chọn 93 trước và sau, chọn 83 khi gom, chọn 99 khi kiểm kho](gom.jpg)
+
+- Chromium 131 Linux, cảm ứng mô phỏng 390 × 844 ngoại tuyến. Phố Gốm có 57 + 46. Bấm đóng hòm khi mới có 9 dây bị chặn. Bó 10 đèn lẻ, đủ 10 dây mới đóng được. Chọn 83 thì báo thiếu hai chục. Xếp lẻ trước, giao 34 thay vì 24. Thoát, trở lại, lấy lại đúng một dây vẫn giữ bốn đèn lẻ. Đáp 99 được nhắc thừa hai chục. Sửa 79, thấy men ngọc và phố sáng.
+- Tải lại, đổi thứ tự, đóng hòm trước ở chuyến 79 + 46. Giao 47 còn 78, vẫn 1/4. Bến Hội 156 giao 68, lấy lại một đèn rồi giao 67, còn 89 và đạt 2/4.
+- Cùng phép 26 + 81 ở hai khổ dọc, hạt 2245. Sửa 117 thành 107 từ bốn xuống hai chạm, giữ 12 vàng. [LT-038](../../AUDIT_BACKLOG.md#lt-038) qua lại bài ngoại tuyến nguyên bản. 404/404 kiểm thử Node, chỉ mục ngoại tuyến và bốn khổ qua. Các số đo sân ở trên dùng bản trước điều chỉnh câu hỏi, mã sân vẫn giữ nguyên.
+- Chưa thử iPhone và Android tầm trung. Theo [quy trình 10 phút](../../QUALITY_STANDARDS.md#thiet-bi), ghi khoảng khung khi kéo, xoay và theo Mầm. Thử thêm gõ 107, quay lại phố, kiểm tra dấu sau tải lại ngoại tuyến.
