@@ -6,6 +6,11 @@
 
 Đã xác minh [LT-037](AUDIT_BACKLOG.md#ruong-018) sau hợp nhất Mục 72 trên da5bc93. Chọn [LT-039](AUDIT_BACKLOG.md#lt-039) đổi hàng trong Phố đèn của Mây. Bảo trì riêng ô nhập số [LT-038](AUDIT_BACKLOG.md#lt-038) trong cùng màn học. Chưa nghiệm thu.
 
+<a id="kiem-gom-73"></a>
+## 17/12 · Kiểm tra Mục 73 · [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131)
+
+[LT-038 và LT-039](AUDIT_BACKLOG.md#gom-73) chưa lên main dde9686. Trên bcebccf, sửa 117 thành 107 trong hai chạm. Mẹo chọn giá trị giữa đúng 24/64 thay vì 64/64. [Ảnh và phiếu](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bcebccf2d4a7e89ce337579b018a5219eafd8e04/docs/73/README.md). Qua 404/404, ngoại tuyến và CI. Xét duyệt tự động từ chối thao tác hợp nhất vì trạng thái CI trước đó. Chờ chủ dự án xử lý. Chưa chuyển mục.
+
 <a id="co-72"></a>
 ## 72 · Ruộng cò bay · 0.18.0 · 17/12/2026
 
