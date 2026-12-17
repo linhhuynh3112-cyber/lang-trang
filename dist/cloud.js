@@ -1,3 +1,4 @@
+import {openPrints} from './prints.js';
 import {markets,order} from './cloud-grade4.js';
 import {begin,restore,mass,move,packed} from './cloud-scale.js';
 import {basket,picture} from './cloud-art.js';
@@ -26,7 +27,7 @@ function controls(q,s){
  if(stage===1)return `<div class="cm-digits">${[1,2,3,4,5,6,7,8,9,0].map(n=>button('d'+n,n)).join('')}</div>
  ${button('erase','Gỡ số cuối')}`;
  if(stage===2)return `<div class="cm-bags">${q.bags.map((n,i)=>button('b'+i,(ids.includes(i)?'✓ ':'')+String.fromCharCode(65+i)+' · '+tag(n),'aria-pressed="'+ids.includes(i)+'"')).join('')}</div>`;
- return `<div class="cm-row">${button('again','Đổi chuyến')+button('map','Xem cờ')}</div>`;
+ return `<div class="cm-row">${button('again','Đổi chuyến')+button('map','Xem cờ')+button('print','Bưu ảnh')}</div>`;
 }
 export function openCloud(audio,refresh){
  const box=document.createElement('dialog');
@@ -64,6 +65,7 @@ export function openCloud(audio,refresh){
   el.scrollIntoView({block:'nearest'});
  }
  function act(k){
+  if(k==='print'){openPrints(audio,()=>draw('print'),id*2+s.round);return;}
   if(k==='exit'){box.close();return;}
   if(k==='map'||k==='back'){map=k==='map';draw();return;}
   if(k.startsWith('v')){load(+k.slice(1));draw();return;}

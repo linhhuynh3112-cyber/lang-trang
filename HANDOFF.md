@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**17/12 · [Mục 75](PROGRESS.md#tranh-75)** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#lt-042) và kiểm tra cả nhánh PR nhật ký đang mở trước khi viết. [#139](https://github.com/linhhuynh3112-cyber/lang-trang/pull/139) đã vào fb61af6. Kiểm tra PR codex/tranh-75. Nếu đã hợp nhất, chơi lại [Bản Đào và Suối Vàng](docs/75/README.md) trên main mới, thử tin thay chủ ngữ và vị ngữ, tải lại sổ, đối chiếu ví trước khi đóng LT-042. Chưa có máy thật hay học sinh.
+
 **17/12 · 14:08 · [Audit 0.20.0](AUDIT_BACKLOG.md#cho-may-main)** · Đã xác minh LT-041 sau [#138](https://github.com/linhhuynh3112-cyber/lang-trang/pull/138) trên 7cffdc4. Giữ phần chờ trong phiếu cũ làm lịch sử. Đọc [LT-042](AUDIT_BACKLOG.md#lt-042), kiểm tra PR mở và nhánh codex/tranh-75 trước khi tiếp tục Mục 75. LT-016 chờ máy thật.
 
 **17/12 · [Mục 74](PROGRESS.md#may-74)** · [Phiếu và ảnh](docs/74/README.md) · [LT-041](AUDIT_BACKLOG.md#lt-041). Kiểm tra PR và đầu nhánh audit mới nhất. Nếu Mục 74 đã vào main, chơi Bản Đào và Đỉnh Gió, thử sai bì, đổi đúng một kiện, tải lại và kiểm cờ. Giữ các ghi chú chờ #131 bên dưới làm lịch sử, #131 đã hợp nhất ở 96ccec2.
