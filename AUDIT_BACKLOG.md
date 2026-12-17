@@ -9,9 +9,7 @@ Ngày 17/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-038](#lt-038) | Ô nhập số không nhận phím trên một cấu hình Chromium | Lỗi · Tái hiện trên main, qua trên #131 | Bảo trì dây đèn trong 73 |
-| P2 | [LT-040](#lt-040) | Xe đã thừa đèn vẫn được nhắc xếp thêm dây | Lỗi · Đã sửa trên #131, chờ main | 73 · Bến Hội |
-| P2 | [LT-039](#lt-039) | Chưa thể đổi chục, trả lẻ và thay riêng chữ số trên dây | Đề xuất · Đã sửa trên #131, chờ main | 73 · Phố đèn của Mây |
+| P2 | [LT-041](#lt-041) | Cân hàng, trừ sọt rồi tự ghép kiện theo yến, tạ | Đề xuất · Đã thử trên nhánh, chờ main | 74 · Chợ Mây |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -22,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-041
+
+**Đề xuất P2 · 17/12/2026** · Trên 96ccec2, Luyện tập → Sổ khám phá, LT4-083 và LT4-084 cho chọn số. Trẻ có thể đoán khi đổi đơn vị, chưa thể dùng cân để thử và sửa từng kiện. Ưu tiên sau LT-039 vì phép đổi phục vụ trực tiếp quyết định giao hàng, không cần đổi cách chấm hay tệp làng.
+
+- [Phiếu và ảnh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/can-may-74/docs/74/README.md) · Bản Đào, cân 25 kg, trừ sọt 2 kg, đủ 6 yến bằng hai cách. Cần tự nhập 23, chỉ sửa kiện sai, lưu khi thoát, đổi chuyến 7 yến và giữ một cờ. Kiểm tra bốn bản với dữ kiện khác, không cộng ví. Đã thử cục bộ trên nhánh từ 96ccec2, xem [nhật ký](#cho-may-74). Chờ xác minh trên main sau hợp nhất. Chưa biết trẻ có thể tự giải thích cách trừ bì.
+
 ### LT-038
+
+**Đã xác minh trên main 96ccec2 · 17/12/2026** · [Sau #131](#cho-may-74). Gõ 158 cho 89 + 69 ở 390 × 844, gõ 108 rồi sửa hàng chục ở 768 × 1024. Cả hai cộng 12 vàng.
 
 **17/12/2026** · [Khay đèn](#khay-73) · Gõ 107 rồi Enter ở 390 × 844. Dây trống trên f6324a2, hiện đủ ba chữ số và báo sai trên 4e48385. Chạm số vẫn dùng được trên main.
 
@@ -40,6 +46,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-040
 
+**Đã xác minh trên main 96ccec2 · 17/12/2026** · [Sau #131](#cho-may-74). Ở cả hai khổ, 59/67 báo thiếu dây và thừa lẻ, 69/67 nhắc giữ dây. Tải lại ở 68 rồi trả một lẻ, giao được 67.
+
 **17/12/2026** · [Khay đèn](#khay-73) · Xe 19/24 báo thiếu dây và thừa lẻ khi thử thêm chiếc thứ mười. Tải lại ở 27/24, bấm giao được nhắc giữ dây, trả ba lẻ thì giao được. Vẫn chờ xác minh trên main.
 
 **Lỗi P2 · phát hiện và kiểm lại 17/12/2026** · [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) bcebccf, Chromium 131 Linux 768 × 1024 ngoại tuyến. Trong Bến Hội, gói 88 + 68, kiểm 156, mở hòm, tháo dây. Xe cần 67. Xếp 6 dây và 9 lẻ, bấm thêm lẻ. Game chặn chiếc thứ mười nhưng bảo xếp thêm dây, khiến trẻ có thể tăng từ 69 lên 79. Ảnh hưởng trực tiếp đến việc so sánh hàng chục, hàng đơn vị. Vẫn trả lại được, chưa thấy mất đèn hay sai thưởng.
@@ -47,6 +55,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 - [Ảnh trước, sau và biến thể](https://github.com/linhhuynh3112-cyber/lang-trang/blob/4e483855abdb8b78e65513f66a859e60b841fbfc/docs/73/README.md#kết-quả-bảo-trì-lt-039) · Bảo trì của LT-039, phụ thuộc Mục 73. Đã so từng hàng ở 4e48385. Sau khi chủ dự án hợp nhất, kiểm trên main cả hai khổ. Xe 69 phải nhắc giữ dây, trả hai lẻ được 67. Xe 59 phải nhận ra thiếu dây nhưng thừa lẻ. Thử lẻ trước, tải lại, giữ tổng kho và xe, không thưởng lặp.
 
 ### LT-039
+
+**Đã xác minh trên main 96ccec2 · 17/12/2026** · [Sau #131](#cho-may-74). Sửa 108 thành 158 bằng hai chạm, giao 67 rồi đổi chuyến giao 36. Vẫn một dấu.
 
 **17/12/2026** · [Khay đèn](#khay-73) · Hai chuyến Phố Gốm, đảo thứ tự gói kho. Khi khay đủ 19 chiếc, trả thêm bị chặn. Bó một dây rồi trả được. Sau tải lại vẫn một phố sáng.
 
@@ -372,6 +382,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**17/12/2026 · 96ccec2** · Chromium 131 Linux, WebGL phần mềm, nắng, hạt 137, 12 giây mỗi mẫu. Làng mới 8 người và làng 33 người có thêm 5 nhà cấp hai. Lần lượt 135/136 khung ở 390 × 844 và 52/44 khung ở 768 × 1024. Khoảng cách nhỏ nhất 0,360 và 0,361 đơn vị. Có đứng gần ở cả hai, không thấy trùng tọa độ trong mẫu. Chưa suy ra cùng nguyên nhân.
 
 **17/12/2026** · [Khay đèn](#khay-73) · f6324a2, Chromium 131 Linux, WebGL phần mềm, mưa, hạt 115, 12 giây mỗi cảnh. Làng mới 8 người và làng 33 người thêm 5 nhà cấp hai. Đo lần lượt 93 và 58 khung ở 390 × 844, 46 và 32 ở 768 × 1024. Khoảng cách nhỏ nhất 1 và 0,573 đơn vị ở cả hai khổ. Không trùng tọa độ trong mẫu. Mũ cư dân che nhau ở góc nhìn làng đông, chưa kết luận nguyên nhân.
 
@@ -1120,3 +1132,10 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - [LT-039](#lt-039) và [LT-040](#lt-040) trên nhánh. Ông cần đèn bày gốm. Từ 57 + 46, xếp lẻ trước, thử trả vào khay đầy, sửa xe 19 → 29 → 27, tải lại còn 76 trong kho. Giao 24, chọn nhầm 89 được nhắc thừa một chục, sửa 79 thì phố sáng. Đổi chuyến 79 + 46, đóng hòm trước khi bó dây, xe 45 hết lẻ, tháo dây để giao 47, còn 78. Tải lại vẫn 1/4 phố, ví không đổi.
 - Toán 4 Kết nối tập một bài 2 tr.9 và bài 11 tr.37. Số nhỏ tự soạn, ôn cộng trừ và đổi hàng. Phải tự chia dây để giao hàng. Khay cho đếm từng chiếc, còn số trên xe phải đọc dòng chữ nhỏ. Câu kiểm kho vẫn có thể dò. Chưa đo mức hiểu của trẻ, trình đọc màn hình, thiết bị thật hay hiệu năng dài hạn. Xem thêm [mẫu 3D LT-018](#lt-018).
 - Node 22 đạt 400/400 và 405/405, hai chỉ mục ngoại tuyến đạt. offline-smoke trên main dừng tại dòng 116 sau 15 giây ở 390 × 844, chưa tới 768 × 1024. Nhánh qua cả hai khổ. Chưa thấy lỗi mới trong tuyến này. Chờ chủ dự án hợp nhất #131.
+
+<a id="cho-may-74"></a>
+## 17/12/2026 · 13 giờ 13 · Sau #131 và Chợ Mây · 0.19.0 → 0.20.0 thử trên nhánh
+
+- 96ccec2 sau [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) · Chromium 131 Linux, ngoại tuyến, hồ sơ riêng hạt 137, chuột, phím và chạm mô phỏng. LT-038, LT-039 và LT-040 đạt hai khổ dọc. Bến Hội 156 − 67 = 89, đảo thứ tự xếp, sau đó 85 − 36 = 49 ở 768. Ví sau bài Toán 40/20/8, không thưởng lại. Xem thêm [LT-018](#lt-018).
+- [LT-041](#lt-041) · Ở 390, sửa quả cân 26 → 25 bằng một chạm. Thử tính cả sọt bị nhắc trừ bì. Giao thiếu 2 kg, thoát và tải lại vẫn có A và F. Giữ A, đổi F lấy C bằng hai chạm. Bản Đào nhận 23 + 20 + 17 kg. Ở 768, giao 23 + 7 + 30 rồi đổi sang 34 + 20 + 16 kg. Một cờ, ví 28/20/8. Cân nghiêng và cáp chạy cho thấy hệ quả. Các bản còn dùng chung cảnh núi, câu chuyện dừng ở lời cảm ơn và cờ.
+- Đối chiếu Toán 4 Kết nối tập một B17 tr.56 và B2 tr.9. Đổi yến, tạ ra kg và trừ sọt. Câu tự soạn không có đáp án gợi sẵn, vẫn có thể thử dần. Node 22 đạt 405/405 trên main và 414/414 trên nhánh. Hai chỉ mục, thử ngoại tuyến hai khổ đạt. Kịch bản bổ sung qua tám chuyến ở bốn khổ. Chưa thử máy thật, trình đọc màn hình hay quan sát học sinh.

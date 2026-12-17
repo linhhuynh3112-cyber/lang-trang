@@ -12,6 +12,11 @@ Bổ sung [#131](https://github.com/linhhuynh3112-cyber/lang-trang/pull/131) · 
 
 Bảo trì LT-039 · [Ảnh và kết quả tại Bến Hội](docs/73/README.md#kết-quả-bảo-trì-lt-039). Xe 69/67 giữ sáu dây, xe 59/67 báo thiếu dây và thừa lẻ. 405/405, chỉ mục và ngoại tuyến đạt. Chờ chủ dự án hợp nhất #131, chưa chuyển mục.
 
+<a id="sau-den-73"></a>
+## 17/12 · Sau Phố đèn của Mây
+
+[Đã xác minh](AUDIT_BACKLOG.md#cho-may-74) LT-038, LT-039 và LT-040 sau #131 trên 96ccec2, 405/405. Tiếp tục LT-041, vận dụng đổi đơn vị tại Chợ Mây. Chỉ xác nhận sau khi chơi trên main có Mục 74.
+
 <a id="audit-73"></a>
 ## 17/12 · Sau #129
 
