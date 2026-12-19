@@ -5,6 +5,11 @@
 
 Sau #142, đã chơi đảo đường và đổi quy tắc trên a8ed7ed. Đóng LT-043. Tiếp theo [LT-044](AUDIT_BACKLOG.md#lt-044), thực hành đo góc ở bốn bến. Giữ nguyên luật thưởng và bản lưu làng.
 
+<a id="den-77"></a>
+## 20/12 · Mục 77 · [Đèn biển](docs/77/README.md) · 0.23.0
+
+Sau 76, chọn [LT-044](AUDIT_BACKLOG.md#lt-044). Nhánh codex/den-bien-77 trên 8f36776 sau [#143](https://github.com/linhhuynh3112-cyber/lang-trang/pull/143). Từ Hoa tiêu, đặt thước, đo góc và dẫn thuyền về khi cầu đổi phía. Bến Sen sửa vạch 0° một lần, giữ tâm. Rạch Dừa đổi từ 130° và 80° sang 110° và 60°, vẫn hai sao. Tự đánh giá đạt năm tiêu chí trong mô phỏng. 423/423, tám chuyến ở bốn khổ, có ngoại tuyến. Sao lưu riêng trên trình duyệt. Chưa thử máy thật hoặc quan sát trẻ. Đối chiếu CI ở đầu PR và kiểm tra lại trên main trước khi đóng LT-044.
+
 <a id="tau-76"></a>
 ## 17/12 · Mục 76 · [Tàu tre chở thư](docs/76/README.md) · 0.22.0
 

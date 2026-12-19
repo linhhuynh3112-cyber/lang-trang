@@ -1,5 +1,7 @@
 # Mục 52 · Bảng học liệu hiện có
 
+[Mục 77 · Đèn biển](../77/README.md) bổ sung cách luyện m-angles, Toán 4 Kết nối tập một. Bài 7 tr.23–24 về số đo góc và thước đo góc, bài 8 tr.26 về loại góc. Đọc góc theo vạch cách nhau 10° ở mức cơ bản, đổi phía và dựng tia theo số đo ở mức vận dụng do nhóm tự soạn. Dữ kiện ở [light-grade4.js](../../dist/light-grade4.js). Không thêm kỹ năng hay đổi tiến độ.
+
 Đây là kiểm kê 45 kỹ năng đang chơi được, không phải danh mục bao phủ đủ SGK. Các câu là bài tự biên soạn. Nguồn dưới đây là tài liệu tham khảo để người duyệt đối chiếu, không chứng minh một đề trùng bài hoặc trang sách. Mức mở kỹ năng trong game (0, 1, 2) khác với độ khó câu.
 
 - [Chương trình giáo dục phổ thông](https://vbpl.moj.gov.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=146721) dùng làm khung; địa chỉ bài học bên dưới lấy từ sách do chủ dự án cung cấp.

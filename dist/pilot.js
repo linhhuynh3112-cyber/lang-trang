@@ -1,3 +1,4 @@
+import {openLight} from "./light.js";
 import {openParade,paradeCount} from "./parade.js";
 import {journeys,challenge,judge} from './pilot-grade4.js';
 import {lesson} from './market-grade4.js';
@@ -69,7 +70,7 @@ export function openPilot(port,audio,refresh){
  }
  function draw(focus){
   box.dataset.port=id%4;
-  box.innerHTML=`<header>${btn('exit','‹ Chợ nổi')}${btn("parade","Đoàn rước"+(paradeCount()?" "+paradeCount()+"★":""))}${btn(list?'back':'list',list?'Về thuyền':'Bản đồ đèn')}</header>
+  box.innerHTML=`<header>${btn('exit','‹ Chợ nổi')}${btn('light','Đèn biển')}${btn("parade","Đoàn rước"+(paradeCount()?" "+paradeCount()+"★":""))}${btn(list?'back':'list',list?'Về thuyền':'Bản đồ đèn')}</header>
   ${memory.size?'<small>Máy chưa lưu được. Giữ thẻ này mở nhé.</small>':''}${list?chart():trip()}`;
   box.querySelector(focus?'[data-pilot="'+focus+'"]':note&&!list?'[role=status]':'h2')?.focus({preventScroll:true});
  }
@@ -79,6 +80,7 @@ export function openPilot(port,audio,refresh){
   const action=target?.dataset.pilot;
   if(!action)return;
   if(action==='exit'){box.close();return;}
+  if(action==='light'){openLight(id);return;}
   if(action==="parade"){openParade(id%4,audio,()=>draw("parade"));return;}
   if(action==='list'||action==='back'){list=action==='list';draw();return;}
   if(action.startsWith('go')){load(+action.at(-1));return;}
