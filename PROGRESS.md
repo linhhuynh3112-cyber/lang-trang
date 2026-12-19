@@ -1,6 +1,10 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+## 20/12 · [Xác minh Mục 76](AUDIT_BACKLOG.md#tau-main)
+
+Sau #142, đã chơi đảo đường và đổi quy tắc trên a8ed7ed. Đóng LT-043. Tiếp theo [LT-044](AUDIT_BACKLOG.md#lt-044), thực hành đo góc ở bốn bến. Giữ nguyên luật thưởng và bản lưu làng.
+
 <a id="tau-76"></a>
 ## 17/12 · Mục 76 · [Tàu tre chở thư](docs/76/README.md) · 0.22.0
 
