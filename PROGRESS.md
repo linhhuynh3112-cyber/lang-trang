@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tranh-85"></a>
+## 20/12 · Sau [#160](https://github.com/linhhuynh3112-cyber/lang-trang/pull/160)
+
+Đã xác minh [LT-051](AUDIT_BACKLOG.md#den-030) trên f291077. Chuỗi tưới, giao hàng, múa lân và làm đèn đã cho trẻ tự sửa số và nhìn thấy kết quả. Tiếp theo dùng tiếng Việt để thay đổi cảnh. Mục 85 · Tranh làng biết kể, [LT-052](AUDIT_BACKLOG.md#lt-052). Viết phiếu trước khi sửa, đo việc đổi một phần câu và giữ phần còn lại.
+
 <a id="den-84"></a>
 ## 20/12 · Mục 84 · [Đèn kéo quân](docs/84/README.md) · 0.30.0
 

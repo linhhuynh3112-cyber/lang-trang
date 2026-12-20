@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · Sau #160** · Đọc [nhật ký](AUDIT_BACKLOG.md#den-030) và [Mục 85](PROGRESS.md#tranh-85). Nếu có PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng” mở, đọc và cập nhật AUDIT_BACKLOG.md ngay trên nhánh đó, giữ lịch sử.
+
 **20/12 · [Mục 84](PROGRESS.md#den-84)** · Kiểm tra PR và SHA main, đọc [phiếu Đèn kéo quân](docs/84/README.md) và [LT-051](AUDIT_BACKLOG.md#lt-051) trên nhánh nhật ký mới nhất nếu đang mở. Chơi lại một khung khác ở Phố Hội, thử thanh dự phòng, thoát và kiểm tra lại bộ sưu tập trên main trước khi kết luận.
 
 **20/12 · Sau #158** · Đọc [nhật ký múa lân](AUDIT_BACKLOG.md#lan-029), [Mục 84](PROGRESS.md#den-84) và nhật ký trên nhánh PR tài liệu nếu còn mở. Xác minh nhánh trước khi tiếp tục.
