@@ -2,6 +2,10 @@
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
 <a id="xe-82"></a>
+## 20/12 · Mục 82 · [Xe hàng mùa gặt](docs/82/README.md) · 0.28.0
+
+Sau [#154](https://github.com/linhhuynh3112-cyber/lang-trang/pull/154), codex/xe-hang-82 trên f9c5389. [LT-049](AUDIT_BACKLOG.md#lt-049) chờ xác minh trên main. Từ thu hoạch tới ba nhà nhận gạo, sen và hai biển cần sửa khi đổi hướng. Giữ 31, sửa 31 thành 32 qua tải lại, thử số mới 114 và 117 không lặp dấu. Thử tiếp Bến Đò, giữ 83 và sửa 86 thành 84. Đạt năm tiêu chí trong mô phỏng, 435/435, ngoại tuyến và bốn khổ. Chưa thử máy thật hoặc quan sát học sinh. Kiểm tra CI đúng đầu PR. Phiên sau lấy main mới, kiểm tra dấu và khả năng tìm lối vào trước khi kết luận LT-049.
+
 ## 20/12 · Sau [#153](https://github.com/linhhuynh3112-cyber/lang-trang/pull/153)
 
 Đã xác minh [LT-048](AUDIT_BACKLOG.md#mua-gat) trên 1eb187b. Ưu tiên [LT-049](AUDIT_BACKLOG.md#lt-049) trong Mục 82 · Xe hàng mùa gặt. Viết phiếu trước khi sửa, thử hai chiều giữa địa chỉ và vị trí, đổi số, sửa riêng và giữ tiến trình.

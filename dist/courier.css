@@ -1,0 +1,30 @@
+.mt [data-mt=bike],.xe [data-xe=check],.xe [data-xe=back]{background:linear-gradient(#af3825,#821e2b)}
+.xe[open]{background:radial-gradient(ellipse at 50% 20%,#974536,#512541 70%,#221b36)}
+.xe .mt-hill{background:#e89a65;border-color:#ffce6e}
+.xe .xe-cart{top:49%;width:24%;height:23%;translate:-50% -50%;pointer-events:none}
+.xe .xe-house{position:absolute;translate:-50% -50%;width:20%;padding:0;border-radius:10px;font:900 clamp(15px,2.6vmin,21px)/1 var(--round);background:#153a55;color:white;opacity:1}
+.xe .xe-house.xe-bad{border:3px dashed white;background:#ad1c29}
+.xe .xe-house.xe-lit{color:#fcffe0;background:#11634c}
+.xe .xe-load{grid-template-columns:repeat(3,1fr)}
+.xe .xe-load button{padding:3px}
+.xe [aria-pressed=true]{background:#ffce58;color:#4e1f28;border-color:#982a26}
+.xe .mt-panel button:disabled{background:#486256;opacity:1}
+.xe .mt-panel p{min-height:3.54em}
+@media(max-height:460px){
+ .xe .mt-panel p{min-height:2.36em}
+ .xe .mt-panel{gap:4px}
+ .mt [data-mt^=go]{min-height:44px;padding:1px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.low-motion) .xe-roll{animation:xe-ride .72s ease-in-out}
+ html:not(.low-motion) .xe-wave{animation:xe-hello 1.8s ease-in-out infinite alternate}
+ html:not(.low-motion) .xe-glow{animation:xe-lights 1.5s ease-in-out infinite alternate}
+}
+@keyframes xe-ride{from{margin-left:var(--from)}50%{transform:translateY(-4px)}to{margin-left:0}}
+@keyframes xe-hello{to{transform:translateY(-4px)}}
+@keyframes xe-lights{to{opacity:.2;transform:translateY(-12px)}}
+.xe-menu .mt-panel p{min-height:0}
+.xe .xe-house.xe-bad{color:white}
+@media(max-height:460px){
+ .xe .mt-panel button{padding-block:1px}
+}

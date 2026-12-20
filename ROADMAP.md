@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 82 · [Xe hàng mùa gặt](docs/82/README.md) · 0.28.0
+
+Sau 81, [LT-049](AUDIT_BACKLOG.md#lt-049). Tìm cửa theo địa chỉ, quay xe rồi khôi phục biển số theo vị trí. Bốn phố, hai cách chở. Phải phân biệt sai dãy và sai bước, giữ nhà đã nhận, sửa riêng một biển, thay số khi chơi lại và giữ dấu qua tải lại. Giữ luật tưới, kho và tệp làng.
+
 ## Mục 81 · [Máng tre bản Mây](docs/81/README.md) · 0.27.0
 
 Sau 80, [LT-048](AUDIT_BACKLOG.md#lt-048) · Lắp máng qua bốn bậc, chia tre cho hai thửa, dùng chung đoạn đầu khi thích hợp. Thử tưới lúa hoặc sen trước ở bốn bản, đổi vụ, giữ nguyên kho và tiến trình làng.
