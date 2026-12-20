@@ -2,6 +2,12 @@
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
 <a id="den-84"></a>
+## 20/12 · Mục 84 · [Đèn kéo quân](docs/84/README.md) · 0.30.0
+
+Sau [#159](https://github.com/linhhuynh3112-cyber/lang-trang/pull/159), bb982f5. [LT-051](AUDIT_BACKLOG.md#lt-051) đã thử trên codex/den-84, chờ xác minh main. Bốn lần chọn từ sân hoặc một từ quà múa lân. Phố Hội sửa riêng chiều cao một lần, so 11 × 9 với 12 × 8, đổi 40 sang 34 cm. Phố Cốm phân biệt nửa chu vi và cạnh còn thiếu. Đủ bốn bóng sau tải lại, ví 28/20/8.
+
+Đạt năm tiêu chí mô phỏng trong phiếu. 439/439, danh sách ngoại tuyến, shadow-smoke, lion-smoke, chart-smoke, offline-smoke đạt. Chưa thử máy thật, trình đọc màn hình hoặc quan sát trẻ. Phiên sau kiểm tra GitHub, thử lại thanh dự phòng và ghi nhật ký trước khi chọn việc.
+
 ## 20/12 · Sau [#158](https://github.com/linhhuynh3112-cyber/lang-trang/pull/158)
 
 Đã xác minh [LT-050](AUDIT_BACKLOG.md#lan-029) trên 71a0106. Sau chuỗi tưới, giao hàng và múa lân, trẻ đã có thể biểu diễn cho phố. Mục 84 · Đèn kéo quân, [LT-051](AUDIT_BACKLOG.md#lt-051), chuyển từ nhận đèn sang tự làm mặt đèn. Viết phiếu trước khi sửa. Đo số thao tác sửa một cạnh và khả năng tính lại khi cùng đoạn dây phải viền khung khác.

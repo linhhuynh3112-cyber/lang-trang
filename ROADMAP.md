@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 84 · [Đèn kéo quân](docs/84/README.md) · 0.30.0
+
+Sau 83, [LT-051](AUDIT_BACKLOG.md#lt-051). Từ Hải đồ hoặc quà múa lân, tự viền mặt đèn theo dây đã cho, sửa riêng một chiều, đổi khung cùng chu vi rồi thắp và so hai khung. Bốn phố, mỗi phố bốn đơn và một bóng giấy. Giữ nguyên kho, tệp làng và đèn múa lân.
+
 ## Mục 83 · [Đêm múa lân](docs/83/README.md) · 0.29.0
 
 Sau 82, [LT-050](AUDIT_BACKLOG.md#lt-050). Tự xếp ba động tác theo lời mời, xem thử, sửa đúng ô, tính số nhịp lặp và kết một lần. Mỗi bài có nhiều điệu. Đổi dữ kiện khi chơi lại, giữ bài dở qua tải lại và chỉ một đèn mỗi phố. Giữ nguyên luật giao hàng, tệp làng và kho.

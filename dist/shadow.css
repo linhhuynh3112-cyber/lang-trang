@@ -1,0 +1,26 @@
+.hc [data-chart=shadow],.lan [data-lan=shadow],.sd [data-sd=check]{background:linear-gradient(#175485,#273363)}
+.sd[open]{background:radial-gradient(ellipse at top,#5a264a,#122340 76%)}
+.sd .mt-hill{min-height:235px;background:#142841}
+.sd .mt-panel .sd-side{grid-template-columns:1fr 2fr 1fr;align-items:center}
+.sd .mt-panel p{align-content:center}
+.sd button{padding:3px}
+.sd .sd-side button{font-size:20px}
+.sd button:disabled{opacity:.6}
+.sd [data-sd^=go]{background:linear-gradient(#982644,#672345)}
+.sd [data-sd=check]{background:linear-gradient(#b72f29,#852139)}
+.sd .sd-caption{position:absolute;bottom:2%;left:50%;translate:-50% 0;border-radius:14px;background:#211836;color:#fff6bf;padding:4px 10px;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.low-motion) .sd-spin{animation:sd-wheel 5s linear infinite}
+}
+@keyframes sd-wheel{to{transform:translateX(var(--stride))}}
+@media(orientation:landscape) and (min-width:720px){
+ .sd .mt-body{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-height:460px){
+ .sd .mt-panel{gap:4px;padding:5px}
+ .sd .mt-panel button{line-height:1.08}
+ .sd .mt-panel p{min-height:1.2em}
+}
+.sd-paused .sd-spin{animation-play-state:paused!important}
+.sd-step .sd-spin{transform:translateX(23px)}
+.sd .mt-panel{user-select:none}
