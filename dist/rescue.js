@@ -23,7 +23,7 @@ function pad(q,s){
  return [q.end,'A · '+s.digits[0]+'° và B · '+s.digits[1]+'° · '+total()+'/8 huy hiệu',
   '<div>'+btn('swap','Đổi dòng')+btn('next','Chuyến tiếp')+'</div>'];
 }
-export function rescue(){
+export function rescue(refresh=()=>{},source='Đèn biển'){
  const el=document.createElement('dialog');
  el.className='pt duo';
  el.setAttribute('aria-label','Đôi đèn cứu hộ');
@@ -37,7 +37,7 @@ export function rescue(){
   const [title,hint,buttons]=pad(q,s);
   const motion=animate&&!document.documentElement.classList.contains('low-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.dataset.port=id%4;
-  el.innerHTML=`<header>${btn('exit','‹ Đèn biển')}<b>Cứu hộ</b>${list?btn('back','Trở lại'):btn('list','Sổ '+total()+'/8')}</header>
+  el.innerHTML=`<header>${btn('exit','‹ '+source)}<b>Cứu hộ</b>${list?btn('back','Trở lại'):btn('list','Sổ '+total()+'/8')}</header>
   ${memory.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':''}
   ${list?`<section class="duo-book"><h2 tabindex="-1">Đàn bạn · ${total()}/8</h2>
   ${Array.from({length:8},(_,i)=>btn('go'+i,'<svg viewBox="-36 -30 72 60" aria-hidden="true">'+friend(i)+'</svg>'+(won(i)?'★ ':'')+bays[i%4][0]+' '+(i<4?1:2))).join('')}</section>`:
@@ -71,8 +71,9 @@ export function rescue(){
    el.querySelector('[data-sea=send]').focus();
   }
  };
- el.onclose=()=>el.remove();
+ el.onclose=()=>{el.remove();refresh();};
  const last=read('last');
  load(/^[0-7]$/.test(last)?+last:0);
  el.showModal();draw();
 }
+export {total as rescueCount};

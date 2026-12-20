@@ -29,7 +29,7 @@ export function restore(id,raw){
  }catch{/* Máy chưa có chuyến này. */}
  return fresh(0);
 }
-export function openPilot(port,audio,refresh){
+export function openPilot(port,audio,refresh,source='Chợ nổi'){
  const box=document.createElement('dialog');
  box.className='pt';box.setAttribute('aria-label','Hoa tiêu nhí');
  document.body.append(box);
@@ -70,7 +70,7 @@ export function openPilot(port,audio,refresh){
  }
  function draw(focus){
   box.dataset.port=id%4;
-  box.innerHTML=`<header>${btn('exit','‹ Chợ nổi')}${btn('light','Đèn biển')}${btn("parade","Đoàn rước"+(paradeCount()?" "+paradeCount()+"★":""))}${btn(list?'back':'list',list?'Về thuyền':'Bản đồ đèn')}</header>
+  box.innerHTML=`<header>${btn('exit','‹ '+source)}${btn('light','Đèn biển')}${btn("parade","Đoàn rước"+(paradeCount()?" "+paradeCount()+"★":""))}${btn(list?'back':'list',list?'Về thuyền':'Bản đồ đèn')}</header>
   ${memory.size?'<small>Máy chưa lưu được. Giữ thẻ này mở nhé.</small>':''}${list?chart():trip()}`;
   box.querySelector(focus?'[data-pilot="'+focus+'"]':note&&!list?'[role=status]':'h2')?.focus({preventScroll:true});
  }
@@ -117,3 +117,4 @@ export function openPilot(port,audio,refresh){
  const last=read('last');
  load(/^[0-7]$/.test(last)&&Number(last)%4===port?Number(last):port);
 }
+export {count as pilotCount};

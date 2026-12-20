@@ -14,7 +14,7 @@ export const blooms=()=>beds.filter((_,i)=>won(i)).length;
 const button=(k,label,attrs='')=>`<button data-dd="${k}" ${attrs}>${label}</button>`;
 const tag=i=>'ABCD'[i];
 
-export function openPond(port,audio,refresh){
+export function openPond(port,audio,refresh,source='Chợ nổi'){
  const box=document.createElement('dialog');
  box.className='dd';box.setAttribute('aria-label','Đầm đom đóm');
  document.body.append(box);
@@ -59,7 +59,7 @@ export function openPond(port,audio,refresh){
   </div></section>`;
  }
  function draw(focus){
-  box.innerHTML=`<header>${button('close','‹ Chợ nổi')}<b>Đầm đom đóm</b>${button(garden?'back':'garden',garden?'Về lá':'Vườn sen')}</header>
+  box.innerHTML=`<header>${button('close','‹ '+source)}<b>Đầm đom đóm</b>${button(garden?'back':'garden',garden?'Về lá':'Vườn sen')}</header>
    ${cache.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':''}
    ${garden?`<section class="dd-garden"><h2 tabindex="-1">Vườn sen · ${blooms()}/4 hoa</h2>${bank(id)}<div>
    ${beds.map(([name,,ending],i)=>button('bed'+i,lotus(i)+'<b>'+name+'</b><small>'+(won(i)?ending:'Chưa nở')+'</small>',won(i)?'':'class="dd-wait"')).join('')}</div></section>`:field()}`;

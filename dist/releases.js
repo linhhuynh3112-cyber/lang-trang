@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.25.0",date:"2026-12-20",title:"Hải đồ con nước",changes:["Mở Hải đồ ở Chợ nổi để đến thẳng sáu bến và xem dấu đã giành.","Chở hàng qua hai ngã rẽ. Khi nước đổi, tính lại độ sâu và khoảng trống dưới cầu để về nhà.","Gom bốn cờ trên máy và đổi con nước để thử tuyến mới."]},
  {version:"0.24.0",date:"2026-12-20",title:"Đôi đèn cứu hộ",changes:["Mở Chợ nổi, Hoa tiêu, Đèn biển rồi chọn Cứu hộ.","Phối hợp hai tháp để tìm phao. Khi phao trôi, báo hai góc mới để đón bạn.","Sưu tầm tám huy hiệu và đổi dòng nước để thử lại."]},
  {version:"0.23.0",date:"2026-12-20",title:"Đèn biển",changes:["Trong Chợ nổi, vào Hoa tiêu rồi mở Đèn biển.","Đặt thước vào đèn và đo góc từ cầu đến thuyền.","Khi có sương, xoay tia theo tin báo để đưa thuyền về. Đổi góc và tìm tám sao."]},
  {version:"0.22.0",date:"2026-12-17",title:"Tàu tre chở thư",changes:["Từ Bưu ảnh Chợ Mây, chọn Tàu tre để gửi thư đến bốn ga.","Gạt ghi, chọn phép tính làm trước rồi nhập số thư trên tàu.","Khi đường cũ đóng, tìm cách chở đủ thư qua đường khác. Sưu tầm tám vé trên máy."]},

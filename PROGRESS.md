@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hai-do-79"></a>
+## 20/12 · Mục 79 · [Hải đồ con nước](docs/79/README.md) · 0.25.0
+
+Sau [#146](https://github.com/linhhuynh3112-cyber/lang-trang/pull/146) và [#147](https://github.com/linhhuynh3112-cyber/lang-trang/pull/147), codex/hai-do-79 trên eb53027. [LT-046](AUDIT_BACKLOG.md#lt-046) giảm bốn lần chọn còn ba. Bấm bến trên hải đồ hoặc đi giao hàng. Thóc giống đổi từ nước lên 2 dm sang rút 3 dm, không lặp cờ. Trống hội sửa A vẫn giữ 11 và 16 ở B. Tải lại còn hai cờ, một huy hiệu cứu hộ, ví 28/20/8. Tự đánh giá đạt năm tiêu chí trong mô phỏng, 428/428, ngoại tuyến và bốn khổ. Chưa thử máy thật hay quan sát trẻ. Kiểm tra CI và trạng thái PR. Chỉ đóng LT-046 sau khi thử lại trên main.
+
 ## 20/12 · [Xác minh Mục 78](AUDIT_BACKLOG.md#cuu-ho-main)
 
 Sau #146 trên 1d49502, LT-045 đã xác minh. Còn bốn lần chọn để quay lại Cứu hộ. Ưu tiên [LT-046](AUDIT_BACKLOG.md#lt-046) cho Mục 79, tìm bến và học chọn luồng theo con nước.
