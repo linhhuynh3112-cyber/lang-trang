@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="lan-83"></a>
+## 20/12 · Sau [#155](https://github.com/linhhuynh3112-cyber/lang-trang/pull/155)
+
+Đã xác minh [LT-049](AUDIT_BACKLOG.md#pho-028) trên 464e87f. Tiếp theo là [LT-050](AUDIT_BACKLOG.md#lt-050), Mục 83 · Đêm múa lân. Viết phiếu trước khi sửa. So đường vào, số cách xếp điệu, sửa riêng, đổi số lần lặp và xem lại đêm hội.
+
 <a id="xe-82"></a>
 ## 20/12 · Mục 82 · [Xe hàng mùa gặt](docs/82/README.md) · 0.28.0
 
