@@ -9,7 +9,7 @@ Ngày 20/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-046](#lt-046) | Khó quay lại tuyến sông đang chơi | Đề xuất · Chờ kiểm tra | 79 · Hải đồ con nước |
+| P2 | [LT-047](#lt-047) | Chưa điều tiết được nước để giúp hai bên bờ | Đề xuất · Chờ kiểm tra | 80 · Cống nước Bến Tre |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-047
+
+**Đề xuất P2 · 20/12/2026 · bed198e** · Chromium 131, 768 × 1024, ngoại tuyến. Hải đồ → Thóc giống, qua Ruộng và Tháp. Khi nước lên 2 dm, thử về theo lối cũ. Cầu đỏ báo vướng, có thể đổi đường và tính hai số nhưng không thể thử hạ mực nước hay thấy nước chuyển đi đâu. Trống hội cũng chỉ có một tuyến đúng mỗi chiều. Ưu tiên vì trẻ đã biết đọc số đo, có thể vận dụng để chủ động giữ nước cho cả ghe và ruộng.
+
+- Sau 79, [phiếu 80](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/cong-nuoc-80/docs/80/README.md). Chuyển nước giữa ba khoang, mỗi lần thấy một bên giảm và bên kia tăng. Chọn việc giúp trước, dự tính biến động, thử sai, sửa riêng một cống, tải lại giữ phần đúng, đổi thứ tự và kiểm tra không lặp dấu. Không sửa luật Hải đồ. Chờ kiểm tra nhánh và main.
+
 ### LT-046
+
+**Đã xác minh trên bed198e ngày 20/12/2026** sau [#148](https://github.com/linhhuynh3112-cyber/lang-trang/pull/148). Xem [lượt chơi](#hai-do-main) và [phiếu 79](docs/79/README.md). Giữ ghi nhận gốc.
 
 **Đề xuất P2 · 20/12/2026 · 1d49502** · Chromium 131, 768 × 1024, ngoại tuyến. Báo sai hướng B ở Cồn Cát, thoát, tải lại từ sân. Muốn sửa một số phải nhớ bốn nút Chợ nổi → Hoa tiêu → Đèn biển → Cứu hộ. Không thấy sổ cứu hộ trên đường vào chợ. Bài vẫn giữ, nhưng sau mỗi lần ngắt quãng trẻ phải tìm qua ba hoạt động khác.
 
@@ -424,6 +432,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**20/12/2026 · 08:57 · bed198e** · LT-018, Chromium SwiftShader nắng hạt 153, 12 giây mỗi cảnh. Làng mới chưa xây thêm có 8 người, gần nhất 0,833 và 0,836 đơn vị ở 390 và 768. Làng thử thêm năm nhà có 33 người, gần nhất 0,573 cả hai khổ. Có chen hình ở làng đông, không gặp trùng tọa độ trong 197 mẫu. Không gộp nguyên nhân.
 
 **20/12/2026 · 08:04 · 1d49502** · LT-018, Chromium SwiftShader, nắng hạt 153, mỗi cảnh 12 giây. 390 và 768, làng mới 8 người cách gần nhất 0,838 và 0,840 đơn vị. Làng thử thêm năm nhà, 33 người còn 0,573 ở cả hai khổ. Có chen hình theo góc nhìn, không trùng tọa độ trong 235 mẫu. Chưa suy ra cùng nguyên nhân. Giữ trạng thái.
 
@@ -1221,3 +1231,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 
 - Sau #146, Chromium 131, hồ sơ riêng 768 × 1024, ngoại tuyến 2D. Cồn Cát nâng B trước rồi hạ A. Phao trôi, báo 60° cả hai tháp, được nhắc đọc ngược B. Thoát và tải lại giữ A, chỉ sửa B thành 120°, rùa về đàn. Đổi dòng báo 120° và 60° vẫn 1/8. Đá Bạc 2 giữ A sửa B bằng chuột, nhập 30° và 60° bằng phím, chim về tổ. Tải lại 2/8, ví 28/20/8.
 - LT-045 đạt mô phỏng. Toán 4 Kết nối tập một B7 tr.23–25, B8 tr.26. Đọc góc theo mốc đổi bên khó hơn nhận dạng, dò tia vẫn có thể, cần quan sát trẻ giải thích vì sao đổi số. Hoạt cảnh đoàn tụ rõ, dấu tiến bộ khó tìm khi rời biển (LT-046). Sân 3D riêng ở LT-018, còn che hình trong đám đông. 426/426, thử ngoại tuyến hai khổ đạt. Chưa đo máy thật, iOS (LT-016), trình đọc màn hình hay học sinh.
+
+<a id="hai-do-main"></a>
+### 20/12/2026 · 08:57 giờ Việt Nam · 0.25.0 · bed198e
+
+- Chromium 131 ngoại tuyến, hồ sơ thử riêng 768 × 1024, dự phòng 2D. Cồn Cát báo sai B, tải lại, Chợ nổi → Hải đồ → Cứu hộ còn hai số 60°, đổi B thành 120°, sổ 1/8. Thóc giống chọn A trước B, nước lên 2 dm vướng cầu, đổi B. Tải lại giữ 7 và 14, sửa 14 thành 10. Nước rút 3 dm chọn B trước A, gửi 7 và 16 vẫn một cờ. Trống hội sửa riêng A giữ 11 và 16. Tải lại 2/4, ví 28/20/8. LT-046 đạt mô phỏng.
+- Toán 4 Kết nối tập một B2 tr.9, cộng trừ số nhỏ dễ hơn sách, phối hợp hai giới hạn là vận dụng riêng. Có thể dò cửa, cần tính hai số khi về. Màu đỏ kèm tên cửa, thuyền đi đúng nhánh, khó thấy tác động ngoài bến (LT-047). Chạm, chuột và phím dùng được. 428/428, cập nhật ngoại tuyến hai khổ qua. Sân 3D thử riêng ở LT-018. Chưa đo nhiệt, thử iOS thật (LT-016), trình đọc màn hình hay quan sát trẻ.
