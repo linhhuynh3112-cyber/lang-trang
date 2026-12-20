@@ -1,3 +1,5 @@
+import {rescue,badges} from "./courtyard.js";
+const gate=()=>button("rescue","Đội cứu hội · "+badges()+"/4");
 import {preferences} from './preferences.js';
 import {itinerary,recollect,times,piers,fairs,gifts,reasons,questions,rounds} from './ferry-grade4.js';
 import {begin,mistake,wrongSlot,restore,problem,advance} from './ferry-game.js';
@@ -23,7 +25,7 @@ const line=l=>l.order.map(i=>l.words[i]).join(', ')+'.';
 function menu(stamps){
  const door=i=>button('go'+i,(read(i)&&restore(i,read(i)).step<5?'↪ ':'')+fairs[i]+(stamps.includes(i)?' ★':''));
  return title('Đò hẹn ngày hội')+status('Giúp Mầm đón hai bạn mang đồ diễn, rồi đưa cả nhóm tới hội. Đọc vé để chọn giờ và bến.')+
-  pair(door(0),door(1))+pair(door(2),door(3));
+  pair(door(0),door(1))+pair(door(2),door(3))+gate();
 }
 function panel(id,q,s,note,page,slot){
  if(s.step===4){
@@ -43,7 +45,7 @@ function panel(id,q,s,note,page,slot){
   return title(page===null?'Đến hội! Kỉ vật · '+gifts[id]:'Nhật kí · '+['Bạn thứ nhất','Bạn thứ hai','Hẹn cũ','Hẹn mới'][page])+
    status(note||(page===null?'Hai bạn đã kịp giờ diễn. Kể lại chuyến đi của em nhé!':line(q.legs[page])))+
    pair(button('page',page===null?'Xem hành trình':page===3?'Về đích':'Trang sau'),button('again','Vé khác'))+
-   button('shelf','Xem các kỉ vật');
+   pair(button('shelf','Xem các kỉ vật'),gate());
  }
  const {words,order,ask}=q.legs[s.step];
  const heading=['Đón bạn thứ nhất','Đón bạn thứ hai','Tìm điểm diễn',reasons[q.change]][s.step];
@@ -82,6 +84,7 @@ export function openFerry(audio,refresh,initial){
  }
  function act(k){
   note='';
+  if(k==='rescue'){rescue(audio,()=>draw(k),id);return;}
   if(k==='exit'){el.close();return;}
   if(k==='list'||k==='shelf'){const prev=id;id=null;draw('go'+prev);return;}
   if(k.startsWith('go')){load(+k.at(-1));draw();return;}
