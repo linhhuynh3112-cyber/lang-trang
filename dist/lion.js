@@ -1,3 +1,4 @@
+import {openShadow,collection} from './shadow.js';
 import {preferences} from './preferences.js';
 import {shows,score} from './lion-grade4.js';
 import {moves,choose,start,hint,sum,restore,performanceSteps,explain,total} from './lion-game.js';
@@ -25,7 +26,7 @@ function panel(id,q,s,note,playing){
   +'<div class="lan-track">'+s.steps.map((x,i)=>'<span>'+(i+1)+' · '+moves[x]+'<br>'+'●'.repeat(x+2)+'</span>').join('')+'</div>'
   +'<b class="lan-turn"></b>'+btn('stop','Dừng xem');
  if(s.stage===2)return title(shows[id][0]+' đã lên đèn!')+message(q.beats+' × '+q.times+' + '+q.end+' = '+total(q)+' nhịp')
-  +'<div>'+btn('replay','Xem lại')+btn('again','Đổi bài')+'</div>'+btn('next','Ghé '+shows[(id+1)%4][0]);
+  +'<div>'+btn('replay','Xem lại')+btn('again','Đổi bài')+'</div>'+btn('next','Ghé '+shows[(id+1)%4][0])+btn('shadow','Đèn kéo quân · '+collection()+'/4');
  if(s.stage===1)return title('Diễn '+q.times+' lượt rồi kết '+q.end+' tiếng một lần.')
   +message('Cả buổi bao nhiêu nhịp?')
   +'<b>'+q.beats+' × a + '+q.end+' = '+(s.digits||'?')+' &nbsp; (a = '+q.times+')</b>'
@@ -88,6 +89,7 @@ export function openLion(audio,refresh,initial=null){
   note='';
   if(k==='exit'){cancel();el.close();return;}
   if(k==='list'){cancel();const prev=id;id=null;draw('go'+prev);return;}
+  if(k==='shadow'){openShadow(audio,()=>draw(k),id);return;}
   if(k==='next'){load((id+1)%4);draw();return;}
   if(k.startsWith('go')){load(+k.at(-1));draw();return;}
   if(k==='stop'){cancel();draw(s.stage===2?'replay':'try');return;}
