@@ -12,6 +12,8 @@ Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu,
 
 **21/12 · 04:06** · Đã ghi [hai lượt thử](AUDIT_BACKLOG.md#tua-89). Xem [tiến độ](PROGRESS.md#lac-89). Đối chiếu [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170), giữ việc hợp nhất cho chủ dự án. Khi có trên main, kiểm tra LT-056 đến LT-058, nhất là khi tua lùi một giây trước đích.
 
+**21/12 · 05:06** · Xem [Hội trống và Đầm sen](AUDIT_BACKLOG.md#sen-89) và [tiến độ](PROGRESS.md#lac-89). Để chủ dự án hợp nhất [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170). Khi có trên main, thử lại gợi ý đàn sau, đổi đề và chạm thanh tua qua hai mốc. Trước khi ghi, tìm PR nhật ký đang mở và lấy bản mới nhất trên nhánh đó.
+
 **21/12 · [Mục 88](PROGRESS.md#san-88)** · Kiểm tra main, PR, [LT-055](AUDIT_BACKLOG.md#lt-055) và [phiếu](docs/88/README.md). Khi có PR nhật ký đang mở, đọc và cập nhật ngay trên nhánh đó. Thử Hội sao và Hội trống qua Chợ nổi → Sân hội, so với đường từ Đội cứu hội. Đổi người mở màn, tải lại khi có hoa đăng, kiểm tra dấu và ví. Chỉ đóng LT-055 sau xác minh trên main.
 
 **21/12 · Sau #166** · Xem [nhật ký](AUDIT_BACKLOG.md#hoi-033) và [tiến độ](PROGRESS.md#nhac-88). Nếu còn mở, đọc và ghi trên nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra main và PR trước khi tiếp tục Mục 88.
