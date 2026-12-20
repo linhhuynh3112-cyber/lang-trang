@@ -36,6 +36,16 @@ const guide=[
  'Đổi đường về để vẫn kịp trăng.',
  'Đàn vàng cần lối riêng ở chặng 1 và 2. Chặng 3 đã giữ sẵn.'
 ];
+function hint(q,{step,path,first}){
+ if(step===2){
+  const a=q.legs[0][first[0]],b=q.legs[1][first[1]];
+  return path[0]===first[0]
+   ? 'Đàn trước đi '+a+' + '+b+' giây. Đổi chặng 1 rồi tìm chặng 2 sao cho tổng không đổi.'
+   : 'Đàn trước đi '+a+' + '+b+' giây. Chặng 1 của em mất '+q.legs[0][path[0]]+' giây. Cộng thêm bao nhiêu để bằng nhau?';
+ }
+ if(step===1)return 'Đổi hai mốc ra giây. Lấy giờ trăng trừ giờ trống rồi trừ thời gian gió cản để tìm chặng 3.';
+ return '1 phút = 60 giây. Cộng hai chặng đầu để so với giờ trống. Từ trống đến trăng còn bao nhiêu giây?';
+}
 export function flock(audio,back,initial=null){
  const el=document.createElement('dialog');
  el.className='mt lc';el.setAttribute('aria-label','Cánh Lạc gọi trăng');
@@ -65,7 +75,7 @@ export function flock(audio,back,initial=null){
    controls='<div>'+lands.map((name,i)=>btn('g'+i,name+(won(i)?' ✦':''))).join('')+'</div>';
   }else{
    title=marks(q);
-   const wind=s.step?'Gió cộng '+q.wind+' giây vào chặng 3. ':'';
+   const wind=s.step===1?'Gió cộng '+q.wind+' giây vào chặng 3. ':'';
    if(air)body='Đang bay thử…';
    else if(done){
     const pair=p=>spans(q,p,true).slice(0,2).join(' + ');
@@ -125,7 +135,7 @@ export function flock(audio,back,initial=null){
   if(k==='end'){if(air)finish();return}
   if(air||!sync())return;
   if(k==='play'||k==='fly'){fly();return}
-  if(k==='help'){draw('1 phút = 60 giây. Cộng hai chặng đầu để so với giờ trống. Từ trống đến trăng còn bao nhiêu giây?');return}
+  if(k==='help'){draw(hint(q,s));return}
   if(k==='again'){s=fresh(1-s.round,true);q=flight(id,s.round);save();draw();return}
   const i=Number(k[1]),j=Number(k[2]);
   s.path[i]=j;save();audio.feedback('wood');draw('',k);

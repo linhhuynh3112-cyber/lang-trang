@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='a0ec24e2c3eff93a';
+const version='08edf428684e10b8';
 const release={"version":"0.35.0","date":"2026-12-21","title":"Cánh Lạc gọi trăng","changes":["Vào Sân hội hoặc gọi chim Lạc sau buổi diễn.","Ghép ba chặng để qua trống và đón trăng đúng lúc.","Vượt gió, dẫn hai đàn về bằng hai lối và thắp đèn ở bốn miền."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -467,7 +467,7 @@ const assets={
  "lac-game.js": "sha256-GEq/Ro0KJGErTV3x0GJdHDAy8n1ebkeE9oJCsao27aQ=",
  "lac-grade4.js": "sha256-h8+DzyyRV9OZ3Rb4jz77QRQs+Vv2vz5tOJanOhLTiA4=",
  "lac.css": "sha256-ImQkXxgt+DXHEIYrmuGdsZGLpuGrvKi4rzzfArCWho0=",
- "lac.js": "sha256-1Un/WbX8QC6bpxOHRyXJ3ASXlSYesRH9hFbOvhWTSgg=",
+ "lac.js": "sha256-zMY3cYmd22uXicW3COlirCWhSkH3Hjhs+gVjK9ozyro=",
  "landscape.js": "sha256-S82aqi4n7ybJ6bhed5/53vJBemcgLpfVstTdQIJwW+8=",
  "lantern-duo.js": "sha256-8WliMQkrkf0dtkT+ab2CQKU+6Vlif53wVLoLl7qMUDA=",
  "lantern-trail.js": "sha256-0AGOWmeyhcdztNEgsN+83pYJQOH6J0cKMs7LeMPwwOM=",

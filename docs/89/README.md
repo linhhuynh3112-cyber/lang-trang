@@ -65,3 +65,17 @@ Dựa trên world-benchmark, Chromium 131 Linux SwiftShader, cùng cảnh hạt 
 Chế độ tiết kiệm cao hơn ở 768 và khi giảm CPU. Mã dựng làng giữ nguyên và phép đo này chỉ tải cảnh làng. Chưa xác định nguyên nhân dao động, chưa thể quy cho bản đồ bay hay suy ra FPS máy thật. **Chưa thử** iPhone, Android tầm trung 10 phút theo [quy trình](../../QUALITY_STANDARDS.md#thiet-bi) hoặc [học sinh](../../QUALITY_STANDARDS.md#quan-sat).
 
 Node 22.16, npm test 447/447 → 449/449. Kiểm tra đủ 27 tổ hợp mỗi lượt trước và sau gió ở cả tám đề. node checks/offline.mjs --check đạt. tempo-smoke, courtyard-smoke, lac-smoke qua 390 × 844, 768 × 1024, 844 × 390 và 1280 × 800. Không thấy lỗi console trong lac-smoke. offline-smoke qua hai khổ dọc với cập nhật giả lập, giữ bản lưu cả khi đang có câu chưa trả lời.
+
+### Bảo trì trong #170 · LT-056 · Phiếu ngày 21/12 trước khi sửa
+
+Ở Vịnh ngọc và Ruộng bậc thang trên ea30944, khi chặng 3 đã khóa, “Xem cách tính” vẫn hỏi thời gian từ trống đến trăng. Trẻ cần tìm hai số hạng khác có cùng tổng. Trong 60 giây đầu khi dẫn đàn sau, mở trợ giúp ngay và sau khi đổi nhánh đầu. So cùng cảnh trước và sau. Cả hai lần phải hướng về mốc trống, không cho sẵn đáp án, không đổi lựa chọn, vẫn giữ chặng cuối. Kiểm tra riêng lúc có gió khi còn được đổi chặng 3, tải lại, đổi đề và dấu đã nhận.
+
+**Chơi lại ngoại tuyến, Chromium 131 Linux, hạt 160** · 390 × 844, qua Hội diều. Đến trống lúc 120 giây, đổi 55 thành 45 để kịp 110. Gió ngược khiến đường cũ mất 200 giây. Tải lại rồi đổi riêng 70 thành 50. Thử trùng lối bị nhắc. Cùng nút trợ giúp, trước hỏi về đoạn đã khóa, sau nhắc đổi nhánh đầu và giữ tổng. Chọn 40, mở lại gợi ý, tự tìm 70 để bằng 65 + 45. Nhận Ngọc biển sau 180 giây.
+
+![Vịnh ngọc, từ trái qua phải là trước sửa, sau sửa, đổi nhánh và mở lại kết quả](goi-y-vinh.jpg)
+
+**Biến thể 768 × 1024** · 45 + 50 = 60 + 35. Gió cản 10 giây, thay 55 bằng 45. Chọn Gió mới, 55 + 50 = 40 + 65. Cùng chọn 40 giây đầu như ở Vịnh ngọc nhưng cần số hạng khác. Tải lại còn Lúa vàng, 1/4, ví 28/20/8 ở mỗi hồ sơ. Cả hai miền đều gợi đúng việc ở hai thời điểm, giữ nhánh đã chọn. Vẫn có thể thử dần. Chưa quan sát trẻ tự giải thích.
+
+![Ruộng bậc thang, hàng trên trước và sau khi sửa rồi đổi nhánh, hàng dưới kết quả và đề khác](goi-y-ruong.jpg)
+
+Node 22.16, 449/449, danh sách ngoại tuyến và offline-smoke hai khổ đạt. lac-smoke kiểm tra từng gợi ý, nút đã chọn, thoát và quay lại. Lượt đầu hết thời gian chờ ở Gió mới 768 × 1024 khi thao tác liên tiếp. Đã kiểm tra màn kỉ vật trước khi dùng Enter đổi đề, chạy lại đạt cả bốn khổ. Đã thử riêng Gió mới bằng chạm khi chơi. Chưa xác định nguyên nhân lần chờ đó hoặc kiểm tra trên máy thật.
