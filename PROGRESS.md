@@ -1,6 +1,10 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+## 20/12 · [Gỗ sửa tháp](AUDIT_BACKLOG.md#go-thap)
+
+Trên a777dc6, đổi chiều con nước vẫn một cờ. LT-018 không trùng tọa độ trong mẫu. [LT-047](AUDIT_BACKLOG.md#lt-047) còn chờ Mục 80, chưa nghiệm thu.
+
 ## 20/12 · [Xác minh Mục 79](AUDIT_BACKLOG.md#hai-do-main)
 
 Sau #148 trên bed198e, LT-046 đã xác minh. Tiếp tục [LT-047](AUDIT_BACKLOG.md#lt-047) ở Mục 80 để trẻ tự điều tiết nước, tính tác động lên ghe và ruộng.

@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · Sau #149** · [Gỗ sửa tháp](AUDIT_BACKLOG.md#go-thap) đã thử. Đọc đầu nhánh PR audit còn mở trước khi cập nhật. Tiếp tục bản dở codex/cong-nuoc-80, kiểm tra PR và [LT-047](AUDIT_BACKLOG.md#lt-047) trước khi sửa.
+
 **20/12 · Sau #148** · Đã [xác minh Hải đồ](AUDIT_BACKLOG.md#hai-do-main). Kiểm tra codex/cong-nuoc-80 và [LT-047](AUDIT_BACKLOG.md#lt-047). Ưu tiên đọc và cập nhật AUDIT_BACKLOG.md trên nhánh PR nhật ký còn mở.
 
 **20/12 · [Mục 79](PROGRESS.md#hai-do-79)** · [#147](https://github.com/linhhuynh3112-cyber/lang-trang/pull/147) đã vào eb53027. Đọc [nhật ký](AUDIT_BACKLOG.md#lt-046) và ưu tiên phiên bản trên nhánh PR audit đang mở nếu có. Kiểm tra codex/hai-do-79. Sau hợp nhất, từ sân vào Chợ nổi → Hải đồ → Cứu hộ, kiểm tra bài dở. Chơi lại [Thóc giống và Trống hội](docs/79/README.md) khi nước lên và rút, thử nhập sai, thoát, giữ phần đúng và so cờ với ví trước khi đóng LT-046. LT-016 chờ iOS thật.
