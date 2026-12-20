@@ -8,6 +8,8 @@
 
 **21/12 · 02:07** · [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) còn mở. [LT-056](AUDIT_BACKLOG.md#lt-056) đã chơi trên nhánh. [LT-057](AUDIT_BACKLOG.md#lt-057) là lỗi trợ giúp ở chặng đã khóa, bảo trì trong Mục 89 tại d16b91c. 449/449, bốn khổ mô phỏng. Chờ chủ dự án hợp nhất và xác minh lại trên main. Chưa chuyển mục.
 
+**21/12 · 04:06** · [LT-058](AUDIT_BACKLOG.md#lt-058), bảo trì trong Mục 89, [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) tại 84898b3. Khi tua, đèn và lời báo theo mốc trống và trăng. 449/449, bốn khổ mô phỏng. Chờ xác minh trên main.
+
 <a id="san-88"></a>
 ## 21/12 · Mục 88 · [Nhạc trưởng hội làng](docs/88/README.md) · 0.34.0
 
