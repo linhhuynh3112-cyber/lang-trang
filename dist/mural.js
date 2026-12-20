@@ -1,3 +1,4 @@
+import {openFerry,tickets} from './ferry.js';
 import {preferences} from './preferences.js';
 import {people,actions,streets,script,endings} from './mural-grade4.js';
 import {begin,sentence,target,error,restore} from './mural-game.js';
@@ -19,10 +20,11 @@ const press=b=>'aria-pressed="'+b+'"';
 const title=t=>'<h2 tabindex="-1">'+t+'</h2>';
 const status=t=>'<p role="status" tabindex="-1">'+t+'</p>';
 const row=(a,b)=>'<div>'+a+b+'</div>';
+const ferry=()=>button('ferry','Đò hẹn ngày hội · '+tickets()+'/4');
 function menu(all){
  const door=i=>button('go'+i,(all[i]?'★ ':read(i)?'↪ ':'')+streets[i]);
  return title('Tranh làng biết kể')+status('Mầm muốn treo tranh ngày hội. Ghép câu để tranh chuyển động, rồi kể đoạn kết của em.')+
-  row(door(0),door(1))+row(door(2),door(3));
+  row(door(0),door(1))+row(door(2),door(3))+ferry();
 }
 function panel(q,s,note,page){
  const {step,pair,cut}=s;
@@ -37,7 +39,7 @@ function panel(q,s,note,page){
   return title(page===3?'Tranh đã treo!':'Xem lại · Cảnh '+(page+1))+
    status(note||(page===3?endings[pair[1]]:'Đọc câu và so với cảnh tiếp theo.'))+
    row(button('page',page===3?'Xem từ đầu':'Cảnh sau'),button('edit','Đổi kết'))+
-   row(button('again','Câu mới'),button('next','Ghé '+streets[(q.id+1)%4]));
+   row(button('again','Câu mới'),button('next','Ghé '+streets[(q.id+1)%4]))+ferry();
  }
  const choices=(arr,i)=>'<div class="mu-options">'+arr.map((_,j)=>{
   const n=(j+s.round+q.id+i)%4;
@@ -71,6 +73,7 @@ export function openMural(audio,refresh,initial=null){
  }
  function act(k){
   note='';
+  if(k==='ferry'){openFerry(audio,()=>draw(k),id);return;}
   if(k==='exit'){el.close();return;}
   if(k==='list'){const prev=id;id=null;draw('go'+prev);return;}
   if(k.startsWith('go')||k==='next'){load(k==='next'?(id+1)%4:+k.at(-1));draw();return;}

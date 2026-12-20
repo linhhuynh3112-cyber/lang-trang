@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.32.0",date:"2026-12-20",title:"Đò hẹn ngày hội",changes:["Vào Tranh làng, đọc vé và đưa hai bạn tới hội.","Tìm trạng ngữ, chọn giờ và bến rồi xử lý lời nhắn đổi hẹn.","Kể lại hành trình và giữ bốn kỉ vật trên trình duyệt."]},
  {version:"0.31.0",date:"2026-12-20",title:"Tranh làng biết kể",changes:["Từ Hải đồ hoặc Đèn kéo quân, kể chuyện bằng tranh ở bốn phố.","Tách câu rồi đổi người, đổi việc để tranh chuyển động.","Tự chọn đoạn kết và xem lại bốn cảnh."]},
  {version:"0.30.0",date:"2026-12-20",title:"Đèn kéo quân",changes:["Từ Hải đồ hoặc sau điệu lân, làm mặt đèn cho bốn phố.","Chỉnh khung để dùng hết dây viền, rồi tìm cạnh còn thiếu khi đổi khung treo.","Xem bóng giấy chạy trên đèn và sưu tầm bốn hình trên trình duyệt."]},
  {version:"0.29.0",date:"2026-12-20",title:"Đêm múa lân",changes:["Từ Chợ nổi → Hải đồ hoặc sau khi giao hàng, góp một tiết mục cho bốn phố.","Xếp ba động tác, xem thử rồi tính số nhịp cho cả buổi diễn.","Đổi bài và thắp bốn đèn trên trình duyệt."]},
