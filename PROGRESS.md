@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="xe-82"></a>
+## 20/12 · Sau [#153](https://github.com/linhhuynh3112-cyber/lang-trang/pull/153)
+
+Đã xác minh [LT-048](AUDIT_BACKLOG.md#mua-gat) trên 1eb187b. Ưu tiên [LT-049](AUDIT_BACKLOG.md#lt-049) trong Mục 82 · Xe hàng mùa gặt. Viết phiếu trước khi sửa, thử hai chiều giữa địa chỉ và vị trí, đổi số, sửa riêng và giữ tiến trình.
+
 <a id="mang-81"></a>
 ## 20/12 · Mục 81 · [Máng tre bản Mây](docs/81/README.md) · 0.27.0
 

@@ -9,7 +9,7 @@ Ngày 20/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-048](#lt-048) | Tự dẫn nước đến hai thửa trên sườn núi | Đề xuất · Chờ kiểm tra | 81 · Máng tre bản Mây |
+| P2 | [LT-049](#lt-049) | Giao sản vật theo số nhà sau mùa gặt | Đề xuất · Chờ kiểm tra | 82 · Xe hàng mùa gặt |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-049
+
+**Đề xuất P2 · Phát hiện và kiểm tra 20/12/2026 lúc 13:58 · main 1eb187b** · Chromium 131 ngoại tuyến 390 × 844. Chợ nổi → Hải đồ → Máng tre bản Mây, tưới sen rồi lúa. Sau khi nhận dấu chỉ có thể đổi thứ tự, đổi vụ hoặc rời bản. Lúa và sen không đến tay người cần. Ưu tiên vì có thể nối thành quả với một quyết định mới và luyện thêm cách đọc số nhà theo dãy chẵn, lẻ.
+
+Mục 82 sau [81](docs/81/README.md). Cho xem địa chỉ rồi chọn nhà, đổi hướng và tự tính lại số từ vị trí. Đạt khi sai dãy và sai vị trí được giải thích riêng, sửa được một nơi, thấy nhà nhận hàng, chơi lại với số khác, tải lại không lặp dấu. Giữ phần tưới, kho, cấu trúc tệp làng. Chờ kiểm chứng nhánh rồi main.
+
 ### LT-048
+
+**Đã xác minh · 20/12/2026 13:58 · main 1eb187b** · Sau [#153](https://github.com/linhhuynh3112-cyber/lang-trang/pull/153), [chơi ngoại tuyến](#mua-gat) cả hai thứ tự và vụ khác, giữ thửa đã tưới và dấu.
 
 **Đề xuất P2 · Phát hiện và kiểm tra 20/12/2026 lúc 12:58 · main a1321a4** · Chromium 131 ngoại tuyến 768 × 1024. Chợ nổi → Hải đồ → Cống nước → Cồn Én rồi Xóm Dừa. Bơm đủ nước, đổi vụ. Trẻ đã điều tiết được ba khoang, nhưng đường nước cố định và cảnh hai xóm rất giống nhau. Ưu tiên vì sau khi biết tính ngược, trẻ có thể tự lập kế hoạch và thấy hệ quả dài hơn một lượt bơm.
 
@@ -442,6 +450,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**20/12/2026 13:58 · 1eb187b** · [Hai mật độ](#mua-gat) đều chưa thấy trùng tọa độ. Làng đông có người đứng gần hơn, chưa quy chung nguyên nhân.
 
 **20/12/2026 12:58 · a1321a4** · [Hai mật độ](#hai-xom) không tái hiện trùng vị trí. Khoảng cách gần nhất giảm từ 0,835 xuống 0,573 khi làng đông. Chưa suy ra nguyên nhân chung.
 
@@ -1264,3 +1274,10 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Chromium 131, 768 × 1024, 2D ngoại tuyến, hạt 147, chạm, chuột và phím. Cồn Én dùng 5 và 8 khiến ghe thiếu 1 dm. Sửa 6, tải lại còn 6 và 8, sửa riêng 9. Bơm đến 6/6/9 rồi nước rút còn 4/6/7. Xóm Dừa 9/9/3, bơm một lần 1 dm từ hồ sang ruộng, ghe vẫn 9. Mưa đưa 5/8/8 lên 6/8/10. Đổi thứ tự, sang vụ và tải lại vẫn 3/8, kho 28/20/8.
 - Toán 4 Kết nối tập một Bài 2 tr.9, phép cộng trừ dễ hơn sách, phối hợp hai phép ngược là vận dụng riêng. Không dùng lại được cặp số cũ. Vạch và tên khoang hỗ trợ tự sửa, có thể dò. Thuyền và mực nước phản hồi rõ nhưng hệ quả ngắn, thiếu cảnh phân biệt từng xóm so với Hội đèn. Chọn LT-048.
 - WebGL SwiftShader hạt 153 nắng, 12 giây mỗi cảnh ở 390 × 844 và 768 × 1024. Làng mới 8 người, 111 và 75 mẫu, gần nhất 0,835 và 0,836. Thêm năm nhà, 33 người, 118 và 64 mẫu, gần nhất 0,573 mỗi khổ. Không trùng tọa độ trong mẫu. 430/430, kiểm tra danh sách và chạy thử ngoại tuyến đạt. Chưa đo tốc độ máy thật, thử iOS hoặc quan sát trẻ.
+
+<a id="mua-gat"></a>
+### 20/12/2026 · 13:58 giờ Việt Nam · 0.27.0 · 1eb187b
+
+- Hạt 156, Chromium 131 mô phỏng 390 × 844, 2D ngoại tuyến, chạm, chuột và phím. Sen trước dùng 24 m. Thử 20 bị báo vượt tổng 36. Sửa rồi tải lại giữa chừng còn chữ số 1 và sen, nhập tiếp 2. Đảo thứ tự dùng 16 và 20. Dốc Gió chặn nhánh cụt, thử 18 và 12 rồi 27 và 29. Tải lại vẫn 3/8 dấu, ví 28/20/8.
+- Toán 4 Kết nối tập một Bài 2 tr.9. Số nhỏ dễ hơn sách, đổi thứ tự buộc tính lại phần dùng chung. Dấu cộng, phép đối chiếu và màu nước giúp tự sửa. Sau thu hoạch cảnh dừng ở hai thửa, thiếu người nhận so với động cơ giúp dân làng. Chọn LT-049, dựa vào Bài 3 tr.12.
+- WebGL SwiftShader hạt 153 nắng, 12 giây mỗi cảnh, 390 × 844 rồi 768 × 1024. Làng mới 8 người, 134 và 71 mẫu, gần nhất 0,829 và 0,838. Thêm 5 nhà, 33 người, 122 và 61 mẫu, gần nhất 0,573 cả hai. Không trùng trong 388 mẫu. 432/432 và kiểm tra danh sách ngoại tuyến đạt. Chưa đo máy thật, iOS, trình đọc màn hình hoặc quan sát trẻ.
