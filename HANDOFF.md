@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · [Mục 82](PROGRESS.md#xe-82)** · [Phiếu Xe hàng mùa gặt](docs/82/README.md) sau #154. Đối chiếu PR và main trước khi tiếp tục. Chợ nổi → Hải đồ → Máng tre bản Mây → Xe hàng mùa gặt hoặc Chở mùa về khi tưới xong. Thử đổi kiện, sửa riêng một biển và tải lại ngoại tuyến. Chạy node tools/courier-smoke.mjs và node tools/flume-smoke.mjs với dist phục vụ ở cổng 8000. Chỉ khép [LT-049](AUDIT_BACKLOG.md#lt-049) sau xác minh trên main. Đọc và cập nhật đúng nhánh PR nhật ký nếu có bản mới hơn.
+
 **20/12 · Sau #153** · Đã thử [Máng tre](AUDIT_BACKLOG.md#mua-gat). Kiểm tra GitHub trước khi bắt đầu [Mục 82](PROGRESS.md#xe-82). Đọc bản mới nhất trên nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng” nếu còn mở, cập nhật cùng PR.
 
 **20/12 · Sau #152** · [Máng tre bản Mây](docs/81/README.md) trên codex/mang-tre-81. Đối chiếu [tiến độ](PROGRESS.md#mang-81) và GitHub. Nếu còn mở, xử lý trong cùng PR. Sau hợp nhất, kiểm tra Bản Mây hai thứ tự và Dốc Gió trên main. Đọc bản [nhật ký](AUDIT_BACKLOG.md#lt-048) mới nhất trong PR audit nếu có, cập nhật LT-048 sau khi thử.

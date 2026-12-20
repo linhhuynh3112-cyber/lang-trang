@@ -1,3 +1,4 @@
+import {openCourier,stamps} from './courier.js';
 import {preferences} from './preferences.js';
 import {hamlets} from './flume-grade4.js';
 import {field,begin,options,install,planning,complete,length,release,recover} from './flume-game.js';
@@ -15,7 +16,7 @@ export const stars=()=>Array.from({length:8},(_,i)=>i).filter(won).length;
 const btn=(k,title,attrs='')=>`<button data-mt="${k}" ${attrs}>${title}</button>`;
 const crops=['Lúa','Sen'];
 function menu(){
- return `<h2 tabindex="-1">Em tưới gì trước?</h2><p>Nối máng từ guồng. Chia tre cho cả hai thửa.</p>
+ return `<h2 tabindex="-1">Chia tre tưới hai thửa. Tưới gì trước?</h2>${btn('bike','Xe hàng mùa gặt · '+stamps()+'/8')}
  ${hamlets.map(([name],i)=>`<div>${[i,i+4].map(j=>btn('go'+j,(won(j)?'★ ':read(j)?'↪ ':'')+name+'<br>'+crops[Number(j>=4)]+' trước')).join('')}</div>`).join('')}`;
 }
 function nodes(q,s){
@@ -34,7 +35,7 @@ function nodes(q,s){
 }
 function task(q,s,note){
  if(complete(s))return `<h2 tabindex="-1">Lúa chín, sen nở!</h2><p role="status">${note||hamlets[q.place][0]} · ${stars()}/8 dấu</p>
- <div>${btn('other','Đảo thứ tự')}${btn('again','Vụ mới')}</div>${btn('exit','Về Hải đồ')}`;
+ <div>${btn('other','Đảo thứ tự')}${btn('again','Vụ mới')}</div><div>${btn('bike','Chở mùa về')}${btn('exit','Về Hải đồ')}</div>`;
  const target=crops[q.targets[Number(!!s.built.length)]];
  if(planning(s))return `<h2 tabindex="-1">${crops[q.first]} đã đủ nước. Còn bao nhiêu tre cho ${target}?</h2>
  <strong>${q.total} − ${q.costs[0]} = ${s.answer||'…'} m</strong>
@@ -68,6 +69,7 @@ export function openFlume(audio,refresh){
  }
  function act(k){
   note='';
+  if(k==='bike'){openCourier(audio,()=>draw('bike'),id);return;}
   if(k==='exit'){el.close();return;}
   if(k==='list'){const prev=id;id=null;draw('go'+prev);return;}
   if(k.startsWith('go')||k==='other'){load(k==='other'?(id+4)%8:+k.at(-1));draw();return;}
