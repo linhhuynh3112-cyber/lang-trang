@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · Sau [#150](https://github.com/linhhuynh3112-cyber/lang-trang/pull/150)** · Xem [Mục 80](PROGRESS.md#cong-80) và [phiếu](docs/80/README.md). Kiểm tra GitHub trước. Nếu PR còn mở, tiếp tục trên codex/cong-nuoc-80. Sau hợp nhất, thử lại Xóm Dừa và Cồn Én trên main rồi cập nhật [LT-047](AUDIT_BACKLOG.md#lt-047) trong PR nhật ký. Đọc bản mới nhất trên nhánh nhật ký trước khi ghi.
+
 **20/12 · Sau #149** · [Gỗ sửa tháp](AUDIT_BACKLOG.md#go-thap) đã thử. Đọc đầu nhánh PR audit còn mở trước khi cập nhật. Tiếp tục bản dở codex/cong-nuoc-80, kiểm tra PR và [LT-047](AUDIT_BACKLOG.md#lt-047) trước khi sửa.
 
 **20/12 · Sau #148** · Đã [xác minh Hải đồ](AUDIT_BACKLOG.md#hai-do-main). Kiểm tra codex/cong-nuoc-80 và [LT-047](AUDIT_BACKLOG.md#lt-047). Ưu tiên đọc và cập nhật AUDIT_BACKLOG.md trên nhánh PR nhật ký còn mở.

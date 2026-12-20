@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.26.0",date:"2026-12-20",title:"Cống nước Bến Tre",changes:["Vào Chợ nổi → Hải đồ → Cống nước. Chọn giúp ghe hay ruộng trước.","Bơm nước qua hai cống rồi tính ngược mực nước trước mưa hoặc lúc nước rút.","Ghé bốn xóm, đổi thứ tự giúp và tìm tám dấu trên máy."]},
  {version:"0.25.0",date:"2026-12-20",title:"Hải đồ con nước",changes:["Mở Hải đồ ở Chợ nổi để đến thẳng sáu bến và xem dấu đã giành.","Chở hàng qua hai ngã rẽ. Khi nước đổi, tính lại độ sâu và khoảng trống dưới cầu để về nhà.","Gom bốn cờ trên máy và đổi con nước để thử tuyến mới."]},
  {version:"0.24.0",date:"2026-12-20",title:"Đôi đèn cứu hộ",changes:["Mở Chợ nổi, Hoa tiêu, Đèn biển rồi chọn Cứu hộ.","Phối hợp hai tháp để tìm phao. Khi phao trôi, báo hai góc mới để đón bạn.","Sưu tầm tám huy hiệu và đổi dòng nước để thử lại."]},
  {version:"0.23.0",date:"2026-12-20",title:"Đèn biển",changes:["Trong Chợ nổi, vào Hoa tiêu rồi mở Đèn biển.","Đặt thước vào đèn và đo góc từ cầu đến thuyền.","Khi có sương, xoay tia theo tin báo để đưa thuyền về. Đổi góc và tìm tám sao."]},
