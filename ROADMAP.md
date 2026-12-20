@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 78 · [Đôi đèn cứu hộ](docs/78/README.md) · 0.24.0
+
+Sau 77, [LT-045](AUDIT_BACKLOG.md#lt-045) · Từ Đèn biển, dùng hai tháp tìm phao. Gửi hai số đo mới khi nước cuốn bạn đi. Đổi dòng, đảo mốc và đón bốn loài qua tám chuyến. Huy hiệu riêng trên trình duyệt, giữ tiến độ làng.
+
 ## Mục 77 · [Đèn biển](docs/77/README.md) · 0.23.0
 
 Sau 76, [LT-044](AUDIT_BACKLOG.md#lt-044) · Từ Hoa tiêu, chọn tâm và vạch gốc, đọc thước, đổi phía rồi xoay tia theo tin báo. Đưa tám thuyền về bốn bến, chơi lại với góc khác. Dấu sao chỉ ở trình duyệt, giữ nguyên tiến độ và kho làng.

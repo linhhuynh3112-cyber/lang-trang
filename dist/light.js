@@ -1,3 +1,4 @@
+import {rescue} from './rescue.js';
 import {preferences} from './preferences.js';
 import {mission,ports} from './light-grade4.js';
 import {initial,recover,move,clamp} from './light-game.js';
@@ -44,7 +45,7 @@ export function openLight(port){
   const [title,hint,buttons]=controls(q,s);
   const position=s.center===q.tower?'Tâm ở đèn.':s.center<q.tower?'Tâm ở trái đèn.':'Tâm ở phải đèn.';
   box.dataset.port=id%4;
-  box.innerHTML=`<header>${btn('exit','‹ Hoa tiêu')}<b>Đèn biển</b>${map?btn('back','Trở lại'):btn('list','★ '+count()+'/8')}</header>
+  box.innerHTML=`<header>${btn('exit','‹ Hoa tiêu')}${btn('rescue','Cứu hộ')}${map?btn('back','Trở lại'):btn('list','★ '+count()+'/8')}</header>
   ${temp.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':''}`+
   (map?`<section class="lt-chart"><h2 tabindex="-1">Hải trình · ${count()}/8 sao</h2>
    ${Array.from({length:8},(_,i)=>btn('v'+i,(earned(i)?'★ ':'◇ ')+ports[i%4][0]+' · '+(i<4?1:2))).join('')}</section>`:
@@ -59,6 +60,7 @@ export function openLight(port){
   el.focus({preventScroll:true});
  }
  function act(k,angle){
+  if(k==='rescue'){rescue();return;}
   if(k==='exit'){box.close();return;}
   if(k==='list'||k==='back'){map=k==='list';note='';draw();return;}
   if(k.startsWith('v')){load(+k[1]);draw();return;}
