@@ -1,0 +1,67 @@
+# Mục 89 · Cánh Lạc gọi trăng · 0.35.0
+
+## Phiếu trước khi sửa · 21/12/2026
+
+Sau [88](../88/README.md), [LT-056](../../AUDIT_BACKLOG.md#lt-056). Sân hội cho xếp một lịch đúng với hai vai. Muốn trẻ tìm những đường khác nhau cùng đón được tiếng trống và ánh trăng. Trong 60 giây đầu, từ Sân hội hoặc sau buổi diễn, mở bản đồ trời, chạm từng nhánh, nhìn đường nối và thử bay. Không bắt trẻ chơi lại phần chỉ huy.
+
+1. So cùng Sân hội và Hội sao. Đo số đường hợp lệ cho cùng đề từ 0 lên ít nhất 2. Bay sớm và muộn phải thấy chim lỡ mốc nào. Tự sửa một chặng, giữ hai chặng kia. Gió thay đổi thời gian ở cuối đường. Dẫn đàn sau theo đường khác, thấy cả hai cùng về. Xem lại và đổi dữ kiện.
+2. Bốn miền, sưu tập dấu trên trình duyệt và thấy lại khi về Sân hội. Đối chiếu Toán 4 Kết nối tập một Bài 19 tr.66–67. Tách học liệu, giữ lịch ôn, kinh tế, định dạng làng và bản đồ 3D. Có tự tìm được cách khác khi không có lời nhắc độ lệch hay không?
+3. Thử ngoại tuyến, hai thẻ, thoát và tải lại, nhấn lặp, làng cũ và mới, chuột, phím, chạm, giảm chuyển động, hai khổ dọc và ngang. Cảnh chuẩn hạt 82 và biến thể 160. Đối chiếu [Hội đèn trăng](../63/README.md).
+
+## Bàn giao · 21/12 · codex/lac-89 từ 0a7d542 sau [#169](https://github.com/linhhuynh3112-cyber/lang-trang/pull/169)
+
+**Trong 60 giây đầu**, từ làng chọn Chợ nổi → Sân hội → Cánh Lạc gọi trăng → Đầm sen. Trước đây đến Sân hội chỉ thấy bốn lịch diễn. Giờ có thêm bản đồ trời. Chọn một thời lượng ở mỗi cột làm đường vàng chạy qua nhánh tương ứng. Bay thử để xem chim qua trống trước hay sau tiếng trống. Có thể vào từ kết thúc Hội sao bằng Gọi chim Lạc để tới thẳng Ruộng bậc thang và đổi miền bằng nút giữa phía trên.
+
+![Trái trước và phải sau, làng 106%, Sân hội rồi kết Hội sao với Lan trước](san.jpg)
+
+**Chơi qua giao diện** · Chromium 131 Linux, 2D ngoại tuyến, làng hạt 160, hồ sơ riêng. 390 × 844, chạm mô phỏng, chuột và Enter. Từ Hội sao sang Đầm sen. Hai mốc tính từ lúc xuất phát là 1 phút 15 giây và 2 phút. Chọn 25, 40, 45. Tới trống sau 65 giây, sớm. Thay riêng 25 bằng 35 trong một lần chạm. Cùng hai mốc có ba lối đúng ở hai chặng đầu, trước đây chưa có đường bay.
+
+![Chọn miền, ghép ba chặng, bay thử, đến sớm và sửa chặng đầu](sen.jpg)
+
+**Đổi gió và đổi lối** · Gió ngược thêm 15 giây. Giữ đường cũ đến trăng lúc 135 giây, muộn. Tải lại từ chợ giữ cả ba nhánh. Thay riêng 45 bằng 30 trong một lần chạm. Thử gửi đàn sau theo lối cũ, trò chơi nhắc cần lối riêng. Chọn 45 và 30, chặng 3 được giữ. Hai đàn cùng qua trống rồi đèn sáng. Tua bằng Home, mũi tên và End. Thoát, tải lại vẫn 1/4, ví 28/20/8. Đã dừng phát lại buổi diễn khi gọi chim và thử lại ngay lúc khai hội rồi trở về kết quả Hội sao.
+
+![Đến muộn, mở lại, thay một nhánh, thử trùng lối và dẫn đàn sau](gio.jpg)
+![Qua trống, so hai phép tính, tua, về Sân hội và mở lại](den.jpg)
+
+**Biến thể 768 × 1024** · Phố đèn. 75 + 60 muộn, thay 60 bằng 50. Gió thêm 25, rút nhánh cuối từ 75 còn 50. Đàn thứ hai đi 55 + 70, cùng 125, về lúc 200. Gió mới đổi mốc và vị trí. Tự tìm 85 + 50 và 70 + 65 cùng bằng 135, thêm 60 và 15 thành 210. Vẫn 1/4, ví 28/20/8.
+
+![Phố đèn, hai hành trình với mốc khác nhau](pho.jpg)
+![Màn ngang điện thoại và máy tính](ngang.jpg)
+
+## Tự đánh giá theo [chuẩn Hội đèn trăng](../../QUALITY_STANDARDS.md#chuan-hoi-den)
+
+- **Mỹ thuật** · Bốn cảnh bờ nước và ruộng, mái đình, chim Lạc, đèn, trăng và lớp gió vẽ bằng SVG. Chim vỗ cánh theo đường cong. Vị trí trên mỗi nhánh phụ thuộc thời lượng đã chọn. Đường hai đàn có độ dày khác nhau, về chung chặng cuối. Hiệu ứng đèn ở bản đồ trời, chưa hiện trong làng 3D.
+- **Giao diện** · Chọn ngay trên đường bay, có dấu chọn, nhãn chặng và thời lượng. Bảng điều khiển dưới khi dọc, bên phải khi ngang. Có thể bỏ qua hoạt ảnh. Khi giảm chuyển động hiện kết quả ngay. Cần quan sát trẻ phân biệt được hai đường khi chúng gặp nhau hay không.
+- **Cách chơi** · Mỗi lượt có ba lời giải cho mốc đầu và hai lối còn lại cho đàn sau. Chọn lối đầu quyết định phương án cho đàn sau. Thời gian cuối đổi theo gió, có thể giữ hai chặng đầu. Khi chơi lại, cả hai mốc và nhánh đúng đều thay đổi.
+- **Cốt truyện** · Mầm nhờ dẫn hai đàn về thắp đèn. Gió cản đường, đàn thứ hai cần lối khác. Mỗi miền có một kỉ vật và hành trình xem lại. Chọn Gió mới sẽ thay hành trình tại miền đó, giữ dấu đã nhận.
+- **Học tập** · Đối chiếu Toán 4 Kết nối tri thức với cuộc sống tập một Bài 19 tr.66–67, 1 phút = 60 giây, chuyển số đo ghép thành giây. Dữ liệu tự soạn trong lac-grade4.js. Vận dụng m-unit và m-add, ghép tổng bằng nhau và bù thời gian khi có gió. Khó hơn đổi đơn vị riêng lẻ. Lời báo chỉ nêu thời điểm thực tế và sớm hay muộn. Màn kết chỉ ra hai tổng bằng nhau. Vẫn có thể thử dần. Chưa kiểm chứng trẻ tự giải thích được.
+
+**Kết luận** · Đánh giá đạt quy mô trải nghiệm 0.9.0 trong mô phỏng. So với bốn bến Hội đèn trăng, có bốn miền với tám đề, lựa chọn đường ảnh hưởng đàn sau, thử sai tại từng mốc, hai đàn bay đồng thời và xem lại bằng thanh thời gian. Yếu hơn về độ hiện diện của phần thưởng ở làng. Chưa có cơ sở kết luận đạt chất lượng AAA.
+
+| Tiêu chí | Kết quả | Ảnh, clip, dữ liệu hoặc lệnh đã chạy | Việc còn lại |
+|---|---|---|---|
+| 1. Đồ họa và hiệu ứng mới nhìn thấy ngay | Đạt | san, sen, gio, den · đường, chim và đèn | Theo dõi lúc giao đường |
+| 2. Giao diện và thao tác trên máy tính và di động | Đạt | pho, ngang · hai lối vào, nút từ 44 px | Thử máy thật |
+| 3. Cơ chế mới, chiều sâu và lý do chơi lại | Đạt | 3 lối, đổi gió, đàn sau, tua, Gió mới | Thử lại hai miền còn lại trên main |
+| 4. Nhiệm vụ, kỹ năng, thử thách và phần thưởng | Đạt | 4 kỉ vật, quy đổi, cộng, so hai tổng | Quan sát trẻ giải thích |
+| 5. Kiểm thử, bản lưu cũ và bảo toàn tiến trình | Đạt | lac-smoke · so toàn chuỗi bản lưu làng cũ và mới | Dấu riêng tại trình duyệt |
+| Tiêu chí riêng của mục | Đạt | 0 → 3 đường, sửa một chặng bằng một lần chọn | Xác minh LT-056 trên main |
+| Đúng phạm vi, tài liệu và giới hạn | Đạt | Giữ kinh tế, chương trình và cấu trúc làng | Xem bàn giao |
+| Khác biệt ở tầm chơi, kể cả 106% | Đạt | Người · Trái Đất · thung lũng · nắng sáng · hạt 82, ảnh 52%, 106%, 144%, 270% giữ cảnh làng | Thấy thay đổi trong Sân hội |
+| Thử, sai, sửa, quay lại bằng nhiều cách điều khiển | Đạt | Chạm mô phỏng, chuột, phím, đổi khổ, giảm chuyển động, Esc trả tiêu điểm | Chưa thử trình đọc màn hình |
+| Bản lưu, thưởng và ngoại tuyến | Đạt | Hai thẻ, nhấn đúp, 4/4 sau tải lại, ví cũ 0/0/0 và mới 28/20/8 | LT-016 chờ iOS |
+| Hiệu năng, thiết bị, kiểm thử và CI | Đạt | Kết quả cục bộ bên dưới | Kiểm tra CI tại SHA gửi duyệt |
+
+### Đo trên máy mô phỏng
+
+Dựa trên world-benchmark, Chromium 131 Linux SwiftShader, cùng cảnh hạt 82, nắng, 135%, đọc điểm ảnh đồng bộ, bỏ bốn lượt đầu và lấy trung vị chín lần tiếp. Đơn vị ms, chi tiết / tiết kiệm. Đo lại bản gốc sau nhánh để xem độ dao động.
+
+| Khổ | Gốc | Nhánh | Gốc đo lại |
+|---|---|---|---|
+| 390 × 844 | 88,8 / 63,4 | 76,4 / 61,7 | 62,8 / 72,9 |
+| 768 × 1024 | 138,2 / 120,2 | 101,3 / 140,8 | 129,5 / 123,5 |
+| 390 × 844 chậm CPU 4 lần | 88,1 / 77,7 | 88,0 / 92,5 | 83,6 / 82,0 |
+
+Chế độ tiết kiệm cao hơn ở 768 và khi giảm CPU. Mã dựng làng giữ nguyên và phép đo này chỉ tải cảnh làng. Chưa xác định nguyên nhân dao động, chưa thể quy cho bản đồ bay hay suy ra FPS máy thật. **Chưa thử** iPhone, Android tầm trung 10 phút theo [quy trình](../../QUALITY_STANDARDS.md#thiet-bi) hoặc [học sinh](../../QUALITY_STANDARDS.md#quan-sat).
+
+Node 22.16, npm test 447/447 → 449/449. Kiểm tra đủ 27 tổ hợp mỗi lượt trước và sau gió ở cả tám đề. node checks/offline.mjs --check đạt. tempo-smoke, courtyard-smoke, lac-smoke qua 390 × 844, 768 × 1024, 844 × 390 và 1280 × 800. Không thấy lỗi console trong lac-smoke. offline-smoke qua hai khổ dọc với cập nhật giả lập, giữ bản lưu cả khi đang có câu chưa trả lời.

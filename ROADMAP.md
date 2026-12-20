@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
+
+Sau Nhạc trưởng hội làng, ghép đường bay, ứng phó gió ngược và dẫn hai đàn cùng kịp giờ hội. [LT-056](AUDIT_BACKLOG.md#lt-056) · [Tiến độ](PROGRESS.md#bay-89).
+
 ## Mục 88 · [Nhạc trưởng hội làng](docs/88/README.md) · 0.34.0
 
 Sau Đội cứu hội, chỉ huy hai tiết mục trên sân nổi, dời mốc khi đón hoa đăng, xem lại và đảo vai. [LT-055](AUDIT_BACKLOG.md#lt-055) · [Tiến độ](PROGRESS.md#san-88).

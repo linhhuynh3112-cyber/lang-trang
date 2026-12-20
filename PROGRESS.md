@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="bay-89"></a>
+## 21/12 · Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
+
+Gốc 0a7d542 sau [#169](https://github.com/linhhuynh3112-cyber/lang-trang/pull/169). [LT-056](AUDIT_BACKLOG.md#lt-056) đã thử trên codex/lac-89, chờ xác minh main. Từ Sân hội hoặc sau chỉ huy, ghép chặng cho hai đàn cùng kịp trống và trăng. Đầm sen 35 + 40 và 45 + 30, chỉ thay chặng cuối khi gặp gió. Phố đèn đổi dữ kiện, cùng về sau 210 giây. Toán 4 tập một Bài 19. Dấu theo trình duyệt, giữ làng và ví. 449/449, bốn khổ mô phỏng. Chưa thử máy thật, trình đọc màn hình và học sinh. Chơi lại Vịnh ngọc và Ruộng bậc thang trên main, chú ý trẻ có tự tìm được lối mới hay thử dần.
+
 <a id="lac-89"></a>
 ## 21/12 · Sau Mục 88
 
