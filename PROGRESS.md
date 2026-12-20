@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="mang-81"></a>
+## 20/12 · Sau [#151](https://github.com/linhhuynh3112-cyber/lang-trang/pull/151)
+
+Đã kiểm tra [hai xóm](AUDIT_BACKLOG.md#hai-xom) trên a1321a4, khép lại LT-047. Tiếp theo là Mục 81 · Máng tre bản Mây, [LT-048](AUDIT_BACKLOG.md#lt-048). Viết phiếu trước khi sửa. Đo khả năng tự lắp, chia tre, đổi thứ tự, sửa riêng và giữ hai thửa qua tải lại.
+
 <a id="cong-80"></a>
 ## 20/12 · Mục 80 · [Cống nước Bến Tre](docs/80/README.md) · 0.26.0
 
