@@ -24,6 +24,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 **Đề xuất P2 · Phát hiện và kiểm tra 20/12/2026 lúc 15:04 · main 464e87f** · Chromium 131, 768 × 1024, ngoại tuyến. Chợ nổi → Hải đồ → Máng tre → Xe hàng mùa gặt → Phố Hội hai sen. Sau khi mang bánh dẻo về, mới có thể đổi hàng, đi chuyến khác hoặc rời phố. Mầm nhắc bày cỗ nhưng trẻ chưa được góp tiết mục. Ưu tiên nối bốn phố với đêm hội và đưa việc tính giá trị biểu thức vào một quyết định trẻ thấy và nghe được.
 
+**Kiểm tra 20/12 lúc 17:01 · 2303d22** · [Ngõ Trà](#tra-028) cũng dừng ở quà, cần năm lần chọn từ sân để vào phố. Đề nghị đo cả lối từ Hải đồ và lối sau khi nhận trà. Nhánh thử trước chưa có trên GitHub, chưa dùng làm bằng chứng.
+
 Mục 83 sau [82](docs/82/README.md). Cho vào từ Hải đồ và từ kết quả giao hàng. Xếp động tác, thử nhịp, đổi riêng một động tác, thấy lân diễn đúng thứ tự. Tính lại khi số lần lặp thay đổi. Đạt khi có nhiều cách diễn, phản hồi thiếu hoặc thừa, giữ phần đúng khi tải lại, xem lại không thêm thưởng. Đối chiếu Toán 4 tập một Bài 4 tr.14–16. Giữ kinh tế, tệp làng và chương trình học. Chờ thử nhánh rồi main.
 
 ### LT-049
@@ -1297,3 +1299,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 
 - Chromium 131 mô phỏng 768 × 1024, hạt 156, ngoại tuyến 2D, chạm, chuột và phím. Vào Phố Hội sau năm lần chọn từ sân. Giao 92 nhầm dãy, rồi nhầm cửa 90, thấy chỉ dẫn khác nhau. Giao 92, 90, 91. Treo 101 và 96. Gỡ 6, tải lại, còn 101 và 9, nhập 8 rồi Enter. Chuyến mới đổi dãy, cửa cũ không nhận 22, biển mới 32 và 31. Giữ 1/8 và ví 28/20/8. Toán 4 Kết nối tập một Bài 3 tr.12–13. Có thể thử mò cửa nhưng phải tính biển khi về. Cảnh lên đèn rõ, người nhận còn ít động tác. LT-049 đạt, đề xuất LT-050.
 - LT-018, WebGL SwiftShader hạt 153 nắng, 12 giây mỗi cảnh, 390 × 844 và 768 × 1024. Làng mới 8 người, gần nhất 0,832 và 0,833 trong 110 và 75 mẫu. Làng thêm năm nhà, 33 người, gần nhất 0,573 ở cả hai trong 114 và 74 mẫu. Có chen hình, không trùng trong 373 mẫu, không suy cùng nguyên nhân. Kiểm tra ngoại tuyến và 435/435 đạt. Chưa có iOS, Android thật, trình đọc màn hình hay quan sát học sinh.
+
+<a id="tra-028"></a>
+### 20/12/2026 · 17:01 giờ Việt Nam · 0.28.0 · 2303d22
+
+- LT-050, Chromium 131 ngoại tuyến 390 × 844, 2D, hạt 158, chạm, chuột và phím. Ngõ Trà hai gạo. Giao 48 nhầm dãy lẻ rồi cửa 50, gợi ý phân biệt chẵn lẻ và bước giảm 2. Giao 48, 49, 50. Treo 56 và 58, gỡ 8, tải lại còn 56 và 5, sửa thành 59. Đổi chiều ở chuyến sau, giao 38, 41, 40 rồi điền 47, 48. Vẫn 1/8 dấu và ví 28/20/8. Toán 4 Kết nối tập một Bài 3 tr.12–13. Cửa sáng và xe chuyển chỗ rõ, có thể dò cửa nhưng phải suy dãy mới khi quay về. Sau khi có trà, chưa thể góp điệu lân.
+- LT-018, WebGL SwiftShader nắng, cùng hạt, mỗi cảnh 12 giây. 390 × 844 và 768 × 1024, làng mới 8 người gần nhất 1 trong 134 và 65 mẫu, thêm năm nhà 33 người còn 0,573 trong 130 và 70 mẫu. Nón che nhau ở làng đông, không trùng tọa độ trong 399 mẫu. Chưa kết luận cùng nguyên nhân. 435/435 và danh sách ngoại tuyến đạt. Chưa thử LT-016 trên iOS thật, Android thật, trình đọc màn hình hay quan sát trẻ. Không thêm mã.
