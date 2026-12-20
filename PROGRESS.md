@@ -1,6 +1,10 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+## 20/12 · [Xác minh Mục 77](AUDIT_BACKLOG.md#den-main)
+
+Sau #144, LT-044 đã xác minh trên 81ade8a. Đổi góc vẫn giữ hai sao. Chọn [LT-045](AUDIT_BACKLOG.md#lt-045) cho Mục 78 để trẻ phối hợp hai hướng và đọc góc khi phao trôi.
+
 ## 20/12 · [Xác minh Mục 76](AUDIT_BACKLOG.md#tau-main)
 
 Sau #142, đã chơi đảo đường và đổi quy tắc trên a8ed7ed. Đóng LT-043. Tiếp theo [LT-044](AUDIT_BACKLOG.md#lt-044), thực hành đo góc ở bốn bến. Giữ nguyên luật thưởng và bản lưu làng.

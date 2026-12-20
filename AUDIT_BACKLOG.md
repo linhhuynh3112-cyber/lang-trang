@@ -9,7 +9,7 @@ Ngày 20/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-044](#lt-044) | Tự đặt thước đo góc để dẫn thuyền | Đề xuất · Chờ kiểm tra | 77 · Đèn biển |
+| P2 | [LT-045](#lt-045) | Kết hợp hai hướng, tìm phao trôi | Đề xuất · Chờ kiểm tra | 78 · Đôi đèn cứu hộ |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-045
+
+**Đề xuất P2 · 20/12/2026 · 81ade8a** · Chromium 131 ngoại tuyến 768 × 1024. Tại Đèn biển, Bến Sen, thử chiếu 90° rồi tăng từng nấc tới 120°. Một tia và báo lớn nhỏ đủ để dò. Khi đổi góc ở Rạch Dừa, chưa phải đối chiếu hai nguồn tin. Ưu tiên vì có thể luyện ngay cách chọn mốc và đọc góc trên cùng vùng biển, không thay chương trình.
+
+- Sau 77, [phiếu 78](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/song-dang-78/docs/78/README.md). Mỗi hướng có nhiều phao, cần cả hai để chọn. Sửa một tia giữ tia kia, phao trôi phải đọc lại hình. Thử đổi mốc, tải lại, không nhận trùng huy hiệu. Chờ xác minh nhánh và main. Chưa quan sát học sinh.
+
 ### LT-044
+
+**Đã xác minh 20/12 trên 81ade8a** sau [#144](https://github.com/linhhuynh3112-cyber/lang-trang/pull/144). Xem [lượt chơi](#den-main) và [phiếu](docs/77/README.md). Giữ ghi nhận gốc.
 
 **Đề xuất P2 · 20/12/2026 · a8ed7ed** · Chromium ngoại tuyến 768 × 1024. Chợ nổi → Hoa tiêu → Bến Sen, chọn phao và so với ê ke. Đã phân biệt góc tù với góc vuông nhưng chưa cần đặt tâm thước, chọn vạch 0° hay đo độ mở. Đây là khoảng trống của m-angles trong [bảng học liệu](docs/47-52/52-bao-phu.md), có thể luyện ngay ở bốn bến đã quen.
 
@@ -408,6 +416,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**20/12/2026 · 07:04 · 81ade8a** · LT-018, Chromium SwiftShader, hạt 153 nắng, 12 giây mỗi cảnh. Làng mới 8 người và thêm năm nhà 33 người. 390 × 844 có 114 và 53 mẫu, khoảng cách nhỏ nhất 0,840 và 0,573. 768 × 1024 có 43 và 36 mẫu, nhỏ nhất 0,848 và 0,573. Làng đông còn chen gần, che dáng. Không thấy trùng tọa độ trong mẫu, chưa suy ra chung nguyên nhân.
 
 **20/12/2026 · 05:58 · a8ed7ed** · Chromium SwiftShader, nắng hạt 153, 12 giây mỗi cảnh. Làng mới 8 người và mẫu thêm năm nhà 33 người. 390 × 844 có 159 và 142 mẫu, khoảng cách nhỏ nhất 0,833 và 0,573. 768 × 1024 có 92 và 87 mẫu, nhỏ nhất 0,836 và 0,573. Làng đông còn che dáng gần sân. Không cặp nào trùng tọa độ trong mẫu. Chưa kết luận hai cảnh cùng nguyên nhân.
 
@@ -1189,3 +1199,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 
 - LT-043 · Chromium 768 × 1024 mô phỏng ngoại tuyến, hạt 147. Bản Đào, cộng trước được nhắc về thư lẻ. Đi 2 + 4 × 3, thoát rồi tải lại vẫn khóa đường cũ. Đổi số túi, đi 2 + 3 × 4. Với 24 thư, nhân trước bị nhắc gộp hai màu. Đi (3 + 5) × 3 rồi (2 + 4) × 4. Còn 2 vé và ví 28/20/8 sau tải lại. Tàu đi theo lựa chọn nhưng báo giao trước khi tới. Toán 4 Kết nối tập một bài 2 tr.11, ôn và vận dụng. Chưa đo khả năng giải thích độc lập.
 - Bến Sen, đặt ê ke, chọn A ở cửa đầu. Cửa sau chọn A sai, giữ lý do đúng và đổi sang B để đưa đàn vịt về, nhận một đèn. Từ bài 8 tr.26 chuyển sang thực hành bài 7 tr.23–24 trong LT-044. Node 22 đạt 421/421. Xem LT-016 và LT-018. Không phát hiện lỗi nghiêm trọng mới trong các tình huống này.
+
+<a id="den-main"></a>
+### 20/12/2026 · 07:05 giờ Việt Nam · 0.23.0 · 81ade8a
+
+- LT-044 · Chromium 131 mô phỏng 768 × 1024, ngoại tuyến hạt 147. Chạm đổi gốc trái sang phải ở Bến Sen, giữ tâm đúng. Gõ 110° được báo đọc ngược, sửa 70°. Thoát ở 100°, tải lại, xoay hai nấc tới 120°, đón vịt. Rạch Dừa 130° rồi 80° bằng chuột. Đổi góc 110° rồi 60° bằng phím. Còn hai sao, ví 28/20/8. Có đèn lồng và sách nhưng câu chuyện khép lại ở bảng kết quả. Vẫn có thể dò tia.
+- Toán 4 Kết nối tập một bài 7 tr.23–25 và bài 8 tr.26, từ đọc góc đến áp dụng đổi phía. Chưa quan sát trẻ. So sân 3D và LT-018 ở trên. 423/423 đạt, chưa thử iOS thật cho LT-016. Tiếp theo LT-045. Không thấy lỗi nghiêm trọng mới trong tuyến đã chơi.
