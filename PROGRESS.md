@@ -2,6 +2,12 @@
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
 <a id="do-86"></a>
+## 20/12 · Mục 86 · [Đò hẹn ngày hội](docs/86/README.md) · 0.32.0
+
+Gốc 359aacf sau [#163](https://github.com/linhhuynh3112-cyber/lang-trang/pull/163). [LT-053](AUDIT_BACKLOG.md#lt-053) đã thử trên codex/ben-86, chờ xác minh main. Từ Tranh làng chọn giờ, bến và căn cứ để đón hai bạn. Đổi bến ở Hội diều, lùi giờ ở Hội quạt. Ghép lời theo tranh, sửa một ô, đổi vé không lặp thưởng. Tải lại giữ bốn kỉ vật. Đã sửa tin báo sai và nhấn đúp bỏ qua kết quả.
+
+Đạt năm tiêu chí mô phỏng trong phiếu. 443/443, danh sách ngoại tuyến, ferry-smoke, mural-smoke, chart-smoke và thử cập nhật ngoại tuyến. Chưa thử thiết bị thật, trình đọc màn hình hay học sinh. Lần tới kiểm tra Hội sao trên main và đọc lại nhật ký trước khi chọn việc.
+
 ## 20/12 · Sau Mục 85
 
 Đã hợp nhất [#162](https://github.com/linhhuynh3112-cyber/lang-trang/pull/162), xác minh [LT-052](AUDIT_BACKLOG.md#tranh-031) trên a14699d. Từ đèn đến tranh, trẻ đã biết cách đổi khung và có thể tự kể người nào làm việc gì. Chưa dùng được lời hẹn để thay đổi giờ và nơi diễn ra sự việc. Tiếp theo chọn [LT-053](AUDIT_BACKLOG.md#lt-053), Mục 86 · Đò hẹn ngày hội. Ghi phiếu trước khi sửa, giữ nguyên làng, kho và tranh.

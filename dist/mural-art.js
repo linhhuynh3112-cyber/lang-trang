@@ -25,7 +25,7 @@ function backdrop(id){
  <path d="M-69 47V122" stroke="#ffba39" stroke-width="6"/><ellipse cx="-69" cy="76" rx="22" ry="25" fill="#e54c39" ${ink}/><ellipse cx="-69" cy="76" rx="10" ry="23" stroke="#ffe488" fill="none" stroke-width="3"/>
  </g>`).join('')}`;
 }
-function prop(i){
+export function prop(i){
  return [
  `${paint('M-47 1H47L41 47Q0 59-41 47Z',red)}
  <ellipse rx="48" ry="15" fill="#ffe1a3" ${ink}/><path d="M-39 24H39" stroke="#ffde78" stroke-width="7" stroke-dasharray="6"/>
@@ -41,7 +41,7 @@ function prop(i){
  <circle cx="41" cy="-37" r="9" fill="#fff4b7"/></g>`
  ][i];
 }
-function actor([p,a]){
+export function actor([p,a]){
  const coat=['#ffc43c','#f95360','#358adb','#1c9887'][p];
  return `<ellipse rx="87" ry="13" cy="3" fill="#632839" opacity=".48"/>
  ${[-1,1].map(k=>`<g transform="scale(${k} 1)">${paint('M6-49H36V-16Q60-11 44 0H9Z','#352742')}</g>`).join('')}
@@ -56,7 +56,7 @@ function actor([p,a]){
  ${paint('M-10-121Q0-116 10-121Q0-99-10-121Z',red)}
  ${[paint('M0-215Q-49-245-16-243L0-224Q31-257 30-228Z','#8dc440'),'<circle cx="53" cy="-182" r="14" fill="#ff7478"/><circle cx="53" cy="-182" r="6" fill="#ffe484"/>',paint('M-72-188Q0-209 72-188L69-177Q0-194-69-177Z','#3cbded'),paint('M-100-183L0-247L100-183Q0-165-100-183Z','#ffdc87')][p]}</g>
  ${[-1,1].map(k=>`<g transform="scale(${k} 1)">${paint('M34-101Q56-105 63-68L42-60L26-85Z',coat)}<circle cx="44" cy="-65" r="14" fill="${skin}" ${ink}/></g>`).join('')}
- <g transform="translate(0 -67)">${prop(a)}</g>`;
+ <g transform="translate(0 -67)">${a==null?"":prop(a)}</g>`;
 }
 export function picture(id,pair,prints){
  const cast=pair?`<g transform="translate(196 328)">${actor(pair)}</g>`:

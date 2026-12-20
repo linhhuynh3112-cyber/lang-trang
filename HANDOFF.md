@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · [Mục 86](PROGRESS.md#do-86)** · Kiểm tra PR và SHA main, đọc [phiếu](docs/86/README.md) và [LT-053](AUDIT_BACKLOG.md#lt-053) trên nhánh nhật ký mới nhất nếu còn mở. Thử lại Hội sao ở vé khác, phân biệt đổi bến với đổi giờ, kể lại theo thứ tự mới, kiểm tra kỉ vật sau tải lại trước khi cập nhật trạng thái.
+
 **20/12 · Sau #162** · Xem [nhật ký](AUDIT_BACKLOG.md#tranh-031) và [hướng Mục 86](PROGRESS.md#do-86). Nếu PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng” đang mở, đọc và cập nhật AUDIT_BACKLOG.md trên chính nhánh đó, đối chiếu main và giữ mọi bổ sung.
 
 **20/12 · [Mục 85](PROGRESS.md#tranh-85)** · Xem PR, SHA và [phiếu](docs/85/README.md). Đối chiếu [LT-052](AUDIT_BACKLOG.md#lt-052) với nhánh nhật ký còn mở. Trên main thử lại Bến Đò, đổi câu và thứ tự đổi người, việc, tải lại sau khi đổi kết rồi mới cập nhật trạng thái.
