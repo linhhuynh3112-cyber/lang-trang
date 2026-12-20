@@ -1,3 +1,4 @@
+import {openFlume,stars} from './flume.js';
 import {openLocks,marks} from "./sluice.js";
 import {openParade,paradeCount} from './parade.js';
 import {openPaddy,harvest} from './paddy.js';
@@ -33,7 +34,7 @@ function directory(){
  const counts=ports.map(p=>p[1]());
  return `<section class="hc-map">${water(counts)}
  ${ports.map(([name,,max],i)=>btn('visit'+i,name+' '+counts[i]+'/'+max,`style="top:${21+32*Math.floor(i/2)}%;left:${i%2?76:24}%"`)).join('')}</section>
- <section class="hc-pad"><h2 tabindex="-1">Chạm bến để chơi · Hoặc chở hàng</h2>
+ <section class="hc-pad"><h2 tabindex="-1">${btn('flume','Máng tre bản Mây · '+stars()+'/8')}</h2>
  <div>${deliveries.map(([name],i)=>btn('trip'+i,(won(i)?'★ ':'')+name+(restore(i,read(i)).leg===1?' · Về':''))).join('')}</div></section>`;
 }
 function voyage(q,s,note,blocked,move,id){
@@ -79,6 +80,7 @@ export function openChart(port,audio,refresh){
  }
  function handle(k){
   note='';blocked=null;
+  if(k==='flume'){openFlume(audio,()=>draw('flume'));return;}
   if(k==='locks'){openLocks(audio,()=>draw('locks'));return;}
   if(k==='exit'){box.close();return;}
   if(k==='map'){const key='trip'+id;id=null;draw(key);return;}
