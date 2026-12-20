@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hoi-87"></a>
+## 20/12 · Sau Mục 86
+
+Đã xác minh [LT-053](AUDIT_BACKLOG.md#do-032) trên main 3aea28c sau [#164](https://github.com/linhhuynh3112-cyber/lang-trang/pull/164). Tiếp theo chỉ làm [LT-054](AUDIT_BACKLOG.md#lt-054), Mục 87 · Đội cứu hội. Từ lời báo mưa tới xử lý hai sự cố, phân biệt nguyên nhân với mục đích. Đo số việc trẻ tự giải quyết, khả năng sửa và kết thúc theo thứ tự lựa chọn.
+
 <a id="do-86"></a>
 ## 20/12 · Mục 86 · [Đò hẹn ngày hội](docs/86/README.md) · 0.32.0
 
