@@ -1,3 +1,4 @@
+import {conduct} from "./tempo.js";
 import {preferences} from './preferences.js';
 import {begin,restore,scene,ready,won,help,finish} from './courtyard-game.js';
 import {jobs,shows} from './courtyard-grade4.js';
@@ -20,7 +21,7 @@ function panel(id,s,q,note,slot){
  if(id===null)return title('Đội cứu hội')+status('Mưa rồi! Chọn một hội để giúp hai bạn kịp giờ diễn.')+
   row(stars().map((ok,i)=>btn('go'+i,shows[i]+(ok?' ★':''))).join(''));
  if(won(s))return title(lead.end+'!')+status('Dấu đình · '+shows[id]+'. '+order.map(i=>words[i]+', '+action+'.').join(' '))+
-  row(btn('again','Đổi cảnh')+btn('replay','Đổi người mở màn'));
+  row(btn('again','Đổi cảnh')+btn('replay','Đổi người mở màn'))+btn('tempo','Chỉ huy buổi diễn');
  if(ready(s)){
   const box=i=>btn('b'+i,ask[i]+' '+(words[s.parts[i]]||'…'),slot===i);
   const deck=decks[(id+s.round+2)%4];
@@ -71,6 +72,7 @@ export function rescue(audio,back,initial){
  function act(k){
   note='';
   const n=Number(k.at(-1));
+  if(k==='tempo'){conduct(audio,()=>draw(k),id);return;}
   if(k==='exit'){el.close();return;}
   if(k==='list'){const prev=id;load(null);draw('go'+prev);return;}
   if(k.startsWith('go')){load(n);draw();return;}
