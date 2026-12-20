@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="san-88"></a>
+## 21/12 · Mục 88 · [Nhạc trưởng hội làng](docs/88/README.md) · 0.34.0
+
+Gốc 8ee5618 sau [#167](https://github.com/linhhuynh3112-cyber/lang-trang/pull/167). [LT-055](AUDIT_BACKLOG.md#lt-055) đã thử trên codex/nhac-88, chờ xác minh main. Chợ nổi → Sân hội hoặc đi tiếp sau cứu hội. Tự xếp giờ vào và hạ màn, sửa riêng khi chồng hoặc hở, dời lịch đón hoa đăng, đổi ngược phút và giây. Hội diều đảo vai 75 → 45, hai lịch Hội quạt cùng 180 giây. Toán 4 tập một Bài 19. Dấu riêng trên trình duyệt, giữ ví. 447/447, ngoại tuyến, bốn khổ mô phỏng đạt. Chưa thử máy thật, trình đọc màn hình và học sinh. Theo dõi thời gian dựng khi làm chậm CPU. Lượt tới xác minh Hội sao và Hội trống.
+
 <a id="nhac-88"></a>
 ## 21/12 · Sau Mục 87
 

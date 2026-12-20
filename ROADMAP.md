@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 88 · [Nhạc trưởng hội làng](docs/88/README.md) · 0.34.0
+
+Sau Đội cứu hội, chỉ huy hai tiết mục trên sân nổi, dời mốc khi đón hoa đăng, xem lại và đảo vai. [LT-055](AUDIT_BACKLOG.md#lt-055) · [Tiến độ](PROGRESS.md#san-88).
+
 ## Mục 87 · [Đội cứu hội](docs/87/README.md) · 0.33.0
 
 Sau 86, [LT-054](AUDIT_BACKLOG.md#lt-054). Ở sân đình chọn một trong hai bạn, nhận ra nguyên nhân, dùng vật phù hợp, nêu mục đích và ghép lời cho việc khác. Thử đổi vai mở màn, hai cảnh mỗi hội, tải lại khi đang làm, giữ bốn dấu mà không đổi kho.
