@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="den-84"></a>
+## 20/12 · Sau [#158](https://github.com/linhhuynh3112-cyber/lang-trang/pull/158)
+
+Đã xác minh [LT-050](AUDIT_BACKLOG.md#lan-029) trên 71a0106. Sau chuỗi tưới, giao hàng và múa lân, trẻ đã có thể biểu diễn cho phố. Mục 84 · Đèn kéo quân, [LT-051](AUDIT_BACKLOG.md#lt-051), chuyển từ nhận đèn sang tự làm mặt đèn. Viết phiếu trước khi sửa. Đo số thao tác sửa một cạnh và khả năng tính lại khi cùng đoạn dây phải viền khung khác.
+
 <a id="lan-83"></a>
 ## 20/12 · Mục 83 · [Đêm múa lân](docs/83/README.md) · 0.29.0
 

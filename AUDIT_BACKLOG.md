@@ -9,7 +9,7 @@ Ngày 20/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-050](#lt-050) | Tự xếp điệu lân cho đêm rằm | Đề xuất · Chờ kiểm tra | 83 · Đêm múa lân |
+| P2 | [LT-051](#lt-051) | Tự làm mặt đèn và đổi khung khi rước | Đề xuất · Chờ kiểm tra | 84 · Đèn kéo quân |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,6 +20,12 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-051
+
+**Đề xuất P2 · Phát hiện và kiểm tra 20/12/2026 lúc 17:56 · 71a0106** · Chromium 131, ngoại tuyến 768 × 1024. Hải đồ → Đêm múa lân → Phố Hội. Đủ nhịp thì đèn sáng nhưng trẻ chỉ có thể xem lại, đổi bài hoặc ghé phố khác. Ưu tiên vì cả bốn phố đều thiếu cơ hội tự làm vật kỷ niệm và dùng lại kiến thức biểu thức ở tình huống hình học.
+
+Mục 84 sau [83](docs/83/README.md). Tạo mặt đèn hình chữ nhật từ dây viền, thay kích thước và thấy bóng chuyển động. Đạt khi có nhiều khung hợp lệ, thấy phần thiếu hoặc thừa, giữ một cạnh khi sửa cạnh kia, đổi sang khung mới cùng chu vi và thử lại không nhân thưởng. Đối chiếu Toán 4 Kết nối tập một Bài 4 tr.16. Giữ nguyên kho, tệp làng, chương trình và đèn đã có. Chờ thử nhánh rồi main.
+
 ### LT-050
 
 **Đề xuất P2 · Phát hiện và kiểm tra 20/12/2026 lúc 15:04 · main 464e87f** · Chromium 131, 768 × 1024, ngoại tuyến. Chợ nổi → Hải đồ → Máng tre → Xe hàng mùa gặt → Phố Hội hai sen. Sau khi mang bánh dẻo về, mới có thể đổi hàng, đi chuyến khác hoặc rời phố. Mầm nhắc bày cỗ nhưng trẻ chưa được góp tiết mục. Ưu tiên nối bốn phố với đêm hội và đưa việc tính giá trị biểu thức vào một quyết định trẻ thấy và nghe được.
@@ -27,6 +33,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 **Kiểm tra 20/12 lúc 17:01 · 2303d22** · [Ngõ Trà](#tra-028) cũng dừng ở quà, cần năm lần chọn từ sân để vào phố. Đề nghị đo cả lối từ Hải đồ và lối sau khi nhận trà. Nhánh thử trước chưa có trên GitHub, chưa dùng làm bằng chứng.
 
 Mục 83 sau [82](docs/82/README.md). Cho vào từ Hải đồ và từ kết quả giao hàng. Xếp động tác, thử nhịp, đổi riêng một động tác, thấy lân diễn đúng thứ tự. Tính lại khi số lần lặp thay đổi. Đạt khi có nhiều cách diễn, phản hồi thiếu hoặc thừa, giữ phần đúng khi tải lại, xem lại không thêm thưởng. Đối chiếu Toán 4 tập một Bài 4 tr.14–16. Giữ kinh tế, tệp làng và chương trình học. Chờ thử nhánh rồi main.
+
+**Đã xác minh trên main · 20/12/2026 lúc 17:56 · 71a0106 sau [#158](https://github.com/linhhuynh3112-cyber/lang-trang/pull/158)** · [Phố Hội và Phố Cốm](#lan-029). Thử sai, sửa một ô, tải lại và đổi bài. Theo dõi việc tự làm đèn riêng ở LT-051.
 
 ### LT-049
 
@@ -1305,3 +1313,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 
 - LT-050, Chromium 131 ngoại tuyến 390 × 844, 2D, hạt 158, chạm, chuột và phím. Ngõ Trà hai gạo. Giao 48 nhầm dãy lẻ rồi cửa 50, gợi ý phân biệt chẵn lẻ và bước giảm 2. Giao 48, 49, 50. Treo 56 và 58, gỡ 8, tải lại còn 56 và 5, sửa thành 59. Đổi chiều ở chuyến sau, giao 38, 41, 40 rồi điền 47, 48. Vẫn 1/8 dấu và ví 28/20/8. Toán 4 Kết nối tập một Bài 3 tr.12–13. Cửa sáng và xe chuyển chỗ rõ, có thể dò cửa nhưng phải suy dãy mới khi quay về. Sau khi có trà, chưa thể góp điệu lân.
 - LT-018, WebGL SwiftShader nắng, cùng hạt, mỗi cảnh 12 giây. 390 × 844 và 768 × 1024, làng mới 8 người gần nhất 1 trong 134 và 65 mẫu, thêm năm nhà 33 người còn 0,573 trong 130 và 70 mẫu. Nón che nhau ở làng đông, không trùng tọa độ trong 399 mẫu. Chưa kết luận cùng nguyên nhân. 435/435 và danh sách ngoại tuyến đạt. Chưa thử LT-016 trên iOS thật, Android thật, trình đọc màn hình hay quan sát trẻ. Không thêm mã.
+
+<a id="lan-029"></a>
+### 20/12/2026 · 17:56 giờ Việt Nam · 0.29.0 · 71a0106
+
+- Chromium 131, hạt 160, ngoại tuyến 2D 768 × 1024, chạm, chuột và phím. Phố Hội 4 + 2 + 4 đủ 10 nhưng sai ô giữa. Sửa thành ba Lắc, thừa 2. Đổi đầu thành Gật, nhập 33, được nhắc chỉ kết một lần. Gỡ 3 cuối, tải lại còn hàng chục, thêm 1, diễn 31. Xem lại và đổi bài 9 × 2 + 4 = 22 vẫn một đèn. Phố Cốm 19, 29, 33, thử lại 19 bị từ chối, đổi 28. Tổng hai đèn, ví 28/20/8. Toán 4 Kết nối tập một Bài 4 tr.14–16. Có thể dò điệu, cần thay số lượt khi tính. Lân và ô sáng cùng nhịp, lời mời ngắn, chưa tạo được đèn cá nhân. LT-050 đạt, đề xuất LT-051.
+- LT-018, SwiftShader nắng, 12 giây mỗi cảnh ở 390 × 844 và 768 × 1024. Làng mới 8 người cách gần nhất 0,647 và 0,635 trong 129 và 70 mẫu. Làng thêm năm nhà 33 người còn 0,360 trong 109 và 60 mẫu. Có chen hình, không trùng tọa độ trong 368 mẫu, chưa kết luận cùng nguyên nhân. 437/437 và danh sách ngoại tuyến đạt. LT-016 vẫn chờ iOS thật. Chưa thử máy thật, trình đọc màn hình hoặc quan sát trẻ.
