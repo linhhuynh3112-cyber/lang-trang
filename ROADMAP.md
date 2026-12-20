@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 79 · [Hải đồ con nước](docs/79/README.md) · 0.25.0
+
+Sau 78, [LT-046](AUDIT_BACKLOG.md#lt-046) · Từ Chợ nổi đến sáu bến. Chở hàng qua hai ngã rẽ. Tính độ sâu và khoảng trống dưới cầu khi nước lên hoặc rút để đưa ghe về. Bốn cờ riêng trên trình duyệt.
+
 ## Mục 78 · [Đôi đèn cứu hộ](docs/78/README.md) · 0.24.0
 
 Sau 77, [LT-045](AUDIT_BACKLOG.md#lt-045) · Từ Đèn biển, dùng hai tháp tìm phao. Gửi hai số đo mới khi nước cuốn bạn đi. Đổi dòng, đảo mốc và đón bốn loài qua tám chuyến. Huy hiệu riêng trên trình duyệt, giữ tiến độ làng.

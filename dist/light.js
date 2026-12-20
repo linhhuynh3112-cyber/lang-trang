@@ -30,7 +30,7 @@ function controls(q,s){
  return [q.end,'Đo được '+q.measure+'° · Chiếu đúng '+q.aim+'° · '+count()+'/8 sao',
   `<div>${btn('again','Đổi góc')+btn('next','Chuyến tiếp')}</div>`];
 }
-export function openLight(port){
+export function openLight(port,refresh=()=>{},source='Hoa tiêu'){
  const box=document.createElement('dialog');
  box.className='pt lt';box.setAttribute('aria-label','Đèn biển');
  document.body.append(box);
@@ -45,7 +45,7 @@ export function openLight(port){
   const [title,hint,buttons]=controls(q,s);
   const position=s.center===q.tower?'Tâm ở đèn.':s.center<q.tower?'Tâm ở trái đèn.':'Tâm ở phải đèn.';
   box.dataset.port=id%4;
-  box.innerHTML=`<header>${btn('exit','‹ Hoa tiêu')}${btn('rescue','Cứu hộ')}${map?btn('back','Trở lại'):btn('list','★ '+count()+'/8')}</header>
+  box.innerHTML=`<header>${btn('exit','‹ '+source)}${btn('rescue','Cứu hộ')}${map?btn('back','Trở lại'):btn('list','★ '+count()+'/8')}</header>
   ${temp.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':''}`+
   (map?`<section class="lt-chart"><h2 tabindex="-1">Hải trình · ${count()}/8 sao</h2>
    ${Array.from({length:8},(_,i)=>btn('v'+i,(earned(i)?'★ ':'◇ ')+ports[i%4][0]+' · '+(i<4?1:2))).join('')}</section>`:
@@ -97,8 +97,9 @@ export function openLight(port){
    e.preventDefault();act(e.key==='ArrowLeft'?'ccw':'cw');
   }
  };
- box.onclose=()=>box.remove();
+ box.onclose=()=>{box.remove();refresh();};
  const last=read('last');
  load(/^[0-7]$/.test(last)?+last:port%4);
  box.showModal();draw();
 }
+export {count as lightCount};

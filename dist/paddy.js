@@ -23,7 +23,7 @@ function board(q,[x,y]){
    '<i style="grid-column:'+(i%9+1)+';grid-row:'+(6-Math.floor(i/9))+'"></i>':'').join('')}
  </div>`;
 }
-export function openPaddy(port,audio,refresh){
+export function openPaddy(port,audio,refresh,source='Chợ nổi'){
  const box=document.createElement('dialog');
  box.className='rc';box.setAttribute('aria-label','Ruộng cò bay');
  document.body.append(box);
@@ -77,7 +77,7 @@ export function openPaddy(port,audio,refresh){
    </div></section>`;
  }
  function draw(focus){
-  box.innerHTML=`<header>${button('exit','‹ Chợ nổi')}<b>Ruộng cò bay</b>${button(map?'back':'map',map?'Về ruộng':'Các xóm')}</header>
+  box.innerHTML=`<header>${button('exit','‹ '+source)}<b>Ruộng cò bay</b>${button(map?'back':'map',map?'Về ruộng':'Các xóm')}</header>
    ${memory.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':''}
    ${map?`<section class="rc-book"><h2 tabindex="-1">Đã giúp ${harvest()}/4 xóm</h2><div>
    ${hamlets.map(([name,need,end],i)=>button('v'+i,medal(i)+'<b>'+name+'</b><small>'+(won(i)?end:'Cần tre để '+need+'.')+'</small>',won(i)?'':'class="rc-empty"')).join('')}</div></section>`:field()}`;
