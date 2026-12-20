@@ -9,6 +9,11 @@ Sau #144, LT-044 đã xác minh trên 81ade8a. Đổi góc vẫn giữ hai sao. 
 
 Sau #142, đã chơi đảo đường và đổi quy tắc trên a8ed7ed. Đóng LT-043. Tiếp theo [LT-044](AUDIT_BACKLOG.md#lt-044), thực hành đo góc ở bốn bến. Giữ nguyên luật thưởng và bản lưu làng.
 
+<a id="cuu-ho-78"></a>
+## 20/12 · Mục 78 · [Đôi đèn cứu hộ](docs/78/README.md) · 0.24.0
+
+[PR #146](https://github.com/linhhuynh3112-cyber/lang-trang/pull/146) · Sau 77, [LT-045](AUDIT_BACKLOG.md#lt-045) trên codex/song-dang-78, cập nhật a7c1861 sau [#145](https://github.com/linhhuynh3112-cyber/lang-trang/pull/145). Một tia đi qua hai phao. Cần hai tin để đón đúng bạn, rồi đọc lại hai thước khi bạn trôi và cờ chuyển bên. Cồn Cát đổi dòng vẫn một huy hiệu. Đi thêm Rừng Đước và Đá Bạc 2, tải lại còn ba huy hiệu, ví 28/20/8. 426/426, bốn khổ, tự đánh giá đạt năm tiêu chí trong mô phỏng. Chưa quan sát học sinh hay thử điện thoại thật. Đối chiếu CI và kiểm tra lại trên main trước khi đóng LT-045.
+
 <a id="den-77"></a>
 ## 20/12 · Mục 77 · [Đèn biển](docs/77/README.md) · 0.23.0
 
