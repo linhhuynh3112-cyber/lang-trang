@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 80 · [Cống nước Bến Tre](docs/80/README.md) · 0.26.0
+
+Sau 79, [LT-047](AUDIT_BACKLOG.md#lt-047) · Chọn giúp ghe hoặc ruộng trước, điều tiết ba khoang rồi dự tính mực nước trước mưa hay nước rút. Bốn xóm, tám dấu trên trình duyệt. Giữ luật chở hàng và kho làng.
+
 ## Mục 79 · [Hải đồ con nước](docs/79/README.md) · 0.25.0
 
 Sau 78, [LT-046](AUDIT_BACKLOG.md#lt-046) · Từ Chợ nổi đến sáu bến. Chở hàng qua hai ngã rẽ. Tính độ sâu và khoảng trống dưới cầu khi nước lên hoặc rút để đưa ghe về. Bốn cờ riêng trên trình duyệt.

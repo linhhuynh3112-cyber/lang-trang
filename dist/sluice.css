@@ -1,0 +1,27 @@
+.hc button[data-chart=locks]{background:linear-gradient(#ae392c,#782346)}
+@media(max-width:460px){.hc[data-stage=map] header{gap:4px;font-size:14px}.hc[data-stage=map] header button{padding-inline:4px}}
+.sl[open]{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;overflow:auto;margin:0;border:0;border-radius:0;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:radial-gradient(ellipse at top,#157c81,#072e46 77%);color:#ffefb8;font:800 clamp(16px,2.2vmin,21px)/1.18 var(--round);text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.sl header,.sl-body{width:min(100%,640px);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sl-body{flex:1;min-height:0;flex-direction:column;justify-content:safe center;align-items:stretch}
+.sl button{font:inherit;color:#fff9dc;border:2px solid #f8c670;border-radius:15px;padding:4px 6px;background:linear-gradient(#196f7d,#103b5c);box-shadow:0 3px #55342a;cursor:pointer;touch-action:manipulation;min-height:44px;min-width:44px}
+.sl button:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px #242950}
+.sl button[aria-pressed=true],.sl [data-lock=test],.sl [data-lock=check]{background:linear-gradient(#ffeb95,#ffa751);color:#56202b;border-color:#b14325}
+.sl-scene{border:3px solid #feb961;border-radius:24px;overflow:hidden;background:#704338;box-shadow:0 4px #302236;display:flex;flex-direction:column;flex:1 1 0px;min-height:305px;max-height:65vh}
+.sl-scene>svg{min-height:0;width:100%;height:0;flex:1}
+.sl-scene div{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:6px}
+.sl-controls{display:grid;gap:7px;border:3px solid #f6ad55;border-radius:23px;padding:10px;background:#fff3d6;color:#153c54;box-shadow:0 4px #813d2a}
+.sl-controls :is(h2,p){margin:0;font:inherit;color:inherit}
+.sl-controls :is(h2,strong){color:#922930}
+.sl-controls div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sl-controls .sl-pad{grid-template-columns:repeat(5,1fr)}
+@media(orientation:landscape) and (min-width:720px){
+ .sl-body,.sl header{width:min(100%,1200px)}
+ .sl-body{display:grid;min-height:284px;grid-template-rows:minmax(0,1fr);grid-template-columns:1.1fr 1fr}
+ .sl-controls{align-self:center}
+ .sl-scene{max-height:none;min-height:284px}
+}
+@media(max-height:470px){
+ .sl[open]{font-size:15px;gap:5px;padding-block:5px}
+ .sl-controls{padding:5px;gap:5px}
+ .sl-controls button{padding:1px}
+}

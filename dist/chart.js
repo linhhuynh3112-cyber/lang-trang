@@ -1,3 +1,4 @@
+import {openLocks,marks} from "./sluice.js";
 import {openParade,paradeCount} from './parade.js';
 import {openPaddy,harvest} from './paddy.js';
 import {openPond,blooms} from './pond.js';
@@ -71,13 +72,14 @@ export function openChart(port,audio,refresh){
   const move=arrived&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('low-motion');
   box.dataset.stage=hub?'map':s.leg;
   box.innerHTML=`<header>${hub?btn('exit','‹ Chợ nổi'):btn('map','‹ Hải đồ')}
-   <b>${hub?'Hải đồ con nước':q.name}</b><span>★ ${total()}/4</span></header>
+   <b>${hub?'Hải đồ':q.name}</b>${hub?btn('locks','Cống nước '+marks()+'/8'):''}<span>★ ${total()}/4</span></header>
    ${temp.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':''}
    <div class="hc-body">${hub?directory():voyage(q,s,note,blocked,move,id)}</div>`;
   (box.querySelector(note?'[role=status]':focus?'[data-chart="'+focus+'"]':'h2')||box.querySelector('h2')).focus({preventScroll:true});
  }
  function handle(k){
   note='';blocked=null;
+  if(k==='locks'){openLocks(audio,()=>draw('locks'));return;}
   if(k==='exit'){box.close();return;}
   if(k==='map'){const key='trip'+id;id=null;draw(key);return;}
   if(k.startsWith('visit')){

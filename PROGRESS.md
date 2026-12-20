@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="cong-80"></a>
+## 20/12 · Mục 80 · [Cống nước Bến Tre](docs/80/README.md) · 0.26.0
+
+Sau [#150](https://github.com/linhhuynh3112-cyber/lang-trang/pull/150), codex/cong-nuoc-80 trên d32791a, [LT-047](AUDIT_BACKLOG.md#lt-047). Từ Hải đồ, bơm giữa ba khoang, tính ngược khi mưa hoặc nước rút. Xóm Dừa trả 1 dm không làm lệch Ghe, tải lại sửa riêng dự báo Ruộng, đảo thứ tự rồi chơi vụ mới vẫn 2/8. Cồn Én phải đổi cả hai số. Đã sửa tràn khi xoay. Tự đánh giá đạt năm tiêu chí qua mô phỏng, 430/430, ngoại tuyến và bốn khổ. Chưa thử thiết bị thật hoặc quan sát trẻ. Kiểm tra CI và trạng thái PR. Chỉ đóng LT-047 sau khi thử lại trên main.
+
 ## 20/12 · [Gỗ sửa tháp](AUDIT_BACKLOG.md#go-thap)
 
 Trên a777dc6, đổi chiều con nước vẫn một cờ. LT-018 không trùng tọa độ trong mẫu. [LT-047](AUDIT_BACKLOG.md#lt-047) còn chờ Mục 80, chưa nghiệm thu.
