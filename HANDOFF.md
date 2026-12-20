@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · Sau #146** · Đã [chơi lại 78](AUDIT_BACKLOG.md#cuu-ho-main). Mở [nhật ký](AUDIT_BACKLOG.md#lt-046) ở đầu nhánh PR audit còn mở nếu có, đối chiếu main trước khi cập nhật cùng PR. Tiếp tục 79, kiểm tra codex/hai-do-79 và đường vào bài dở.
+
 **20/12 · [Mục 78](PROGRESS.md#cuu-ho-78)** · [#145](https://github.com/linhhuynh3112-cyber/lang-trang/pull/145) đã vào a7c1861. Đọc [nhật ký](AUDIT_BACKLOG.md#lt-045), ưu tiên bản trên nhánh PR audit còn mở nếu có. Kiểm tra codex/song-dang-78. Khi đã hợp nhất, chơi lại [Cồn Cát và Đá Bạc 2](docs/78/README.md) trên main, đổi thứ tự chỉnh hai tia, tải lại khi báo sai một góc và so huy hiệu, ví trước khi đóng LT-045. LT-016 chờ iOS thật.
 
 **20/12 · [Audit sau Đèn biển](AUDIT_BACKLOG.md#den-main)** · Sau #144 đã xác minh LT-044. Đọc [LT-045](AUDIT_BACKLOG.md#lt-045) và bản AUDIT_BACKLOG.md trên nhánh PR nhật ký mới nhất nếu còn mở, cập nhật cùng PR. Kiểm tra codex/song-dang-78 trước khi làm tiếp.
