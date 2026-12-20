@@ -2,6 +2,12 @@
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
 <a id="tranh-85"></a>
+## 20/12 · Mục 85 · [Tranh làng biết kể](docs/85/README.md) · 0.31.0
+
+Sau [#161](https://github.com/linhhuynh3112-cyber/lang-trang/pull/161), 9960236. [LT-052](AUDIT_BACKLOG.md#lt-052) đã thử trên codex/tranh-85, chờ xác minh main. Bốn phố, 12 lượt. Phố Hội chuyển từ cô bé đánh trống sang rước đèn, sửa riêng người hoặc việc bằng một lần chọn, tự chọn kết và xem lại. Đổi câu, vị trí ngắt từ sau “nón” sang sau “Mầm”. Tải lại giữ bốn tranh.
+
+Đạt năm tiêu chí mô phỏng trong phiếu. 441/441, danh sách ngoại tuyến, mural-smoke, shadow-smoke, chart-smoke, offline-smoke đạt. Chưa thử thiết bị thật, trình đọc màn hình và học sinh. Phiên sau chơi lại Bến Đò, kiểm tra khả năng vận dụng khi đổi câu và ghi nhật ký.
+
 ## 20/12 · Sau [#160](https://github.com/linhhuynh3112-cyber/lang-trang/pull/160)
 
 Đã xác minh [LT-051](AUDIT_BACKLOG.md#den-030) trên f291077. Chuỗi tưới, giao hàng, múa lân và làm đèn đã cho trẻ tự sửa số và nhìn thấy kết quả. Tiếp theo dùng tiếng Việt để thay đổi cảnh. Mục 85 · Tranh làng biết kể, [LT-052](AUDIT_BACKLOG.md#lt-052). Viết phiếu trước khi sửa, đo việc đổi một phần câu và giữ phần còn lại.

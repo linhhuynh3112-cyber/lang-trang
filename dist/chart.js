@@ -1,3 +1,4 @@
+import {openMural,signed} from './mural.js';
 import {openShadow,collection} from './shadow.js';
 import {openLion,lights} from './lion.js';
 import {openFlume,stars} from './flume.js';
@@ -36,7 +37,7 @@ function directory(){
  const counts=ports.map(p=>p[1]());
  return `<section class="hc-map">${water(counts)}
  ${ports.map(([name,,max],i)=>btn('visit'+i,name+' '+counts[i]+'/'+max,`style="top:${21+32*Math.floor(i/2)}%;left:${i%2?76:24}%"`)).join('')}</section>
- <section class="hc-pad"><h2 tabindex="-1">${btn('flume','Máng tre bản Mây · '+stars()+'/8')}</h2><div class="sd-doors">${btn('lion','Đêm múa lân · '+lights()+'/4')}${btn('shadow','Đèn kéo quân · '+collection()+'/4')}</div>
+ <section class="hc-pad"><h2 class="mu-doors" tabindex="-1">${btn('flume','Máng tre bản Mây · '+stars()+'/8')}${btn('mural','Tranh làng · '+signed()+'/4')}</h2><div class="sd-doors">${btn('lion','Đêm múa lân · '+lights()+'/4')}${btn('shadow','Đèn kéo quân · '+collection()+'/4')}</div>
  <div>${deliveries.map(([name],i)=>btn('trip'+i,(won(i)?'★ ':'')+name+(restore(i,read(i)).leg===1?' · Về':''))).join('')}</div></section>`;
 }
 function voyage(q,s,note,blocked,move,id){
@@ -82,6 +83,7 @@ export function openChart(port,audio,refresh){
  }
  function handle(k){
   note='';blocked=null;
+  if(k==='mural'){openMural(audio,()=>draw(k));return;}
   if(k==='shadow'){openShadow(audio,()=>draw(k));return;}
   if(k==='lion'){openLion(audio,()=>draw(k));return;}
   if(k==='flume'){openFlume(audio,()=>draw('flume'));return;}

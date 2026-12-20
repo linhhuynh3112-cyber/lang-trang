@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 85 · [Tranh làng biết kể](docs/85/README.md) · 0.31.0
+
+Sau 84, [LT-052](AUDIT_BACKLOG.md#lt-052). Từ Hải đồ hoặc quà Đèn kéo quân, tách câu và đổi người, đổi việc để điều khiển tranh động. Sửa từng thành phần, chọn kết và xem lại bốn cảnh. Ba lượt mỗi phố. Tải lại giữ đúng bài dở và mỗi phố một tranh, giữ nguyên tệp làng, đèn và kho.
+
 ## Mục 84 · [Đèn kéo quân](docs/84/README.md) · 0.30.0
 
 Sau 83, [LT-051](AUDIT_BACKLOG.md#lt-051). Từ Hải đồ hoặc quà múa lân, tự viền mặt đèn theo dây đã cho, sửa riêng một chiều, đổi khung cùng chu vi rồi thắp và so hai khung. Bốn phố, mỗi phố bốn đơn và một bóng giấy. Giữ nguyên kho, tệp làng và đèn múa lân.
