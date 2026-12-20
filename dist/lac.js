@@ -1,6 +1,6 @@
 import {preferences} from './preferences.js';
 import {flight,lands,gifts} from './lac-grade4.js';
-import {arc,fresh,next,position,restore,result,spans} from './lac-game.js';
+import {arc,fresh,next,position,restore,result,spans,legAt} from './lac-game.js';
 import {land,bird} from './lac-art.js';
 import {duration} from './tempo-game.js';
 
@@ -55,11 +55,14 @@ export function flock(audio,back,initial=null){
   id=i;raw=i===null?null:read(i);s=restore(i??0,raw);q=flight(i??0,s.round);
  }
  function show(t){
+  const map=el.querySelector('.lc-map');
+  const view=map.dataset.view||'both';
+  const solo=view!=='both';
   const birds=el.querySelectorAll('.lc-bird');
   for(const [i,b] of birds.entries()){
    const p=i?s.first:s.path;
    const [x,y]=position(spans(q,p,s.step>0),p,t);
-   b.style.left=Math.min(92,Math.max(8,x))+'%';b.style.top=(y+(birds.length>1?(i?-6:6):0))+'%';
+   b.style.left=Math.min(92,Math.max(8,x))+'%';b.style.top=(y+(birds.length>1&&!solo?(i?-6:6):0))+'%';
   }
   const stage=t<q.drum?'start':t<q.moon?'drum':'moon';
   const hill=el.querySelector('.mt-hill');
@@ -68,9 +71,18 @@ export function flock(audio,back,initial=null){
   el.querySelector('strong').textContent=caption;
   const input=el.querySelector('input');
   if(input){
-   input.value=t;input.setAttribute('aria-valuetext',caption);
+   let detail='';
+   if(solo){
+    const blue=view==='blue',path=blue?s.first:s.path;
+    const {leg,elapsed,total}=legAt(spans(q,path,true),t);
+    detail='Chặng '+leg+' · '+elapsed+'/'+total+' giây';
+   }
+   const pair=p=>spans(q,p,true).slice(0,2).join(' + ');
+   const sum=el.querySelector('.lc-sum'),equation=(solo?pair(view==='blue'?s.first:s.path):pair(s.first)+' = '+pair(s.path))+' = '+q.drum+' giây.';
+   if(sum.textContent!==equation)sum.textContent=equation;
+   input.value=t;input.setAttribute('aria-valuetext',detail?caption+' · '+(view==='blue'?'Đàn xanh':'Đàn vàng')+' · '+detail:caption);
    const status=el.querySelector('.lc-phase');
-   const label=stage==='start'?'Đang tới trống':stage==='drum'?'Đã qua trống':'Hai đàn cùng về!';
+   const label=detail||(stage==='start'?'Đang tới trống':stage==='drum'?'Đã qua trống':'Hai đàn cùng về!');
    if(status.textContent!==label)status.textContent=label;
   }
  }
@@ -86,11 +98,13 @@ export function flock(audio,back,initial=null){
    const wind=s.step===1?'Gió cộng '+q.wind+' giây vào chặng 3. ':'';
    if(air)body='Đang bay thử…';
    else if(done){
-    const pair=p=>spans(q,p,true).slice(0,2).join(' + ');
-    body=gifts[id]+' · <span class="lc-phase"></span><br>'+pair(s.first)+' = '+pair(s.path)+' = '+q.drum+' giây.<br>'+
+    body=gifts[id]+' · <span class="lc-phase"></span><br><span class="lc-sum"></span><br>'+
      q.drum+' + '+q.legs[2][s.path[2]]+' + '+q.wind+' = '+q.moon+' giây.';
    }else body=wind+(note||guide[s.step]);
    controls=air?btn('end','Tới kết quả'):done?
+    '<div class="lc-views" role="group" aria-label="Xem đường bay">'+
+    [['both','Cả hai'],['blue','Đàn xanh'],['gold','Đàn vàng']].map(([mode,name])=>
+     '<button data-lc="'+mode+'" aria-pressed="'+(mode==='both')+'">'+name+'</button>').join('')+'</div>'+
     '<input type="range" min="0" max="'+q.moon+'" aria-label="Xem chuyến bay theo giây"><div>'+btn('play','Bay lại')+btn('again','Gió mới')+'</div>':
     '<div>'+btn('help','Xem cách tính')+btn('fly',s.step===2?'Bay cùng nhau':'Bay thử')+'</div>';
   }
@@ -139,9 +153,14 @@ export function flock(audio,back,initial=null){
   last=e.detail?{key:k,at:e.timeStamp,x:e.clientX,y:e.clientY}:null;
   if(k==='exit'){el.close();return}
   if(k==='menu'){cancelAnimationFrame(frame);air=false;const old=id;open(null);draw('','g'+old);return}
-  if(k.startsWith('g')){open(Number(k[1]));draw();return}
+  if(/^g[0-9]$/.test(k)){open(Number(k[1]));draw();return}
   if(k==='end'){if(air)finish();return}
   if(air||!sync())return;
+  if(k==='both'||k==='blue'||k==='gold'){
+   el.querySelector('.lc-map').dataset.view=k;
+   for(const b of el.querySelectorAll('.lc-views button'))b.setAttribute('aria-pressed',String(b.dataset.lc===k));
+   show(Number(el.querySelector('input').value));return;
+  }
   if(k==='play'||k==='fly'){fly();return}
   if(k==='help'){draw(hint(q,s));return}
   if(k==='again'){s=fresh(1-s.round,true);q=flight(id,s.round);save();draw();return}

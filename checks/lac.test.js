@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {topic,lands,flight} from '../dist/lac-grade4.js';
-import {fresh,next,restore,position,result,spans} from '../dist/lac-game.js';
+import {fresh,next,restore,position,result,spans,legAt} from '../dist/lac-game.js';
 import {bookReference} from '../dist/grade4-pages.js';
 
 test('Cánh Lạc · mỗi miền, mỗi lượt có ba lối vào, giữ trống khi đổi gió',()=>{
@@ -42,4 +42,19 @@ test('Cánh Lạc · không nhận đường sai hoặc bản ghi thiếu, giữ
   assert.deepEqual(restore(0,JSON.stringify({...s,...change})),s);
  assert.deepEqual(restore(1,'!'),fresh());
  assert.match(result(flight(0,0),s).msg,/chặng 1/);
+});
+
+test('Vịnh ngọc · hai đàn khác chặng khi tua, cùng qua trống và chịu gió',()=>{
+ const q=flight(2,1);
+ const blue=spans(q,[1,2,1],true),gold=spans(q,[0,1,1],true);
+ assert.deepEqual(legAt(blue,0),{leg:1,elapsed:0,total:60});
+ assert.deepEqual(legAt(blue,56),{leg:1,elapsed:56,total:60});
+ assert.deepEqual(legAt(gold,56),{leg:2,elapsed:26,total:55});
+ for(const route of [blue,gold]){
+  assert.equal(legAt(route,route[0]).leg,1);
+  assert.equal(legAt(route,route[0]+1).elapsed,1);
+  assert.equal(legAt(route,q.drum).leg,2);
+  assert.deepEqual(legAt(route,86),{leg:3,elapsed:1,total:55});
+  assert.deepEqual(legAt(route,q.moon),{leg:3,elapsed:55,total:55});
+ }
 });

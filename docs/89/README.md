@@ -95,3 +95,22 @@ Trên d16b91c, kết thúc Phố đèn rồi kéo về đầu. Ở giây 0, đè
 ![Đầm sen trước và sau khi tua tới các giây 0, 119 và 120](tua-sen.jpg)
 
 449/449, danh sách ngoại tuyến đạt. lac-smoke qua bốn khổ, gồm giảm chuyển động. Khi nhóm SVG ẩn vẫn có kích thước trong Chromium, kiểm tra thêm thuộc tính hiển thị thực tế và đối chiếu ảnh. Chờ xác minh trên main.
+
+### LT-056 · Xem riêng từng đàn · Phiếu trước khi sửa, 21/12/2026
+
+Vịnh ngọc trên 84898b3, 768 × 1024. Ở giây 145 hai nét cùng lên một cung. Màn kết có hai tổng nhưng không ghi tổng nào thuộc đàn nào. Trẻ chưa thể tách từng đường để tự kiểm tra tại cùng thời điểm. Trong 60 giây đầu sau khi nhận Ngọc biển, muốn trẻ chọn xem từng đàn bằng một thao tác, biết đàn đó đang ở chặng nào và đã dùng bao nhiêu giây rồi ghép lại hai đường. So số đường xem riêng được từ 0 lên 2. Giữ giây đang xem, hai mốc, phần thưởng và ví. Không thay làng, học liệu, luật chơi hay dữ liệu lưu.
+
+Đối chiếu cùng Vịnh ngọc, mốc trống 110 giây, gió 20 giây. Đổi đề sang mốc 85 giây, gió 15 giây. Tại giây 56 hai đàn phải ở hai chặng khác nhau. Thử ở đúng điểm chuyển chặng, tua lùi một giây trước trăng, đổi đàn, xem cả hai, tải lại. Kiểm tra điều khiển bằng phím, chạm, chuột và giảm chuyển động, cả dọc lẫn ngang. Đây là phần hoàn thiện Mục 89, không tính thêm phiên bản.
+
+**Kết quả ngày 21/12, 06:05** · Chromium 131 Linux ngoại tuyến, hạt 82, từ Hội diều sau khi Mầm diễn trước và nhận Diều sáo. Chọn Gọi chim Lạc. Vịnh ngọc, thử 55 + 45 đến sớm, sửa thành 55 + 55. Sau gió, sửa 70 thành 50. Đàn sau đổi chặng đầu sang 65, xem gợi ý, tải lại và ghép 45.
+
+- **Mỹ thuật và giao diện** · Giây 145, hai đàn đã đi 35 trong 70 giây chặng cuối. Trước sửa chỉ thấy đường chung. Sau sửa chọn một trong hai nút có tên đàn và dấu chọn để xem một nét và một chim trên đúng đường. Từ 0 lên 2 đường xem riêng. Chọn Cả hai để trở lại, giữ nguyên giây. Hai nét vẫn chung cung ở chế độ xem cả hai.
+- **Cách chơi và câu chuyện** · Hai đàn về thắp đèn theo lời Mầm. Giữ cảnh bay chung và một kỉ vật Ngọc biển. Lúc xem lại, trẻ có thể dừng ở cùng một giây, đổi đàn trong một thao tác rồi so hai phép cộng. Đổi đề, 40 + 45 đủ 85. Thử tiếp 60 + 25, đổi 55 thành 40 khi gió cản 15 giây. Đàn sau đi 30 + 55.
+- **Học tập** · Toán 4 Kết nối tập một Bài 19 tr.66–67, đổi phút ra giây rồi vận dụng so sánh hai tổng. Giây 56, xanh đang ở chặng 1 (56/60), vàng ở chặng 2 (26/55). Cả hai vẫn kịp trống ở giây 85. Chưa quan sát trẻ diễn giải vì sao. Vẫn có thể thử dần.
+- **Bảo toàn** · Chạm mô phỏng, chuột và phím ở 390 × 844 và 768 × 1024. Tua 179 → 180, đèn chỉ sáng khi đến đích. Đổi đàn, xem cả hai, Bay lại, thoát và tải lại, còn 1/4, ví 28/20/8. Lựa chọn xem riêng chỉ dùng tại màn kết, không ghi vào làng hoặc kỉ vật. Chưa thử máy thật hay trình đọc màn hình.
+
+![Vịnh ngọc 768 × 1024, từ trái qua phải là trước sửa, đàn xanh và đàn vàng. Hàng trên giây 145, hàng dưới giây 56 của đề mới](tach-dan.jpg)
+
+![Màn hình 390 × 844, hàng trên so hai đàn ở giây 56, hàng dưới giây 179 và 180](tach-doc.jpg)
+
+**Kiểm thử** · Node 22.16, 450/450, danh sách ngoại tuyến đạt. Lượt đầu phát hiện nút Đàn vàng mở nhầm miền vì tên nút cũng bắt đầu bằng g. Giới hạn nhận diện miền vào g kèm chữ số. Sau sửa đã chơi lại hai hồ sơ, lac-smoke qua 390 × 844, 768 × 1024, 844 × 390, 1280 × 800, kể cả giảm chuyển động, kiểm tra chọn đàn, lời báo, nét vẽ, lưu và hai thẻ. offline-smoke qua hai khổ dọc. Chờ kiểm chứng trên main sau khi chủ dự án hợp nhất #170.

@@ -45,3 +45,10 @@ export function position(times,path,t){
   t-=times[i];
  }
 }
+
+// Tại điểm nối, ghi đủ số giây của chặng vừa kết thúc.
+export function legAt(times,t){
+ let i=0;
+ while(i<times.length-1&&t>times[i])t-=times[i++];
+ return {leg:i+1,elapsed:t,total:times[i]};
+}

@@ -122,6 +122,32 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  await timeline(120,'Hai đàn cùng về!')
  await slider.press('ArrowLeft');await timeline(119,'Đã qua trống')
  await check('rewind')
+ const trip=()=>p.evaluate(()=>localStorage.getItem('lang-canh-lac-v1-0'))
+ const savedTrip=await trip()
+ const view=async(k,sum,detail)=>{
+  const t=await slider.inputValue()
+  await go(k)
+  assert.equal(await slider.inputValue(),t)
+  assert.equal(await button(k).getAttribute('aria-pressed'),'true')
+  assert.equal(await p.locator('.lc-sum').innerText(),sum+' = 75 giây.')
+  assert.equal(await p.locator('.lc-phase').innerText(),detail)
+  for(const [mode,trail] of [['blue','old'],['gold','new']]){
+   assert.equal(await p.locator('.lc-map .lc-'+mode).isVisible(),mode===k||k==='both')
+   assert.equal(await p.locator('.lc-'+trail).first().evaluate(n=>getComputedStyle(n).display!=='none'),mode===k||k==='both')
+  }
+  assert.equal(await trip(),savedTrip)
+  await check(k)
+ }
+ await view('blue','35 + 40','Chặng 3 · 44/45 giây')
+ await slider.fill('35')
+ assert.match(await slider.getAttribute('aria-valuetext'),/Đàn xanh · Chặng 1 · 35\/35/)
+ await slider.press('ArrowRight')
+ await view('gold','45 + 30','Chặng 1 · 36/45 giây')
+ await view('blue','35 + 40','Chặng 2 · 1/40 giây')
+ await view('both','35 + 40 = 45 + 30','Đang tới trống')
+ await timeline(36,'Đang tới trống')
+ await slider.press('End')
+ await timeline(120,'Hai đàn cùng về!')
  await go('play','menu')
  assert.match(await p.locator('.lc header').innerText(),/1\/4/)
  for(const [id,a,b,c,d,e,f] of [[1,0,2,1,2,1,1],[2,0,1,2,0,1,2],[3,0,2,0,2,2,1]]){

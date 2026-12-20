@@ -10,6 +10,8 @@ Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu,
 
 **Bổ sung Mục 89** · Giữ [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) cho chủ dự án. Thử “Xem cách tính” lúc có gió, khi chặng 3 đã khóa và sau khi chọn 40 giây ở [hai miền](docs/89/README.md).
 
+LT-056 · Sau khi chủ dự án hợp nhất #170, mở Vịnh ngọc, đổi đề và tua tới giây 56. So từng đàn với [ảnh](docs/89/tach-dan.jpg), kiểm tra giây không nhảy khi chuyển giữa Đàn xanh, Đàn vàng và Cả hai.
+
 LT-058 · Khi có Mục 89 trên main, so Bay lại với tua ở 0, trước và đúng thời điểm trăng lên. Xem [phiếu](docs/89/README.md). Giữ #170 cho chủ dự án.
 
 **21/12 · Sau #168** · Xem [nhật ký](AUDIT_BACKLOG.md#nhac-034) và [tiến độ](PROGRESS.md#lac-89). Nếu còn mở, đọc và cập nhật nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra main và các PR trước khi làm Mục 89.

@@ -27,7 +27,7 @@ export function land(id,wind,win){
  </svg>`;
 }
 export function bird(blue=false){
- return `<svg class="lc-bird" viewBox="-60 -48 125 96" aria-hidden="true">
+ return `<svg class="lc-bird ${blue?'lc-blue':'lc-gold'}" viewBox="-60 -48 125 96" aria-hidden="true">
  <g stroke="#562447" stroke-width="2" stroke-linejoin="round" fill="${blue?'#66e2ef':'#ffb23d'}">
  <path d="M-10-3L-49-38L-17-31L12-8"/>
  <path d="M-17-8L-56-18L-31 0L-56 9Q-17 5-9 12Q18 17 31-9L60-14L34-19Q28-27 8-17L18-12Q4 0-17-8"/>
