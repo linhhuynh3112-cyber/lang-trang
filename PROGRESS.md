@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="do-86"></a>
+## 20/12 · Sau Mục 85
+
+Đã hợp nhất [#162](https://github.com/linhhuynh3112-cyber/lang-trang/pull/162), xác minh [LT-052](AUDIT_BACKLOG.md#tranh-031) trên a14699d. Từ đèn đến tranh, trẻ đã biết cách đổi khung và có thể tự kể người nào làm việc gì. Chưa dùng được lời hẹn để thay đổi giờ và nơi diễn ra sự việc. Tiếp theo chọn [LT-053](AUDIT_BACKLOG.md#lt-053), Mục 86 · Đò hẹn ngày hội. Ghi phiếu trước khi sửa, giữ nguyên làng, kho và tranh.
+
 <a id="tranh-85"></a>
 ## 20/12 · Mục 85 · [Tranh làng biết kể](docs/85/README.md) · 0.31.0
 
