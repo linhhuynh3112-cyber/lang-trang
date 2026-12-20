@@ -2,6 +2,10 @@
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
 <a id="mang-81"></a>
+## 20/12 · Mục 81 · [Máng tre bản Mây](docs/81/README.md) · 0.27.0
+
+Sau [#152](https://github.com/linhhuynh3112-cyber/lang-trang/pull/152), codex/mang-tre-81 trên 07dd007. [LT-048](AUDIT_BACKLOG.md#lt-048) chờ xác minh trên main. Hai đường máng nối tiếp, đảo thứ tự chuyển 16 + 20 thành 24 + 12. Đã sửa gợi ý vào ngõ cụt, thêm cách gỡ cả tuyến chưa tưới, giữ thửa đúng khi tải lại. Vụ mới không cộng trùng dấu. Đạt năm tiêu chí qua mô phỏng, 432/432, ngoại tuyến và bốn khổ. Chưa thử máy thật hay quan sát học sinh. Kiểm tra CI ở đầu PR, sau hợp nhất thử lại trên main trước khi chốt nhật ký.
+
 ## 20/12 · Sau [#151](https://github.com/linhhuynh3112-cyber/lang-trang/pull/151)
 
 Đã kiểm tra [hai xóm](AUDIT_BACKLOG.md#hai-xom) trên a1321a4, khép lại LT-047. Tiếp theo là Mục 81 · Máng tre bản Mây, [LT-048](AUDIT_BACKLOG.md#lt-048). Viết phiếu trước khi sửa. Đo khả năng tự lắp, chia tre, đổi thứ tự, sửa riêng và giữ hai thửa qua tải lại.
