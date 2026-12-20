@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · [Audit sau Đèn biển](AUDIT_BACKLOG.md#den-main)** · Sau #144 đã xác minh LT-044. Đọc [LT-045](AUDIT_BACKLOG.md#lt-045) và bản AUDIT_BACKLOG.md trên nhánh PR nhật ký mới nhất nếu còn mở, cập nhật cùng PR. Kiểm tra codex/song-dang-78 trước khi làm tiếp.
+
 **20/12 · [Mục 77](PROGRESS.md#den-77)** · [#143](https://github.com/linhhuynh3112-cyber/lang-trang/pull/143) đã vào 8f36776. Đọc [nhật ký](AUDIT_BACKLOG.md#lt-044) và phiên bản mới nhất trên nhánh PR audit nếu còn mở. Kiểm tra PR codex/den-bien-77. Khi đã vào main, chơi lại [Đèn biển](docs/77/README.md) ở Bến Sen và Rạch Dừa, đổi phía cầu, tải lại khi chiếu đèn và so sao cùng ví trước khi đóng LT-044. LT-016 vẫn chờ iOS thật.
 
 **20/12 · [Audit Đèn biển](AUDIT_BACKLOG.md#tau-main)** · Đã xác minh LT-043 sau #142. Đọc bản AUDIT_BACKLOG.md của PR nhật ký đang mở trước khi ghi và kiểm tra codex/den-bien-77. Chỉ tiếp tục [LT-044](AUDIT_BACKLOG.md#lt-044) nếu chưa vào main.
