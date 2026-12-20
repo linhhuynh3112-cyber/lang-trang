@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · [Mục 83](PROGRESS.md#lan-83)** · Đối chiếu SHA và PR trước khi tiếp tục. [Phiếu Đêm múa lân](docs/83/README.md). Từ Hải đồ hoặc quà Xe hàng, thử Phố Cốm bài đầu và bài bốn. Xác minh trên main trước khi cập nhật [LT-050](AUDIT_BACKLOG.md#lt-050).
+
 **20/12 · Sau #156** · Đọc [nhật ký Ngõ Trà](AUDIT_BACKLOG.md#tra-028) và [Mục 83](PROGRESS.md#lan-83). Kiểm tra PR đang mở để cập nhật đúng nhánh trước khi viết tiếp.
 
 **20/12 · Sau #155** · Đã kiểm tra [Phố Hội](AUDIT_BACKLOG.md#pho-028). Đối chiếu PR và main trước [Mục 83](PROGRESS.md#lan-83). Đọc nhật ký trên nhánh PR tài liệu còn mở trước khi ghi, dùng cùng PR.

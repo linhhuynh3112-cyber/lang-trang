@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.29.0",date:"2026-12-20",title:"Đêm múa lân",changes:["Từ Chợ nổi → Hải đồ hoặc sau khi giao hàng, góp một tiết mục cho bốn phố.","Xếp ba động tác, xem thử rồi tính số nhịp cho cả buổi diễn.","Đổi bài và thắp bốn đèn trên trình duyệt."]},
  {version:"0.28.0",date:"2026-12-20",title:"Xe hàng mùa gặt",changes:["Từ Máng tre bản Mây, chọn Xe hàng mùa gặt hoặc Chở mùa về sau khi tưới.","Đạp xe giao gạo và sen theo số nhà. Dùng số chẵn, số lẻ và bước nhảy hai để tìm đúng cửa.","Đổi chiều, khôi phục biển số và mang quà bốn phố về bản. Sưu tầm tám dấu trên máy."]},
  {version:"0.27.0",date:"2026-12-20",title:"Máng tre bản Mây",changes:["Vào Chợ nổi → Hải đồ → Máng tre bản Mây. Chọn tưới lúa hoặc sen trước.","Nối máng từ guồng nước xuống ruộng. Tính phần tre còn lại và tận dụng đoạn chung.","Ngắm sen nở, lúa chín. Đổi vụ hoặc thử cách tưới khác để sưu tầm tám dấu trên máy."]},
  {version:"0.26.0",date:"2026-12-20",title:"Cống nước Bến Tre",changes:["Vào Chợ nổi → Hải đồ → Cống nước. Chọn giúp ghe hay ruộng trước.","Bơm nước qua hai cống rồi tính ngược mực nước trước mưa hoặc lúc nước rút.","Ghé bốn xóm, đổi thứ tự giúp và tìm tám dấu trên máy."]},
