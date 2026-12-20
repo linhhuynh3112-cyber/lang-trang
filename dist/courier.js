@@ -1,3 +1,4 @@
+import {openLion,lights} from './lion.js';
 import {preferences} from './preferences.js';
 import {streets,trip} from './courier-grade4.js';
 import {start,deliver,explain,returning,verify,won,restore} from './courier-game.js';
@@ -34,7 +35,7 @@ function houses(q,s,bad){
 function panel(q,s,note){
  const [,story,gift]=streets[q.place];
  if(won(s))return `<h2 tabindex="-1">${gift} đã về bản!</h2><p role="status">${note||'Đã sửa hai biển số'} · ${stamps()}/8 dấu</p>
- <div>${btn('other','Đổi hàng')}${btn('again','Chuyến mới')}</div>${btn('exit','Về Máng tre')}`;
+ ${btn('lion','Múa lân · '+lights()+'/4')}<div>${btn('other','Đổi hàng')}${btn('again','Chuyến mới')}</div>${btn('exit','Về Máng tre')}`;
  if(s.back)return `<h2 tabindex="-1">Sửa biển A và B để nhận ${gift.toLowerCase()}</h2>
  <p role="status">${note||'Đoạn phố mới, đã quay xe. Xem lại chiều tăng của mỗi dãy.'}</p>
  <div>${[0,1].map(i=>btn('a'+i,(i?'B':'A')+' · '+(s.digits[i]||'…')+(s.fixed[i]?' ✓':''),s.fixed[i]?'disabled':selected(s.active===i))).join('')}</div>
@@ -69,6 +70,7 @@ export function openCourier(audio,refresh,initial){
  }
  function act(k){
   note='';bad=null;
+  if(k==='lion'){openLion(audio,()=>draw(k),q.place);return;}
   if(k==='exit'){el.close();return;}
   if(k==='list'){const prev=id;id=null;draw('go'+prev);return;}
   if(k.startsWith('go')||k==='other'){load(k==='other'?(id+4)%8:+k.at(-1));draw();return;}

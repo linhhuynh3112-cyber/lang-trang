@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 83 · [Đêm múa lân](docs/83/README.md) · 0.29.0
+
+Sau 82, [LT-050](AUDIT_BACKLOG.md#lt-050). Tự xếp ba động tác theo lời mời, xem thử, sửa đúng ô, tính số nhịp lặp và kết một lần. Mỗi bài có nhiều điệu. Đổi dữ kiện khi chơi lại, giữ bài dở qua tải lại và chỉ một đèn mỗi phố. Giữ nguyên luật giao hàng, tệp làng và kho.
+
 ## Mục 82 · [Xe hàng mùa gặt](docs/82/README.md) · 0.28.0
 
 Sau 81, [LT-049](AUDIT_BACKLOG.md#lt-049). Tìm cửa theo địa chỉ, quay xe rồi khôi phục biển số theo vị trí. Bốn phố, hai cách chở. Phải phân biệt sai dãy và sai bước, giữ nhà đã nhận, sửa riêng một biển, thay số khi chơi lại và giữ dấu qua tải lại. Giữ luật tưới, kho và tệp làng.

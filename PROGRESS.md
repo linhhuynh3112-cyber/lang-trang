@@ -2,6 +2,10 @@
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
 <a id="lan-83"></a>
+## 20/12 · Mục 83 · [Đêm múa lân](docs/83/README.md) · 0.29.0
+
+Sau [#157](https://github.com/linhhuynh3112-cyber/lang-trang/pull/157), codex/lan-83 từ 5347570. [LT-050](AUDIT_BACKLOG.md#lt-050) chờ xác minh trên main. Từ Hải đồ hoặc quà giao hàng, xếp điệu cho bốn phố, xem lân múa và tính phần kết một lần. Cùng điệu 8 nhịp, đáp án đổi từ 19 sang 28. Thử qua tải lại, hai thẻ, bốn khổ mô phỏng, ngoại tuyến, 437/437 và năm tiêu chí đạt trong mô phỏng. Kiểm tra CI đúng đầu PR. Chưa thử loa, thiết bị thật hay quan sát trẻ. Phiên sau lấy main mới, đối chiếu đèn, lối vào và đổi bài trước khi chọn việc tiếp.
+
 Sau [#156](https://github.com/linhhuynh3112-cyber/lang-trang/pull/156), đã thử [Ngõ Trà](AUDIT_BACKLOG.md#tra-028) trên 2303d22. Chưa có mã Mục 83 trên GitHub. Giữ LT-050, lấy lại bằng chứng từ game chạy được trước khi nghiệm thu.
 
 ## 20/12 · Sau [#155](https://github.com/linhhuynh3112-cyber/lang-trang/pull/155)
