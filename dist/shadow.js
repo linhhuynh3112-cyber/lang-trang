@@ -1,3 +1,4 @@
+import {openMural,signed} from './mural.js';
 import {preferences} from './preferences.js';
 import {orders,plan} from './shadow-grade4.js';
 import {start,restore,fit,tryBar,adjust,bar,range,frame} from './shadow-game.js';
@@ -45,7 +46,7 @@ function panel(id,q,s,note,original){
  return title(name+' về '+place+'!')+status(note||'Hai khung '+a+' × '+b+' và '+w+' × '+h+' cm cùng chu vi '+q.cord+' cm.')
   +'<div>'+btn('turn','Dừng bóng')+btn('compare',original?'Khung treo':'Khung cũ')+'</div>'
   +'<div>'+btn('again','Đổi đơn')
-  +btn('next','Ghé '+orders[(id+1)%4][0])+'</div>';
+  +btn('next','Ghé '+orders[(id+1)%4][0])+'</div>'+btn('mural','Tranh làng · '+signed()+'/4');
 }
 export function openShadow(audio,refresh,initial=null){
  const el=document.createElement('dialog');
@@ -84,6 +85,7 @@ export function openShadow(audio,refresh,initial=null){
   if(k==='list'){const prev=id;id=null;el.classList.remove('sd-paused','sd-step');turn=true;draw('go'+prev);return;}
   if(k.startsWith('go')||k==='next'){load(k==='next'?(id+1)%4:+k.at(-1));draw();return;}
   if(read(id)!==raw){load(id);note='Thẻ khác vừa thay khung. Đã mở bản mới.';draw();return;}
+  if(k==='mural'){openMural(audio,()=>draw(k),id);return;}
   if(k==='turn'){turn=!turn;motion();return;}
   if(k==='compare'){original=!original;draw(k);return;}
   if(k==='hint'){note='Cộng ngang với cao rồi nhân 2. Thử thay một chiều.';draw();return;}

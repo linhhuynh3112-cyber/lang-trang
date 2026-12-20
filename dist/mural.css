@@ -1,0 +1,31 @@
+.hc .mu-doors{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hc [data-chart=mural],.sd [data-sd=mural],.mu [data-mu=check]{background:linear-gradient(#b63e32,#812243)}
+.mu[open]{background:radial-gradient(ellipse at top,#962f49,#331539)}
+.mu .mt-hill{min-height:235px;background:#50213b}
+.mu .mt-hill svg{height:calc(100% - 42px)}
+.mu .mt-hill b{position:absolute;bottom:0;left:0;width:100%;padding:8px 3px;background:#331539;color:#fff0c5;min-height:42px;display:grid;align-items:center}
+.mu .mt-panel{gap:6px}
+.mu button{padding:3px;line-height:1.1}
+.mu .mt-panel .mu-words{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+.mu [aria-pressed=true]{background:#ffde73;color:#43203b;border-color:#952139}
+.mu .mt-panel .mu-options{grid-template-columns:repeat(4,1fr)}
+.mu .mu-options button{font-size:clamp(14px,2.25vmin,20px)}
+.mu .mt-panel p{align-content:center}
+@media(orientation:landscape) and (min-width:720px){
+ .mu .mt-body{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-height:460px){
+ .mu .mt-panel{gap:4px;padding:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.low-motion) .mu-head{animation:mu-bob 1.6s ease-in-out alternate 3}
+ html:not(.low-motion) .mu-hit{animation:mu-tap .4s ease-out alternate 10}
+ html:not(.low-motion) .mu-kite{animation:mu-fly 1s ease-in-out alternate 4}
+ html:not(.low-motion) .mu-star{animation:mu-light .65s ease-in-out alternate 6}
+ html:not(.low-motion) .mu-fan{transform-origin:38px 14px;animation:mu-wave .7s ease-in-out alternate 6}
+}
+@keyframes mu-bob{50%{transform:translateY(4px)}}
+@keyframes mu-tap{to{transform:scaleY(4)}}
+@keyframes mu-fly{to{transform:translate(10px,-8px) rotate(4deg)}}
+@keyframes mu-light{to{filter:brightness(1.6) drop-shadow(0 0 16px gold)}}
+@keyframes mu-wave{to{transform:rotate(46deg)}}
