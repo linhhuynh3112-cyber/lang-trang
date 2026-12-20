@@ -2,6 +2,8 @@
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
 <a id="lan-83"></a>
+Sau [#156](https://github.com/linhhuynh3112-cyber/lang-trang/pull/156), đã thử [Ngõ Trà](AUDIT_BACKLOG.md#tra-028) trên 2303d22. Chưa có mã Mục 83 trên GitHub. Giữ LT-050, lấy lại bằng chứng từ game chạy được trước khi nghiệm thu.
+
 ## 20/12 · Sau [#155](https://github.com/linhhuynh3112-cyber/lang-trang/pull/155)
 
 Đã xác minh [LT-049](AUDIT_BACKLOG.md#pho-028) trên 464e87f. Tiếp theo là [LT-050](AUDIT_BACKLOG.md#lt-050), Mục 83 · Đêm múa lân. Viết phiếu trước khi sửa. So đường vào, số cách xếp điệu, sửa riêng, đổi số lần lặp và xem lại đêm hội.

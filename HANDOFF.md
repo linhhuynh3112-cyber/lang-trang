@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**20/12 · Sau #156** · Đọc [nhật ký Ngõ Trà](AUDIT_BACKLOG.md#tra-028) và [Mục 83](PROGRESS.md#lan-83). Kiểm tra PR đang mở để cập nhật đúng nhánh trước khi viết tiếp.
+
 **20/12 · Sau #155** · Đã kiểm tra [Phố Hội](AUDIT_BACKLOG.md#pho-028). Đối chiếu PR và main trước [Mục 83](PROGRESS.md#lan-83). Đọc nhật ký trên nhánh PR tài liệu còn mở trước khi ghi, dùng cùng PR.
 
 **20/12 · [Mục 82](PROGRESS.md#xe-82)** · [Phiếu Xe hàng mùa gặt](docs/82/README.md) sau #154. Đối chiếu PR và main trước khi tiếp tục. Chợ nổi → Hải đồ → Máng tre bản Mây → Xe hàng mùa gặt hoặc Chở mùa về khi tưới xong. Thử đổi kiện, sửa riêng một biển và tải lại ngoại tuyến. Chạy node tools/courier-smoke.mjs và node tools/flume-smoke.mjs với dist phục vụ ở cổng 8000. Chỉ khép [LT-049](AUDIT_BACKLOG.md#lt-049) sau xác minh trên main. Đọc và cập nhật đúng nhánh PR nhật ký nếu có bản mới hơn.
