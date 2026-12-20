@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="lac-89"></a>
+## 21/12 · Sau Mục 88
+
+Đã xác minh [LT-055](AUDIT_BACKLOG.md#nhac-034) trên c82938d sau #168. Tiếp theo [LT-056](AUDIT_BACKLOG.md#lt-056), Mục 89 · Cánh Lạc gọi trăng. Tìm nhiều cách ghép chặng bay đúng hai mốc giờ hội, đổi đường khi gió đổi, xem lại chuyến bay.
+
 <a id="san-88"></a>
 ## 21/12 · Mục 88 · [Nhạc trưởng hội làng](docs/88/README.md) · 0.34.0
 
