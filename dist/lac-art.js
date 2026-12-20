@@ -15,7 +15,7 @@ export function land(id,wind,win){
  <defs><linearGradient id="lc-sunset" x2="0" y2="1"><stop stop-color="#100f37"/><stop offset=".42" stop-color="${['#653a74','#953756','#195289','#473569'][id]}"/><stop offset=".82" stop-color="${['#ff955e','#ffbc56','#52c5b4','#f87271'][id]}"/></linearGradient></defs>
  <path d="M0 0H480V450H0Z" fill="url(#lc-sunset)"/>
  ${many(50,i=>'<circle cx="'+(i*71%489)+'" cy="'+(i*41%270)+'" r="'+(i%3+1)*.65+'" fill="#fffbd6"/>')}
- <circle cx="390" cy="257" r="89" fill="#ffdc7c" opacity=".18"/><circle cx="390" cy="257" r="68" fill="#ffefae"/>
+ <g class="lc-moon"><circle cx="390" cy="257" r="89" fill="#ffdc7c" opacity=".18"/><circle cx="390" cy="257" r="68" fill="#ffefae"/></g>
  <path d="M0 300L96 212L200 321L258 260L330 310L408 238L480 310V450H0" fill="#503465" opacity=".6"/>
  <path d="M0 242Q90 310 155 315T300 350L439 286L480 269V450H0" fill="#19455c"/>
  ${put(125,306,.8,roof)}${put(80,280,1.3,roof)}
@@ -23,7 +23,7 @@ export function land(id,wind,win){
  ${many(38,i=>'<path d="M'+(i*71%480)+' '+(351+i*23%98)+'h'+(10+i%6*4)+'" stroke="'+(i%3?'#47b4be':'#ffe395')+'" stroke-width="2"/>')}
  ${shore(id)}
  ${wind?'<g class="lc-gust" stroke="#fff4d2" stroke-width="4" fill="none"><path d="M480 185h-94q-32-8-4-23M465 200h-112q-21 3-8 16M470 215h-81"/></g>':''}
- ${win?many(10,i=>put(22+i*50,55+i*91%190,.65+i%3*.17,'<g class="lc-gust">'+lantern+'</g>')):''}
+ ${win?'<g class="lc-lights">'+many(10,i=>put(22+i*50,55+i*91%190,.65+i%3*.17,'<g class="lc-gust">'+lantern+'</g>'))+'</g>':''}
  </svg>`;
 }
 export function bird(blue=false){

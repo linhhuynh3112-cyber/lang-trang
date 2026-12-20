@@ -79,3 +79,19 @@ Node 22.16, npm test 447/447 → 449/449. Kiểm tra đủ 27 tổ hợp mỗi l
 ![Ruộng bậc thang, hàng trên trước và sau khi sửa rồi đổi nhánh, hàng dưới kết quả và đề khác](goi-y-ruong.jpg)
 
 Node 22.16, 449/449, danh sách ngoại tuyến và offline-smoke hai khổ đạt. lac-smoke kiểm tra từng gợi ý, nút đã chọn, thoát và quay lại. Lượt đầu hết thời gian chờ ở Gió mới 768 × 1024 khi thao tác liên tiếp. Đã kiểm tra màn kỉ vật trước khi dùng Enter đổi đề, chạy lại đạt cả bốn khổ. Đã thử riêng Gió mới bằng chạm khi chơi. Chưa xác định nguyên nhân lần chờ đó hoặc kiểm tra trên máy thật.
+
+### Bảo trì LT-058 · 21/12 · Phiếu trước khi sửa
+
+Trên d16b91c, kết thúc Phố đèn rồi kéo về đầu. Ở giây 0, đèn thưởng đã sáng và lời báo nói hai đàn cùng về, trong khi Bay lại chưa có đèn. Trẻ chưa thể dùng thanh tua để đối chiếu thời điểm thắp đèn với hai mốc. Trong 60 giây đầu sau khi có kỉ vật, tua qua trống, lùi một giây trước trăng rồi tiến tới đích. Phải phân biệt được mốc đã qua, đèn chỉ bật khi hai đàn về đúng giờ. Giữ hai phép tính, dấu, ví và khả năng xem lại. Đo cùng cảnh Phố đèn 768 × 1024 và Đầm sen 390 × 844, thử tải lại, đổi đề và giảm chuyển động. Giữ cơ chế chống chạm đúp.
+
+**Kết quả 04:04 ngày 21/12** · Chromium 131 Linux ngoại tuyến, hồ sơ riêng, hạt 160. 768 × 1024, chạm mô phỏng, chuột và phím. Từ Hội quạt qua Phố đèn, thử 115 giây, sửa 65 + 60 = 125. Gió cản thêm 25, đổi 75 thành 50. Đàn sau chọn 55, xem gợi ý rồi tải lại và ghép 70. Tua bằng Home, PageUp, mũi tên và End. Giây 124 chưa đến trống, 125 đánh dấu trống. Đèn thưởng tắt ở 199, bật ở 200. Trước sửa đèn sáng cả bốn mốc. Hai phép tính vẫn hiện để trẻ so với đồng hồ.
+
+![Phố đèn trước sửa ở hàng trên, sau sửa ở hàng dưới, các giây 0, 125, 199 và 200](tua-pho.jpg)
+
+**Đổi đề** · Hai nút Phố đèn và Gió mới cùng tọa độ (544, 979). Chạm cách 101 ms giữ chuyến cũ do chặn chạm đúp dưới 360 ms. Chờ hơn 420 ms thì đổi được. Cách này tái hiện được hiện tượng từng chờ quá hạn. Đề sau cần 85 + 50 = 60 + 75, thêm 60 và 15 thành 210. Tua 209 → 210 rồi tải lại và Bay lại, còn một dấu, ví 28/20/8. Không đổi cơ chế chống chạm đúp.
+
+**Đầm sen** · 390 × 844, 25 + 50 = 45 + 30. Đèn chỉ sáng ở giây 120. Toán 4 tập một Bài 19 tr.66–67, đổi phút ra giây rồi so tổng với hai mốc. Cách dẫn đàn và kỉ vật giữ nguyên. Đường có thể che nhau ở chặng cuối. Chưa quan sát trẻ, chưa thử máy thật hoặc trình đọc màn hình.
+
+![Đầm sen trước và sau khi tua tới các giây 0, 119 và 120](tua-sen.jpg)
+
+449/449, danh sách ngoại tuyến đạt. lac-smoke qua bốn khổ, gồm giảm chuyển động. Khi nhóm SVG ẩn vẫn có kích thước trong Chromium, kiểm tra thêm thuộc tính hiển thị thực tế và đối chiếu ảnh. Chờ xác minh trên main.

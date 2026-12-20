@@ -11,7 +11,7 @@ export const featherCount=()=>lands.filter((_,i)=>won(i)).length;
 const btn=(k,label)=>'<button data-lc="'+k+'">'+label+'</button>';
 const marks=(q)=>'Trống sau '+duration(q.drum)+' · Trăng sau '+duration(q.moon);
 const line=(i,r,style)=>'<path class="'+style+'" d="'+arc(i,r)+'"/>';
-const pin=(x,label)=>'<b style="left:'+x+'%">'+label+'</b>';
+const pin=(x,label,name='')=>'<b class="'+name+'" style="left:'+x+'%">'+label+'</b>';
 function chart(id,q,s,air){
  const {step,path,first}=s;
  const moving=air||step===3;
@@ -25,9 +25,9 @@ function chart(id,q,s,air){
   if(first)trails+=line(i,first[i],'lc-old');
   if(path[i]!==null)trails+=line(i,path[i],'lc-new');
  }
- return land(id,step,step===3&&!air)+
+ return land(id,step,step===3||step===2&&air&&result(q,s).ok)+
   '<div class="lc-map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+trails+'</svg>'+
-  (moving?'':nodes)+pin(5,'↗')+pin(35,'◆')+pin(65,'🥁')+pin(95,'☾')+
+  (moving?'':nodes)+pin(5,'↗')+pin(35,'◆')+pin(65,'🥁','lc-drum-pin')+pin(95,'☾','lc-moon-pin')+
   (moving?bird()+ (first?bird(true):''):'')+'</div>'+
   '<strong>'+(moving?'Cánh Lạc gọi trăng':'1 → 2 → Trống → 3 → Trăng')+'</strong>';
 }
@@ -61,10 +61,18 @@ export function flock(audio,back,initial=null){
    const [x,y]=position(spans(q,p,s.step>0),p,t);
    b.style.left=Math.min(92,Math.max(8,x))+'%';b.style.top=(y+(birds.length>1?(i?-6:6):0))+'%';
   }
+  const stage=t<q.drum?'start':t<q.moon?'drum':'moon';
+  const hill=el.querySelector('.mt-hill');
+  if(hill.dataset.stage!==stage)hill.dataset.stage=stage;
   const caption=t+' giây · '+(t<q.drum?'Chờ trống':t===q.drum?'Trống vang':t<q.moon?'Chờ trăng':t===q.moon?'Trăng lên':'Trăng đã lên');
   el.querySelector('strong').textContent=caption;
   const input=el.querySelector('input');
-  if(input){input.value=t;input.setAttribute('aria-valuetext',caption)}
+  if(input){
+   input.value=t;input.setAttribute('aria-valuetext',caption);
+   const status=el.querySelector('.lc-phase');
+   const label=stage==='start'?'Đang tới trống':stage==='drum'?'Đã qua trống':'Hai đàn cùng về!';
+   if(status.textContent!==label)status.textContent=label;
+  }
  }
  function draw(note='',focus=''){
   const menu=id===null,done=s.step===3;
@@ -79,7 +87,7 @@ export function flock(audio,back,initial=null){
    if(air)body='Đang bay thử…';
    else if(done){
     const pair=p=>spans(q,p,true).slice(0,2).join(' + ');
-    body=gifts[id]+' · Hai đàn cùng về!<br>'+pair(s.first)+' = '+pair(s.path)+' = '+q.drum+' giây.<br>'+
+    body=gifts[id]+' · <span class="lc-phase"></span><br>'+pair(s.first)+' = '+pair(s.path)+' = '+q.drum+' giây.<br>'+
      q.drum+' + '+q.legs[2][s.path[2]]+' + '+q.wind+' = '+q.moon+' giây.';
    }else body=wind+(note||guide[s.step]);
    controls=air?btn('end','Tới kết quả'):done?

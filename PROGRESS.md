@@ -8,6 +8,8 @@ Gốc 0a7d542 sau [#169](https://github.com/linhhuynh3112-cyber/lang-trang/pull/
 
 Bảo trì [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) · LT-056. Gợi ý đổi theo gió và nhánh đầu đàn sau, giữ phần đúng. Cùng chặng 40, Vịnh ngọc cần thêm 70, Ruộng bậc thang đề mới cần 65. [Phiếu và ảnh](docs/89/README.md). 449/449, lac-smoke bốn khổ, offline-smoke hai khổ. Đợi chủ dự án hợp nhất rồi kiểm chứng trên main.
 
+LT-058 · Bảo trì Mục 89. Đèn và lời báo khi tua bám thời điểm qua trống và đến đích. [Ảnh Phố đèn và Đầm sen](docs/89/README.md), 449/449 và lac-smoke bốn khổ. Chờ xác minh main.
+
 <a id="lac-89"></a>
 ## 21/12 · Sau Mục 88
 

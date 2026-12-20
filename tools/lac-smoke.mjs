@@ -101,8 +101,27 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  assert.match(await note(),/35 \+ 40 = 45 \+ 30/)
  await check('win');await snap('done')
  const slider=p.locator('.lc input')
+ const lights=p.locator('.lc-lights')
+ const timeline=async(t,label)=>{
+  assert.equal(await slider.inputValue(),String(t))
+  assert.equal(await p.locator('.lc-phase').innerText(),label)
+  // Chromium vẫn trả kích thước cho nhóm SVG có display:none.
+  assert.equal(await lights.evaluate(n=>getComputedStyle(n).display!=='none'),t===120)
+  if(t===120)assert.ok(await lights.isVisible())
+  assert.equal(await p.locator('.lc-moon').evaluate(n=>getComputedStyle(n).opacity),t===120?'1':'0.2')
+  assert.match(await note(),/35 \+ 40 = 45 \+ 30/)
+ }
+ await timeline(120,'Hai đàn cùng về!')
  await slider.press('Home');assert.match(await p.locator('.lc strong').innerText(),/^0 giây/)
+ await timeline(0,'Đang tới trống')
+ await slider.fill('74');await timeline(74,'Đang tới trống')
+ await slider.press('ArrowRight');await timeline(75,'Đã qua trống')
+ assert.match(await slider.getAttribute('aria-valuetext'),/Trống vang/)
+ await slider.fill('119');await timeline(119,'Đã qua trống')
  await slider.press('End');assert.match(await p.locator('.lc strong').innerText(),/^120 giây/)
+ await timeline(120,'Hai đàn cùng về!')
+ await slider.press('ArrowLeft');await timeline(119,'Đã qua trống')
+ await check('rewind')
  await go('play','menu')
  assert.match(await p.locator('.lc header').innerText(),/1\/4/)
  for(const [id,a,b,c,d,e,f] of [[1,0,2,1,2,1,1],[2,0,1,2,0,1,2],[3,0,2,0,2,2,1]]){
@@ -116,10 +135,13 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  await check('book')
  await p.reload();await open()
  assert.match(await p.locator('.lc header').innerText(),/4\/4/)
- await go('g3')
+ if(width===768)await button('g3').dblclick()
+ else await go('g3')
  assert.match(await note(),/Đèn gấm/)
- // Gió mới có thể nằm ngay dưới nút chọn miền, tránh kích hoạt chặn chạm đúp.
- await button('again').press('Enter');await check('new')
+ // Phố đèn và Gió mới trùng vị trí. Chạm đúp phải giữ chuyến cũ.
+ if(width===768){await p.waitForTimeout(420);await button('again').tap()}
+ else await button('again').press('Enter')
+ await check('new')
  await go('help');assert.match(await note(),/1 phút = 60 giây/)
  await p.keyboard.press('Escape')
  await p.waitForFunction(()=>!document.querySelector('.lc')&&document.activeElement.dataset.nh==='lac')
