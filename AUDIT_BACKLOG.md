@@ -9,7 +9,7 @@ Ngày 20/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-053](#lt-053) | Dùng thời gian và nơi chốn để đón bạn đi hội | Đề xuất · Chờ thử | 86 · Đò hẹn ngày hội |
+| P2 | [LT-054](#lt-054) | Từ dấu hiệu ở sân đình, chọn cách cứu hội và giải thích mục đích | Đề xuất · Chờ thử | 87 · Đội cứu hội |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-054
+
+**Đề xuất P2 · 20/12/2026, 23:01 · 3aea28c** · Chromium 131 Linux ngoại tuyến 768 × 1024. Chợ nổi → Hải đồ → Tranh làng → Đò → Hội quạt, đọc tin mưa to. Hiện chỉ đổi giờ, chưa thể xử lý hậu quả ở sân. Sau mỗi chuyến đều có tin đổi hẹn. Ưu tiên tận dụng động cơ giúp bạn, tránh đoán bằng cách thử hết vị trí.
+
+Sau [86](docs/86/README.md), [Mục 87](PROGRESS.md#hoi-87). Từ hai sự cố cùng lúc, trẻ chọn thứ tự, tìm nguyên nhân, dùng vật phù hợp, nêu mục đích và thấy kết khác nhau. Đổi cảnh và vị trí, sửa một phần, tải lại, giữ kỉ vật duy nhất. Không đổi kinh tế, dữ liệu làng hay chương trình. Chờ xác minh nhánh rồi main.
+
 ### LT-053
+
+**Đã xác minh trên main 3aea28c ngày 20/12 lúc 23:01** sau [#164](https://github.com/linhhuynh3112-cyber/lang-trang/pull/164). Xem [Hội sao](#do-032).
 
 **Đề xuất P2 · 20/12/2026, 20:00 · a14699d** · Chromium 131 ngoại tuyến 768 × 1024. Chợ nổi → Hải đồ → Tranh làng → Bến Đò → treo tranh. Trẻ đổi được ai làm gì, nhưng khung cảnh không phụ thuộc vào lúc nào, ở đâu. Có thể thử hết bốn việc. Ưu tiên bài tiếp nối buộc đọc lời hẹn để đến đúng bến, đúng giờ khi câu và thứ tự cụm từ thay đổi.
 
@@ -1347,3 +1355,10 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 
 - LT-052, Chromium 131 Linux ngoại tuyến 2D, 768 × 1024, hạt 160, chạm mô phỏng, chuột và Enter. Bạn áo xanh múa quạt, ngắt sau “áo” thiếu, sau “múa” thừa. Đổi cả việc bị nhắc giữ vị ngữ. Sửa riêng quạt, đổi sang rước đèn rồi Bé Na, đổi kết thả diều. Tải lại giữ tranh. Lượt sau ngắt sau “Na”, đổi việc trước người, vẫn 1/4, ví 28/20/8. Hành động đổi ngay, gợi ý đúng phần, phù hợp Tiếng Việt 4 tập hai Bài 3 tr.18. Còn có thể thử lần lượt, xem LT-053.
 - LT-018, SwiftShader 12 giây/cảnh, 390 × 844 và 768 × 1024. Làng mới 8 người, khoảng cách nhỏ nhất 0,632 và 0,642 (136 và 80 mẫu). Thêm năm nhà 33 người, cùng 0,360 (130 và 69 mẫu). Còn che khuất ở tầm chơi, không thấy trùng tọa độ trong 415 mẫu. Chưa kết luận chung nguyên nhân. 441/441, kiểm tra ngoại tuyến đạt. LT-016 cần iOS thật. Chưa đo trên thiết bị thật, nghe trình đọc màn hình hay quan sát trẻ.
+
+<a id="do-032"></a>
+### 20/12/2026 · Giờ Việt Nam · 0.32.0 · 3aea28c
+
+- 20:58–21:01, bổ sung lượt chưa đồng bộ. Chromium 131 Linux, ngoại tuyến 2D, hạt 160, 390 × 844. Hội sao, nhầm nơi với giờ, sửa căn cứ, đổi từ gốc đa sang hồ sen nhưng đổi cả giờ. Tải lại giữ lỗi, sửa riêng giờ tối. Kể về Tí, sửa một cụm. Vé khác đảo thứ tự, chọn nhầm rồi sửa, vẫn 1/4. LT-018, SwiftShader 12 giây/cảnh ở 390 và 768, mới 8 người khoảng cách nhỏ nhất 0,634 và 0,641, thêm năm nhà 33 người cùng 0,360. Không trùng tọa độ trong 388 mẫu.
+- 23:01, cùng môi trường, 768 × 1024, cảm ứng mô phỏng, chuột và Enter. LT-053, sai căn cứ rồi sửa, tải lại giữa tin đổi bến, giữ hồ sen sửa giờ, ghép lại câu. Đổi vé, 1/4. Hội quạt lùi từ chiều tới tối, sửa riêng bến đã đổi nhầm. Tải lại còn Đèn sao và Quạt hoa 2/4, ví 28/20/8. Đối chiếu Tiếng Việt 4 Kết nối tập hai Bài 13 tr.57–58. Đảo cụm và đổi lịch buộc phân biệt khi nào với ở đâu, có thể thử dần. Thuyền, trời và hành khách cho thấy lựa chọn, còn thiếu cách giúp bạn khi mưa, xem LT-054 và Bài 15 tr.65–66.
+- LT-018 cùng phép đo, làng mới 0,638 và 0,643 (93 và 63 mẫu), đông cùng 0,360 (94 và 55). Còn che nhau ở tầm chơi, không thấy trùng tọa độ trong 305 mẫu, chưa quy chung nguyên nhân. 443/443. Chưa đo máy thật, nghe trình đọc màn hình, thử iOS (LT-016) hoặc quan sát trẻ.
