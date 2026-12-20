@@ -72,7 +72,17 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  await p.setViewportSize({width,height})
  await p.reload();await enter();await go('go0')
  assert.match(await p.locator('.mt strong').innerText(),/19 m/)
- await p.keyboard.press('Backspace');await go('erase','2','0','check')
+ if(width===390){
+  const stale=await ctx.newPage();await stale.goto(url);await enter(stale)
+  await button('go0',stale).click()
+  await p.keyboard.press('Backspace');await go('erase','2','0','check')
+  await stale.keyboard.press('3')
+  assert.match(await stale.locator('.mt').innerText(),/Thẻ khác/)
+  assert.equal(await button('check',stale).count(),0)
+  await stale.close()
+ }else{
+  await p.keyboard.press('Backspace');await go('erase','2','0','check')
+ }
  await check('second');await go('n1','n4','n7','n10','water')
  assert.match(await status(),/Dài hơn 10 m/)
  await go('reset','n0','n3','n7','n10','water')

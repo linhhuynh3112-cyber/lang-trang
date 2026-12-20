@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='1d825c1d86fc2d35';
+const version='70a62062a46b2418';
 const release={"version":"0.27.0","date":"2026-12-20","title":"Máng tre bản Mây","changes":["Vào Chợ nổi → Hải đồ → Máng tre bản Mây. Chọn tưới lúa hoặc sen trước.","Nối máng từ guồng nước xuống ruộng. Tính phần tre còn lại và tận dụng đoạn chung.","Ngắm sen nở, lúa chín. Đổi vụ hoặc thử cách tưới khác để sưu tầm tám dấu trên máy."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -424,7 +424,7 @@ const assets={
  "flume-game.js": "sha256-qgWvmXU/FeAwvpIcMP4DGD/yN8jcOLznhze7DO4ZL8w=",
  "flume-grade4.js": "sha256-IHujcyh6p3vgRwqdrDZPHtPRsPIPePLTcZ8MGJfRC+0=",
  "flume.css": "sha256-dtN98JgUezl2jh1w9sVBMFPBSsP2e9GzWUS4Ha6mWT8=",
- "flume.js": "sha256-uW5ATNo2ST4ycPI89wsC4kGrxNTlsAKz8b0OIVOsY0o=",
+ "flume.js": "sha256-RPIn9zU5fbIDd/21Ts+myHSVzX2Ql9o2EPGnclwinSc=",
  "frame-budget.js": "sha256-eCt0ocUlmPjeoXsiM/aULIB4mqJclyWfPDCO7uxqgog=",
  "fullscreen.js": "sha256-IaZnvmciQPaEmK1RFcq+Q244auyJ9GfxNyJPZBt1pxk=",
  "game-update.js": "sha256-zZ8dnYEEHzNurxyOViCK449Pf4ozCrzEu6cCTLvsXPA=",

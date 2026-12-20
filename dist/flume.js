@@ -109,7 +109,7 @@ export function openFlume(audio,refresh){
   if(id===null||!planning(s)||e.altKey||e.ctrlKey||e.metaKey)return;
   if(/^\d$/.test(e.key)||e.key==='Backspace'){
    e.preventDefault();act(e.key==='Backspace'?'erase':e.key);
-   el.querySelector('[data-mt=check]').focus();
+   el.querySelector('[data-mt=check]')?.focus();
   }
  };
  el.onclose=()=>{el.remove();refresh();};
