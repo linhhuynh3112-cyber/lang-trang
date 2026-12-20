@@ -6,6 +6,8 @@
 
 Đã xác minh [LT-055](AUDIT_BACKLOG.md#nhac-034) trên c82938d sau #168. Tiếp theo [LT-056](AUDIT_BACKLOG.md#lt-056), Mục 89 · Cánh Lạc gọi trăng. Tìm nhiều cách ghép chặng bay đúng hai mốc giờ hội, đổi đường khi gió đổi, xem lại chuyến bay.
 
+**21/12 · 02:07** · [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) còn mở. [LT-056](AUDIT_BACKLOG.md#lt-056) đã chơi trên nhánh. [LT-057](AUDIT_BACKLOG.md#lt-057) là lỗi trợ giúp ở chặng đã khóa, bảo trì trong Mục 89 tại d16b91c. 449/449, bốn khổ mô phỏng. Chờ chủ dự án hợp nhất và xác minh lại trên main. Chưa chuyển mục.
+
 <a id="san-88"></a>
 ## 21/12 · Mục 88 · [Nhạc trưởng hội làng](docs/88/README.md) · 0.34.0
 
