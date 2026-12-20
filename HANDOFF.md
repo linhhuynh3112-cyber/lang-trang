@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**21/12 · Sau #168** · Xem [nhật ký](AUDIT_BACKLOG.md#nhac-034) và [tiến độ](PROGRESS.md#lac-89). Nếu còn mở, đọc và cập nhật nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra main và các PR trước khi làm Mục 89.
+
 **21/12 · [Mục 88](PROGRESS.md#san-88)** · Kiểm tra main, PR, [LT-055](AUDIT_BACKLOG.md#lt-055) và [phiếu](docs/88/README.md). Khi có PR nhật ký đang mở, đọc và cập nhật ngay trên nhánh đó. Thử Hội sao và Hội trống qua Chợ nổi → Sân hội, so với đường từ Đội cứu hội. Đổi người mở màn, tải lại khi có hoa đăng, kiểm tra dấu và ví. Chỉ đóng LT-055 sau xác minh trên main.
 
 **21/12 · Sau #166** · Xem [nhật ký](AUDIT_BACKLOG.md#hoi-033) và [tiến độ](PROGRESS.md#nhac-88). Nếu còn mở, đọc và ghi trên nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra main và PR trước khi tiếp tục Mục 88.

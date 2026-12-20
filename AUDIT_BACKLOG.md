@@ -9,7 +9,7 @@ Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-055](#lt-055) | Tự xếp buổi diễn và tính thời điểm đổi vai | Đề xuất · Chờ thử | 88 · Nhạc trưởng hội làng |
+| P2 | [LT-056](#lt-056) | Tự tìm nhiều đường bay kịp hai mốc của hội | Đề xuất · Chờ thử | 89 · Cánh Lạc gọi trăng |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,11 +20,11 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
-### LT-055
+### LT-056
 
-**Đề xuất P2 · 21/12/2026 lúc 00:01 · ad9ffa9** · Chromium 131 Linux ngoại tuyến, 390 × 844. Từ làng qua Chợ nổi, Hải đồ, Tranh làng, Đò, Đội cứu hội. Sau Hội diều, trẻ chọn được người mở màn nhưng chưa thể điều khiển thời điểm chuyển tiết mục. Đường vào dài năm lần chọn, còn có thể thử lần lượt bốn cụm từ. Ưu tiên vì cả bốn hội đều gặp và có thể mở rộng cách vận dụng sang Toán.
+**Đề xuất P2 · 21/12/2026 · 01:00 · c82938d** · Chromium 131 Linux ngoại tuyến 768 × 1024. Qua Chợ nổi → Sân hội, chọn Hội sao rồi cho Lan diễn trước. Khi nhập 65, trò chơi cho biết chính xác độ lệch 15 giây. Đổi vai có tác dụng nhưng mỗi thứ tự chỉ có một lịch đúng. Có thể sửa bằng độ lệch mà chưa cần tự so hai phương án. Ưu tiên vì cả bốn hội cùng cơ chế. Chưa quan sát trẻ.
 
-Sau [87](docs/87/README.md), [Mục 88](PROGRESS.md#nhac-88). Mở sân khấu ngay từ chợ và sau khi cứu hội. Chọn thứ tự, nhập mốc bằng giây, xử lý thay đổi giữa buổi và xem lại hệ quả. Thử đảo vai, đổi số, sai một mốc sửa riêng, quay lại ngoại tuyến và giữ mỗi hội một dấu. Toán 4 Kết nối tập một Bài 19 tr.66–67. Giữ bản lưu làng, kho, chương trình. Chờ thử nhánh và main.
+Sau [88](docs/88/README.md), [Mục 89](PROGRESS.md#lac-89). Muốn trẻ tự ghép chặng để chim Lạc kịp trống hội và trăng lên. Đo số đường hợp lệ cho cùng đề, đổi một chặng khi có gió, giữ phần đúng, kiểm tra đổi dữ kiện và phần thưởng khi trở lại. Giữ làng và chương trình. Chờ đối chiếu nhánh và main.
 
 ### LT-054
 
@@ -277,6 +277,14 @@ Mục 81 sau [80](docs/80/README.md), mở từ Hải đồ. Cho trẻ lắp đ�
 - **14/12/2026 · Main `f4ea9d9`** · Trong lúc ghép lời ở cả hai khổ, hình xe báo “Sân chung bên bếp của Vừng.”, không còn đọc cột đường. Hình hai nhà có nhãn riêng chỉ nêu hai địa điểm, chưa phản ánh người đưa thư đang đứng bên nào (xem LT-011). LT-005 vẫn chờ nghe trên máy thật.
 
 ## Đã giải quyết
+
+### LT-055
+
+**Đề xuất P2 · 21/12/2026 lúc 00:01 · ad9ffa9** · Chromium 131 Linux ngoại tuyến, 390 × 844. Từ làng qua Chợ nổi, Hải đồ, Tranh làng, Đò, Đội cứu hội. Sau Hội diều, trẻ chọn được người mở màn nhưng chưa thể điều khiển thời điểm chuyển tiết mục. Đường vào dài năm lần chọn, còn có thể thử lần lượt bốn cụm từ. Ưu tiên vì cả bốn hội đều gặp và có thể mở rộng cách vận dụng sang Toán.
+
+Sau [87](docs/87/README.md), [Mục 88](PROGRESS.md#nhac-88). Mở sân khấu ngay từ chợ và sau khi cứu hội. Chọn thứ tự, nhập mốc bằng giây, xử lý thay đổi giữa buổi và xem lại hệ quả. Thử đảo vai, đổi số, sai một mốc sửa riêng, quay lại ngoại tuyến và giữ mỗi hội một dấu. Toán 4 Kết nối tập một Bài 19 tr.66–67. Giữ bản lưu làng, kho, chương trình. Chờ thử nhánh và main.
+
+**Đã xác minh** trên c82938d sau [#168](https://github.com/linhhuynh3112-cyber/lang-trang/pull/168). Xem [lượt thử](#nhac-034). Giới hạn về cách thử dần chuyển sang LT-056.
 
 ### LT-037
 
@@ -1376,3 +1384,10 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 
 - LT-054 · Chromium 131 Linux, ngoại tuyến 2D, hạt 160, 390 × 844, chạm mô phỏng, chuột và Enter. Hội diều, chọn nhầm nguyên nhân của Tí cho Lan, dùng dây thay đèn, sửa lại đúng một dụng cụ. Đổi bạn khi vừa đặt đèn, giúp Tí xong thì tải lại. Đèn vẫn sáng. Nhầm nguyên nhân với mục đích, ghép nhầm cụm về quạt rồi chỉ sửa ô sau. Tí dẫn đoàn. Hội trống giúp Na trước, 2/4. Chơi lại Hội diều, Lan mở màn, tải lại giữ hai dấu và ví 28/20/8. Tiếng Việt 4 tập hai Bài 15 tr.65–66, hình đổi ngay và câu mới về nối dây diều kiểm tra nghĩa. Chưa biết trẻ có tự đặt được câu. Sân khấu 2D còn tách khỏi làng, xem LT-055.
 - LT-018 · SwiftShader, nắng 12 giây/cảnh, 390 × 844 và 768 × 1024. Mới 8 người, gần nhất 0,640 và 0,639 (108 và 76 mẫu). Thêm năm nhà 33 người, cùng 0,360 (116 và 70 mẫu). Có che nhau, không thấy trùng tọa độ trong 370 mẫu. Chưa kết luận chung nguyên nhân. 445/445 và kiểm tra danh sách ngoại tuyến đạt. Chưa thử máy thật, trình đọc màn hình hay học sinh. LT-016 còn chờ iOS thật.
+
+
+<a id="nhac-034"></a>
+### 21/12/2026 · 01:00 giờ Việt Nam · 0.34.0 · c82938d
+
+- LT-055 · Chromium 131 Linux, hạt 160, ngoại tuyến 2D, 768 × 1024, chạm mô phỏng, chuột, phím số và Enter. Hai lần chọn từ làng vào Sân hội. Hội sao, Lan trước, 65 trống sân 15 giây, sửa 50 giữ 115. Thêm hoa đăng, tải lại giữ 70, hạ màn 135, đổi 2 phút 15 giây. Tí trước cần 65 rồi 85, cùng tổng và vẫn một dấu. Hội trống, Na trước, 60 và 90 thành 75 và 105, 1 phút 45 giây. Thoát, tải lại giữ 2/4 và ví 28/20/8. Dải thời gian và lời báo rõ, huy hiệu chỉ ở sân hội. Toán 4 Kết nối tập một Bài 19 tr.66–67, đổi hai chiều và cộng thời lượng. Xem LT-056.
+- LT-018 · SwiftShader, sáng nắng 12 giây mỗi cảnh, 390 × 844 và 768 × 1024. Làng mới 8 người gần nhất 0,639 và 0,635 (115 và 62 mẫu). Thêm năm nhà 33 người cùng 0,360 (107 và 67 mẫu). Có che nhau ở tầm chơi, không trùng tọa độ trong 351 mẫu, chưa kết luận cùng nguyên nhân. 447/447 và danh sách ngoại tuyến đạt. LT-016 còn thiếu iOS thật. Chưa thử trình đọc màn hình hoặc học sinh.
