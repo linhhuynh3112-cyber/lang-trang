@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="nhac-88"></a>
+## 21/12 · Sau Mục 87
+
+Đã xác minh [LT-054](AUDIT_BACKLOG.md#hoi-033) trên ad9ffa9 sau [#166](https://github.com/linhhuynh3112-cyber/lang-trang/pull/166). Tiếp theo [LT-055](AUDIT_BACKLOG.md#lt-055), Mục 88 · Nhạc trưởng hội làng. Đo đường vào, mốc thời gian tự đặt, thay đổi khi đổi vai và cách sửa một mốc sai.
+
 <a id="cuu-87"></a>
 ## 20/12 · Mục 87 · [Đội cứu hội](docs/87/README.md) · 0.33.0
 

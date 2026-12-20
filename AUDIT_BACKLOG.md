@@ -4,12 +4,12 @@
 
 ## Việc còn mở
 
-Ngày 20/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Đã [xác minh 56](#tui-085) trên main 0.8.5 sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). Đã [chơi lại 57](#thuoc-086) trên main 0.8.6 và [58](#xuong-087) trên main 0.8.7. Đã [chơi lại 59](#bien-088) trên main 0.8.8. Đã [xác minh Mục 60](#sa-ban-089) trên main 0.8.9. Đã [xác minh Mục 61](#kiem-bien-0810) trên main 0.8.10. Đã [xác minh Mục 62](#hoi-0811) trên main 0.8.11. Đã [chơi Hội đèn và xác minh Mục 64](#canh-en-0100) trên main. Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
+Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở đây dùng để chọn ca kiểm tra trong từng phiếu. Đã kết thúc 39–46. Có thể tiếp tục chơi thử và xác minh. Đã hợp nhất LT-016 trong 0.2.1, còn thử trên iOS thật. Đã duyệt 0.3.0–0.8.0. Đã xác minh LT-008. Đã xác minh LT-011 và [LT-019](#lt-019) trên main. Đã xác minh [LT-020](#lt-020) sau #84. [Mục 52](https://github.com/linhhuynh3112-cyber/lang-trang/pull/85) đã hợp nhất. Theo yêu cầu chủ động cải tiến ngày 15/12, đã xác minh [LT-018](#lt-018) trên main 0.8.1 sau [#87](https://github.com/linhhuynh3112-cyber/lang-trang/pull/87). Đã xác minh [Mục 54](#san-082) sau [#89](https://github.com/linhhuynh3112-cyber/lang-trang/pull/89). Đã [tích hợp Sổ khám phá](#so-kham-pha) sau 54. Đã [xác minh 55](#can-cu-084) trên main 0.8.4. Đã [xác minh 56](#tui-085) trên main 0.8.5 sau [#95](https://github.com/linhhuynh3112-cyber/lang-trang/pull/95). Đã [chơi lại 57](#thuoc-086) trên main 0.8.6 và [58](#xuong-087) trên main 0.8.7. Đã [chơi lại 59](#bien-088) trên main 0.8.8. Đã [xác minh Mục 60](#sa-ban-089) trên main 0.8.9. Đã [xác minh Mục 61](#kiem-bien-0810) trên main 0.8.10. Đã [xác minh Mục 62](#hoi-0811) trên main 0.8.11. Đã [chơi Hội đèn và xác minh Mục 64](#canh-en-0100) trên main. Xem [tổng kết 53–55 và hướng tiếp theo](PROGRESS.md#sau-55). Tiếp tục audit. Các bản ghi cũ nêu trạng thái ở thời điểm thử.
 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-054](#lt-054) | Từ dấu hiệu ở sân đình, chọn cách cứu hội và giải thích mục đích | Đề xuất · Chờ thử | 87 · Đội cứu hội |
+| P2 | [LT-055](#lt-055) | Tự xếp buổi diễn và tính thời điểm đổi vai | Đề xuất · Chờ thử | 88 · Nhạc trưởng hội làng |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,7 +20,15 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-055
+
+**Đề xuất P2 · 21/12/2026 lúc 00:01 · ad9ffa9** · Chromium 131 Linux ngoại tuyến, 390 × 844. Từ làng qua Chợ nổi, Hải đồ, Tranh làng, Đò, Đội cứu hội. Sau Hội diều, trẻ chọn được người mở màn nhưng chưa thể điều khiển thời điểm chuyển tiết mục. Đường vào dài năm lần chọn, còn có thể thử lần lượt bốn cụm từ. Ưu tiên vì cả bốn hội đều gặp và có thể mở rộng cách vận dụng sang Toán.
+
+Sau [87](docs/87/README.md), [Mục 88](PROGRESS.md#nhac-88). Mở sân khấu ngay từ chợ và sau khi cứu hội. Chọn thứ tự, nhập mốc bằng giây, xử lý thay đổi giữa buổi và xem lại hệ quả. Thử đảo vai, đổi số, sai một mốc sửa riêng, quay lại ngoại tuyến và giữ mỗi hội một dấu. Toán 4 Kết nối tập một Bài 19 tr.66–67. Giữ bản lưu làng, kho, chương trình. Chờ thử nhánh và main.
+
 ### LT-054
+
+**Đã xác minh trên main ad9ffa9 sau [#166](https://github.com/linhhuynh3112-cyber/lang-trang/pull/166)** · [21/12/2026, Hội diều và Hội trống](#hoi-033).
 
 **Đề xuất P2 · 20/12/2026, 23:01 · 3aea28c** · Chromium 131 Linux ngoại tuyến 768 × 1024. Chợ nổi → Hải đồ → Tranh làng → Đò → Hội quạt, đọc tin mưa to. Hiện chỉ đổi giờ, chưa thể xử lý hậu quả ở sân. Sau mỗi chuyến đều có tin đổi hẹn. Ưu tiên tận dụng động cơ giúp bạn, tránh đoán bằng cách thử hết vị trí.
 
@@ -1362,3 +1370,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - 20:58–21:01, bổ sung lượt chưa đồng bộ. Chromium 131 Linux, ngoại tuyến 2D, hạt 160, 390 × 844. Hội sao, nhầm nơi với giờ, sửa căn cứ, đổi từ gốc đa sang hồ sen nhưng đổi cả giờ. Tải lại giữ lỗi, sửa riêng giờ tối. Kể về Tí, sửa một cụm. Vé khác đảo thứ tự, chọn nhầm rồi sửa, vẫn 1/4. LT-018, SwiftShader 12 giây/cảnh ở 390 và 768, mới 8 người khoảng cách nhỏ nhất 0,634 và 0,641, thêm năm nhà 33 người cùng 0,360. Không trùng tọa độ trong 388 mẫu.
 - 23:01, cùng môi trường, 768 × 1024, cảm ứng mô phỏng, chuột và Enter. LT-053, sai căn cứ rồi sửa, tải lại giữa tin đổi bến, giữ hồ sen sửa giờ, ghép lại câu. Đổi vé, 1/4. Hội quạt lùi từ chiều tới tối, sửa riêng bến đã đổi nhầm. Tải lại còn Đèn sao và Quạt hoa 2/4, ví 28/20/8. Đối chiếu Tiếng Việt 4 Kết nối tập hai Bài 13 tr.57–58. Đảo cụm và đổi lịch buộc phân biệt khi nào với ở đâu, có thể thử dần. Thuyền, trời và hành khách cho thấy lựa chọn, còn thiếu cách giúp bạn khi mưa, xem LT-054 và Bài 15 tr.65–66.
 - LT-018 cùng phép đo, làng mới 0,638 và 0,643 (93 và 63 mẫu), đông cùng 0,360 (94 và 55). Còn che nhau ở tầm chơi, không thấy trùng tọa độ trong 305 mẫu, chưa quy chung nguyên nhân. 443/443. Chưa đo máy thật, nghe trình đọc màn hình, thử iOS (LT-016) hoặc quan sát trẻ.
+
+<a id="hoi-033"></a>
+### 21/12/2026 · 00:01 giờ Việt Nam · 0.33.0 · ad9ffa9
+
+- LT-054 · Chromium 131 Linux, ngoại tuyến 2D, hạt 160, 390 × 844, chạm mô phỏng, chuột và Enter. Hội diều, chọn nhầm nguyên nhân của Tí cho Lan, dùng dây thay đèn, sửa lại đúng một dụng cụ. Đổi bạn khi vừa đặt đèn, giúp Tí xong thì tải lại. Đèn vẫn sáng. Nhầm nguyên nhân với mục đích, ghép nhầm cụm về quạt rồi chỉ sửa ô sau. Tí dẫn đoàn. Hội trống giúp Na trước, 2/4. Chơi lại Hội diều, Lan mở màn, tải lại giữ hai dấu và ví 28/20/8. Tiếng Việt 4 tập hai Bài 15 tr.65–66, hình đổi ngay và câu mới về nối dây diều kiểm tra nghĩa. Chưa biết trẻ có tự đặt được câu. Sân khấu 2D còn tách khỏi làng, xem LT-055.
+- LT-018 · SwiftShader, nắng 12 giây/cảnh, 390 × 844 và 768 × 1024. Mới 8 người, gần nhất 0,640 và 0,639 (108 và 76 mẫu). Thêm năm nhà 33 người, cùng 0,360 (116 và 70 mẫu). Có che nhau, không thấy trùng tọa độ trong 370 mẫu. Chưa kết luận chung nguyên nhân. 445/445 và kiểm tra danh sách ngoại tuyến đạt. Chưa thử máy thật, trình đọc màn hình hay học sinh. LT-016 còn chờ iOS thật.

@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**21/12 · Sau #166** · Xem [nhật ký](AUDIT_BACKLOG.md#hoi-033) và [tiến độ](PROGRESS.md#nhac-88). Nếu còn mở, đọc và ghi trên nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra main và PR trước khi tiếp tục Mục 88.
+
 **20/12 · [Mục 87](PROGRESS.md#cuu-87)** · Đối chiếu SHA, PR, [nhật ký mới nhất](AUDIT_BACKLOG.md#lt-054) và [phiếu](docs/87/README.md). Thử đổi bạn khi vừa đặt dụng cụ, đảo thứ tự khai hội, ghép câu mới, kiểm tra dấu và ví sau tải lại. Chỉ cập nhật LT-054 thành đã giải quyết sau khi chơi trên main.
 
 **20/12 · Sau #164** · Đọc và cập nhật [nhật ký](AUDIT_BACKLOG.md#do-032) trên nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng” nếu còn mở. Xác minh main và PR trước khi làm [Mục 87](PROGRESS.md#hoi-87).
