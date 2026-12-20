@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="cuu-87"></a>
+## 20/12 · Mục 87 · [Đội cứu hội](docs/87/README.md) · 0.33.0
+
+Gốc f36155c sau [#165](https://github.com/linhhuynh3112-cyber/lang-trang/pull/165). [LT-054](AUDIT_BACKLOG.md#lt-054) đã thử trên codex/hoi-87, chờ xác minh main. Sau Hội sao giúp hai bạn, thay riêng dây bằng mái che, sửa câu khác về đèn sao. Đổi cảnh, bắc cầu trước để Mầm múa quạt hoặc thắp đèn trước để Lan dẫn đội diều. Bốn dấu riêng, không đổi làng. 445/445, kiểm tra ngoại tuyến và bốn khổ mô phỏng đạt. Đã sửa chạm nhanh liên tiếp, thử lại sau tải lại. Đối chiếu Bài 15 Tiếng Việt 4 tập hai. Chưa đo máy thật, trình đọc màn hình hay học sinh. Chú ý đường vào sâu và khả năng thử dần. Lượt tới đối chiếu Hội diều và Hội trống trên main.
+
 <a id="hoi-87"></a>
 ## 20/12 · Sau Mục 86
 

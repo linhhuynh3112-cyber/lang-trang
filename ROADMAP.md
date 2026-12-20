@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 87 · [Đội cứu hội](docs/87/README.md) · 0.33.0
+
+Sau 86, [LT-054](AUDIT_BACKLOG.md#lt-054). Ở sân đình chọn một trong hai bạn, nhận ra nguyên nhân, dùng vật phù hợp, nêu mục đích và ghép lời cho việc khác. Thử đổi vai mở màn, hai cảnh mỗi hội, tải lại khi đang làm, giữ bốn dấu mà không đổi kho.
+
 ## Mục 86 · [Đò hẹn ngày hội](docs/86/README.md) · 0.32.0
 
 Sau 85, [LT-053](AUDIT_BACKLOG.md#lt-053). Mầm đón hai bạn đi hội. Dùng trạng ngữ để chọn lúc và nơi, giữ phần đúng khi đổi hẹn, tự ghép câu khác từ cảnh trên đò. Thử cả lùi giờ và đổi bến, bốn kỉ vật riêng, không đổi ví, kho hay bản lưu làng. Đối chiếu vé mới với vé đầu và thử lại sau khi mất mạng.
