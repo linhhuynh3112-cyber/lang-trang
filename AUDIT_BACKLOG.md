@@ -9,7 +9,7 @@ Ngày 20/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-049](#lt-049) | Giao sản vật theo số nhà sau mùa gặt | Đề xuất · Chờ kiểm tra | 82 · Xe hàng mùa gặt |
+| P2 | [LT-050](#lt-050) | Tự xếp điệu lân cho đêm rằm | Đề xuất · Chờ kiểm tra | 83 · Đêm múa lân |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -20,11 +20,19 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-050
+
+**Đề xuất P2 · Phát hiện và kiểm tra 20/12/2026 lúc 15:04 · main 464e87f** · Chromium 131, 768 × 1024, ngoại tuyến. Chợ nổi → Hải đồ → Máng tre → Xe hàng mùa gặt → Phố Hội hai sen. Sau khi mang bánh dẻo về, mới có thể đổi hàng, đi chuyến khác hoặc rời phố. Mầm nhắc bày cỗ nhưng trẻ chưa được góp tiết mục. Ưu tiên nối bốn phố với đêm hội và đưa việc tính giá trị biểu thức vào một quyết định trẻ thấy và nghe được.
+
+Mục 83 sau [82](docs/82/README.md). Cho vào từ Hải đồ và từ kết quả giao hàng. Xếp động tác, thử nhịp, đổi riêng một động tác, thấy lân diễn đúng thứ tự. Tính lại khi số lần lặp thay đổi. Đạt khi có nhiều cách diễn, phản hồi thiếu hoặc thừa, giữ phần đúng khi tải lại, xem lại không thêm thưởng. Đối chiếu Toán 4 tập một Bài 4 tr.14–16. Giữ kinh tế, tệp làng và chương trình học. Chờ thử nhánh rồi main.
+
 ### LT-049
 
 **Đề xuất P2 · Phát hiện và kiểm tra 20/12/2026 lúc 13:58 · main 1eb187b** · Chromium 131 ngoại tuyến 390 × 844. Chợ nổi → Hải đồ → Máng tre bản Mây, tưới sen rồi lúa. Sau khi nhận dấu chỉ có thể đổi thứ tự, đổi vụ hoặc rời bản. Lúa và sen không đến tay người cần. Ưu tiên vì có thể nối thành quả với một quyết định mới và luyện thêm cách đọc số nhà theo dãy chẵn, lẻ.
 
 Mục 82 sau [81](docs/81/README.md). Cho xem địa chỉ rồi chọn nhà, đổi hướng và tự tính lại số từ vị trí. Đạt khi sai dãy và sai vị trí được giải thích riêng, sửa được một nơi, thấy nhà nhận hàng, chơi lại với số khác, tải lại không lặp dấu. Giữ phần tưới, kho, cấu trúc tệp làng. Chờ kiểm chứng nhánh rồi main.
+
+**Đã xác minh trên main · 20/12/2026 lúc 15:04 · 464e87f sau [#155](https://github.com/linhhuynh3112-cyber/lang-trang/pull/155)** · [Phố Hội hai sen](#pho-028). Sai dãy và sai bước có gợi ý riêng. Giữ biển 101 và hàng chục sau tải, đổi chiều và đổi số không thêm dấu. Còn nhiều lớp để tìm lại chuyến. Theo dõi lối vào ở LT-050.
 
 ### LT-048
 
@@ -450,6 +458,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**20/12/2026 · 15:04 · 464e87f** · [Kiểm tra lại cả hai làng](#pho-028). Có đứng gần, không ghi nhận trùng tọa độ. Giữ kết luận cũ trong phạm vi mẫu.
 
 **20/12/2026 13:58 · 1eb187b** · [Hai mật độ](#mua-gat) đều chưa thấy trùng tọa độ. Làng đông có người đứng gần hơn, chưa quy chung nguyên nhân.
 
@@ -1281,3 +1291,9 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Hạt 156, Chromium 131 mô phỏng 390 × 844, 2D ngoại tuyến, chạm, chuột và phím. Sen trước dùng 24 m. Thử 20 bị báo vượt tổng 36. Sửa rồi tải lại giữa chừng còn chữ số 1 và sen, nhập tiếp 2. Đảo thứ tự dùng 16 và 20. Dốc Gió chặn nhánh cụt, thử 18 và 12 rồi 27 và 29. Tải lại vẫn 3/8 dấu, ví 28/20/8.
 - Toán 4 Kết nối tập một Bài 2 tr.9. Số nhỏ dễ hơn sách, đổi thứ tự buộc tính lại phần dùng chung. Dấu cộng, phép đối chiếu và màu nước giúp tự sửa. Sau thu hoạch cảnh dừng ở hai thửa, thiếu người nhận so với động cơ giúp dân làng. Chọn LT-049, dựa vào Bài 3 tr.12.
 - WebGL SwiftShader hạt 153 nắng, 12 giây mỗi cảnh, 390 × 844 rồi 768 × 1024. Làng mới 8 người, 134 và 71 mẫu, gần nhất 0,829 và 0,838. Thêm 5 nhà, 33 người, 122 và 61 mẫu, gần nhất 0,573 cả hai. Không trùng trong 388 mẫu. 432/432 và kiểm tra danh sách ngoại tuyến đạt. Chưa đo máy thật, iOS, trình đọc màn hình hoặc quan sát trẻ.
+
+<a id="pho-028"></a>
+### 20/12/2026 · 15:04 giờ Việt Nam · 0.28.0 · 464e87f
+
+- Chromium 131 mô phỏng 768 × 1024, hạt 156, ngoại tuyến 2D, chạm, chuột và phím. Vào Phố Hội sau năm lần chọn từ sân. Giao 92 nhầm dãy, rồi nhầm cửa 90, thấy chỉ dẫn khác nhau. Giao 92, 90, 91. Treo 101 và 96. Gỡ 6, tải lại, còn 101 và 9, nhập 8 rồi Enter. Chuyến mới đổi dãy, cửa cũ không nhận 22, biển mới 32 và 31. Giữ 1/8 và ví 28/20/8. Toán 4 Kết nối tập một Bài 3 tr.12–13. Có thể thử mò cửa nhưng phải tính biển khi về. Cảnh lên đèn rõ, người nhận còn ít động tác. LT-049 đạt, đề xuất LT-050.
+- LT-018, WebGL SwiftShader hạt 153 nắng, 12 giây mỗi cảnh, 390 × 844 và 768 × 1024. Làng mới 8 người, gần nhất 0,832 và 0,833 trong 110 và 75 mẫu. Làng thêm năm nhà, 33 người, gần nhất 0,573 ở cả hai trong 114 và 74 mẫu. Có chen hình, không trùng trong 373 mẫu, không suy cùng nguyên nhân. Kiểm tra ngoại tuyến và 435/435 đạt. Chưa có iOS, Android thật, trình đọc màn hình hay quan sát học sinh.
