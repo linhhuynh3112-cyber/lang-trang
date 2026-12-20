@@ -37,3 +37,15 @@ Sau 77, [LT-045](../../AUDIT_BACKLOG.md#lt-045). Từ Chợ nổi → Hoa tiêu 
 **Đo sân** · Kịch bản world-benchmark dùng URL cục bộ, Chromium 131 SwiftShader, hạt 82 nắng, zoom 135%, đồng bộ đọc điểm ảnh, bỏ bốn mẫu đầu rồi lấy trung vị chín mẫu. Khi chạy song song với kiểm thử khác, ba lượt ở 390 × 844 chế độ chi tiết dao động từ 90,4 tới 222,2 ms trên main và 72,8 tới 198,5 ms trên nhánh. Chưa thể gán chênh lệch cho thay đổi lần này. Không suy ra FPS hay nhiệt điện thoại.
 
 **Chưa thử** · iPhone và Android tầm trung. Theo [quy trình](../../QUALITY_STANDARDS.md#thiet-bi), mỗi máy kéo, xoay, thu phóng, chọn và theo chân Mầm 10 phút, ghi tỷ lệ khoảng khung hình ≤ 33 ms, lỗi chạm, nhiệt. Chưa quan sát học sinh giải thích cách tìm phao.
+
+### Đo lại riêng · [PR #146](https://github.com/linhhuynh3112-cyber/lang-trang/pull/146)
+
+Cùng cấu hình trên, tách khỏi các bài thử khác. Trung vị ba lượt chạy xen kẽ trước → sau, đơn vị ms.
+
+| Màn hình và CPU | Chi tiết | Tiết kiệm |
+|---|---|---|
+| 390 × 844 | 73,6 → 70,9 | 73,9 → 68,8 |
+| 768 × 1024 | 121,3 → 107,3 | 140,2 → 133,4 |
+| 390 × 844, chậm 4 lần | 88,4 → 76,3 | 86,0 → 87,3 |
+
+Độ dao động khi đo riêng nhỏ hơn. Mã vẽ sân giữ nguyên, chưa có căn cứ kết luận hiệu năng sân thay đổi. Các số đo này không đo trực tiếp cảnh cứu hộ.
