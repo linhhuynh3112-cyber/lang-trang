@@ -9,7 +9,7 @@ Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
+| P2 | [LT-012](#lt-012) | Đọc hai mốc để dự đoán miếng chêm và nhịp cầu | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) → [92](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
@@ -309,6 +309,8 @@ Mục 81 sau [80](docs/80/README.md), mở từ Hải đồ. Cho trẻ lắp đ�
 
 ### LT-012
 
+**21/12/2026 · [Chuyển từ kệ sang cầu](#cau-92)** · P2 vì có thể dò dù làm đúng. Trên ce01e14 chưa có Cầu tre ở Sân hội. [#182](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) có ba nhịp chung một cây tre. Đã thử trên nhánh 6e9bb55. Chờ main. Tại Đồi chè, giữ tổng 12 m, chọn sai một đầu nhịp, sửa riêng rồi đổi đề. Mong trẻ tính được từng hiệu khi gốc thước dịch. Trò buộc chọn đúng cặp nhưng vẫn gợi số mét thiếu hoặc thừa sau khi thử. Giữ mở tới khi có quan sát trẻ giải thích hai vạch ở Xưởng mộc và dự đoán nhịp ở tuyến lạ trước phản hồi. Cần đồng ý của phụ huynh.
+
 **16/12/2026 · 01 giờ 15** · [Lượt 58](#xuong-087). Từ kệ đơn trên `0b52d55` sang [xưởng hai kệ](docs/58/README.md) trên `0d852da`. Chọn 4 + 3 đủ gỗ nhưng sai kệ. Đổi chỗ một lần thì đúng. Khi đảo khe phải tính lại. Đã xác minh cơ chế trên main, vẫn có thể dò. Giữ mở đến khi quan sát trẻ chỉ hai vạch từng kệ và giải thích vì sao đủ tổng vẫn có thể kê sai.
 
 **16/12/2026 · 00 giờ 15** · [Lượt 57](#thuoc-086). Trên `a95cfbf` cả ba khe đều in đáp số. Trên main `bbb545b`, [ảnh và cách thử](docs/57/README.md), chêm đúng nhưng thiếu mốc chưa thể qua. Cả 2, 3, 4 cm đều phản hồi đúng. Đọc sai vạch chân vẫn giữ vạch sàn. Thước dịch từ 1 đến 2, hiệu 4 − 1 và 5 − 2 bằng nhau. Kệ thứ hai cần 6 − 2, dùng lại 3 cm thất bại. Đã xác minh cơ chế. Còn mở vì có thể dò. Khi có học sinh, cho trẻ chỉ hai đầu khe, giải thích vì sao dời thước vẫn kê cùng miếng, rồi dự đoán miếng cho kệ khác trước khi thử. Chưa có quan sát này.
@@ -569,6 +571,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**21/12 · [Lượt Cầu tre](#cau-92)** · ce01e14. 193 mẫu không có cặp cùng tọa độ. Làng đông vẫn có lúc nhân vật che nhau. Chưa có căn cứ mở lại lỗi trùng vị trí.
 
 **21/12 · 10:21 · [Làng hạt 82](#dom-91)** · ec46ef2. Còn khuất nhau ở làng đông. Không thấy trùng tọa độ ở cả làng chưa xây thêm và làng đông trong 93 mẫu. Giữ riêng hai quan sát.
 
@@ -1536,3 +1540,10 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Main 464/464, nhánh 473/473. Kiểm tra chỉ mục ngoại tuyến, twin-smoke và glow-smoke bốn khổ, offline-smoke hai khổ dọc. Chạm, chuột, phím mô phỏng. Cảnh bay 390 sau bỏ bóng di động, p95 qua 70 khoảng khung mỗi lần là 16,8 và 16,7 ms. Chưa thấy P0 mới. Chưa thử máy thật, trình đọc hay iOS [LT-016](#lt-016). Chờ kiểm tra LT-058 trên main.
 - 10:29 · [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã hợp nhất tại [fa52c2f](https://github.com/linhhuynh3112-cyber/lang-trang/commit/fa52c2f70e859646c5fc562d2d767a43913dd1c5), 0.37.0. Trên [fc83020](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fc830209899bec13178bf3861a4ffaf156341304/docs/91/README.md), đã sửa hai thanh trượt thiếu tên trong cây trợ năng Chromium và kiểm tra tên Lúc bật, Sáng trong ở bốn khổ. Chưa nghe bằng trình đọc thật. Actions, triển khai Pages và kiểm tra lại 473/473 cùng chỉ mục ngoại tuyến trên main đều qua.
 - Chơi lại trên main, Vịnh đá 390 × 844 báo chưa rời bến, đang thắp đèn và nhận Sao biển đúng 0/139/140. Bật sớm, tắt sớm, tắt muộn rồi sửa, tải lại giữ tổ 35 → 140. Đầm súng 768 × 1024, lời đúng 0 và 120, lùi 40 về 35. Mở lại giữ 55, chỉnh 65, dẫn về, tải lại còn tổ 55 → 120. Hai hồ sơ thử đều giữ ví 28/20/8. Đóng LT-058. Dừng sau Mục 91. Lượt sau lấy main mới, đọc nhánh nhật ký và đối chiếu #181. Vẫn cần iOS thật cho LT-016.
+
+<a id="cau-92"></a>
+### 21/12/2026 · 11:18 giờ Việt Nam · 0.37.0 → 0.38.0 · Cầu tre chở quà
+
+- Sau #180 và #181, main ce01e14. Chromium 131 Linux, hồ sơ riêng, chuột, phím, chạm mô phỏng. 768 × 1024, Bến đa, sửa lệch 5 giây, hai thuyền tới giây 95. Tua đầu không báo sớm (LT-058). Bật trễ lúc 30, sửa về 25. Đàn sau tải lại ngoại tuyến giữ 40, sáng thêm 55. Cá chép ★, ví 28/20/8. Chơi lại trên nhánh cùng kết quả.
+- LT-018, WebGL SwiftShader, thung lũng 82 nắng, đo vị trí cư dân trong 12 giây mỗi cảnh. Theo thứ tự 390 × 844 và 768 × 1024, làng chưa xây thêm 12 người có khoảng cách nhỏ nhất 0,412661 và 0,412729 trong 54 và 44 mẫu. Thêm 5 nhà cấp 2 ở hàng 2 từ x = −3 tới 1, 32 người còn 0,241902 và 0,242054 trong 61 và 34 mẫu. Không suy từ che khuất ra trùng tọa độ hay cùng nguyên nhân.
+- [Ảnh và phiếu #182](https://github.com/linhhuynh3112-cyber/lang-trang/blob/6e9bb55c8d3d3ad277e9db216846f20b4d0c9f35/docs/92/README.md). LT-012, 390 × 844, Đồi chè 3/4/5 → 4/3/5 sau một chạm. Bỏ 7 giữ 11 chọn 16, tăng B hai lần, thoát và tải lại vẫn 4/5/3. Đổi đề lấy 23 và 20, lùi A hai lần, vẫn một sao. Bến sen 768 × 1024 nhận hoa đăng. Toán 4 Kết nối tri thức tập một bài 2 tr. 9, ôn cộng trừ, tự soạn ba hiệu nhỏ. Cảnh SVG cho thấy tre hụt và Trâu dừng, câu chuyện dừng ở giao quà. Còn thiếu phản ứng ở làng 3D và quan sát cách trẻ nghĩ. 473/473 trên gốc, 482/482 trên nhánh, chỉ mục và chuyển bản ngoại tuyến qua. Chưa thử máy thật, trình đọc, nhiệt hay pin. Ưu tiên LT-016 trên iOS. Không thấy P0 mới trong ca này.

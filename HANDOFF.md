@@ -10,6 +10,8 @@ Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**21/12 · 11:18** · Đọc [nhật ký](AUDIT_BACKLOG.md#cau-92). Khi PR tài liệu còn mở, đọc và cập nhật [bản trên nhánh audit](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md#cau-92). Mục 92 [#182](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) chờ xác minh trên main. LT-012 còn cần trẻ giải thích, LT-018 chưa thấy trùng trong 193 mẫu. Lấy main mới trước lượt sau.
+
 **21/12 · 10:29** · Xem [nhật ký](AUDIT_BACKLOG.md#dom-91). Khi [#181](https://github.com/linhhuynh3112-cyber/lang-trang/pull/181) còn mở, đọc và cập nhật [bản trên nhánh audit](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-sau-90/AUDIT_BACKLOG.md#dom-91). [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã hợp nhất. Xác minh LT-058 và hai đàn ở Vịnh đá, Đầm súng trên fa52c2f. Lượt sau lấy main mới trước khi chọn mục. Giữ giới hạn duyệt riêng.
 
 **21/12 · 09:24** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã hợp nhất tại 59e9b62. Đã xác minh [LT-060](AUDIT_BACKLOG.md#lt-060) và đèn ở Bến đa. Lượt sau lấy main mới và đối chiếu [#179](https://github.com/linhhuynh3112-cyber/lang-trang/pull/179) trước khi chọn việc. Giữ giới hạn duyệt riêng.
