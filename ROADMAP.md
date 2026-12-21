@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 94 · [Rước rồng đêm hội](docs/94/README.md) · 0.40.0
+
+[LT-012](AUDIT_BACKLOG.md#lt-012) sau Sân gạch hoa. Dẫn rồng qua hai đèn theo số nhịp, đọc hai dây và tính độ dài đường mình tạo. Bốn sân, mỗi sân hai thế, một ấn. Thử thay đường và sửa riêng từng số.
+
 ## Mục 93 · [Sân gạch hoa](docs/93/README.md) · 0.39.0
 
 Sau Cầu tre, đo hai cạnh và tính diện tích ngoài hồ, ghép viên ngang, dọc hoặc vuông để mở hội. Đổi sân và đơn vị đo ở bốn nơi. [LT-012](AUDIT_BACKLOG.md#lt-012) còn cần quan sát học sinh. [Tiến độ](PROGRESS.md#gach-93).

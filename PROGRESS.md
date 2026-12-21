@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="ruoc-94"></a>
+## 21/12 · Mục 94 · [Rước rồng đêm hội](docs/94/README.md) · 0.40.0
+
+Nhánh `codex/ruoc-rong-94` từ 5626fbe. Chờ xác minh trên main. [LT-012](AUDIT_BACKLOG.md#lt-012) đọc hai mốc và tính m + số + n theo đường rước. Đồi chè 12 và 10 m, Bến sen 11 và 13 m, cả hai giữ 1/4 ấn trong từng hồ sơ và ví 28/20/8. 502/502, thử Rước rồng và Sân gạch ở bốn khổ, hai thẻ, làng cũ và ví rỗng. [Phiếu và ảnh](docs/94/README.md#phiếu-duyệt). Chưa thử máy thật, trình đọc hoặc quan sát trẻ. Xác minh GitHub và kiểm tra nhật ký trước khi chọn mục tiếp.
+
 <a id="gach-93"></a>
 ## 21/12 · Mục 93 · [Sân gạch hoa](docs/93/README.md) · 0.39.0
 
