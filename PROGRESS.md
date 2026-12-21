@@ -10,6 +10,8 @@ Bảo trì [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) ·
 
 LT-056 · 21/12, 06:05 · [So riêng hai đàn ở Vịnh ngọc](docs/89/README.md) trên #170. Một lần chọn để xem đường, chặng, thời gian và phép tính của từng đàn. Giây 56 của đề mới, xanh ở chặng 1, vàng ở chặng 2. 450/450, lac-smoke bốn khổ. Chờ chủ dự án hợp nhất và kiểm tra lại trên main.
 
+LT-059 · Bảo trì sau #170. Thẻ cũ báo đổi đường ngay lần tua đầu và ghi rõ nếu thẻ khác đã hoàn thành. [Ảnh trước và sau](docs/89/hai-the.jpg). 450/450, thử hai miền ngoại tuyến, chờ xác minh main.
+
 LT-058 · Bảo trì Mục 89. Đèn và lời báo khi tua bám thời điểm qua trống và đến đích. [Ảnh Phố đèn và Đầm sen](docs/89/README.md), 449/449 và lac-smoke bốn khổ. Chờ xác minh main.
 
 <a id="lac-89"></a>

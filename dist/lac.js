@@ -98,7 +98,7 @@ export function flock(audio,back,initial=null){
    const wind=s.step===1?'Gió cộng '+q.wind+' giây vào chặng 3. ':'';
    if(air)body='Đang bay thử…';
    else if(done){
-    body=gifts[id]+' · <span class="lc-phase"></span><br><span class="lc-sum"></span><br>'+
+    body=(note?note+'<br>':'')+gifts[id]+' · <span class="lc-phase"></span><br><span class="lc-sum"></span><br>'+
      q.drum+' + '+q.legs[2][s.path[2]]+' + '+q.wind+' = '+q.moon+' giây.';
    }else body=wind+(note||guide[s.step]);
    controls=air?btn('end','Tới kết quả'):done?
@@ -116,7 +116,9 @@ export function flock(audio,back,initial=null){
  }
  function sync(){
   if(raw===read(id))return true;
-  open(id);draw('Thẻ khác đã đổi đường bay. Xem lại nhé.');return false;
+  open(id);
+  draw(s.step===3?'Thẻ khác đã hoàn thành chuyến bay.':'Thẻ khác đã đổi đường bay. Xem lại nhé.');
+  return false;
  }
  function save(){
   raw=JSON.stringify(s);preferences.setItem(key(id),raw);
@@ -146,7 +148,9 @@ export function flock(audio,back,initial=null){
   }
   tick(start);
  }
- el.oninput=e=>show(Number(e.target.value));
+ el.oninput=e=>{
+  if(sync())show(Number(e.target.value));
+ };
  el.onclick=e=>{
   const k=e.target.closest('button')?.dataset.lc;
   if(!k||last&&last.key!==k&&e.detail&&e.timeStamp-last.at<360&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<14)return;

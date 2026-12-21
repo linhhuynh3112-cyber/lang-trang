@@ -12,6 +12,8 @@ Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu,
 
 LT-056 · Sau khi chủ dự án hợp nhất #170, mở Vịnh ngọc, đổi đề và tua tới giây 56. So từng đàn với [ảnh](docs/89/tach-dan.jpg), kiểm tra giây không nhảy khi chuyển giữa Đàn xanh, Đàn vàng và Cả hai.
 
+LT-059 · Sau khi chủ dự án hợp nhất bản bảo trì, mở hai thẻ Ruộng bậc thang. Đổi đề ở thẻ đầu rồi tua ở thẻ sau, thử lại khi thẻ đầu đã giải xong. Đối chiếu [lời báo](docs/89/hai-the.jpg), dấu và ví sau tải lại.
+
 LT-058 · Khi có Mục 89 trên main, so Bay lại với tua ở 0, trước và đúng thời điểm trăng lên. Xem [phiếu](docs/89/README.md). Giữ #170 cho chủ dự án.
 
 **21/12 · Sau #168** · Xem [nhật ký](AUDIT_BACKLOG.md#nhac-034) và [tiến độ](PROGRESS.md#lac-89). Nếu còn mở, đọc và cập nhật nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra main và các PR trước khi làm Mục 89.

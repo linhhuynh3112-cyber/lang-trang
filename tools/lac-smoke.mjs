@@ -148,6 +148,41 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  await timeline(36,'Đang tới trống')
  await slider.press('End')
  await timeline(120,'Hai đàn cùng về!')
+ // Giữ một thẻ ở kết quả cũ, một thẻ ở đường sai của đề mới.
+ if(width===390||width===768){
+  tab=await ctx.newPage()
+  await tab.goto(url);await open(tab);await button('g0',tab).click()
+  await button('again',tab).press('Enter')
+  for(const k of ['v02','v12','v22'])await button(k,tab).click()
+  const changed=await trip()
+  await slider.press('Home')
+  assert.match(await note(),/Thẻ khác đã đổi/)
+  assert.equal(await slider.count(),0)
+  for(const k of ['v02','v12','v22'])assert.equal(await button(k).getAttribute('aria-pressed'),'true')
+  assert.equal(await trip(),changed)
+  await check('changed')
+  const attempt=async()=>{
+   await button('fly',tab).press('Enter')
+   if(width!==768)await button('end',tab).press('Enter')
+  }
+  await button('v00',tab).click();await attempt()
+  await button('v20',tab).click();await attempt()
+  await button('v02',tab).click();await button('v10',tab).click();await attempt()
+  await tab.locator('.lc input').waitFor()
+  const finished=await trip()
+  await button('fly').press('Enter')
+  assert.match(await note(),/Thẻ khác đã hoàn thành/)
+  assert.match(await note(),/60 \+ 30 = 50 \+ 40/)
+  assert.equal(await slider.inputValue(),'150')
+  assert.equal(await trip(),finished)
+  await check('other result')
+  if(width===390){
+   await p.setViewportSize({width:844,height:390})
+   await check('other result landscape')
+   await p.setViewportSize({width,height})
+  }
+  await tab.close()
+ }
  await go('play','menu')
  assert.match(await p.locator('.lc header').innerText(),/1\/4/)
  for(const [id,a,b,c,d,e,f] of [[1,0,2,1,2,1,1],[2,0,1,2,0,1,2],[3,0,2,0,2,2,1]]){
