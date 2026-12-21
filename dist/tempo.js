@@ -1,3 +1,4 @@
+import {flock,featherCount} from "./lac.js";
 import {preferences} from './preferences.js';
 import {program,acts,shows,gifts,rounds} from './tempo-grade4.js';
 import {plan,restore,duration,fresh,advance} from './tempo-game.js';
@@ -14,14 +15,14 @@ const keypad='<div class="nh-keys">'+[1,2,3,4,5,6,7,8,9,0].map(i=>button('n'+i,i
 
 function panel(id,q,s,slot,note){
  if(id===null)return title('Nhạc trưởng hội làng')+status('Mầm cần em xếp hai tiết mục nối liền nhau. Chọn sân diễn nhé!')+
-  '<div>'+stars().map((v,i)=>button('g'+i,shows[i]+(v?' ★':''))).join('')+'</div>';
+  '<div>'+stars().map((v,i)=>button('g'+i,shows[i]+(v?' ★':''))).join('')+'</div>'+button('lac','Cánh Lạc gọi trăng · '+featherCount()+'/4');
  const act=i=>acts[q.players[i]];
  if(s.lead===null)return title('Ai sẽ mở màn?')+status('Người còn lại diễn ngay sau đó.')+
   row(...q.players.map((_,k)=>button('l'+k,act(k)+' · '+duration(q.lengths[k]))));
  const {first,second,end}=plan(q,s);
  if(s.step===3)return title('Huy hiệu · '+gifts[id])+status(act(s.lead)+' → Hoa đăng → '+act(1-s.lead)+'. Cả buổi '+duration(end)+'.')+
   '<input type="range" aria-label="Xem tới giây" min="0" max="'+end+'" value="'+end+'">'+
-  row(button('play','Xem nhanh'),button('swap','Đảo vai'))+button('again','Lịch mới');
+  row(button('play','Xem nhanh'),button('swap','Đảo vai'))+button('again','Lịch mới')+button('lac','Gọi chim Lạc');
  const labels=s.step===2?['Phút','Giây lẻ']:['Bạn sau vào','Hạ màn'];
  const box=i=>button('b'+i,labels[i]+' · '+(s.values[i]||'…')+(s.step===2?'':' s'),slot===i);
  const prompt=[
@@ -120,6 +121,7 @@ export function conduct(audio,back,initial=null){
   note='';
   const n=Number(k.at(-1));
   if(k==='exit'){el.close();return;}
+  if(k==='lac'){clearInterval(timer);flock(audio,()=>draw('lac'),id);return}
   if(k==='list'){const prev=id;load(null);draw('g'+prev);return;}
   if(k[0]==='g'){load(n);draw();return;}
   if(read(id)!==raw){

@@ -6,6 +6,14 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**21/12 · [Mục 89](PROGRESS.md#bay-89)** · Đối chiếu main, PR và [phiếu](docs/89/README.md). Đọc và cập nhật [nhật ký](AUDIT_BACKLOG.md#lt-056) trên nhánh PR tài liệu nếu còn mở. Thử Vịnh ngọc, Ruộng bậc thang, đổi gió, tải lại, kiểm tra kỉ vật và ví. Chỉ đóng LT-056 sau khi xác minh trên main.
+
+**Bổ sung Mục 89** · Giữ [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) cho chủ dự án. Thử “Xem cách tính” lúc có gió, khi chặng 3 đã khóa và sau khi chọn 40 giây ở [hai miền](docs/89/README.md).
+
+LT-056 · Sau khi chủ dự án hợp nhất #170, mở Vịnh ngọc, đổi đề và tua tới giây 56. So từng đàn với [ảnh](docs/89/tach-dan.jpg), kiểm tra giây không nhảy khi chuyển giữa Đàn xanh, Đàn vàng và Cả hai.
+
+LT-058 · Khi có Mục 89 trên main, so Bay lại với tua ở 0, trước và đúng thời điểm trăng lên. Xem [phiếu](docs/89/README.md). Giữ #170 cho chủ dự án.
+
 **21/12 · Sau #168** · Xem [nhật ký](AUDIT_BACKLOG.md#nhac-034) và [tiến độ](PROGRESS.md#lac-89). Nếu còn mở, đọc và cập nhật nhánh PR “Tài liệu · Nhật ký audit và ưu tiên nâng cấp Làng Trạng”. Kiểm tra main và các PR trước khi làm Mục 89.
 
 **21/12 · 02:07 · Mục 89 đang chờ** · Đọc [lượt chơi](AUDIT_BACKLOG.md#lac-034) và [tiến độ](PROGRESS.md#lac-89). Chỉ tiếp tục trên [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) khi còn mở. Lần hợp nhất trước đã bị từ chối, để chủ dự án hợp nhất. Khi có trên main, thử lại gợi ý đàn sau ở Vịnh ngọc và Ruộng bậc thang, đổi đề và tải lại trước khi đóng LT-056 và LT-057.
