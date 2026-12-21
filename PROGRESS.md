@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tre-92"></a>
+## 21/12 · Mục 92 · [Cầu tre chở quà](docs/92/README.md) · 0.38.0
+
+Nhánh `codex/cau-tre-92` từ ce01e14. Chờ xác minh trên main. [LT-012](AUDIT_BACKLOG.md#lt-012) từ hai kệ sang ba nhịp, hai lần qua, bốn nơi nhận. Đã chơi Đồi chè hai đề, Bến sen và thử lại Bến đa. 482/482, kiểm tra ngoại tuyến, kéo và xoay hai khổ dọc, bốn khổ qua tre-smoke. Một sao mỗi tuyến trong trình duyệt, giữ nguyên bản lưu làng và ví. [Phiếu và ảnh](docs/92/README.md#phiếu-duyệt). Còn thử trên máy thật, trình đọc và quan sát trẻ giải thích hai mốc. Lấy main mới và đọc nhật ký trước khi chọn việc tiếp.
+
 <a id="dom-91"></a>
 ## 21/12 · Mục 91 · [Dẫn đom đóm về nhà](docs/91/README.md) · 0.37.0
 
