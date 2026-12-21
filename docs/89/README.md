@@ -114,3 +114,19 @@ Vịnh ngọc trên 84898b3, 768 × 1024. Ở giây 145 hai nét cùng lên mộ
 ![Màn hình 390 × 844, hàng trên so hai đàn ở giây 56, hàng dưới giây 179 và 180](tach-doc.jpg)
 
 **Kiểm thử** · Node 22.16, 450/450, danh sách ngoại tuyến đạt. Lượt đầu phát hiện nút Đàn vàng mở nhầm miền vì tên nút cũng bắt đầu bằng g. Giới hạn nhận diện miền vào g kèm chữ số. Sau sửa đã chơi lại hai hồ sơ, lac-smoke qua 390 × 844, 768 × 1024, 844 × 390, 1280 × 800, kể cả giảm chuyển động, kiểm tra chọn đàn, lời báo, nét vẽ, lưu và hai thẻ. offline-smoke qua hai khổ dọc. Chờ kiểm chứng trên main sau khi chủ dự án hợp nhất #170.
+
+### LT-059 · Bảo trì sau khi Mục 89 lên main · 21/12/2026
+
+Phiếu trước khi sửa trên c92cc05. Người chơi mở hai thẻ cùng miền không biết đề đã thay đổi khi tua, và dễ tưởng đường sai của mình vừa thắng. Mục tiêu trong 60 giây đầu sau khi đổi đề là nhận ra thay đổi ngay lần tua đầu tiên, từ hai thao tác xuống một. Khi thẻ kia đã giải xong, trẻ phải thấy nguồn kết quả và phép tính mới. So cùng cảnh Ruộng bậc thang ở hai trạng thái, đối chiếu Đầm sen bằng chạm, thử khác miền, xoay ngang và tải lại. Giữ nguyên luật, bản lưu, kỉ vật, ví và học liệu.
+
+**Kết quả thử lúc 07:06 ngày 21/12, giờ Việt Nam** · Hàng trên là lần tua đầu với phím End, hàng dưới là lúc bấm Bay thử sau khi thẻ kia đã giải xong. Trái là main c92cc05, phải là bản sửa. Lần tua đầu đã chuyển từ đèn sáng ở 150 sang ba lựa chọn 70, 65, 40 và báo đổi đường (1 thao tác thay cho 2). Màn kết ghi rõ thẻ khác đã hoàn thành. Phép tính cho thấy 70 cần ghép với 35 để tới trống sau 105 giây. Đàn sau ghép 40 với 65, cả hai thêm 40 và 20 giây gió để về ở 165. Đọc được cả khi xoay 844 × 390.
+
+![Ruộng bậc thang trước và sau khi đồng bộ hai thẻ](hai-the.jpg)
+
+Đầm sen trên bản thử cùng mã chạy trước khi cập nhật nền main, 768 × 1024, chạm mô phỏng. Đổi Phố đèn không làm gián đoạn tua Đầm sen ở giây 60. Đổi đề cùng miền thì chạm thanh tua thấy cảnh báo ngay. Thẻ kia giải 50 + 40 = 60 + 30, về đích ở 150. Sau khi tải lại và mở từng miền trong hai hồ sơ, vẫn đúng kết quả 165 và 150, dấu 1/4 và ví 28/20/8.
+
+![Đầm sen khi đổi đề và khi nhận kết quả từ thẻ khác](hai-the-sen.jpg)
+
+**Đánh giá** · Đèn và đường bay theo đúng đề sau khi thao tác. Lời báo giúp phân biệt bài mình đang thử với lời giải có sẵn. Giữ nguyên truyện, phần thưởng và cách chơi. Đổi phút ra giây và tìm hai tổng bằng nhau vận dụng Toán 4 Kết nối tri thức tập một, Bài 19, tr. 66–67. Ghép nhiều chặng khó hơn đổi đơn vị trực tiếp. Vẫn có thể thử dần. Chưa quan sát trẻ tự giải, chưa thử máy thật hay trình đọc màn hình.
+
+**Kiểm thử** · Node 22.16 đạt 450/450, danh sách ngoại tuyến khớp, lac-smoke bốn khổ gồm giảm chuyển động, offline-smoke hai khổ dọc. Đồng bộ khi tương tác, chưa đo hai lần ghi đồng thời. Đây là sửa lỗi riêng phát hiện khi thử hai thẻ. Chờ chủ dự án hợp nhất bản bảo trì rồi kiểm chứng lại trên main.
