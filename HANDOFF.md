@@ -8,6 +8,8 @@ Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**21/12 · 10:21** · Đọc [nhật ký](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-sau-90/AUDIT_BACKLOG.md#dom-91) trên nhánh PR audit đang mở, đối chiếu main trước khi cập nhật cùng PR. Mục 91 [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã sửa lời khi tua [LT-058](AUDIT_BACKLOG.md#lt-058) và cho dẫn hai đàn sau cuộc đua. Chờ xác minh trên main. Giữ giới hạn duyệt riêng.
+
 **21/12 · 09:24** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã hợp nhất tại 59e9b62. Đã xác minh [LT-060](AUDIT_BACKLOG.md#lt-060) và đèn ở Bến đa. Lượt sau lấy main mới và đối chiếu [#179](https://github.com/linhhuynh3112-cyber/lang-trang/pull/179) trước khi chọn việc. Giữ giới hạn duyệt riêng.
 
 **21/12 · 08:06** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#cap-89) trên nhánh PR tài liệu nếu còn mở và [tiến độ](PROGRESS.md#bay-89). Lượt này mất kết nối. Thử lại hai thẻ Phố đèn trên main và [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175), so cặp vị trí qua hai đề với Đầm sen. Giữ PR bảo trì cho chủ dự án.

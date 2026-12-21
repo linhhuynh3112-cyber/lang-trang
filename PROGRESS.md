@@ -9,6 +9,8 @@ Nhánh `codex/doi-thuyen-90` từ 3dd1d1c. [#178](https://github.com/linhhuynh31
 <a id="bay-89"></a>
 ## 21/12 · Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
 
+**21/12 · 10:21** · Đọc [nhật ký](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-sau-90/AUDIT_BACKLOG.md#dom-91) trên nhánh PR audit đang mở, đối chiếu main trước khi cập nhật cùng PR. Mục 91 [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã sửa lời khi tua [LT-058](AUDIT_BACKLOG.md#lt-058) và cho dẫn hai đàn sau cuộc đua. Chờ xác minh trên main. Giữ giới hạn duyệt riêng.
+
 **21/12 · 09:24** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã hợp nhất tại 59e9b62. Đã xác minh [LT-060](AUDIT_BACKLOG.md#lt-060) và đèn ở Bến đa. Lượt sau lấy main mới và đối chiếu [#179](https://github.com/linhhuynh3112-cyber/lang-trang/pull/179) trước khi chọn việc. Giữ giới hạn duyệt riêng.
 
 **21/12 · 08:06** · [LT-060](AUDIT_BACKLOG.md#lt-060) · Dữ liệu cho thấy Phố đèn và Vịnh ngọc giữ cả ba cặp vị trí đúng tới trống khi đổi đề. Chưa thử lại qua giao diện do mất kết nối. [LT-059](AUDIT_BACKLOG.md#lt-059) tại [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) vẫn chờ chủ dự án hợp nhất và xác minh main.
