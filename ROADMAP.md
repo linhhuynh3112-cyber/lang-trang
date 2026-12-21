@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 91 · [Dẫn đom đóm về nhà](docs/91/README.md) · 0.37.0
+
+Sau Đôi thuyền, dùng giờ chèo và đèn trên chuyến vừa xếp để chọn khoảng sáng cho hai đàn ở bốn bến. Đổi đề, sửa từng mốc và giữ sao tại bến. Kèm bảo trì lời kể khi tua [LT-058](AUDIT_BACKLOG.md#lt-058).
+
 ## Mục 90 · [Đôi thuyền rước đèn](docs/90/README.md) · 0.36.0
 
 Sau Cánh Lạc, vận dụng thời gian ở Sân hội. Chia sáu đèn giữa hai thuyền, thử sai, sửa, chia lại khi nước đổi, tua và mang đèn về sân. Bốn bến, hai đề, không thưởng lặp. Kiểm tra chuyển cách tính sang đề sau, kể cả [LT-060](AUDIT_BACKLOG.md#lt-060). Giữ nguyên tiến độ làng. [Phiếu và cách đo](docs/90/README.md).
