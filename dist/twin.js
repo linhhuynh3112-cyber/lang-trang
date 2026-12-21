@@ -1,3 +1,4 @@
+import {guideSwarm,nest} from './glow.js';
 import {preferences} from './preferences.js';
 import {duration} from './tempo-game.js';
 import {ports,quests,emblems,journey} from './twin-grade4.js';
@@ -26,7 +27,7 @@ function panel(id,q,s,note){
   const total=s.phase===2?' = '+totals[i]+' s':'';
   return '<span>'+name+' chèo '+rowing[i]+' s'+(lamps.length?' + '+lamps.join(' + '):'')+total+'</span>';
  }).join('')+'</div>';
- if(s.phase===2)return heading+status+sums+'<input type="range" min="0" max="'+q.goal+'" value="'+q.goal+'" aria-label="Xem cuộc đua theo giây"><div>'+btn('replay','Đua lại')+btn('new','Đề khác')+'</div>';
+ if(s.phase===2)return heading+status+sums+btn('glow','Dẫn đom đóm về nhà'+(nest(id)?' ★':''))+'<input type="range" min="0" max="'+q.goal+'" value="'+q.goal+'" aria-label="Xem cuộc đua theo giây"><div>'+btn('replay','Đua lại')+btn('new','Đề khác')+'</div>';
  const grid='<div class="tw-lamps">'+q.lights.map((v,k)=>{
   const boat=aboard(s.mask,k)?0:1;
   return '<button data-tw="l'+k+'" data-boat="'+boat+'" aria-label="Đèn '+v+' giây trên '+names[boat]+', chuyển sang '+names[1-boat]+'">'+v+' s<br>'+names[boat]+'</button>';
@@ -66,7 +67,13 @@ export function regatta(audio,back){
   const label=t+' s · '+(t===q.goal?'Trống vang':t?'Đang đua':'Bến xuất phát');
   el.querySelector('.tw-clock').textContent=label;
   const slider=el.querySelector('input');
-  if(slider){slider.value=t;slider.setAttribute('aria-valuetext',label)}
+  if(slider){
+   slider.value=t;slider.setAttribute('aria-valuetext',label);
+   const status=el.querySelector('[role=status]');
+   if(!status.dataset.finish)status.dataset.finish=status.textContent;
+   status.textContent=t===q.goal?status.dataset.finish:t===0?'Hai thuyền chưa rời bến.':
+    names.map((name,i)=>name+(t<rowing[i]?' đang chèo':' đang thắp đèn')).join(' · ');
+  }
  }
  function draw(note='',focus='',at){
   const menu=id===null;
@@ -74,7 +81,7 @@ export function regatta(audio,back){
   const cover=menu?scene(0,fresh(),journey(0,0)):scene(id,s,q);
   let body;
   if(menu)body='<h2 tabindex="-1">Đôi thuyền rước đèn</h2><p>Mầm nhờ em chia sáu đèn. Thuyền chèo rồi thắp từng đèn. Cả hai phải về đúng tiếng trống.</p><div>'+
-   ports.map((name,i)=>btn('p'+i,name+(lit(i)?' · '+emblems[i]:'')).replace('<button ','<button class="'+(lit(i)?'tw-lit':'')+'" ')).join('')+'</div>';
+   ports.map((name,i)=>btn('p'+i,name+(lit(i)?' · '+emblems[i]:'')+(nest(i)?' ★':'')).replace('<button ','<button class="'+(lit(i)?'tw-lit':'')+'" ')).join('')+'</div>';
   else if(playing)body='<h2 tabindex="-1">'+ports[id]+' · '+duration(q.goal)+'</h2><p>'+quests[id]+'</p>'+btn('end','Tới tiếng trống');
   else body=panel(id,q,s,note);
   el.innerHTML=head+(memory.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':'')+
@@ -121,6 +128,9 @@ export function regatta(audio,back){
   if(/^p[0-3]$/.test(k)){open(Number(k[1]));draw();return}
   if(playing){if(k==='end')end();return}
   if(!sync())return;
+  if(k==='glow'&&s.phase===2){
+   guideSwarm(id,q,s,audio,()=>raw===read(id),()=>{if(sync())draw('','glow')});return;
+  }
   if(k==='new'){s=fresh(1-s.round,true);save();open(id);draw();return}
   if(k==='go'||k==='replay'){race();return}
   if(k==='guide'){

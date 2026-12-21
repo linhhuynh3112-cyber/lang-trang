@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.37.0",date:"2026-12-21",title:"Dẫn đom đóm về nhà",changes:["Sau cuộc đua Đôi thuyền, chọn giờ bật và khoảng sáng để dẫn hai đàn về tổ.","Tính lại theo cách chia đèn của em ở từng bến. Tua cuộc đua để xem hai thuyền đang làm gì."]},
  {version:"0.36.0",date:"2026-12-21",title:"Đôi thuyền rước đèn",changes:["Từ Sân hội, chia sáu đèn cho thuyền Rồng và thuyền Sen.","Đón dòng nước đổi chiều, xem hai thuyền về đích và sưu tầm bốn đèn.","Gió mới đổi vị trí ghép đường tới trống ở Cánh Lạc."]},
  {version:"0.35.0",date:"2026-12-21",title:"Cánh Lạc gọi trăng",changes:["Vào Sân hội hoặc gọi chim Lạc sau buổi diễn.","Ghép ba chặng để qua trống và đón trăng đúng lúc.","Vượt gió, dẫn hai đàn về bằng hai lối và thắp đèn ở bốn miền."]},
  {version:"0.34.0",date:"2026-12-21",title:"Nhạc trưởng hội làng",changes:["Mở Sân hội ở Chợ nổi hoặc chỉ huy sau khi cứu hội.","Chọn người mở màn, đặt hai mốc bằng giây rồi xếp thêm hoa đăng.","Đổi vai, tua lại buổi diễn và giữ bốn huy hiệu trên trình duyệt."]},

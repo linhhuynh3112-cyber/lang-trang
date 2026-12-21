@@ -1,0 +1,27 @@
+.gl[open]{background:radial-gradient(ellipse at top,#33597b,#130e33)}
+.gl .mt-hill{min-height:240px;background:linear-gradient(#201643,#076176 60%,#051d34)}
+.gl .mt-hill svg{overflow:visible}
+.gl-time,.gl-window{position:absolute;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:16px;white-space:nowrap;background:#0b203c;color:#fff0ad}
+.gl-time{top:3%}
+.gl-window{bottom:3%}
+.gl .mt-panel .gl-dial{grid-template-columns:46px 1fr 46px;align-items:center}
+.gl-dial input{width:100%;height:44px;accent-color:#075e59;display:block;margin:0}
+.gl-dial label{min-width:0}
+.gl-eye{display:none}
+.gl-wake .gl-eye{display:block}
+.gl-on .gl-flies ellipse{fill:#fff}
+.gl-on .gl-flies circle:first-child{r:70px}
+.gl-home .gl-nest{filter:drop-shadow(0 0 16px #ffdf52) brightness(1.4)}
+.gl [data-gl=go],.tw [data-tw=glow]{color:#3c201c;background:linear-gradient(#fff79b,#ffb335)}
+@media(orientation:landscape) and (min-width:720px){
+ .gl .mt-body{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-height:480px){
+ .gl .mt-panel{gap:3px;padding:4px;font-size:15px}
+ .gl .mt-panel p{min-height:2.36em}
+ .tw .mt-panel{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.low-motion) .gl-flies circle:first-child{animation:gl-pulse .8s ease-in-out infinite alternate}
+}
+@keyframes gl-pulse{to{opacity:.38}}

@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 91](docs/91/README.md) và [tiến độ](PROGRESS.md#dom-91). Tại kết quả Đôi thuyền, thử Home rồi End để kiểm tra [LT-058](AUDIT_BACKLOG.md#lt-058). Chọn Dẫn đom đóm về nhà, dẫn hai đàn và mở lại Các bến để xem sao. Chạy thêm `node tools/glow-smoke.mjs` cùng máy chủ thử ở cổng 8000.
+
 Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-90). Chợ nổi → Sân hội → Đôi thuyền. Đã thử trên main ở Bến đa, quay về sân xem đèn và kiểm tra [LT-060](AUDIT_BACKLOG.md#lt-060) qua Gió mới. Chạy thêm `node tools/twin-smoke.mjs` và `node tools/lac-smoke.mjs` với máy chủ thử ở cổng 8000.
 
 ## Việc đầu tiên của mỗi phiên

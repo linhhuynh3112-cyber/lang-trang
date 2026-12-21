@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="dom-91"></a>
+## 21/12 · Mục 91 · [Dẫn đom đóm về nhà](docs/91/README.md) · 0.37.0
+
+Nhánh `codex/dom-dom-91` từ ec46ef2. Sau Đôi thuyền, tính lúc bật và khoảng sáng cho hai đàn theo cách xếp đèn. Đã chơi Vịnh đá 140, 155 và Đầm súng 120 giây. Sửa riêng thời lượng lệch 5 giây, một sao mỗi bến. [LT-058](AUDIT_BACKLOG.md#lt-058) tái hiện một phần ở lời kể Đôi thuyền, đã sửa trên nhánh, chờ thử trên main. [Ảnh và phiếu duyệt](docs/91/README.md#phiếu-duyệt). 473/473, kiểm tra ngoại tuyến, hai kịch bản ở bốn khổ, bản lưu làng và ví giữ nguyên. Chưa thử máy thật, trình đọc hay học sinh. Xác minh sau hợp nhất trước khi chọn mục khác.
+
 <a id="thuyen-90"></a>
 ## 21/12 · Mục 90 · [Đôi thuyền rước đèn](docs/90/README.md) · 0.36.0
 
