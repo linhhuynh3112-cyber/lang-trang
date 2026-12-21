@@ -9,7 +9,7 @@ Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-012](#lt-012) | Đọc hai mốc để dự đoán miếng chêm, nhịp cầu và diện tích | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) → [92](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) → [93](https://github.com/linhhuynh3112-cyber/lang-trang/pull/184) |
+| P2 | [LT-012](#lt-012) | Đọc hai mốc để dự đoán miếng chêm, nhịp cầu, diện tích và đường rước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) → [92](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) → [93](https://github.com/linhhuynh3112-cyber/lang-trang/pull/184) → [94](#ruoc-94) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
 
@@ -309,6 +309,8 @@ Mục 81 sau [80](docs/80/README.md), mở từ Hải đồ. Cho trẻ lắp đ�
 
 ### LT-012
 
+**21/12/2026 · [Rước rồng](#ruoc-94)** · P2, đề xuất sư phạm. Trên cb9acbf, vào Sân hội → Rước rồng → Đồi chè. Đường vòng 12 m, chơi lại đi thẳng 10 m. Nhập lại m = 5 bị nhắc lấy 5 trừ 2, sửa riêng m và tổng, n = 3 còn nguyên. Đạt đổi dữ kiện trong mô phỏng. Có thể đếm bước và theo gợi ý. Chờ trẻ tự giải thích vì sao thay mốc làm đổi độ dài và vận dụng không gợi ý ở thế chưa gặp. Giữ tiêu chí cũ.
+
 **21/12 · [Sân gạch hoa](#gach-93)** · Tại kết quả cầu 91fbcf8 chưa có bước chuyển từ đọc chiều dài sang diện tích. Trên [#184](https://github.com/linhhuynh3112-cyber/lang-trang/pull/184) ở bfdc8f7, thử lấy mốc 7 làm chiều ngang và tính cả hồ. Chỉ sửa số sai, hai số khác còn nguyên. Khi đổi đề, 18 m² phải ghi thành 1 800 dm². Đã xác minh sân trên main 67c3a8c. Giữ P2 vì có thể dùng gợi ý liên tục. Quan sát trẻ tự giải thích hai hiệu và phần hồ ở sân chưa gặp trước khi gợi ý, cùng tiêu chí hai kệ trước đây.
 
 **21/12/2026 · [Chuyển từ kệ sang cầu](#cau-92)** · P2 vì có thể dò dù làm đúng. Trên ce01e14 chưa có Cầu tre ở Sân hội. [#182](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) có ba nhịp chung một cây tre. Đã thử trên nhánh 6e9bb55 và xác minh trên main 91fbcf8. Tại Đồi chè, giữ tổng 12 m, chọn sai một đầu nhịp, sửa riêng rồi đổi đề. Mong trẻ tính được từng hiệu khi gốc thước dịch. Trò buộc chọn đúng cặp nhưng vẫn gợi số mét thiếu hoặc thừa sau khi thử. Giữ mở tới khi có quan sát trẻ giải thích hai vạch ở Xưởng mộc và dự đoán nhịp ở tuyến lạ trước phản hồi. Cần đồng ý của phụ huynh.
@@ -573,6 +575,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**21/12/2026 · [Trước Mục 94](#ruoc-94)** · Trên 5626fbe, 173 mẫu, không thấy trùng tọa độ. Làng đông còn che nhau. Giữ trạng thái đã xác minh, chưa suy ra nguyên nhân chung.
 
 **21/12 · [Lượt lát sân](#gach-93)** · 91fbcf8, 134 mẫu không có cặp trùng tọa độ. Làng đông còn che khuất ở góc nhìn đang chơi. Giữ riêng hiện tượng này.
 
@@ -1561,3 +1565,11 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - [Ảnh và phiếu #184](https://github.com/linhhuynh3112-cyber/lang-trang/blob/bfdc8f7be601a2ea40b76075b5b8d116137d9e04/docs/93/README.md). LT-012, Toán 4 Kết nối tri thức tập một bài 18 tr. 60–62. Tự soạn đo hai cạnh, trừ hồ rồi đổi đơn vị. Xóm gốm nhập 7 thay 4 và 16 thay 12. Sửa riêng từng số. Khi ghép bị kẹt, Gợi ý khoanh viên ngang đầu, Enter nhấc một lần, giữ hai viên dọc 4 m² cả sau tải lại. Đã thử hai cách lát 12 m² và sân 1 800 dm². Vẫn một hoa. Bản Mây từ chối gạch lấn hồ, ra ngoài, chồng nhau. Nhấc hai viên bên phải, sửa kín, mở lại giữ hoa văn. Cảnh SVG phản hồi trực tiếp, chưa có đoàn múa trong làng 3D. Dấu hoa riêng trình duyệt. Không thấy P0 trong ca đã chơi.
 - 482/482 trên gốc, 492/492 trên nhánh. Hai kịch bản cầu và sân ở bốn khổ, chỉ mục và chuyển phiên bản ngoại tuyến qua. Số đo 3D chịu ảnh hưởng tải máy, chưa suy ra FPS. Ưu tiên LT-016 iOS, LT-012 quan sát học sinh và LT-003 chạm nhanh. Chưa thử máy thật hay trình đọc.
 - 15:19 · [#184](https://github.com/linhhuynh3112-cyber/lang-trang/pull/184) đã hợp nhất tại [67c3a8c](https://github.com/linhhuynh3112-cyber/lang-trang/commit/67c3a8c35541d3c9adf6e6b752ac2dcb3839de74). Đã xác minh trên main và kiểm tra Actions, Pages thành công. Chơi lại Xóm gốm, sửa mốc 7 thành chiều ngang 4, sửa 16 thành 12, tải lại còn 4 m². Đổi sân 1 800 dm² rồi trở về sân 12 m² lát cách khác, vẫn 1/4 hoa. Bản Mây còn hoa văn sau khi tải lại. Ví 28/20/8, 492/492 và chỉ mục ngoại tuyến qua. Giữ LT-012 mở. Dừng sau Mục 93, lần sau đọc main mới và [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183).
+
+<a id="ruoc-94"></a>
+### 21/12/2026 · 16:18 giờ Việt Nam · Rước rồng đêm hội
+
+- 0.39.0 tại 5626fbe sau #183 và #184. Chromium 131 Linux hồ sơ riêng, nắng, Người, thung lũng Trái Đất hạt 82. Không có PR mở đầu lượt. Trên 2D ngoại tuyến, 390 × 844 sửa chiều ngang và trừ hồ ở Đồi chè, gỡ một viên sau tải lại. 768 × 1024 thử lấn hồ rồi lát đủ Bến sen. Cả hai mở hội, giữ ví 28/20/8.
+- LT-018, WebGL SwiftShader 12 giây mỗi cảnh. Làng chưa xây thêm 12 người ở hai khổ trên, 40 và 42 mẫu, khoảng cách nhỏ nhất 0,41276 và 0,41274. Thêm 5 nhà cấp 2 hàng 2, 32 người, 64 và 27 mẫu, nhỏ nhất 0,24220 và 0,24126. Còn chen gần và khuất ở tầm chơi, không có cặp bằng 0 trong mẫu. Thời gian vẽ ở 135% biến động khi đo lại, không suy ra FPS hay hiệu năng máy thật.
+- 0.40.0 · [#185](https://github.com/linhhuynh3112-cyber/lang-trang/pull/185) từ 52a17d2, [đã hợp nhất](https://github.com/linhhuynh3112-cyber/lang-trang/commit/cb9acbf617201268a00bf9242ad53e7fb761504b). [Phiếu và ảnh](docs/94/README.md). Thử lại trên main cb9acbf, Đồi chè chặn ao, tải lại giữ đường, một chạm bỏ rẽ sai, sửa hai phép đo 12 → 10 m. Bến sen đổi thế 11 → 13 m. Ấn vẫn 1/4 mỗi hồ sơ, ví không đổi. Rồng nối theo đường, hai đèn sáng theo thứ tự, một chạm từ kết quả lát. Câu chuyện Lan và Tí còn ngắn, hệ quả giới hạn ở sân 2D. LT-012, Toán 4 Kết nối tri thức tập một, Bài 4 trang 16 bài tập 3. Biểu thức hai chữ gắn với đường tự chọn, phần lập đường khó hơn bài tính riêng.
+- 492/492 → 502/502, Rước rồng và Sân gạch qua bốn khổ, kiểm tra ngoại tuyến và chuyển bản qua hai khổ sau lần chờ Cài đặt quá hạn. Actions và Pages thành công. Chưa thấy P0 mới. Ưu tiên LT-016 trên iOS thật, LT-012 quan sát học sinh và LT-003 chạm nhanh máy thật. Chưa thử trình đọc. Kết thúc Mục 94, lần sau đọc main mới và kiểm tra các PR trước khi chọn việc.
