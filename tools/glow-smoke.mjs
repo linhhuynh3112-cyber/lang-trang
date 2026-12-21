@@ -140,6 +140,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  }
  await press('glow')
  await check('forest')
+ for(const name of ['Lúc bật','Sáng trong'])assert.equal(await p.getByRole('slider',{name,exact:true}).count(),1)
  if(width===390){
   const tab=await ctx.newPage()
   await tab.goto(url);await open(tab);await button(select,tab).tap();await button('glow',tab).tap()

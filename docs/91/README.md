@@ -38,7 +38,7 @@ Tua cùng cuộc đua 120 giây. Bật 40 quá muộn, lùi một nấc về 35,
 ### Đánh giá
 
 - **Mỹ thuật.** Trăng, lau, ếch, đàn bay và tổ treo tạo thành cảnh riêng. Mắt ếch, vị trí đàn và giờ sáng bổ sung cho màu. Cảnh này là SVG 2D, không thay cảnh làng 3D.
-- **Giao diện.** Từ kết quả chỉ cần một lần mở. Thanh trượt có nhãn, nút ±5 và đường lui về cuộc đua. Khó tìm hơn lối vào Hội đèn từ màn đầu.
+- **Giao diện.** Từ kết quả chỉ cần một lần mở. Đã sửa hai thanh chỉ đọc giá trị trong cây trợ năng Chromium. Kiểm tra tên Lúc bật và Sáng trong tách biệt. Có nút ±5 và đường lui về cuộc đua. Khó tìm hơn lối vào Hội đèn từ màn đầu.
 - **Cách chơi.** Phải ghép hai mốc của chính chuyến đi, sửa được một đại lượng và đổi chiến lược khi đổi người chèo trước. Có thể dò dần theo phản hồi.
 - **Câu chuyện.** Đèn thuyền còn giúp hai đàn về nhà. Ếch thức khi bật sớm. Kỷ niệm ở danh sách bến, chưa đổi cảnh làng hoặc quan hệ nhân vật.
 - **Học tập.** Đối chiếu SGK Toán 4 Kết nối tri thức với cuộc sống tập một, Bài 19 Giây, thế kỉ, tr. 66–67. Dùng 1 phút = 60 giây và đổi đơn vị. Tự soạn bước tính thời điểm rồi tìm khoảng bằng phép trừ, khó hơn đổi đơn vị trực tiếp. Dữ kiện và mã kỹ năng m-unit, m-add ở twin-grade4 và glow-grade4, chấm riêng ở glow-game. Cách cũ 35 và 105 không giải được đề 155. Chưa có bằng chứng trẻ tự giải thích được.

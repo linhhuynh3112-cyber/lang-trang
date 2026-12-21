@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='16abdbbd4f9c8d59';
+const version='129d5d607eeae24f';
 const release={"version":"0.37.0","date":"2026-12-21","title":"Dẫn đom đóm về nhà","changes":["Sau cuộc đua Đôi thuyền, chọn giờ bật và khoảng sáng để dẫn hai đàn về tổ.","Tính lại theo cách chia đèn của em ở từng bến. Tua cuộc đua để xem hai thuyền đang làm gì."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -447,7 +447,7 @@ const assets={
  "glow-game.js": "sha256-AIFKyxl76rhgQLTMJoo9HicNrR98Gw6oDqSNs88Mou4=",
  "glow-grade4.js": "sha256-HZHyeMz9OWwzJGdNIfqx6up6qbUdyVZYWQxZ56G0/lA=",
  "glow.css": "sha256-+97VRRKALbtXf4YJOb9zTi3rf/SuEvT+eeXCiNKnnCc=",
- "glow.js": "sha256-DFyosMzgi8U7m6ijAy9VlEkyQusMda3LNi/5SjvdY+g=",
+ "glow.js": "sha256-MPKG2MddjyZ0aywmg6U0E2MvqW/KpoU7Tv8TejzRx24=",
  "grade4-pages.js": "sha256-tyDAVn+G2h9AcdMzYNItmD/lsXWhNUWp0q7zL1daW28=",
  "ground-scroll.js": "sha256-OBdk6J212SEiA+yFg/aON870JGsOXkC7Txe9KOZxYQI=",
  "grove.js": "sha256-AwnCqA3ub/ud55z7Nw4txLLkAMtKvBWzCMWuDqnJhjs=",

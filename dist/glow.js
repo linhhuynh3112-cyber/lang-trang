@@ -16,7 +16,7 @@ const instructions=['Bật khi thuyền đầu chèo xong. Tắt khi thuyền ki
 const button=(id,text)=>'<button data-gl="'+id+'">'+text+'</button>';
 function dial(key,label,min,max){
  return '<div class="gl-dial"><button data-gl="'+key+'-" aria-label="Giảm '+label+' 5 giây">−</button>'+
- '<label>'+label+' <output></output><input type="range" min="'+min+'" max="'+max+'" step="5" data-key="'+key+'"></label>'+
+ '<label>'+label+' <span aria-hidden="true"></span><input type="range" min="'+min+'" max="'+max+'" step="5" data-key="'+key+'"></label>'+
  '<button data-gl="'+key+'+" aria-label="Tăng '+label+' 5 giây">+</button></div>';
 }
 export function guideSwarm(id,q,race,audio,valid,back){
@@ -45,7 +45,7 @@ export function guideSwarm(id,q,race,audio,valid,back){
   for(const input of el.querySelectorAll('input')){
    const v=s[input.dataset.key];
    input.value=v;input.setAttribute('aria-valuetext',v+' giây');
-   input.previousElementSibling.value=v+' s';
+   input.previousElementSibling.textContent=v+' s';
   }
   el.querySelector('.gl-window').textContent='Bật '+s.start+' s · Tắt '+(s.start+s.span)+' s';
  }
