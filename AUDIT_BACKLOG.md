@@ -9,7 +9,6 @@ Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-060](#lt-060) | Đổi đề vẫn ghép được cả ba cặp vị trí tới trống ở hai miền | Rủi ro học tập · Đã thử trên nhánh, chờ main | 89 → 90 · [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -33,6 +32,8 @@ Trên 6ab4c06 và main c92cc05 (0.35.0), mở kết quả 150 giây ở Ruộng 
 **21/12 · 08:06** · [Chưa kiểm chứng lại hai thẻ](#cap-89), giữ trạng thái chờ main.
 
 ### LT-060
+
+**21/12 · 09:24 · Đã xác minh trên [main 59e9b62](#doi-90)** · Phố đèn và Vịnh ngọc đều phải đổi lựa chọn sau Gió mới. Đã giải quyết việc dùng lại cặp vị trí, chưa đo khả năng giải thích của học sinh.
 
 **21/12 · 09:21 · [Lượt hai thuyền](#doi-90)** · Đã xác nhận qua giao diện trên 3dd1d1c. [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) tại ed6227e đổi hàng hiển thị, 0/12 cặp lặp. Chờ kiểm tra lại trên main.
 
@@ -1515,3 +1516,4 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Sông, mái chèo, đèn trên thuyền và ở sân giúp đọc kết quả. Câu chuyện từng bến còn ngắn. Đã sửa sông co trái khi đua dọc. Hai khổ dọc, 844 × 390, 1280 × 800, chuột, chạm và phím mô phỏng. Sân hội 2D hạt 84, p95 khoảng khung qua 75 mẫu ở 390 và 768 lần lượt 33,3 và 50,1 ms trên main, đều 16,8 trên nhánh. Mẫu ngắn, chưa suy ra máy thật. Chưa thử iOS [LT-016](#lt-016) hay trình đọc màn hình.
 - [LT-018](#lt-018) trên main 3D SwiftShader, hạt 84, nắng, 12 giây mỗi cảnh. Làng mới 8 người ở 390 và 768 gần nhất cùng 1 ô (126 và 53 mẫu). Thêm năm nhà, 33 người cùng 0,573 ô (80 và 54 mẫu). Còn che nhau ở tầm chơi, không trùng tọa độ trong 313 mẫu. Chưa kết luận cùng nguyên nhân.
 - Main 450/450, nhánh 464/464, chỉ mục ngoại tuyến khớp. twin-smoke và lac-smoke qua bốn khổ, offline-smoke qua hai khổ dọc. Chưa thấy P0 mới. Kiểm tra lại LT-060 và đèn trên main trước khi đóng.
+- 09:24 · GitHub xác nhận [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã hợp nhất, main 59e9b62 trùng cây đã thử. [Kiểm thử và triển khai](https://github.com/linhhuynh3112-cyber/lang-trang/actions/runs/50713850498) thành công, chạy lại 464/464 và chỉ mục ngoại tuyến. Chromium ngoại tuyến hạt 84. Phố đèn 768 × 1024 muộn 10 giây với cặp cũ, sửa 75 thành 65, tải lại ở 210. Vịnh ngọc trên rồi giữa được 75 thay vì 85, thay 45 bằng 55, đàn sau 60 + 25. Tải lại ở 140, giữ 2/4. Đóng LT-060. Bến đa 390 × 844, đổi hai đèn mỗi lần, đua lại, thoát và tải lại vẫn đúng 95 giây, một đèn, ví 28/20/8. Dừng ở Mục 90. Phiên sau lấy main mới, kiểm tra PR và nhật ký trước khi chọn việc. LT-016 còn cần máy iOS thật.
