@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 94](docs/94/README.md), [tiến độ](PROGRESS.md#ruoc-94) và [nhật ký](AUDIT_BACKLOG.md#lt-012). Đọc cả nhánh của PR nhật ký nếu đang mở. Vào Chợ nổi → Sân hội → Rước rồng hoặc mở hội sau khi lát. Thử Đồi chè hai đường 12 và 10 m, rồi đổi thế Bến sen. Kiểm tra ấn sau khi thoát và tải lại.
+
 Xem [phiếu Mục 93](docs/93/README.md) và [tiến độ](PROGRESS.md#gach-93). Chợ nổi → Sân hội → Cầu tre chở quà → Sân gạch hoa. Kiểm tra thêm lối từ kết quả Xóm gốm. Thử giữ hai viên dọc rồi nhấc riêng viên ngang đặt trước. Chạy `node tools/gach-smoke.mjs` và `node tools/tre-smoke.mjs` ở cổng 8000. Khi [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183) còn mở, đọc [nhật ký trên nhánh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md).
 
 Xem [phiếu Mục 92](docs/92/README.md) và [tiến độ](PROGRESS.md#tre-92). Chợ nổi → Sân hội → Cầu tre chở quà. Thử Đồi chè rồi Bến sen, chỉ hai mốc sau khi nước lên và sửa đúng một vết. Chạy thêm `node tools/tre-smoke.mjs` ở cổng 8000. Đọc [LT-012](AUDIT_BACKLOG.md#lt-012) trên nhánh audit nếu PR còn mở.

@@ -1,3 +1,4 @@
+import {parade,stamped} from './ruoc.js';
 import {preferences} from './preferences.js';
 import {garden} from './gach-grade4.js';
 import {fresh,restore,check,cells,lake,place,covered,path,guide,shapes} from './gach-game.js';
@@ -60,7 +61,7 @@ export function pave(id,name,audio,back){
   }else{
    title=story+' · Hoa đã nở!';
    help=q.w+' × '+q.h+' − '+q.pond+' = '+q.area+' m² = '+(q.area*100)+' dm². Mỗi nơi giữ một bông hoa.';
-   controls='<div>'+btn('again','Đổi sân')+btn('close','Về cầu')+'</div>';
+   controls=btn('ruoc','Rước rồng'+(stamped(id)?' ★':''))+'<div>'+btn('again','Đổi sân')+btn('close','Về cầu')+'</div>';
   }
   el.innerHTML=`<header>${btn('leave','‹ Cầu tre')}<strong>${name}</strong><span>✿ ${flowers()}/4</span></header>
    <div class="mt-body">${yard(s,q,id,hint)}<section class="mt-panel">
@@ -115,7 +116,8 @@ export function pave(id,name,audio,back){
      if(!path(q,s.tiles))note='Sân bị kẹt. Chọn Gợi ý để tìm viên cần nhấc.';
     }
    }else return;
-  }else if(k==='again'){s=fresh(1-s.variant,true);field=0}
+  }else if(k==='ruoc'){parade(audio,()=>draw('','ruoc'),id);return}
+  else if(k==='again'){s=fresh(1-s.variant,true);field=0}
   else return;
   save();draw(note,focus);
  }

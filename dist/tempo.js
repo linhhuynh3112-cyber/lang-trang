@@ -1,6 +1,7 @@
 import {crossing,count} from './tre.js';
 import {regatta,collection,stageLights} from "./twin.js";
 import {flock,featherCount} from "./lac.js";
+import {parade,seals} from './ruoc.js';
 import {preferences} from './preferences.js';
 import {program,acts,shows,gifts,rounds} from './tempo-grade4.js';
 import {plan,restore,duration,fresh,advance} from './tempo-game.js';
@@ -17,7 +18,7 @@ const keypad='<div class="nh-keys">'+[1,2,3,4,5,6,7,8,9,0].map(i=>button('n'+i,i
 
 function panel(id,q,s,slot,note){
  if(id===null)return title('Nhạc trưởng hội làng')+status('Mầm cần em xếp hai tiết mục nối liền nhau. Chọn sân diễn nhé!')+
-  '<div>'+stars().map((v,i)=>button('g'+i,shows[i]+(v?' ★':''))).join('')+'</div>'+row(button('lac','Cánh Lạc · '+featherCount()+'/4'),button('twin','Đôi thuyền · '+collection()))+button('tre','Cầu tre chở quà · '+count());
+  '<div>'+stars().map((v,i)=>button('g'+i,shows[i]+(v?' ★':''))).join('')+'</div>'+row(button('lac','Cánh Lạc · '+featherCount()+'/4'),button('twin','Đôi thuyền · '+collection()))+row(button('tre','Cầu tre chở quà · '+count()),button('ruoc','Rước rồng · '+seals()+'/4'));
  const act=i=>acts[q.players[i]];
  if(s.lead===null)return title('Ai sẽ mở màn?')+status('Người còn lại diễn ngay sau đó.')+
   row(...q.players.map((_,k)=>button('l'+k,act(k)+' · '+duration(q.lengths[k]))));
@@ -124,6 +125,7 @@ export function conduct(audio,back,initial=null){
   note='';
   const n=Number(k.at(-1));
   if(k==='exit'){el.close();return;}
+  if(k==='ruoc'){clearInterval(timer);parade(audio,()=>draw('ruoc'));return}
   if(k==='tre'){clearInterval(timer);crossing(audio,()=>draw('tre'));return}
   if(k==='twin'){clearInterval(timer);regatta(audio,()=>draw('twin'));return}
   if(k==='lac'){clearInterval(timer);flock(audio,()=>draw('lac'),id);return}

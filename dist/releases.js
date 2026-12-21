@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"0.40.0",date:"2026-12-21",title:"Rước rồng đêm hội",changes:["Từ Sân hội hoặc sân vừa lát, dẫn rồng qua hai đèn, tránh ao và giữ nhịp.","Đo lụa theo đường em chọn. Gióng trống, đổi thế sân và sưu tầm bốn ấn rồng."]},
  {version:"0.39.0",date:"2026-12-21",title:"Sân gạch hoa",changes:["Từ Cầu tre, đo sân và trừ phần hồ để nhận gạch.","Xoay và ghép gạch quanh hồ cá, mở hội ở bốn nơi."]},
  {version:"0.38.0",date:"2026-12-21",title:"Cầu tre chở quà",changes:["Vào Sân hội, chia tre bắc ba nhịp để Trâu chở quà.","Nước lên làm trụ dời chỗ. Chỉ hai mốc, sửa cầu và mang quà tới bốn nơi."]},
  {version:"0.37.0",date:"2026-12-21",title:"Dẫn đom đóm về nhà",changes:["Sau cuộc đua Đôi thuyền, chọn giờ bật và khoảng sáng để dẫn hai đàn về tổ.","Tính lại theo cách chia đèn của em ở từng bến. Tua cuộc đua để xem hai thuyền đang làm gì."]},
