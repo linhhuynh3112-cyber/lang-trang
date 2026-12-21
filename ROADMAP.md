@@ -6,6 +6,14 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 93 · [Sân gạch hoa](docs/93/README.md) · 0.39.0
+
+Sau Cầu tre, đo hai cạnh và tính diện tích ngoài hồ, ghép viên ngang, dọc hoặc vuông để mở hội. Đổi sân và đơn vị đo ở bốn nơi. [LT-012](AUDIT_BACKLOG.md#lt-012) còn cần quan sát học sinh. [Tiến độ](PROGRESS.md#gach-93).
+
+## Mục 92 · [Cầu tre chở quà](docs/92/README.md) · 0.38.0
+
+Sau Đôi thuyền và Dẫn đom đóm về nhà, vận dụng cách đọc thước của Xưởng mộc ở Sân hội. Đặt hai vết cắt để bắc ba nhịp, đo lại khi trụ dịch, giao quà qua bốn tuyến. [LT-012](AUDIT_BACKLOG.md#lt-012) vẫn cần quan sát học sinh. Xem [tiến độ](PROGRESS.md#tre-92).
+
 ## Mục 91 · [Dẫn đom đóm về nhà](docs/91/README.md) · 0.37.0
 
 Sau Đôi thuyền, dùng giờ chèo và đèn trên chuyến vừa xếp để chọn khoảng sáng cho hai đàn ở bốn bến. Đổi đề, sửa từng mốc và giữ sao tại bến. Kèm bảo trì lời kể khi tua [LT-058](AUDIT_BACKLOG.md#lt-058).

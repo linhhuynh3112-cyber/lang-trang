@@ -1,6 +1,16 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="gach-93"></a>
+## 21/12 · Mục 93 · [Sân gạch hoa](docs/93/README.md) · 0.39.0
+
+Nhánh `codex/san-gach-93` từ 91fbcf8. [#184](https://github.com/linhhuynh3112-cyber/lang-trang/pull/184) đã hợp nhất tại 67c3a8c và triển khai thành công. Đã chơi lại hai sân trên main. [Nhật ký](AUDIT_BACKLOG.md#gach-93) trong [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183). [LT-012](AUDIT_BACKLOG.md#lt-012) vận dụng hai mốc để tính diện tích ngoài hồ và đổi đơn vị. Đã chơi Xóm gốm hai đề, hai cách lát cùng sân và Bản Mây. 492/492, thử Sân gạch và Cầu tre ở bốn khổ, giữ ví, kho và hoa riêng từng nơi trong trình duyệt. [Phiếu và ảnh](docs/93/README.md#phiếu-duyệt). Còn thử máy thật, trình đọc và quan sát trẻ tự giải thích. Kiểm tra main và nhật ký trước khi chọn việc tiếp.
+
+<a id="tre-92"></a>
+## 21/12 · Mục 92 · [Cầu tre chở quà](docs/92/README.md) · 0.38.0
+
+Nhánh `codex/cau-tre-92` từ ce01e14. [#182](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) đã hợp nhất tại 91fbcf8 và triển khai thành công. Đã xác minh hai đề Đồi chè và Bến sen trên main. [Nhật ký](AUDIT_BACKLOG.md#cau-92) trong [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183). [LT-012](AUDIT_BACKLOG.md#lt-012) từ hai kệ sang ba nhịp, hai lần qua, bốn nơi nhận. Đã chơi Đồi chè hai đề, Bến sen và thử lại Bến đa. 482/482, kiểm tra ngoại tuyến, kéo và xoay hai khổ dọc, bốn khổ qua tre-smoke. Một sao mỗi tuyến trong trình duyệt, giữ nguyên bản lưu làng và ví. [Phiếu và ảnh](docs/92/README.md#phiếu-duyệt). Còn thử trên máy thật, trình đọc và quan sát trẻ giải thích hai mốc. Lấy main mới và đọc nhật ký trước khi chọn việc tiếp.
+
 <a id="dom-91"></a>
 ## 21/12 · Mục 91 · [Dẫn đom đóm về nhà](docs/91/README.md) · 0.37.0
 
@@ -13,8 +23,6 @@ Nhánh `codex/doi-thuyen-90` từ 3dd1d1c. [#178](https://github.com/linhhuynh31
 
 <a id="bay-89"></a>
 ## 21/12 · Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
-
-**21/12 · 11:18** · Đọc [nhật ký](AUDIT_BACKLOG.md#cau-92). Khi PR tài liệu còn mở, đọc và cập nhật [bản trên nhánh audit](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md#cau-92). Mục 92 [#182](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) chờ xác minh trên main. LT-012 còn cần trẻ giải thích, LT-018 chưa thấy trùng trong 193 mẫu. Lấy main mới trước lượt sau.
 
 **21/12 · 09:24** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã hợp nhất tại 59e9b62. Đã xác minh [LT-060](AUDIT_BACKLOG.md#lt-060) và đèn ở Bến đa. Lượt sau lấy main mới và đối chiếu [#179](https://github.com/linhhuynh3112-cyber/lang-trang/pull/179) trước khi chọn việc. Giữ giới hạn duyệt riêng.
 

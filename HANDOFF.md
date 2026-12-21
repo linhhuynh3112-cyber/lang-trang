@@ -1,5 +1,9 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 93](docs/93/README.md) và [tiến độ](PROGRESS.md#gach-93). Chợ nổi → Sân hội → Cầu tre chở quà → Sân gạch hoa. Kiểm tra thêm lối từ kết quả Xóm gốm. Thử giữ hai viên dọc rồi nhấc riêng viên ngang đặt trước. Chạy `node tools/gach-smoke.mjs` và `node tools/tre-smoke.mjs` ở cổng 8000. Khi [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183) còn mở, đọc [nhật ký trên nhánh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md).
+
+Xem [phiếu Mục 92](docs/92/README.md) và [tiến độ](PROGRESS.md#tre-92). Chợ nổi → Sân hội → Cầu tre chở quà. Thử Đồi chè rồi Bến sen, chỉ hai mốc sau khi nước lên và sửa đúng một vết. Chạy thêm `node tools/tre-smoke.mjs` ở cổng 8000. Đọc [LT-012](AUDIT_BACKLOG.md#lt-012) trên nhánh audit nếu PR còn mở.
+
 Xem [phiếu Mục 91](docs/91/README.md) và [tiến độ](PROGRESS.md#dom-91). Tại kết quả Đôi thuyền, thử Home rồi End để kiểm tra [LT-058](AUDIT_BACKLOG.md#lt-058). Chọn Dẫn đom đóm về nhà, dẫn hai đàn và mở lại Các bến để xem sao. Chạy thêm `node tools/glow-smoke.mjs` cùng máy chủ thử ở cổng 8000.
 
 Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-90). Chợ nổi → Sân hội → Đôi thuyền. Đã thử trên main ở Bến đa, quay về sân xem đèn và kiểm tra [LT-060](AUDIT_BACKLOG.md#lt-060) qua Gió mới. Chạy thêm `node tools/twin-smoke.mjs` và `node tools/lac-smoke.mjs` với máy chủ thử ở cổng 8000.
@@ -10,7 +14,9 @@ Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
-**21/12 · 11:18** · Đọc [nhật ký](AUDIT_BACKLOG.md#cau-92). Khi PR tài liệu còn mở, đọc và cập nhật [bản trên nhánh audit](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md#cau-92). Mục 92 [#182](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) chờ xác minh trên main. LT-012 còn cần trẻ giải thích, LT-018 chưa thấy trùng trong 193 mẫu. Lấy main mới trước lượt sau.
+**21/12 · 15:19** · [Nhật ký](AUDIT_BACKLOG.md#gach-93) trong [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183). Khi còn mở, đọc và cập nhật [bản trên nhánh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md#gach-93). Mục 93 [#184](https://github.com/linhhuynh3112-cyber/lang-trang/pull/184) đã hợp nhất tại 67c3a8c. Đã thử lại Xóm gốm và Bản Mây trên main. LT-012 còn thiếu quan sát trẻ, LT-018 không trùng ở 134 mẫu. Lượt sau lấy main mới.
+
+**21/12 · 11:21** · Đọc [nhật ký](AUDIT_BACKLOG.md#cau-92). Khi [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183) còn mở, đọc và cập nhật [bản trên nhánh audit](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md#cau-92). Mục 92 [#182](https://github.com/linhhuynh3112-cyber/lang-trang/pull/182) đã hợp nhất. Đã chơi lại hai đề Đồi chè và Bến sen trên main 91fbcf8. LT-012 còn cần trẻ giải thích, LT-018 chưa thấy trùng trong 193 mẫu. Lấy main mới trước lượt sau.
 
 **21/12 · 10:29** · Xem [nhật ký](AUDIT_BACKLOG.md#dom-91). Khi [#181](https://github.com/linhhuynh3112-cyber/lang-trang/pull/181) còn mở, đọc và cập nhật [bản trên nhánh audit](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-sau-90/AUDIT_BACKLOG.md#dom-91). [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã hợp nhất. Xác minh LT-058 và hai đàn ở Vịnh đá, Đầm súng trên fa52c2f. Lượt sau lấy main mới trước khi chọn mục. Giữ giới hạn duyệt riêng.
 
