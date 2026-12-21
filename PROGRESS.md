@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="thuyen-90"></a>
+## 21/12 · Mục 90 · [Đôi thuyền rước đèn](docs/90/README.md) · 0.36.0
+
+Nhánh `codex/doi-thuyen-90` từ 3dd1d1c. Chờ kiểm tra trên main. Trẻ chia sáu đèn, sửa riêng phần lệch và chia lại khi nước đổi. Đã chơi Bến đa 95, Phố lụa 165 và 185 giây. [LT-060](AUDIT_BACKLOG.md#lt-060) giảm từ 7 xuống 0 cặp lặp trong 12 cặp tới trống. Giữ chỉ số lưu và ví. 464/464, kiểm tra ngoại tuyến, hai kịch bản trình duyệt bốn khổ. [Đối chiếu năm tiêu chí và ảnh](docs/90/README.md#phiếu-duyệt). Sau hợp nhất, xác minh lại Phố đèn và thuyền. Chưa thử iOS, trình đọc hay học sinh.
+
 <a id="bay-89"></a>
 ## 21/12 · Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
 

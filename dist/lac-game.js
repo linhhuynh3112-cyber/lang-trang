@@ -52,3 +52,14 @@ export function legAt(times,t){
  while(i<times.length-1&&t>times[i])t-=times[i++];
  return {leg:i+1,elapsed:t,total:times[i]};
 }
+
+// Chỉ đổi hàng hiển thị của chặng hai. Dữ liệu lưu vẫn dùng chỉ số gốc.
+export function flightRows(id,round){
+ const rows=[0,1,2];
+ if(round===0)return rows;
+ const before=flight(id,0),after=flight(id,1);
+ const match=(q,i)=>q.legs[1].indexOf(q.drum-q.legs[0][i]);
+ for(let i=0;i<3;i++)rows[match(after,i)]=(match(before,i)+1)%3;
+ return rows;
+}
+export const displayPath=(path,rows)=>[path[0],rows[path[1]]??path[1],path[2]];

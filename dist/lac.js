@@ -1,6 +1,6 @@
 import {preferences} from './preferences.js';
 import {flight,lands,gifts} from './lac-grade4.js';
-import {arc,fresh,next,position,restore,result,spans,legAt} from './lac-game.js';
+import {flightRows,displayPath,arc,fresh,next,position,restore,result,spans,legAt} from './lac-game.js';
 import {land,bird} from './lac-art.js';
 import {duration} from './tempo-game.js';
 
@@ -12,18 +12,19 @@ const btn=(k,label)=>'<button data-lc="'+k+'">'+label+'</button>';
 const marks=(q)=>'Trống sau '+duration(q.drum)+' · Trăng sau '+duration(q.moon);
 const line=(i,r,style)=>'<path class="'+style+'" d="'+arc(i,r)+'"/>';
 const pin=(x,label,name='')=>'<b class="'+name+'" style="left:'+x+'%">'+label+'</b>';
-function chart(id,q,s,air){
+function chart(id,q,s,air,rows){
  const {step,path,first}=s;
  const moving=air||step===3;
  let trails='',nodes='';
  for(const [i,leg] of q.legs.entries()){
-  for(const [j,n] of leg.entries()){
+  for(const row of leg.keys()){
+   const j=i===1?rows.indexOf(row):row,n=leg[j];
    trails+=line(i,j,'');
    const tag='Chặng '+(i+1)+', '+n+' giây';
-   nodes+='<button style="left:'+(20+30*i)+'%;top:'+(26+24*j)+'%" data-lc="v'+i+j+'" aria-label="'+tag+'" aria-pressed="'+(path[i]===j)+'"'+(step===2&&i===2?' disabled':'')+'>'+n+' s</button>';
+   nodes+='<button style="left:'+(20+30*i)+'%;top:'+(26+24*row)+'%" data-lc="v'+i+j+'" aria-label="'+tag+'" aria-pressed="'+(path[i]===j)+'"'+(step===2&&i===2?' disabled':'')+'>'+n+' s</button>';
   }
-  if(first)trails+=line(i,first[i],'lc-old');
-  if(path[i]!==null)trails+=line(i,path[i],'lc-new');
+  if(first)trails+=line(i,displayPath(first,rows)[i],'lc-old');
+  if(path[i]!==null)trails+=line(i,displayPath(path,rows)[i],'lc-new');
  }
  return land(id,step,step===3||step===2&&air&&result(q,s).ok)+
   '<div class="lc-map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+trails+'</svg>'+
@@ -50,9 +51,9 @@ export function flock(audio,back,initial=null){
  const el=document.createElement('dialog');
  el.className='mt lc';el.setAttribute('aria-label','Cánh Lạc gọi trăng');
  document.body.append(el);
- let id,q,s,raw,air=false,frame=0,finish,last;
+ let id,q,s,rows,raw,air=false,frame=0,finish,last;
  function open(i){
-  id=i;raw=i===null?null:read(i);s=restore(i??0,raw);q=flight(i??0,s.round);
+  id=i;raw=i===null?null:read(i);s=restore(i??0,raw);q=flight(i??0,s.round);rows=flightRows(i??0,s.round);
  }
  function show(t){
   const map=el.querySelector('.lc-map');
@@ -61,7 +62,7 @@ export function flock(audio,back,initial=null){
   const birds=el.querySelectorAll('.lc-bird');
   for(const [i,b] of birds.entries()){
    const p=i?s.first:s.path;
-   const [x,y]=position(spans(q,p,s.step>0),p,t);
+   const [x,y]=position(spans(q,p,s.step>0),displayPath(p,rows),t);
    b.style.left=Math.min(92,Math.max(8,x))+'%';b.style.top=(y+(birds.length>1&&!solo?(i?-6:6):0))+'%';
   }
   const stage=t<q.drum?'start':t<q.moon?'drum':'moon';
@@ -109,7 +110,7 @@ export function flock(audio,back,initial=null){
     '<div>'+btn('help','Xem cách tính')+btn('fly',s.step===2?'Bay cùng nhau':'Bay thử')+'</div>';
   }
   el.innerHTML='<header>'+header+'</header>'+(local.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':'')+
-   '<div class="mt-body"><section class="mt-hill">'+(menu?land(0,false,true)+bird():chart(id,q,s,air))+
+   '<div class="mt-body"><section class="mt-hill">'+(menu?land(0,false,true)+bird():chart(id,q,s,air,rows))+
    '</section><section class="mt-panel"><h2 tabindex="-1">'+title+'</h2><p role="status" tabindex="-1">'+body+'</p>'+controls+'</section></div>';
   if(!menu&&done&&!air)show(q.moon);
   (el.querySelector('[data-lc="'+focus+'"]')||el.querySelector(note?'p':'h2')).focus();
@@ -167,7 +168,7 @@ export function flock(audio,back,initial=null){
   }
   if(k==='play'||k==='fly'){fly();return}
   if(k==='help'){draw(hint(q,s));return}
-  if(k==='again'){s=fresh(1-s.round,true);q=flight(id,s.round);save();draw();return}
+  if(k==='again'){s=fresh(1-s.round,true);save();open(id);draw();return}
   const i=Number(k[1]),j=Number(k[2]);
   s.path[i]=j;save();audio.feedback('wood');draw('',k);
  };
