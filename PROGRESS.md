@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="dom-91"></a>
+## 21/12 · Mục 91 · [Dẫn đom đóm về nhà](docs/91/README.md) · 0.37.0
+
+Nhánh `codex/dom-dom-91` từ ec46ef2. [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã hợp nhất tại fa52c2f và triển khai thành công. Sau Đôi thuyền, tính lúc bật và khoảng sáng cho hai đàn theo cách xếp đèn. Đã chơi Vịnh đá 140, 155 và Đầm súng 120 giây. Sửa riêng thời lượng lệch 5 giây, một sao mỗi bến. [LT-058](AUDIT_BACKLOG.md#lt-058) tái hiện một phần ở lời kể Đôi thuyền, đã sửa và xác minh trên main ở cả hai bến. [Ảnh và phiếu duyệt](docs/91/README.md#phiếu-duyệt). 473/473, kiểm tra ngoại tuyến, hai kịch bản ở bốn khổ, bản lưu làng và ví giữ nguyên. Chưa thử máy thật, trình đọc hay học sinh. Xem [nhật ký](AUDIT_BACKLOG.md#dom-91) trong [#181](https://github.com/linhhuynh3112-cyber/lang-trang/pull/181). Lượt sau lấy main mới trước khi chọn mục khác.
+
 <a id="thuyen-90"></a>
 ## 21/12 · Mục 90 · [Đôi thuyền rước đèn](docs/90/README.md) · 0.36.0
 
@@ -8,8 +13,6 @@ Nhánh `codex/doi-thuyen-90` từ 3dd1d1c. [#178](https://github.com/linhhuynh31
 
 <a id="bay-89"></a>
 ## 21/12 · Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
-
-**21/12 · 10:21** · Đọc [nhật ký](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-sau-90/AUDIT_BACKLOG.md#dom-91) trên nhánh PR audit đang mở, đối chiếu main trước khi cập nhật cùng PR. Mục 91 [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã sửa lời khi tua [LT-058](AUDIT_BACKLOG.md#lt-058) và cho dẫn hai đàn sau cuộc đua. Chờ xác minh trên main. Giữ giới hạn duyệt riêng.
 
 **21/12 · 09:24** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã hợp nhất tại 59e9b62. Đã xác minh [LT-060](AUDIT_BACKLOG.md#lt-060) và đèn ở Bến đa. Lượt sau lấy main mới và đối chiếu [#179](https://github.com/linhhuynh3112-cyber/lang-trang/pull/179) trước khi chọn việc. Giữ giới hạn duyệt riêng.
 

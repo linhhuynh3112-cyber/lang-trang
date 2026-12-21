@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 91](docs/91/README.md) và [tiến độ](PROGRESS.md#dom-91). Tại kết quả Đôi thuyền, thử Home rồi End để kiểm tra [LT-058](AUDIT_BACKLOG.md#lt-058). Chọn Dẫn đom đóm về nhà, dẫn hai đàn và mở lại Các bến để xem sao. Chạy thêm `node tools/glow-smoke.mjs` cùng máy chủ thử ở cổng 8000.
+
 Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-90). Chợ nổi → Sân hội → Đôi thuyền. Đã thử trên main ở Bến đa, quay về sân xem đèn và kiểm tra [LT-060](AUDIT_BACKLOG.md#lt-060) qua Gió mới. Chạy thêm `node tools/twin-smoke.mjs` và `node tools/lac-smoke.mjs` với máy chủ thử ở cổng 8000.
 
 ## Việc đầu tiên của mỗi phiên
@@ -8,7 +10,7 @@ Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
-**21/12 · 10:21** · Đọc [nhật ký](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-sau-90/AUDIT_BACKLOG.md#dom-91) trên nhánh PR audit đang mở, đối chiếu main trước khi cập nhật cùng PR. Mục 91 [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã sửa lời khi tua [LT-058](AUDIT_BACKLOG.md#lt-058) và cho dẫn hai đàn sau cuộc đua. Chờ xác minh trên main. Giữ giới hạn duyệt riêng.
+**21/12 · 10:29** · Xem [nhật ký](AUDIT_BACKLOG.md#dom-91). Khi [#181](https://github.com/linhhuynh3112-cyber/lang-trang/pull/181) còn mở, đọc và cập nhật [bản trên nhánh audit](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-sau-90/AUDIT_BACKLOG.md#dom-91). [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã hợp nhất. Xác minh LT-058 và hai đàn ở Vịnh đá, Đầm súng trên fa52c2f. Lượt sau lấy main mới trước khi chọn mục. Giữ giới hạn duyệt riêng.
 
 **21/12 · 09:24** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã hợp nhất tại 59e9b62. Đã xác minh [LT-060](AUDIT_BACKLOG.md#lt-060) và đèn ở Bến đa. Lượt sau lấy main mới và đối chiếu [#179](https://github.com/linhhuynh3112-cyber/lang-trang/pull/179) trước khi chọn việc. Giữ giới hạn duyệt riêng.
 

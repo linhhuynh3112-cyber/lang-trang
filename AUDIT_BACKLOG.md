@@ -9,7 +9,6 @@ Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-058](#lt-058) | Lời kể Đôi thuyền báo đã về khi tua lùi | Tái hiện một phần, đã sửa trên nhánh, chờ main | Mục 91 · [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -45,6 +44,8 @@ Trên 6ab4c06 và main c92cc05 (0.35.0), mở kết quả 150 giây ở Ruộng 
 **Hướng xử lý và nghiệm thu** · Thử lại qua giao diện với Phố đèn và Đầm sen. Mong đợi đề sau đòi tính lại để chọn cả hai đường tới trống. Nếu xác nhận, xem xét hoán đổi nhánh của đề sau, kiểm tra từng cặp cũ phải đổi ít nhất một lựa chọn, vẫn có hai lối ra đúng và gợi ý không cho đáp án. Trước khi sửa cần bảo đảm bản lưu theo chỉ số nhánh vẫn khôi phục đúng đường, dấu và ví. Nếu phải đổi cấu trúc lưu, xin duyệt riêng. Không gộp vào bản bảo trì hai thẻ.
 
 ### LT-058
+
+**21/12 · 10:29 · [Đã xác minh lại trên main fa52c2f](#dom-91)** · Sau #180, lời kể Đôi thuyền khớp hình ở 0, 139 và 140 giây tại Vịnh đá, 0 và 120 tại Đầm súng. Một sao mỗi bến đã thử, giữ ví khi mở lại ngoại tuyến. Đóng lần tái hiện này.
 
 **21/12 · 10:21 · [Tái hiện một phần trên Đôi thuyền](#dom-91)** · P2, main ec46ef2, 0.36.0, Chromium 131 Linux ngoại tuyến. Đua xong Vịnh đá (390 × 844, 106%), Home về 0 hoặc End rồi ← tới 139 vẫn báo Tí đã về. Đầm súng (768 × 1024, 165%) cũng báo Lan múa hoa ở 0. Hình và đèn đúng, lời kể dễ làm trẻ hiểu nhầm khi tìm khoảng thời gian. Chưa đủ căn cứ quy cùng nguyên nhân với Cánh Lạc. Giữ kết quả đã xác minh bên dưới.
 
@@ -1533,3 +1534,5 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Toán 4 Kết nối tri thức tập một Bài 19 tr. 66–67, m-unit và m-add. Đổi phút giây, cộng rồi tính khoảng sáng là bước vận dụng tự soạn. Có thể dò theo lời nhắc. Chưa quan sát trẻ giải thích.
 - [LT-018](#lt-018) trên main, Chromium 131 Linux 3D SwiftShader, nắng, 12 giây mỗi cảnh. Theo thứ tự 390 × 844 và 768 × 1024, làng mới 12 người gần nhất 0,413/0,413 ô (30/21 mẫu). Thêm 5 nhà cấp 2, 32 người còn 0,242/0,247 ô (25/17 mẫu). Có che khuất, chưa thấy trùng tọa độ. Chưa kết luận chung nguyên nhân.
 - Main 464/464, nhánh 473/473. Kiểm tra chỉ mục ngoại tuyến, twin-smoke và glow-smoke bốn khổ, offline-smoke hai khổ dọc. Chạm, chuột, phím mô phỏng. Cảnh bay 390 sau bỏ bóng di động, p95 qua 70 khoảng khung mỗi lần là 16,8 và 16,7 ms. Chưa thấy P0 mới. Chưa thử máy thật, trình đọc hay iOS [LT-016](#lt-016). Chờ kiểm tra LT-058 trên main.
+- 10:29 · [#180](https://github.com/linhhuynh3112-cyber/lang-trang/pull/180) đã hợp nhất tại [fa52c2f](https://github.com/linhhuynh3112-cyber/lang-trang/commit/fa52c2f70e859646c5fc562d2d767a43913dd1c5), 0.37.0. Trên [fc83020](https://github.com/linhhuynh3112-cyber/lang-trang/blob/fc830209899bec13178bf3861a4ffaf156341304/docs/91/README.md), đã sửa hai thanh trượt thiếu tên trong cây trợ năng Chromium và kiểm tra tên Lúc bật, Sáng trong ở bốn khổ. Chưa nghe bằng trình đọc thật. Actions, triển khai Pages và kiểm tra lại 473/473 cùng chỉ mục ngoại tuyến trên main đều qua.
+- Chơi lại trên main, Vịnh đá 390 × 844 báo chưa rời bến, đang thắp đèn và nhận Sao biển đúng 0/139/140. Bật sớm, tắt sớm, tắt muộn rồi sửa, tải lại giữ tổ 35 → 140. Đầm súng 768 × 1024, lời đúng 0 và 120, lùi 40 về 35. Mở lại giữ 55, chỉnh 65, dẫn về, tải lại còn tổ 55 → 120. Hai hồ sơ thử đều giữ ví 28/20/8. Đóng LT-058. Dừng sau Mục 91. Lượt sau lấy main mới, đọc nhánh nhật ký và đối chiếu #181. Vẫn cần iOS thật cho LT-016.
