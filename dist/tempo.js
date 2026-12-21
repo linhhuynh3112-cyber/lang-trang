@@ -1,3 +1,4 @@
+import {regatta,collection,stageLights} from "./twin.js";
 import {flock,featherCount} from "./lac.js";
 import {preferences} from './preferences.js';
 import {program,acts,shows,gifts,rounds} from './tempo-grade4.js';
@@ -15,7 +16,7 @@ const keypad='<div class="nh-keys">'+[1,2,3,4,5,6,7,8,9,0].map(i=>button('n'+i,i
 
 function panel(id,q,s,slot,note){
  if(id===null)return title('Nhạc trưởng hội làng')+status('Mầm cần em xếp hai tiết mục nối liền nhau. Chọn sân diễn nhé!')+
-  '<div>'+stars().map((v,i)=>button('g'+i,shows[i]+(v?' ★':''))).join('')+'</div>'+button('lac','Cánh Lạc gọi trăng · '+featherCount()+'/4');
+  '<div>'+stars().map((v,i)=>button('g'+i,shows[i]+(v?' ★':''))).join('')+'</div>'+row(button('lac','Cánh Lạc · '+featherCount()+'/4'),button('twin','Đôi thuyền · '+collection()));
  const act=i=>acts[q.players[i]];
  if(s.lead===null)return title('Ai sẽ mở màn?')+status('Người còn lại diễn ngay sau đó.')+
   row(...q.players.map((_,k)=>button('l'+k,act(k)+' · '+duration(q.lengths[k]))));
@@ -97,6 +98,7 @@ export function conduct(audio,back,initial=null){
    ${memory.size?'<small>Chưa lưu được. Hãy giữ thẻ này mở.</small>':''}
    <div class="mt-body"><section class="mt-hill"></section><section class="mt-panel">${panel(id,q,s,slot,note)}</section></div>`;
   stage(s.step>=2?plan(q,s).end:Number(s.values[slot]||s.values[0]));
+  if(id===null)el.querySelector('.mt-hill').insertAdjacentHTML('beforeend',stageLights());
   (note&&el.querySelector('[role=status]')||el.querySelector('[data-nh="'+focus+'"]')||el.querySelector('h2')).focus();
  }
  function seek(t,moveOnly=false){
@@ -121,6 +123,7 @@ export function conduct(audio,back,initial=null){
   note='';
   const n=Number(k.at(-1));
   if(k==='exit'){el.close();return;}
+  if(k==='twin'){clearInterval(timer);regatta(audio,()=>draw('twin'));return}
   if(k==='lac'){clearInterval(timer);flock(audio,()=>draw('lac'),id);return}
   if(k==='list'){const prev=id;load(null);draw('g'+prev);return;}
   if(k[0]==='g'){load(n);draw();return;}

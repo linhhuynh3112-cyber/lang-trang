@@ -1,0 +1,45 @@
+.tw[open]{background:radial-gradient(ellipse at top,#4b3365,#071831)}
+.tw .mt-hill{background:#0d355c;min-height:265px}
+.tw .tw-craft{position:absolute;left:23%;top:51%;width:34%;transform:translate(-50%,-50%);pointer-events:none}
+.tw .tw-craft+.tw-craft{top:79%;left:45%}
+.tw .tw-craft svg{position:static;display:block;width:100%;height:auto}
+.tw-craft b,.tw-clock{position:absolute;background:#082443;color:#fff2be;font-size:.85em;line-height:1.2;border-radius:12px;padding:3px 9px;white-space:nowrap}
+.tw-craft b{left:50%;top:90%;transform:translateX(-50%)}
+.tw-there b,.tw .tw-lit{background:#ffdc7d;color:#522131}
+.tw-clock{top:4%;left:50%;transform:translateX(-50%)}
+.tw .tw-sums{display:grid;grid-template-columns:1fr;text-align:left;gap:3px;font-size:.94em}
+.tw-sums span{background:#ffe1ac;border-radius:8px;padding:3px 7px}
+.tw-sums span+span{background:#ffd7de}
+.tw .tw-lamps{grid-template-columns:repeat(3,1fr)}
+.tw .tw-lamps button{font-size:.92em;line-height:1.1}
+.tw [data-boat="0"]{background:linear-gradient(#a94019,#70210c)}
+.tw [data-boat="1"]{background:linear-gradient(#a42e69,#63214e)}
+.tw [data-tw=go],.nh [data-nh=twin]{background:linear-gradient(#ffe977,#ffab40);color:#451d16;border-color:#924616}
+.tw input{width:100%;height:44px;accent-color:#922653}
+@media(orientation:portrait){
+ .tw .mt-body{grid-template-rows:minmax(280px,1fr) auto;display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media(orientation:landscape) and (min-width:720px){
+ .tw .mt-hill{max-height:660px}
+ .tw .mt-body{grid-template-rows:minmax(280px,1fr)}
+}
+@media(max-height:480px){
+ .tw .mt-panel{gap:4px}
+ .tw .tw-sums{font-size:14px}
+ .tw .tw-lamps button{padding:2px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.low-motion) .tw-oar{animation:tw-row .85s ease-in-out infinite alternate;transform-origin:-18px -14px}
+ html:not(.low-motion) .tw-boat{animation:tw-bob 1.6s ease-in-out infinite alternate}
+}
+@keyframes tw-row{to{transform:rotate(-57deg)}}
+@keyframes tw-bob{to{transform:translateY(-4px)}}
+.tw-cargo.tw-wait{filter:brightness(.53)}
+.tw-prizes{position:absolute;left:3%;bottom:16%;display:flex;gap:3px;width:60%;height:15%;pointer-events:none}
+.nh .mt-hill .tw-prizes svg{position:static;width:19%;height:100%}
+.tw .tw-craft{width:min(34%,26vh)}
+.tw .mt-hill{container-type:size}
+.tw .tw-craft{width:min(34%,52cqh)}
+.tw .tw-clock{max-width:98%;font-size:clamp(13px,3.9cqw,18px)}
+.tw .tw-craft b{font-size:clamp(12px,3cqw,17px)}
+.tw .mt-panel button{touch-action:manipulation}

@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 90](docs/90/README.md) và [tiến độ](PROGRESS.md#thuyen-90). Chợ nổi → Sân hội → Đôi thuyền. Trên main sau phát hành, thử Bến đa, quay về sân xem đèn và kiểm tra [LT-060](AUDIT_BACKLOG.md#lt-060) qua Gió mới. Chạy thêm `node tools/twin-smoke.mjs` và `node tools/lac-smoke.mjs` với máy chủ thử ở cổng 8000.
+
 ## Việc đầu tiên của mỗi phiên
 
 Đọc [AGENTS.md](AGENTS.md), [chuẩn Hội đèn trăng](QUALITY_STANDARDS.md#chuan-hoi-den) và [tiến độ mới nhất](PROGRESS.md#tien-do-47-52). Áp dụng chuẩn này cho mọi bản nâng cấp sau 0.9.0, kể cả khi tiếp tục một đề xuất cũ. Đối chiếu GitHub trước khi chọn việc. Nếu phiên trước còn thiếu bằng chứng hoặc chưa đủ mức thay đổi, tiếp tục cùng mục và cùng PR nếu đã mở.
