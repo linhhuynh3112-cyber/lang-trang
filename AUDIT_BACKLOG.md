@@ -9,9 +9,7 @@ Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 | Mức | Mã | Điều người chơi gặp | Trạng thái | Phiếu liên quan |
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
-| P2 | [LT-058](#lt-058) | Tua về đầu vẫn báo hai đàn đã về | Lỗi · Đã sửa trên nhánh, chờ main | 89 · [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) |
-| P2 | [LT-057](#lt-057) | Trợ giúp đàn sau hỏi về chặng đã khóa | Lỗi · Đã sửa trên nhánh, chờ main | 89 · [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) |
-| P2 | [LT-056](#lt-056) | Tự tìm nhiều đường bay kịp hai mốc của hội | Đề xuất · Chờ xác minh trên main | 89 · [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) |
+| P2 | [LT-059](#lt-059) | Thẻ cũ vẫn hiện đích cũ hoặc nhận lời giải từ thẻ khác mà thiếu lời báo | Lỗi · Đã sửa trên nhánh, chờ main | 89 · [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -22,7 +20,17 @@ P0 là sai kiến thức nghiêm trọng, mất dữ liệu, sai thưởng nghi�
 
 LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật ký đầu](#lan-dau). LT-003 đến LT-005 đã thử lại ngày 14/12/2026 trên `354ae1a`, xem nhật ký 11 giờ 23. LT-001 và LT-002 tái hiện trên `d714d11`, bản thử #49, main `eb8c405`, nhánh #52 `536a06e` trên `b544728` và trên `354ae1a` ngày 14/12/2026. Đã xác minh [LT-006](#lt-006) và [LT-007](#lt-007) trên main. LT-004, LT-010, LT-012 và LT-014 là đề xuất sư phạm. Các mục khác là lỗi hoặc nghi vấn cần kiểm tra. Mỗi mục phụ thuộc vào phiếu liên kết trong bảng và các mục trước phiếu đó. Ảnh chụp từ main, đọc từ trái sang phải.
 
+### LT-059
+
+**Lỗi P2 · 21/12/2026 · Phát hiện 06:58, thử lại 07:06** · Chromium 131 Linux ngoại tuyến, 390 × 844, bàn phím và chạm mô phỏng. Ít gặp vì cần hai thẻ, nhưng trẻ có thể tưởng phép cộng sai vừa được công nhận.
+
+Trên 6ab4c06 và main c92cc05 (0.35.0), mở kết quả 150 giây ở Ruộng bậc thang trên hai thẻ. Thẻ hai tua về đầu. Thẻ một chọn Gió mới và 70, 65, 40. Thẻ hai nhấn End vẫn thấy đèn sáng ở 150, phải chọn đàn mới thấy đề mới. Khi thẻ một giải xong, thẻ hai bấm Bay thử với 70 + 65 và thấy chiến thắng ở 165 mà không biết ai đã giải. Chưa thấy ghi đè hoặc thưởng lặp.
+
+**Chờ main** · Bảo trì sau Mục 89, [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) tại 142ddd8. [Ảnh trước và sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/142ddd88e20b6bdc16784fb63a52ff823510ba27/docs/89/hai-the.jpg). Kiểm tra lại bản lưu cùng miền khi tua và báo nguồn kết quả. Lần tua đầu thấy ngay đề mới (2 thao tác còn 1). Đã thử thêm Đầm sen 768 × 1024 bằng chạm, đổi Phố đèn không ảnh hưởng Đầm sen. Sau khi chủ dự án hợp nhất, thử lại cả hai miền, kiểm tra xoay ngang, phép tính, dấu và ví sau tải lại. Chỉ đóng khi đúng trên main.
+
 ### LT-058
+
+**21/12 · 07:06 · [Đã xác minh trên main c92cc05](#the-89)** · Trống và đèn đúng mốc khi tua và bay lại.
 
 **Lỗi P2 · Phát hiện 21/12/2026 lúc 03:01 · Thử lại 04:06** · [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) 0.35.0, Chromium 131 Linux ngoại tuyến, 768 × 1024 và 390 × 844. Ở Phố đèn hoặc Đầm sen, đưa hai đàn về, chọn thanh tua rồi nhấn Home. Trên d16b91c, giây 0 đã sáng đèn thưởng và báo về đích, khác với Bay lại. Trẻ có thể hiểu sai thời điểm thắp đèn dù vẫn chơi được.
 
@@ -34,6 +42,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 
 ### LT-057
 
+**21/12 · 07:06 · [Đã xác minh trên main c92cc05](#the-89)** · Hai miền gợi đúng chặng còn thiếu, không cho đáp án.
+
 **Lỗi P2 · Phát hiện và thử lại 21/12/2026 · 02:07 giờ Việt Nam** · [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170), 0.35.0, Chromium 131 Linux ngoại tuyến, chạm mô phỏng, 390 × 844 và 768 × 1024. Ở Vịnh ngọc hoặc Ruộng bậc thang, đưa đàn đầu qua gió rồi chọn “Xem cách tính” khi thấy “Bay cùng nhau”. Trên ea30944, trò chơi hỏi còn bao nhiêu giây từ trống đến trăng dù chặng 3 đã khóa. Gợi ý lệch mục tiêu ở cả hai miền, vẫn có thể tự chơi tiếp.
 
 **Chờ xác minh trên main** · [Ảnh và phiếu trước/sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/d16b91c1b9ed29de944cd0dfb1def82c2497b253/docs/89/README.md). Trên d16b91c gợi nhánh đầu khác và tổng cần giữ, sau khi đổi nhánh hỏi số hạng còn thiếu. Nghiệm thu cùng LT-056 sau khi chủ dự án hợp nhất. Thử cả hai miền, đổi đề, gợi ý phải đúng bước, giữ lựa chọn và không cho đáp án. Tải lại vẫn một dấu mỗi miền.
@@ -43,6 +53,8 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 **21/12 · 06:07** · [Vịnh ngọc](#vinh-89) · Chọn 65 ở đàn sau, gợi ý hỏi số hạng ghép với 65, tải lại giữ lựa chọn.
 
 ### LT-056
+
+**21/12 · 07:06 · [Đã xác minh trên main c92cc05](#the-89)** · Đã đổi đề ở cả hai miền, so hai đàn và giữ kỉ vật khi tải lại.
 
 **Đề xuất P2 · 21/12/2026 · 01:00 · c82938d** · Chromium 131 Linux ngoại tuyến 768 × 1024. Qua Chợ nổi → Sân hội, chọn Hội sao rồi cho Lan diễn trước. Khi nhập 65, trò chơi cho biết chính xác độ lệch 15 giây. Đổi vai có tác dụng nhưng mỗi thứ tự chỉ có một lịch đúng. Có thể sửa bằng độ lệch mà chưa cần tự so hai phương án. Ưu tiên vì cả bốn hội cùng cơ chế. Chưa quan sát trẻ.
 
@@ -536,6 +548,8 @@ Tái hiện với hạt 82 và 83. Bỏ lời hẹn ở hạt 82, nút còn th�
 4. Nghiệm thu với cả hai thứ tự, cả khi tải lại. Trẻ nhận biết trước đích và sửa được luống thừa mà vẫn giữ luống đúng. Không âm số gáo, không tự điền, không thêm kiện khi chơi lại.
 
 ### LT-018
+
+**21/12 · 07:06 · [Đã xác minh trên main c92cc05](#the-89)** · Không trùng tọa độ trong 283 mẫu ở hai làng.
 
 **21/12 · 06:07** · [Hạt 82 trên c022f3c](#vinh-89), chưa thấy trùng tọa độ trong 336 mẫu.
 
@@ -1458,3 +1472,13 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Toán 4 Kết nối tập một Bài 19 tr.66–67, đổi phút ra giây, so hai tổng và tìm số hạng. Có thể kiểm tra từng chặng để giải thích vì sao hai đàn đến cùng lúc. Chưa quan sát học sinh, vẫn có thể thử dần. Kỉ vật chưa nổi bật ở sân làng như Hội đèn trăng.
 - LT-018 · main 3D SwiftShader, đặt trời nắng, 12 giây mỗi cảnh ở hai khổ dọc. Làng mới 8 người, khoảng cách nhỏ nhất 1,000. Thêm 5 nhà, 33 người, nhỏ nhất 0,573 ở cả hai khổ. Vẫn thấy che nhau khi đông, không trùng tọa độ trong 336 mẫu. Chưa suy ra cùng nguyên nhân hay hiệu năng máy thật.
 - Node 22.16, main 447/447, nhánh 449/449 trước và 450/450 sau. Đã sửa lỗi nút Đàn vàng bị xử lý như chọn miền trong bản thử cục bộ. Sau sửa, danh sách ngoại tuyến, lac-smoke bốn khổ và offline-smoke hai khổ đạt. Chưa thử iOS thật hoặc trình đọc màn hình. Giữ #170 cho chủ dự án, LT-056 đến LT-058 chờ main.
+
+<a id="the-89"></a>
+### 21/12/2026 · 07:07 giờ Việt Nam · Từ Hội sao đến hai thẻ cùng miền
+
+- Chromium 131 Linux, hồ sơ thử riêng ngoại tuyến, hạt 83, 2D 390 × 844. Trên f22733f (0.34.0), Chợ nổi → Sân hội → Hội sao. Tí 65 giây rồi Lan 50, hạ màn ở 105 thì sớm 10. Sửa 115. Thêm 20 giây hoa đăng, nhập 85, thoát và tải lại vẫn giữ 85. Sửa 135 (2 phút 15 giây), nhận Sao vàng 1/4. Node 22.16 đạt 447/447.
+- [#170](https://github.com/linhhuynh3112-cyber/lang-trang/pull/170) đã được hợp nhất lúc 07:01 trong khi thử. Không ghi vào nhánh cũ. Đã lấy lại main c92cc05 (0.35.0), kiểm tra và triển khai GitHub thành công. Chơi lại Ruộng bậc thang như trên 6ab4c06. Ghép 35 + 60, chọn 45 tới sớm, sửa 55, gặp gió 10 thì rút về 45. Đàn sau chọn 60, gợi ý hỏi số còn thiếu, tải lại ghép 35. Đèn tắt ở 149, sáng ở 150. Đổi đề, 70 + 65 trễ, sửa 70 + 35. Đàn sau 40 + 65, cả hai thêm 40 và gió 20 để về lúc 165.
+- Vịnh ngọc, cùng chặng 40 nhưng cần thêm 70 để kịp trống 110. Đề sau ghép 60 + 25 và 30 + 55. Tua giây 56, đổi đàn thấy xanh 56/60 ở chặng một, vàng 26/55 ở chặng hai, đồng hồ đứng yên. Trống đổi ở 84 → 85, đèn đổi ở 139 → 140. Bay lại và tải lại vẫn 2/4, ví 28/20/8.
+- Toán 4 Kết nối tri thức tập một, Bài 19 tr. 66–67. Đổi phút ra giây, tìm số hạng và so tổng. Ghép chặng có gió khó hơn đổi đơn vị trực tiếp. Việc tách đàn giúp giải thích hai đường khác nhau về cùng lúc, vẫn có thể thử dần. Cảnh ruộng và thuyền phân biệt rõ, nhưng hệ quả của kỉ vật khi về làng còn mờ so với Hội đèn trăng.
+- LT-018 · Main c92cc05, SwiftShader 3D, hạt 83, đặt trời nắng, 12 giây mỗi cảnh. Khoảng cách nhỏ nhất ở 390 × 844 và 768 × 1024 lần lượt là 0,3669 và 0,3661 với 8 cư dân mới, 0,3654 và 0,3665 với 33 cư dân sau thêm 5 nhà. Làng đông còn che nhau trên màn hình. Không có cặp trùng tọa độ trong 283 mẫu. Không suy ra chung nguyên nhân hay tốc độ máy thật.
+- [LT-059](#lt-059) còn mở. Main và bản bảo trì đạt 450/450, chỉ mục ngoại tuyến khớp. Bản sửa qua lac-smoke bốn khổ và offline-smoke hai khổ dọc. Chưa thử máy thật, trình đọc màn hình, hai lần ghi đồng thời hay quan sát học sinh.
