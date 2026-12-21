@@ -6,6 +6,8 @@
 
 Trước khi sửa, ghi vào phiếu điều trẻ thấy trong 60 giây đầu, hành động mới, kỹ năng cần dùng, phần thưởng và lý do quay lại. Khi bàn giao, ghi kết quả từng tiêu chí, bằng chứng, phần chưa thử và việc cần làm tiếp. Các mốc bên dưới ghi lại tình trạng tại thời điểm bàn giao.
 
+**21/12 · 09:21** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã thử hai thuyền và [LT-060](AUDIT_BACKLOG.md#lt-060). Kiểm tra lại Phố đèn và Bến đa sau hợp nhất. Giữ giới hạn duyệt riêng.
+
 **21/12 · 08:06** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#cap-89) trên nhánh PR tài liệu nếu còn mở và [tiến độ](PROGRESS.md#bay-89). Lượt này mất kết nối. Thử lại hai thẻ Phố đèn trên main và [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175), so cặp vị trí qua hai đề với Đầm sen. Giữ PR bảo trì cho chủ dự án.
 
 **21/12 · 07:07** · [Kết quả sau #170](AUDIT_BACKLOG.md#the-89) · [Tiến độ](PROGRESS.md#bay-89). Mục 89 đã lên main c92cc05. Bảo trì LT-059 tại [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) chờ chủ dự án hợp nhất. Khi có trên main, thử lại hai thẻ, đổi đề rồi tua, kiểm tra nguồn kết quả và ví. Trước khi ghi, đọc bản mới nhất trên nhánh PR nhật ký nếu có. Các ghi chú chờ #170 bên dưới thuộc các lượt trước.

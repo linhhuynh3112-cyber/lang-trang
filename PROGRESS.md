@@ -4,6 +4,8 @@
 <a id="bay-89"></a>
 ## 21/12 · Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
 
+**21/12 · 09:21** · Đọc [nhật ký mới nhất](AUDIT_BACKLOG.md#doi-90) trên nhánh PR audit đang mở trước khi sửa. [LT-059](AUDIT_BACKLOG.md#lt-059) đã xác minh trên main 3dd1d1c sau #175. Mục 90 [#178](https://github.com/linhhuynh3112-cyber/lang-trang/pull/178) đã thử hai thuyền và [LT-060](AUDIT_BACKLOG.md#lt-060). Kiểm tra lại Phố đèn và Bến đa sau hợp nhất. Giữ giới hạn duyệt riêng.
+
 **21/12 · 08:06** · [LT-060](AUDIT_BACKLOG.md#lt-060) · Dữ liệu cho thấy Phố đèn và Vịnh ngọc giữ cả ba cặp vị trí đúng tới trống khi đổi đề. Chưa thử lại qua giao diện do mất kết nối. [LT-059](AUDIT_BACKLOG.md#lt-059) tại [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) vẫn chờ chủ dự án hợp nhất và xác minh main.
 
 **21/12 · 07:07** · [Đã xác minh LT-056 đến LT-058](AUDIT_BACKLOG.md#the-89) trên main c92cc05 sau #170. Hai đề mỗi miền, giữ hai kỉ vật sau tải lại. [LT-059](AUDIT_BACKLOG.md#lt-059) là lỗi riêng khi mở hai thẻ. Bản bảo trì [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) tại 142ddd8 qua 450/450, chờ chủ dự án hợp nhất rồi kiểm chứng lại. Chưa chuyển mục. Các mốc dưới đây là lịch sử.
