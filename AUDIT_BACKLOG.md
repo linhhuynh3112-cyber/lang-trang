@@ -10,6 +10,7 @@ Ngày 21/12/2026, chưa phát hiện P0 trong tuyến đã chơi. Ưu tiên ở 
 |---|---|---|---|---|
 | P1 | [LT-016](#lt-016) | Bản cũ cần đóng hết cửa sổ khi chuyển phiên bản | Đã xác minh trên main mô phỏng, chờ iOS thật | 0.2.1 · [#71](https://github.com/linhhuynh3112-cyber/lang-trang/pull/71) |
 | P2 | [LT-059](#lt-059) | Thẻ cũ vẫn hiện đích cũ hoặc nhận lời giải từ thẻ khác mà thiếu lời báo | Lỗi · Đã sửa trên nhánh, chờ main | 89 · [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) |
+| P2 | [LT-060](#lt-060) | Đổi đề vẫn ghép được cả ba cặp vị trí tới trống ở hai miền | Rủi ro học tập · Chờ thử qua giao diện | [89](docs/89/README.md) |
 | P2 | [LT-012](#lt-012) | Dự đoán hai miếng chêm từ hai thước | Đề xuất sư phạm, đạt mô phỏng, chờ trẻ giải thích | [57](docs/57/README.md) → [58 · Xưởng mộc](docs/58/README.md) |
 | P2 | [LT-003](#lt-003) | Kéo nhanh trên màn hình cảm ứng | Đạt mô phỏng, chờ máy thật | [44](docs/39-46/44.md) |
 | P3 | [LT-005](#lt-005) | Mô tả hình vẫn báo đang đi khi đã đến sân | Đạt nhãn trên main, chờ nghe bằng trình đọc màn hình | [44](docs/39-46/44.md) → [45](docs/39-46/45.md) |
@@ -27,6 +28,16 @@ LT-001 đến LT-005 phát hiện ngày 14/12/2026 trên `ce63acf` theo [nhật 
 Trên 6ab4c06 và main c92cc05 (0.35.0), mở kết quả 150 giây ở Ruộng bậc thang trên hai thẻ. Thẻ hai tua về đầu. Thẻ một chọn Gió mới và 70, 65, 40. Thẻ hai nhấn End vẫn thấy đèn sáng ở 150, phải chọn đàn mới thấy đề mới. Khi thẻ một giải xong, thẻ hai bấm Bay thử với 70 + 65 và thấy chiến thắng ở 165 mà không biết ai đã giải. Chưa thấy ghi đè hoặc thưởng lặp.
 
 **Chờ main** · Bảo trì sau Mục 89, [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) tại 142ddd8. [Ảnh trước và sau](https://github.com/linhhuynh3112-cyber/lang-trang/blob/142ddd88e20b6bdc16784fb63a52ff823510ba27/docs/89/hai-the.jpg). Kiểm tra lại bản lưu cùng miền khi tua và báo nguồn kết quả. Lần tua đầu thấy ngay đề mới (2 thao tác còn 1). Đã thử thêm Đầm sen 768 × 1024 bằng chạm, đổi Phố đèn không ảnh hưởng Đầm sen. Sau khi chủ dự án hợp nhất, thử lại cả hai miền, kiểm tra xoay ngang, phép tính, dấu và ví sau tải lại. Chỉ đóng khi đúng trên main.
+
+**21/12 · 08:06** · [Chưa kiểm chứng lại hai thẻ](#cap-89), giữ trạng thái chờ main.
+
+### LT-060
+
+**P2 · Rủi ro học tập · Phát hiện và kiểm tra dữ liệu lúc 08:06 ngày 21/12/2026** · [Mục 89](docs/89/README.md), 0.35.0. Phép tính đúng nhưng trẻ có thể giữ nguyên vị trí hai chặng tới trống qua cả hai đề ở hai trong bốn miền. Chưa quan sát cách trẻ giải.
+
+**Cách kiểm tra** · So [dữ liệu đề](https://github.com/linhhuynh3112-cyber/lang-trang/blob/062b418c7bd97fc8ffd0599fc4c4b59775c8e52d/dist/lac-grade4.js) với [vị trí nút](https://github.com/linhhuynh3112-cyber/lang-trang/blob/062b418c7bd97fc8ffd0599fc4c4b59775c8e52d/dist/lac.js) trên main 062b418 và [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) tại 142ddd8. Giữ cùng hàng ở cột đầu và cột thứ hai khi chọn Gió mới. Tại Phố đèn, chọn trên rồi dưới cho 75 + 50 = 125, sau đổi đề vẫn trên rồi dưới cho 70 + 65 = 135. Tại Vịnh ngọc, trên rồi giữa cho 65 + 45 = 110 và 30 + 55 = 85. Cả ba cặp mỗi miền đều dùng lại được. Chặng cuối khi có gió vẫn phải đổi. [Chi tiết đối chứng](#cap-89).
+
+**Hướng xử lý và nghiệm thu** · Thử lại qua giao diện với Phố đèn và Đầm sen. Mong đợi đề sau đòi tính lại để chọn cả hai đường tới trống. Nếu xác nhận, xem xét hoán đổi nhánh của đề sau, kiểm tra từng cặp cũ phải đổi ít nhất một lựa chọn, vẫn có hai lối ra đúng và gợi ý không cho đáp án. Trước khi sửa cần bảo đảm bản lưu theo chỉ số nhánh vẫn khôi phục đúng đường, dấu và ví. Nếu phải đổi cấu trúc lưu, xin duyệt riêng. Không gộp vào bản bảo trì hai thẻ.
 
 ### LT-058
 
@@ -1482,3 +1493,10 @@ Chromium 131 Linux, chạm mô phỏng ngoại tuyến 768 × 1024. Xóm Cau 8 �
 - Toán 4 Kết nối tri thức tập một, Bài 19 tr. 66–67. Đổi phút ra giây, tìm số hạng và so tổng. Ghép chặng có gió khó hơn đổi đơn vị trực tiếp. Việc tách đàn giúp giải thích hai đường khác nhau về cùng lúc, vẫn có thể thử dần. Cảnh ruộng và thuyền phân biệt rõ, nhưng hệ quả của kỉ vật khi về làng còn mờ so với Hội đèn trăng.
 - LT-018 · Main c92cc05, SwiftShader 3D, hạt 83, đặt trời nắng, 12 giây mỗi cảnh. Khoảng cách nhỏ nhất ở 390 × 844 và 768 × 1024 lần lượt là 0,3669 và 0,3661 với 8 cư dân mới, 0,3654 và 0,3665 với 33 cư dân sau thêm 5 nhà. Làng đông còn che nhau trên màn hình. Không có cặp trùng tọa độ trong 283 mẫu. Không suy ra chung nguyên nhân hay tốc độ máy thật.
 - [LT-059](#lt-059) còn mở. Main và bản bảo trì đạt 450/450, chỉ mục ngoại tuyến khớp. Bản sửa qua lac-smoke bốn khổ và offline-smoke hai khổ dọc. Chưa thử máy thật, trình đọc màn hình, hai lần ghi đồng thời hay quan sát học sinh.
+
+<a id="cap-89"></a>
+### 21/12/2026 · 08:06 giờ Việt Nam · So vị trí hai chặng đầu
+
+- Main 062b418 sau #176 và [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) tại 142ddd8, 0.35.0. Không có phản hồi chặn. CI đã đạt trên hai đầu nhánh. Môi trường chạy trình duyệt ngắt kết nối, trả HTTP 502 khi thử lại. Không có kết quả tự chơi, npm test cục bộ hay ảnh mới. Chưa xác minh lại LT-059, LT-018 ở làng mới và làng đông, ngoại tuyến, thưởng, 3D, hiệu năng, điều khiển hoặc khả năng tiếp cận. Chưa thử máy thật hay quan sát học sinh.
+- [LT-060](#lt-060) · Kiểm tra độc lập bằng JavaScript trên dữ liệu giống nhau ở hai bản. Tám đề × hai trạng thái gió × 27 cách ghép = 432 tổ hợp. Mỗi trạng thái có ba đường đạt cả hai mốc. Số cặp vị trí tới trống còn đúng sau đổi đề là Đầm sen 0/3, Ruộng bậc thang 1/3, Vịnh ngọc 3/3, Phố đèn 3/3. Theo đối chiếu trước với Toán 4 Kết nối tri thức tập một Bài 19 tr. 66–67, trẻ luyện đổi phút ra giây và tìm số hạng. Bài ghép nhiều chặng khó hơn đổi đơn vị trực tiếp. Chưa chứng minh trẻ cần vận dụng lại phép cộng ở hai miền cuối.
+- Tiếp theo dùng hai thẻ Phố đèn, thử lại đường cũ bằng phím và chạm rồi đối chiếu Đầm sen. Kiểm tra nguồn kết quả, ví, dấu sau tải lại. Giữ #175 cho chủ dự án. Chưa chuyển mục.

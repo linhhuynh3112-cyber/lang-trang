@@ -4,6 +4,8 @@
 <a id="bay-89"></a>
 ## 21/12 · Mục 89 · [Cánh Lạc gọi trăng](docs/89/README.md) · 0.35.0
 
+**21/12 · 08:06** · [LT-060](AUDIT_BACKLOG.md#lt-060) · Dữ liệu cho thấy Phố đèn và Vịnh ngọc giữ cả ba cặp vị trí đúng tới trống khi đổi đề. Chưa thử lại qua giao diện do mất kết nối. [LT-059](AUDIT_BACKLOG.md#lt-059) tại [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) vẫn chờ chủ dự án hợp nhất và xác minh main.
+
 **21/12 · 07:07** · [Đã xác minh LT-056 đến LT-058](AUDIT_BACKLOG.md#the-89) trên main c92cc05 sau #170. Hai đề mỗi miền, giữ hai kỉ vật sau tải lại. [LT-059](AUDIT_BACKLOG.md#lt-059) là lỗi riêng khi mở hai thẻ. Bản bảo trì [#175](https://github.com/linhhuynh3112-cyber/lang-trang/pull/175) tại 142ddd8 qua 450/450, chờ chủ dự án hợp nhất rồi kiểm chứng lại. Chưa chuyển mục. Các mốc dưới đây là lịch sử.
 
 Gốc 0a7d542 sau [#169](https://github.com/linhhuynh3112-cyber/lang-trang/pull/169). [LT-056](AUDIT_BACKLOG.md#lt-056) đã thử trên codex/lac-89, chờ xác minh main. Từ Sân hội hoặc sau chỉ huy, ghép chặng cho hai đàn cùng kịp trống và trăng. Đầm sen 35 + 40 và 45 + 30, chỉ thay chặng cuối khi gặp gió. Phố đèn đổi dữ kiện, cùng về sau 210 giây. Toán 4 tập một Bài 19. Dấu theo trình duyệt, giữ làng và ví. 449/449, bốn khổ mô phỏng. Chưa thử máy thật, trình đọc màn hình và học sinh. Chơi lại Vịnh ngọc và Ruộng bậc thang trên main, chú ý trẻ có tự tìm được lối mới hay thử dần.
