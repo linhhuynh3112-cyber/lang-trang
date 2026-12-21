@@ -1,0 +1,30 @@
+.nh [data-nh=tre],.tre [data-tre=go],.tre [data-tre=measure],.tre [data-tre=next]{background:linear-gradient(#ffef91,#ffac46);color:#402135;border-color:#9f4313}
+.tre[open]{background:radial-gradient(ellipse at top,#197b72,#142142)}
+.tre .mt-hill{background:#154054;min-height:240px}
+.tre .mt-hill svg{height:calc(100% - 44px);overflow:visible}
+.tre text{fill:white;text-anchor:middle;paint-order:stroke;stroke:#09233b;stroke-width:5px}
+.tre .mt-hill b{position:absolute;bottom:0;left:0;width:100%;background:#0b253c;min-height:40px;display:grid;align-items:center;padding:3px 5px}
+.tre .mt-panel .tre-dial{grid-template-columns:46px 1fr 46px;align-items:center}
+.tre .mt-panel .tre-pins{grid-template-columns:repeat(4,1fr)}
+.tre-pins [aria-pressed=true]{text-decoration:underline double;text-underline-offset:4px}
+.tre-drop{opacity:0}
+.tre-dial input{width:100%;margin:0;height:44px;accent-color:#126555;display:block}
+.tre-dial label{min-width:0}
+.tre-walk{transform:translateX(var(--walk))}
+@media(orientation:landscape) and (min-width:720px){
+ .tre .mt-body{grid-template-rows:minmax(0,1fr)}
+}
+@media(max-height:480px){
+ .tre .mt-panel{gap:3px;padding:4px}
+ .tre button{padding:2px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.low-motion) .tre-run .tre-gift{animation:tre-receive 1.7s ease-out}
+ html:not(.low-motion) .tre-run .tre-drop{animation:tre-leave 1.7s ease-out}
+ html:not(.low-motion) .tre-run .tre-walk{animation:tre-cross 1.7s ease-in-out}
+ html:not(.low-motion) .tre-run .tre-walk>g{animation:tre-hop .34s ease-in-out 5}
+}
+@keyframes tre-cross{from{transform:translateX(0)}}
+@keyframes tre-hop{50%{transform:translate(70px,186px) scale(.96)}}
+@keyframes tre-receive{0%,80%{opacity:0;transform:translateY(30px)}}
+@keyframes tre-leave{0%,86%{opacity:1}}
