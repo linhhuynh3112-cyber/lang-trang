@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="gach-93"></a>
+## 21/12 · Mục 93 · [Sân gạch hoa](docs/93/README.md) · 0.39.0
+
+Nhánh `codex/san-gach-93` từ 91fbcf8. Chờ xác minh trên main. [LT-012](AUDIT_BACKLOG.md#lt-012) vận dụng hai mốc để tính diện tích ngoài hồ và đổi đơn vị. Đã chơi Xóm gốm hai đề, hai cách lát cùng sân và Bản Mây. 492/492, thử Sân gạch và Cầu tre ở bốn khổ, giữ ví, kho và hoa riêng từng nơi trong trình duyệt. [Phiếu và ảnh](docs/93/README.md#phiếu-duyệt). Còn thử máy thật, trình đọc và quan sát trẻ tự giải thích. Kiểm tra main và nhật ký trước khi chọn việc tiếp.
+
 <a id="tre-92"></a>
 ## 21/12 · Mục 92 · [Cầu tre chở quà](docs/92/README.md) · 0.38.0
 

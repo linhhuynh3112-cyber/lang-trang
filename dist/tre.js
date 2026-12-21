@@ -1,3 +1,4 @@
+import {pave,flowers,bloomed} from './gach.js';
 import {preferences} from './preferences.js';
 import {request,routes} from './tre-grade4.js';
 import {fresh,restore,lengths,gap,span,select,proof,explain} from './tre-game.js';
@@ -59,6 +60,7 @@ export function crossing(audio,back){
    controls=dial('a',s.a,1,s.b-1)+dial('b',s.b,s.a+1,total-1)+pair(btn('flip','Đảo đầu tre'),btn('go','Qua cầu'));
   }
   const caption=menu?'Ba nhịp · Một cây tre':('Mốc '+marks.join(', ')+' m. Ba đoạn '+lengths(s,q).join(', ')+' m.');
+  if(menu||phase===4)controls+=btn('yard',menu?'Sân gạch hoa · ✿ '+flowers()+'/4':(bloomed(id)?'✿ ':'')+'Lát sân · '+name);
   el.innerHTML=`<header>${btn('exit','‹ Sân hội')}${menu?'Cầu tre':btn('list',name+' ▾')}<span>${menu?'★ '+count():phase<2?'Chuyến 1/2':'Chuyến 2/2'}</span></header>
   ${memory.size?'<small>Chưa lưu được. Giữ thẻ này mở nhé.</small>':''}
   <div class="mt-body"><section class="mt-hill${animate?' tre-run':''}">
@@ -87,6 +89,17 @@ export function crossing(audio,back){
   const k=e.target.closest('button')?.dataset.tre;
   if(!k)return;
   if(k==='exit'){el.close();return}
+  if(k==='yard'){
+   if(id===null){
+    el.querySelector('.mt-panel').innerHTML='<h2 tabindex="-1">Sân gạch hoa</h2><p>Chọn nơi em muốn lát sân đón hội.</p><div>'+routes.map(([v],i)=>btn('y'+i,v+(bloomed(i)?' ✿':''))).join('')+'</div>'+btn('cancel','Về Cầu tre');
+    el.querySelector('h2').focus();
+   }else if(sync())pave(id,routes[id][0],audio,()=>draw('','yard'));
+   return;
+  }
+  if(k==='cancel'){draw('','yard');return}
+  if(/^y[0-3]$/.test(k)){
+   const i=+k[1];pave(i,routes[i][0],audio,()=>draw('','yard'));return;
+  }
   if(k==='list'||k==='routes'){const prev=id;id=null;draw('','r'+prev);return}
   if(/^r[0-3]$/.test(k)){load(+k[1]);draw();return}
   if(!sync())return;

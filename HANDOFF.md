@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 93](docs/93/README.md) và [tiến độ](PROGRESS.md#gach-93). Chợ nổi → Sân hội → Cầu tre chở quà → Sân gạch hoa. Kiểm tra thêm lối từ kết quả Xóm gốm. Thử giữ hai viên dọc rồi nhấc riêng viên ngang đặt trước. Chạy `node tools/gach-smoke.mjs` và `node tools/tre-smoke.mjs` ở cổng 8000. Khi [#183](https://github.com/linhhuynh3112-cyber/lang-trang/pull/183) còn mở, đọc [nhật ký trên nhánh](https://github.com/linhhuynh3112-cyber/lang-trang/blob/codex/nhat-ky-cau-92/AUDIT_BACKLOG.md).
+
 Xem [phiếu Mục 92](docs/92/README.md) và [tiến độ](PROGRESS.md#tre-92). Chợ nổi → Sân hội → Cầu tre chở quà. Thử Đồi chè rồi Bến sen, chỉ hai mốc sau khi nước lên và sửa đúng một vết. Chạy thêm `node tools/tre-smoke.mjs` ở cổng 8000. Đọc [LT-012](AUDIT_BACKLOG.md#lt-012) trên nhánh audit nếu PR còn mở.
 
 Xem [phiếu Mục 91](docs/91/README.md) và [tiến độ](PROGRESS.md#dom-91). Tại kết quả Đôi thuyền, thử Home rồi End để kiểm tra [LT-058](AUDIT_BACKLOG.md#lt-058). Chọn Dẫn đom đóm về nhà, dẫn hai đàn và mở lại Các bến để xem sao. Chạy thêm `node tools/glow-smoke.mjs` cùng máy chủ thử ở cổng 8000.
