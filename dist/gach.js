@@ -104,7 +104,7 @@ export function pave(id,name,audio,back){
     draw('Đã chọn viên '+names[a]+'. Thử '+coord(q,j)+'.','c'+j,j);return;
    }else if(k==='finish'){
     const left=q.area-covered(q,s.tiles);
-    if(left){draw('Còn trống '+left+' m². Mỗi ô là 1 m².');return}
+    if(left){audio.feedback('wrong');draw('Còn trống '+left+' m². Mỗi ô là 1 m².');return}
     s.won=true;s.phase=2;audio.feedback('festival');
    }else if(k[0]==='c'){
     const t=s.tiles.findIndex(a=>cells(q,a).includes(i));

@@ -126,7 +126,7 @@ function localKitchen(s,button){
  const out=site.product,flour=out==='flour';
  const cost=recipes[out].cost+' '+(flour?'giỏ thực phẩm':'túi bột');
  const label=(flour?'Xay ':'Nướng ')+batchSize(s,out,true)+' '+cargo[out];
- return `<section class="local-kitchen"><img alt="" src="./assets/blocks/${site.art}.webp">
+ return `<section class="local-kitchen"><img alt="" src="${BUILDINGS[site.art]?modelSrc(site.art,villageStyle(s)):`./assets/blocks/${site.art}.webp`}">
   <h3>${site.name}</h3><p>${site.story} Mỗi mẻ làm thêm 2 ${cargo[out]}.</p>
   <p>Cần ${cost} và 1 kiện dụng cụ.</p>
   <details><summary>Chuẩn bị mẻ mới</summary>

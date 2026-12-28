@@ -90,7 +90,7 @@ export function openCourier(audio,refresh,initial){
      note='Nhà '+target+' đã nhận. Tìm cửa tiếp theo.';
      audio.feedback('cheer');
     }else{
-     bad=door;
+     bad=door;audio.feedback('wrong');
      note=q.out[door]%2!==target%2?explain(q.out,door,target):
       'Đúng dãy. Cửa này là '+q.out[door]+'. '+explain(q.out,door,target);
     }

@@ -97,7 +97,7 @@ export function openPilot(port,audio,refresh,source='Chợ nổi'){
    focus=action;
   }else if(action==='sail'){
    note=judge(challenge(id,state.round,state.stage>>1),state.point,state.reason);
-   if(note){state.hint=true;audio.feedback('wood');}
+   if(note){state.hint=true;audio.feedback('wrong');}
    else{
     state.stage++;state.hint=false;
     if(state.stage===3){

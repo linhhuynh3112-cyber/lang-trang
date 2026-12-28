@@ -87,7 +87,7 @@ export function openLocks(audio,refresh){
     }
     audio.feedback(s.step===2?'festival':'cheer');
    }else{
-    old=null;
+    old=null;audio.feedback('wrong');
     const expected=s.step?q.final:q.first;
     const projected=forecast(q,s);
     bad=[0,2,1].filter(i=>projected[i]!==expected[i]);

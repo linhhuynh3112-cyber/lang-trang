@@ -1,0 +1,24 @@
+/* What flies over the game: paper, words, the red seal and Bé Tễu. None of it takes a tap. */
+:is(.juice,.pop-word,.red-seal,.teu-pop){position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;color:inherit;z-index:2147482000}
+.juice{inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none}
+.pop-word{white-space:nowrap;font:900 1.5rem/1 var(--round);color:#fff6da;-webkit-text-stroke:5px #2b211c;paint-order:stroke fill}
+.pop-word.hot{font-size:2rem;color:#ffd45e;-webkit-text-stroke-width:6px}
+.red-seal{inset:0;width:100%;height:100%;max-width:none;max-height:none;display:grid;place-items:center}.red-seal:not(:popover-open)[popover]{display:none}
+.red-seal div{margin-top:-16dvh;display:grid;gap:2px;padding:16px 22px;border:6px solid #c33d27;outline:3px solid #c33d27;outline-offset:4px;border-radius:7px;background:#fff3d6f2;color:#c33d27;text-align:center;font:900 clamp(1.7rem,8vw,2.7rem)/1 var(--round);letter-spacing:.04em;box-shadow:0 10px 24px #2b211c55}
+.teu-pop{left:max(4px,env(safe-area-inset-left));top:auto;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:2px;max-width:min(92vw,420px);animation:teu-up .42s cubic-bezier(.2,1.5,.4,1) both}
+.teu-pop[popover]:not(:popover-open){display:none}
+.teu-pop.down{animation:teu-down .24s ease-in forwards}
+.teu-body{flex:none;width:112px}
+.teu-pop p{position:relative;margin:0 0 52px;padding:9px 14px;border:3px solid #2b211c;border-radius:16px 16px 16px 4px;background:#fffbed;color:#2b211c;font:800 1.06rem/1.28 var(--round);box-shadow:0 4px 0 #2b211c33}
+.chain{flex:none;display:grid;place-items:center;min-width:40px;height:46px;margin-left:auto;padding:12px 4px 0;box-sizing:border-box;color:#5b2410;font:900 1.15rem/1 var(--round);background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath d='M20 2q18 16 16 28-2 14-16 14T4 30q0-8 6-14 1 6 5 7 0-12 5-21z' fill='%23ffb62e' stroke='%232b211c' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.react-now .chain{animation:born .5s cubic-bezier(.2,1.6,.4,1) both}
+.react-now .reaction-stage .actor{animation:teu-up .5s cubic-bezier(.2,1.5,.4,1) both}
+.actor[data-who=teu] .wave-front{animation:teu-wave 1.7s ease-in-out infinite alternate}.actor[data-who=teu] .wave-back{animation:teu-wave 2.1s ease-in-out infinite alternate-reverse}
+:is(.teu-pop,.react-now) .actor[data-who=teu] .near{animation:teu-fan .34s ease-in-out infinite alternate}
+@keyframes teu-up{from{transform:translateY(70%) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes teu-down{to{transform:translateY(80%);opacity:0}}
+@keyframes teu-wave{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+@keyframes teu-fan{from{transform:rotate(-10deg)}to{transform:rotate(9deg)}}
+@media(max-height:480px){.teu-pop{bottom:8px}.teu-body{width:84px}.teu-pop p{margin-bottom:34px;font-size:.95rem}}
+.low-motion :is(.teu-pop,.teu-pop *,.reaction-stage *,.chain){animation:none!important}
+@media(prefers-reduced-motion:reduce){:is(.teu-pop,.teu-pop *,.reaction-stage *,.chain){animation:none!important}}

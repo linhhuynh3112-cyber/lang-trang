@@ -3,12 +3,13 @@ import {climate} from './climate.js';
 import {scoreBar,surroundings} from './village-score.js';
 
 const effects={
- basket:[210],balanced:[392,523],festival:[392,494,587,784,880],
+ basket:[210],balanced:[392,523],festival:[392,494,587,784,880],cap:[392,523,659,784,1047],noi1:[587,659,784],noi2:[659,784,880],noi3:[784,880,1047],noi4:[880,1047,1175],noi5:[1047,1175,1319],truot:[392,330,262],vit:[311,262],dau:[131],phao:[220,196,220,196],teu:[659,784],
  cheer:[523,659,784,1047],oops:[440,330,370],good:[523,659,784],build:[392,494,587]
 };
 // Recorded sounds. The tones above stay for a browser that cannot decode them yet.
 const samples={tap:'cham',good:'dung',correct:'dung',oops:'sai',wrong:'sai',wood:'go','wood-level':'xay',build:'xay',cheer:'vui',festival:'hoi',wheel:'banh',soup:'sup',coin:'xu',open:'mo',page:'giay',
- tung1:'tung1',tung2:'tung2',tung3:'tung3',tung4:'tung4',tung5:'tung5',frog:'coc',growl:'gru'};
+ tung1:'tung1',tung2:'tung2',tung3:'tung3',tung4:'tung4',tung5:'tung5',frog:'coc',growl:'gru',
+ noi1:'noi1',noi2:'noi2',noi3:'noi3',noi4:'noi4',noi5:'noi5',truot:'truot',vit:'vit',dau:'dau',phao:'phao',cap:'cap',teu:'teu'};
 // Seconds from one start to the next. The file rings on a little longer, so the end
 // of one round fades under the beginning of the following one.
 export const tunes={que:62.609,dem:58.182,trang:66.667,hoa:57.6,hoi:60.952,diu:50.526,bi:46.452,khai:36.923};
@@ -207,11 +208,11 @@ export function villageSound(current,changed){
   const now=ctx.currentTime,job=samples[kind]&&fetchSound('./assets/am/tieng/'+samples[kind]+'.mp3');
   if(job?.buffer){
    if(kind==='tap'){if(now>=ringing)buses.feedback.sample(job.buffer,now,.5,pan);return;}
-   ringing=now+(kind==='festival'||kind==='cheer'?.8:.3);buses.feedback.stop();buses.feedback.sample(job.buffer,now,.8,pan);return;
+   ringing=now+(['festival','cheer','cap','phao'].includes(kind)?.8:.3);buses.feedback.stop();buses.feedback.sample(job.buffer,now,.8,pan);return;
   }
   // A tap is quieter than anything it leads to, and never cuts a tune short.
   if(kind==='tap'){if(now>=ringing)buses.feedback.at(now,pan)(560,300,0,.05,.034,'triangle');return;}
-  ringing=now+(kind==='festival'||kind==='cheer'?.8:.3);
+  ringing=now+(['festival','cheer','cap','phao'].includes(kind)?.8:.3);
   stop('feedback');
   const tone=buses.feedback.at(ctx.currentTime,pan),oops=kind==='oops';
   if(kind==='wheel'){tone(144,82,0,.13,.055,'triangle');tone(292,199,.06,.08,.032);return;}
@@ -269,6 +270,8 @@ export function villageSound(current,changed){
   get mix(){return mix;},get supported(){return supported;},sync,update,feedback,stopVoice,
   // Music steps aside while a child listens to English or records.
   duck(on){if(ducked!==on){ducked=on;levels();}},
+  // Somebody else is speaking: a clip, a reading or a recorded line.
+  get talking(){return !!(reading||line||clip&&!clip.paused&&!clip.ended);},
   get canSpeak(){return visible()&&enabled('voice');},
   speak(utterance){
    stopVoice();

@@ -107,13 +107,13 @@ export function openPaddy(port,audio,refresh,source='Chợ nổi'){
    if(!fits(q,s.plot,s.step)){
     const diff=a-(s.step?q.tiles:q.goal);
     note=diff?(diff>0?'Thừa ':'Thiếu ')+Math.abs(diff)+' ô. Thử dời bờ.':'Đủ ô nhưng chưa dư tre. Thử cặp cạnh khác.';
-    audio.feedback('wood');draw();return;
+    audio.feedback('wrong');draw();return;
    }
    s.step++;s.last=null;audio.feedback('cheer');
   }else if(k.startsWith('n')){
    if(+k.slice(1)!==left){
     note='Vòng mới dùng '+fence(s.plot)+' m. Tính lại '+q.bamboo+' − '+fence(s.plot)+' nhé.';
-    audio.feedback('wood');draw();return;
+    audio.feedback('wrong');draw();return;
    }
    s.step=3;put('mark'+id,'1');audio.feedback('festival');
   }else{

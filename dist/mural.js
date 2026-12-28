@@ -92,7 +92,7 @@ export function openMural(audio,refresh,initial=null){
     s.step++;k=null;
     if(s.step===4){doc.print=s.pair.slice();page=3;audio.feedback('festival');}
     else audio.feedback('cheer');
-   }
+   }else audio.feedback('wrong');
   }
   raw=save(id,doc);draw(k);
  }

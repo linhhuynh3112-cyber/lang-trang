@@ -110,7 +110,7 @@ export function crossing(audio,back){
   }
   if(k==='go'){
    const i=gap(s,q);
-   if(i!==-1){draw(explain(s,q,i),'',true,true);return}
+   if(i!==-1){audio.feedback('wrong');draw(explain(s,q,i),'',true,true);return}
    s.phase=s.phase===0?1:4;
    if(s.phase===4)s.won=true;
    save();draw('','',true,true);audio.feedback(s.phase===4?'festival':'cheer');return;

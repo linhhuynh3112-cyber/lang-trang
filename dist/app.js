@@ -4,7 +4,7 @@ import {dinoSpot} from './dino-mesh.js';
 import {festRoute} from './march-mesh.js';
 import {liveDialogs,liveTaps,settle,buzz,canBuzz,buzzes,setBuzz} from './touch.js';
 import {ask as askChild,liveSelects} from './ask.js';
-import {moment,scraps} from './moment.js';
+import {moment} from './moment.js';
 import {liftSplash} from './splash.js';
 import {flyReward,askForSound,soundOpen,welcomeSound} from './delight.js';
 import {inWorkshop} from './wood.js';
@@ -115,7 +115,9 @@ import {mathModel} from './models.js';
 import {attachPad} from './scratchpad.js';
 import {Scene} from './scene.js';
 import {icon} from './icons.js';
-import {nextReaction,reactionStage} from './answer-reactions.js';
+import {cheerleader,lineText,teuOn,setTeu} from './cheer.js';
+import {burst as throwPaper,pop} from './juice.js';
+import {actor} from './cast-art.js';
 
 const app=document.querySelector('#app'),announce=document.querySelector('#announce');
 const subjects=Object.keys(SUBJECTS);
@@ -170,6 +172,7 @@ const audio=villageSound(()=>{
  if(layer==='neighbour')return neighbourScene;
  return !layer||layer==='settings'?scene:null;
 },refreshAudio);
+const teu=cheerleader(audio);
 const sound=(kind,pan)=>{buzz(kind);audio.feedback(kind,pan);};
 liveDialogs();liveTaps(audio);liveSelects();
 // The fair and the lantern march have their own tune. Everything else that opens over
@@ -292,7 +295,7 @@ async function transact(change,onDone=()=>{}){
    }
    onDone(result);
    if(news)hearNews(news);
-   if(newEra&&!news?.chapters.length){toast(`Làng đã bước vào thời kỳ ${epoch(state)}!`,'success');bigDay({kicker:'Cả làng sang trang mới',title:epoch(state),line:'Nhà cửa, đồ dùng và việc làm trong làng đều đổi khác. Em ra xem nhé.',cta:'Ra xem làng',art:`<img alt="" src="${buildingSrc('school',state.era,periodIndex(state))}">`});}
+   if(newEra&&!news?.chapters.length){toast(`Làng đã bước vào thời kỳ ${epoch(state)}!`,'success');bigDay({kicker:'Cả làng sang trang mới',title:epoch(state),line:'Nhà cửa, đồ dùng và việc làm trong làng đều đổi khác. Em ra xem nhé.',cta:'Ra xem làng',art:`<img alt="" src="${modelSrc('school',villageStyle(state))}">`});}
   }catch(e){showError(storageMessage(e)||'Trò chơi chưa lưu được thay đổi. Em hãy thử lại.');}
   finally{busy=false;}
 }
@@ -591,7 +594,7 @@ async function tellStory(){
  if(!earned.length&&!lighting.length&&!sceneNow(state))return;
  telling=true;
  try{
-  if(earned.length){const [big,small]=newsText();earned=[];sound('good');toast(big+(small?'. '+small:'')+'.','success');}
+  if(earned.length){const [big,small]=newsText();const gave=earned.some(x=>x.title);earned=[];if(gave){buzz('good');teu.done();}else sound('good');toast(big+(small?'. '+small:'')+'.','success');}
   for(let x;(x=sceneNow(state))&&!document.querySelector('dialog[open]');){
    scene.paused=true;
    await playScene({chapter:x.chapter,part:x.part,first:x.id==='mo-lua',audio,calm:calm()});
@@ -864,7 +867,7 @@ function helpInvite(w,t){
  return button('lend-hand',bench(t.prop,0)+'<span>Phụ một tay: '+jobs[t.prop].verb.toLowerCase()+'<small>3 câu ngắn · 6 xu tiền công · hôm nay còn '+(helpLimit-today.length)+' việc</small></span>','button help-hand',w.id);
 }
 // The panel behind is ready first, so closing the picture leaves the child in place.
-function bigDay(day){sound('festival');moment(day);}
+function bigDay({cheer='viec',...day}){sound('festival');moment(day);setTimeout(()=>document.querySelector('dialog.moment')&&teu.say(cheer),1300);}
 function dinoPicture(stage){
  const c=document.createElement('canvas');c.width=c.height=320;c.getContext('2d').drawImage(dinoArt(stage),0,0);return c;
 }
@@ -878,8 +881,8 @@ function watchBuilding(){
   if(buildProgress(b)<1){now.add(id);continue;}
   if(!building.has(id)||dialog?.open||plan||document.querySelector('dialog[open],.show-bar'))continue;
   const [x,y]=scene.worldToScreen(b.x,b.y),r=scene.canvas.getBoundingClientRect();
-  sound('festival');toast(getBuildName(b.type,state.race)+(b.level>1?' đã lên cấp '+b.level+'!':' đã xây xong!'),'success');
-  if(x>0&&y>0&&x<r.width&&y<r.height)scraps(r.left+x,r.top+y-26,scene.reduce);
+  buzz('festival');audio.feedback(b.level>1?'cap':'phao');if(b.level===1)teu.say('xay');toast(getBuildName(b.type,state.race)+(b.level>1?' đã lên cấp '+b.level+'!':' đã xây xong!'),'success');
+  if(x>0&&y>0&&x<r.width&&y<r.height){throwPaper(r.left+x,r.top+y-26,'xay',34,380);pop(r.left+x,r.top+y-50,b.level>1?'Cấp '+b.level:'Xây xong','hot');}
  }
  // Finished while a panel was open: keep it, and celebrate on the way back.
  for(const id of building)if(id.startsWith(v.planet+':')&&(dialog?.open||plan||document.querySelector('dialog[open],.show-bar')))now.add(id);
@@ -1437,12 +1440,12 @@ function learningPanel(){
  const nextLesson=learn.skill?'':button('next-question',claimReady?'Luyện tiếp':'Tiếp tục',claimReady?'button secondary':'button primary');
  let guide='';
  if(done||wrong){
-  const {line,prop}=learn.reaction;
+  const line=lineText(learn.reaction.id);
   const title=done?'Đúng rồi!':'Chưa đúng, thử lại nhé!';
   const detail=earned?'Đã chuẩn bị thêm một '+chapter.unit+'! ':'';
-  guide=`<section class="feedback reaction ${done?'good':'try'}" tabindex="-1" aria-label="${title} ${line}">
-   <div class="reaction-strip">${reactionStage(prop,mayorPortrait())}
-    <div class="reaction-speech"><small>${title}</small><strong>${line}</strong></div></div>
+  guide=`<section class="feedback reaction ${done?'good':'try'}" tabindex="-1" aria-label="${title}${teuOn()?' '+escape(line):''}">
+   <div class="reaction-strip"><span class="reaction-stage" aria-hidden="true">${teuOn()?actor('teu').replace('data-mouth','data-mood="'+(done?'vui':'ngac')+'" data-mouth'):mayorPortrait()}</span>
+    <div class="reaction-speech"><small>${title}</small>${teuOn()?`<strong>${escape(line)}</strong>`:''}</div>${done&&teu.chain>1?`<b class="chain" aria-label="${teu.chain} câu đúng liền nhau">${teu.chain}</b>`:''}</div>
    <div class="reaction-detail"><p>${escape(detail+(done?q.explain:q.retry??fractionRetry(q)??'Em hãy đọc lại yêu cầu và kiểm tra phần em vừa chọn.'))}</p>${done?price({[subject]:learn.result.amount}):''}</div></section>`;
  }
  if(!done&&pending?.usedHint){
@@ -1482,7 +1485,7 @@ function learningPanel(){
  subject==='en'&&q.passage&&window.speechSynthesis?button('listen','Nghe câu tiếng Anh','text-button'):'';
  let response;
  if(kind==='choice')response=` <div class="answers" role="group" aria-label="Phương án trả lời">${q.options.map((o,i)=>{
-  const retry=!done&&(q.skill==='vi-reading'||fractionCalculation(q.skill))&&pending?.wrongChoice===i&&learn.chosen===o;
+  const retry=!done&&learn.chosen===o&&(wrong||(q.skill==='vi-reading'||fractionCalculation(q.skill))&&pending?.wrongChoice===i);
   return `<button type="button" class="answer${learn.chosen===o?' active':''}${done&&o===q.answer?' correct':''}" aria-pressed="${learn.chosen===o}" ${retry?'aria-invalid="true" ':''}data-act="pick-answer" data-value="${i}"${done?' disabled':''}><span>${String.fromCharCode(65+i)}</span><strong>${escape(/^\d{4,}$/.test(o)?number(Number(o)).replaceAll('.',' '):o)}</strong>${retry?'<small>Thử lại</small>':''}</button>`;
  }).join('')}</div>`;
  else{
@@ -1776,6 +1779,7 @@ function releaseHistory(){
 function settingsPanel(){
  return {title:'Cài đặt',glyph:'settings',body:`<div class="settings">${button('home-screen',icon('home')+' Màn hình chính','button secondary')}${noticePanel()}${offlinePanel()}${releaseHistory()}<details class="map-performance"><summary>Độ mượt bản đồ</summary>${frameReport()}</details>${button('parent','Góc phụ huynh · Báo cáo luyện tập','button secondary')}${audioPanel()}
   <label class="setting-row motion-option"><input type="checkbox" id="reduce-field" ${preferences.getItem('lang-motion')==='reduce'?'checked':''}> Giảm chuyển động</label>
+  <label class="setting-row motion-option"><input type="checkbox" id="teu-on" ${teuOn()?'checked':''}> <span><strong>Bé Tễu cổ vũ</strong><br>Khen khi đúng, trêu vui khi sai. Tắt thì chỉ còn hình và tiếng.</span></label>
   <label class="setting-row"><span><strong>Bầu trời trong làng</strong><br>Tự đổi theo ngày và mùa trong game.</span><select id="sky-preset"><option value="">Tự nhiên</option>${skies[state.active].map(([v,n])=>`<option value="${v}" ${scene.skyPreset===v?'selected':''}>${n}</option>`).join('')}</select></label>
   ${canSpaceVillage(activeVillage(state))?`<div class="setting-row"><div><strong>Làng mở đầu</strong><p>Giãn nhà, trường và vườn để chừa thêm lối đi.</p></div>${button('space-village','Giãn bố cục','button secondary')}</div>`:''}
   ${storyOf(state).old?'':`<label class="setting-row motion-option"><input type="checkbox" id="story-all" ${storyOf(state).all?'checked':''}> <span><strong>Mở hết các phần của game</strong><br>Dành cho bố mẹ, thầy cô. Tắt thì game mở dần theo truyện.</span></label>`}
@@ -1841,7 +1845,7 @@ function resumeLesson(pending){
    const kind=challenge(q),bank=pieces(q,kind);
    chosen=joinPieces(q,kind,ids.map(i=>bank[i]));
   }
-  if(chosen&&chosen!==q.answer)Object.assign(learn,{choice:!ids,ids:ids?.slice(),chosen,retried:true,result:{q,correct:false},reaction:nextReaction(false,true)});
+  if(chosen&&chosen!==q.answer)Object.assign(learn,{choice:!ids,ids:ids?.slice(),chosen,retried:true,result:{q,correct:false},reaction:teu.answer(false)});
  }
 }
 function ask(subject,skill='',fresh=false,selection,guide){
@@ -2328,14 +2332,14 @@ const menuActions={
    result.cupChanged=recordCup(s,result.correct,q);return result;
   },result=>{
    if(layer!=='learn'||learn!==lesson||learn.subject!==q.subject)return;
-   learn.reaction=nextReaction(result.correct,learn.retried);
+   learn.reaction=teu.answer(result.correct,learn.retried);
    if(!result.correct)learn.retried=true;
    learn.result=result;learn.advanced=result.advanced;renderDialog();
    const card=dialog.querySelector('.reaction');
    card.classList.add('react-now');
    card.focus({preventScroll:true});
    card.scrollIntoView({block:result.correct?'start':'nearest',behavior:'instant'});
-   sound(result.correct?'cheer':'oops');
+   buzz(result.correct?'cheer':'oops');teu.lesson(result.correct,card,learn.reaction.id);
    if(result.correct)flyReward(dialog,dialog.querySelector('.reaction .price')||card,q.subject,result.amount,state.wallet[q.subject],icon(SUBJECTS[q.subject].icon),number);
    if(result.correct)announce.textContent=`Em nhận ${result.amount} ${SUBJECTS[q.subject].currency}.`;
   });
@@ -2415,6 +2419,7 @@ app.addEventListener('input',e=>{
  if(input.dataset.channel){audio.update(input.dataset.channel,'on',input.checked);return;}
  if(input.dataset.volume){audio.update(input.dataset.volume,'level',Number(input.value)/100);return;}
  if(input.id==='buzz'){setBuzz(input.checked);return;}
+ if(input.id==='teu-on'){setTeu(input.checked);if(input.checked)teu.say('chao');else teu.hide();return;}
  if(input.id==='reduce-field'){preferences.setItem('lang-motion',input.checked?'reduce':'auto');motion();return;}
  if(!input.dataset.model)return;
  const q=learn.result?.q??questionFrom(state);if(!q)return;

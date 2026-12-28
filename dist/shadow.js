@@ -103,7 +103,7 @@ export function openShadow(audio,refresh,initial=null){
     s.stage++;k=null;
     if(s.stage===2){save('paper'+id,JSON.stringify(s));audio.feedback('festival');}
     else audio.feedback('cheer');
-   }
+   }else audio.feedback('wrong');
   }
   raw=JSON.stringify(s);save(id,raw);draw(k);
  }

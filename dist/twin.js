@@ -101,7 +101,7 @@ export function regatta(audio,back){
  function end(){
   stop();if(!sync())return;
   if(s.phase===2){draw();return}
-  if(!times(q,s).ok){draw(report(q,s),'',q.goal);return}
+  if(!times(q,s).ok){audio.feedback('wrong');draw(report(q,s),'',q.goal);return}
   finish(q,s);save();audio.feedback(s.phase===2?'festival':'cheer');
   draw(s.phase===1?'Đúng giờ! Nước đổi, '+names[q.tide>0?0:1]+' chậm hơn '+Math.abs(q.tide)+' giây, thuyền kia nhanh hơn bấy nhiêu. Chia lại nhé!':'');
  }

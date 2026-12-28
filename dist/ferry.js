@@ -99,7 +99,7 @@ export function openFerry(audio,refresh,initial){
     note=mistake(card,s.parts);
     if(note)slot=wrongSlot(card,s.parts);
    }else note=problem(q,s);
-   if(note){draw();return;}
+   if(note){audio.feedback('wrong');draw();return;}
    advance(s);slot=0;audio.feedback(s.step===5?'festival':'cheer');k=null;
   }else{
    if(k[0]==='w'){s.parts[slot]=+k[1];slot=1-slot;}

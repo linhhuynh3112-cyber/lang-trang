@@ -96,7 +96,7 @@ export function rescue(audio,back,initial){
   preferences.setItem(key(id),raw);
   if(preferences.getItem(key(id))===raw)memory.delete(id);
   else memory.set(id,raw);
-  audio.feedback(won(s)?'festival':!note&&k[0]==='a'?'cheer':'wood');
+  audio.feedback(won(s)?'festival':k[0]==='a'?note?'wrong':'cheer':'wood');
   draw(focus);
  }
  el.onclick=e=>{

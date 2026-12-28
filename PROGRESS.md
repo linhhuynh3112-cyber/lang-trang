@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="be-teu-111"></a>
+## 28/12 · Mục 111 · [Bé Tễu cổ vũ](docs/111/README.md) · 2.6.0
+
+Nhánh `claude/ba-sung-co-vu`. Linh vật Bé Tễu với 50 câu có giọng, chuỗi câu đúng, 11 tiếng mới, hiệu ứng cho đúng, sai, xong việc, xây xong, lên cấp, khoảnh khắc lớn. Vá ảnh hỏng ở màn sang thời kỳ mới. 602/602. Chưa ai nghe bằng tai.
+
 <a id="hoi-keo-co-110"></a>
 ## 28/12 · Mục 110 · [Hội kéo co](docs/110/README.md) · 2.5.0
 

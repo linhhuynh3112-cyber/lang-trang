@@ -101,7 +101,7 @@ export function openFlume(audio,refresh){
      write('star'+id,'1');
     }
     audio.feedback(complete(s)?'festival':'cheer');
-   }else note=s.path.length<4?'Cần nối đủ 4 bậc tới thửa.':
+   }else note=(audio.feedback('wrong'),s.path.length<4)?'Cần nối đủ 4 bậc tới thửa.':
     (d>0?'Dài hơn ':'Ngắn hơn ')+Math.abs(d)+' m. Chạm cọc để giữ đến đó hoặc ↶ về guồng.';
   }
   raw=JSON.stringify(s);write(id,raw);draw(k,watered);

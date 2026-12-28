@@ -87,7 +87,7 @@ export function openStreet(audio,refresh){
   }
   note='';
   let focus;
-  const retry=msg=>{note=msg;audio.feedback('wood');draw();};
+  const retry=msg=>{note=msg;audio.feedback('wrong');draw();};
   if(k==='again'){
    const round=(s.round+1)%8;
    q=order(id,round);s={...restore(q,null),round};
