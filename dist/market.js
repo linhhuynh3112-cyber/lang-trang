@@ -162,3 +162,4 @@ export function openMarket(audio,scene){
  const k=Number(read('last'));
  el.showModal();load(Number.isInteger(k)&&k>=0&&k<8?k:0);
 }
+export {total as marketCount};

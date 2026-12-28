@@ -92,3 +92,4 @@ export function openPrints(audio,refresh,start){
  load(start??(/^[0-7]$/.test(last)?+last:0));
  box.showModal();draw();
 }
+export {total as printCount};

@@ -12,6 +12,7 @@ import {validDays} from './village-history.js';
 import {payReward} from './reward-bonus.js';
 import {validEconomy} from './village-economy.js';
 import {validField} from './field.js';
+import {validFest} from './fest-ledger.js';
 import {validCup} from './neighbours.js';
 import {validCloset,validJournal} from './adventure.js';
 import {validProjects,noteExample} from './town-projects.js';
@@ -74,7 +75,7 @@ function validate(s){
  if(!validAdditions(s))return false;
  if(!validHistory(s.history)||!validProjects(s))return false;
  if(!validDays(s.villageDays)||!validPracticeHistory(s))return false;
- if(!validEconomy(s)||!validField(s.fieldwork)||!validFair(s)||!validCup(s.cup)||!validCloset(s)||!validJournal(s))return false;
+ if(!validEconomy(s)||!validField(s.fieldwork)||!validFest(s.fest)||!validFair(s)||!validCup(s.cup)||!validCloset(s)||!validJournal(s))return false;
  return !s.pending||((s.pending.help===undefined||['step','ready','worked'].includes(s.pending.help))&&CURRENCIES[s.pending.subject]&&Number.isSafeInteger(s.pending.serial)&&s.pending.serial===s.serial&&Number.isInteger(s.pending.level)&&s.pending.level>=0&&s.pending.level<=3&&typeof s.pending.skill==='string'&&(s.pending.difficulty===undefined||validDifficulty(s.pending.difficulty)));
 }
 // A checksum detects accidental damage. It is not an authentication mechanism.

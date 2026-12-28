@@ -3,16 +3,16 @@
 .dev-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:108px;padding:12px 6%;background:linear-gradient(115deg,#174754 5%,#13766d 67%,#77b994);color:#fffbed;border-radius:9px;border-bottom:4px solid #103e45}
 .dev-hero:before,.dev-hero:after{content:"";position:absolute;z-index:-1;right:-2%;bottom:-40px;width:37%;height:115px;transform:skew(-38deg) rotate(12deg);background:#e5ffc732}
 .dev-hero:after{right:20%;height:68px;background:#8ad5a42d}
-.dev-hero h3{margin:3px 0;font:700 clamp(1.5rem,4vw,2.35rem)/1.17 Georgia,serif;color:#fffbed}
+.dev-hero h3{margin:3px 0;font:800 clamp(1.5rem,4vw,2.35rem)/1.17 var(--round);color:#fffbed}
 .dev-hero small{color:#d7f6df;font-weight:650}.dev-hero strong{display:inline-flex;gap:6px;align-items:center;color:#ffdd88;font-size:.86rem}
 .dev-hero img{height:106px;width:32%;object-fit:contain;filter:drop-shadow(0 5px 2px #07332b70);image-rendering:pixelated}
 .dev-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 1rem}
 .dev-stats div{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;padding:9px 12px;border-radius:5px;background:#fff1cf;border-bottom:3px solid #deb66d}
 .dev-stats div:nth-child(2){background:#def1e4;border-color:#85bda8}.dev-stats div:last-child{background:#ede7fa;border-color:#b59ed1}
 .dev-stats svg{grid-row:span 2;width:1.65rem;height:1.65rem}.dev-stats b{font-size:1.25rem;line-height:1.15}.dev-stats small{font-size:.8rem}
-.development .dev-heading,.dev-economy h3{font:700 1.4rem/1.2 Georgia,serif;margin:.6rem 0}
+.development .dev-heading,.dev-economy h3{font:800 1.4rem/1.2 var(--round);margin:.6rem 0}
 .era-detail,.dev-economy{background:#fffcf1;border:1px solid #cec5ab;border-radius:8px;padding:clamp(.7rem,2vw,1.1rem)}
-.era-detail header{display:flex;align-items:center;gap:12px}.era-detail h3{font:700 1.48rem/1.15 Georgia,serif;margin:2px 0}
+.era-detail header{display:flex;align-items:center;gap:12px}.era-detail h3{font:800 1.48rem/1.15 var(--round);margin:2px 0}
 .era-detail header small,.era-unlocks strong{font-size:.78rem;font-weight:750;color:#52625a}
 .era-ring{flex:none;display:grid;place-items:center;width:57px;height:57px;background:conic-gradient(#178775 var(--degrees),#e2dcc7 0);border-radius:50%}
 .era-ring b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fffcf1;color:#1a554c}
@@ -111,7 +111,7 @@
 .village-book .panel-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;background:#faf3df;align-content:start}
 .village-book .dev-hero{grid-column:1/-1}
 .village-book section{padding:14px;border-radius:14px;background:#fffdf6;border:1px solid #decfab;color:#253d39}
-.village-book h3{margin:0 0 .4rem;font:700 1.2rem Georgia,serif}
+.village-book h3{margin:0 0 .4rem;font:800 1.2rem var(--round)}
 .village-book p{font-size:.94rem;line-height:1.5;margin:.5rem 0}
 .village-book .button{min-height:44px;margin:4px 3px 0 0}
 .village-book .dev-hero img{height:92px}
@@ -170,7 +170,7 @@
 .save-panel small{display:block;font-size:.88rem}
 .save-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0}
 .save-tools [data-op=manual]{order:-1}
-.save-list h3{font:700 1.18rem Georgia,serif;margin:1rem 0 .25rem}
+.save-list h3{font:800 1.18rem var(--round);margin:1rem 0 .25rem}
 .save-list article{margin:.5rem 0;padding:.8rem;border:1px solid #cfbc93;background:#fffcf1;border-radius:8px}
 .save-list button{margin:.6rem .35rem 0 0}
 .save-panel button{min-height:44px;padding:.55rem .75rem}
@@ -192,7 +192,7 @@
 .planner header{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#15434b,#237665);color:#fffdf3;padding:.55rem 1rem;border-radius:.7rem;border-bottom:3px solid #153d36}
 .planner header img{width:26%;height:84px;object-fit:contain;image-rendering:pixelated}
 .planner header small{color:#ffdc8c;font-weight:750}
-.planner h3{font:700 1.55rem Georgia,serif;margin:.16rem 0}
+.planner h3{font:800 1.55rem var(--round);margin:.16rem 0}
 .planner h4{margin:.25rem 0 0}
 .planner p,.planner small{margin:0;font-size:.88rem;line-height:1.35}
 .plan-options{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.38rem}
@@ -221,7 +221,7 @@
 
 /* Keep the clock selector accessible without obscuring the resident. */
 .route-watch header{justify-content:space-between;border-bottom:1px solid #cebb96}
-.route-watch header strong{font:700 1.06rem Georgia,serif;color:#234b41}
+.route-watch header strong{font:800 1.06rem var(--round);color:#234b41}
 .route-watch>b{color:#814620;font-size:.9rem}
 .route-watch p{margin:.18rem 0;line-height:1.35}
 .route-watch small{display:block;color:#24594a;font-weight:650;font-variant-numeric:tabular-nums}
@@ -254,7 +254,7 @@
 
 /* Bread deliveries */
 .haul .panel-body{display:grid;grid-auto-rows:max-content;gap:12px;align-content:start;background:#faf3df;color:#234940}
-.haul h3{font:700 1.22rem/1.18 Georgia,serif}
+.haul h3{font:800 1.22rem/1.18 var(--round)}
 .haul p{font-size:.93rem;line-height:1.44}
 .haul .button{min-height:44px;white-space:normal}
 .haul-ticket{background:linear-gradient(120deg,#184742,#166961);border-radius:16px;color:#fffbed;overflow:hidden}
@@ -316,12 +316,12 @@
 .nature article{display:flex;align-items:center;gap:.85rem;margin:.65rem 0;padding:.85rem;background:#fffdf5;border:1px solid #dacba7;border-radius:10px;color:#1c433f}
 .nature article canvas{width:clamp(56px,16vw,82px);align-self:flex-start}
 .nature article small,.wildlife small{font-weight:700;color:#326752}
-.nature article h3{font:700 1.3rem Georgia,serif;margin:.18rem 0}
+.nature article h3{font:800 1.3rem var(--round);margin:.18rem 0}
 .nature article p,.wildlife p{line-height:1.4;margin:.3rem 0;font-size:.92rem;color:#354d4a}
 .nature article .button{margin-top:.2rem;min-height:44px}
 .game .map-panels .wildlife{width:min(325px,100%);border:2px solid #99784c;padding:10px}
 .wildlife header{justify-content:space-between;border-bottom:1px solid #cebb96;padding-bottom:.35rem}
-.wildlife h2{font:700 1.3rem Georgia,serif;color:#24463d;margin:.12rem 0}
+.wildlife h2{font:800 1.3rem var(--round);color:#24463d;margin:.12rem 0}
 .wildlife .animal-note{background:#dfedcf;padding:6px 8px;border-left:4px solid #377554;color:#23493b;font-weight:600}
 .wildlife label,.wild-actions{display:flex;align-items:center;gap:8px;justify-content:space-between;font-weight:650}
 .wildlife select{font:inherit;color:#24463d;border:1px solid #967c4f;border-radius:5px;padding:0 8px;background:#fffbeb;min-height:44px}
@@ -344,10 +344,10 @@
 .seed-sky small{color:#ffe6a7;font-size:.8rem}
 .seed-page{padding:clamp(14px,3vw,24px);line-height:1.5}
 .seed-page>small{color:#35664f;font-weight:750;font-size:.9rem}
-.seed-page h3{margin:.6rem 0 .35rem;font:700 1.45rem Georgia,serif}
+.seed-page h3{margin:.6rem 0 .35rem;font:800 1.45rem var(--round)}
 .seed-page p{margin:.5rem 0 .8rem}
 .seed-page blockquote,.seed-note{padding:.75rem .9rem;margin:.8rem 0;background:#e5edcd;border-left:4px solid #497653;color:#254636}
-.seed-page blockquote{font:700 1.13rem/1.45 Georgia,serif}
+.seed-page blockquote{font:800 1.13rem/1.45 var(--round)}
 .seed-note{background:#fffcf3;border-color:#b47a31}
 .seed-note h4{display:flex;gap:6px;align-items:center;margin:0;color:#754321}
 .seed-note p{margin-bottom:0}
@@ -365,7 +365,7 @@
 .room-scene{display:block;width:100%;background:#d5a06d}
 .room-status{padding:.42rem;color:#fff4cb;background:#69412c;font-size:.91rem;font-weight:bold}
 .room-task{padding:.9rem .8rem 0}
-.room-task h3{font:700 1.35rem Georgia,serif}
+.room-task h3{font:800 1.35rem var(--round)}
 .room-task p{margin:.35rem 0 .7rem;line-height:1.4}
 .room-tray{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:.6rem}
 .room-tray button{display:grid;justify-items:center;align-content:start;gap:.22rem;min-height:80px;background:#fff5d7;border:1px solid #c89b60;border-bottom-width:4px;border-radius:12px;font-size:clamp(.86rem,3.7vw,1rem);font-weight:bold;padding:.4rem .12rem}
@@ -506,11 +506,11 @@ canvas.room-scene:active{cursor:grabbing}
 /* Bên cánh bướm */
 .grove-link,.grove-head{background:linear-gradient(110deg,#13443f 14%,#20665bf2 52%,#12453338),url('./assets/field-garden.webp') center 57%/cover;color:#fff9dc;border:1px solid #255741;border-radius:14px}
 .grove-link{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:8px 12px;margin-bottom:10px;font-size:.92rem;box-shadow:inset 0 -3px #13382e66}
-.grove-link strong{display:block;font:700 1.25rem Georgia,serif;color:#ffe295}
+.grove-link strong{display:block;font:800 1.25rem var(--round);color:#ffe295}
 .grove-link :is(svg,img){width:50px}
 .grove-link b{margin-left:auto;background:#ffdd89;border-radius:100%;width:30px;line-height:30px;text-align:center;color:#183e35;font-size:1.6rem}
 .grove-head{padding:12px 16px;text-shadow:0 1px 3px #10332a}
-.grove .grove-head h3{font:700 clamp(1.23rem,4vw,1.65rem) Georgia,serif;color:#ffdf8f;margin:4px 0}
+.grove .grove-head h3{font:800 clamp(1.23rem,4vw,1.65rem) var(--round);color:#ffdf8f;margin:4px 0}
 .grove .panel-body{color:#24483d;line-height:1.35}
 .grove .panel-body p{margin:8px 0;font-size:.94rem}
 .grove .grove-head p{margin:0;color:white;font-weight:650}

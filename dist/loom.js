@@ -156,3 +156,4 @@ export function openLoom(port,audio,refresh){
  const resume=get('resume'+port);
  el.showModal();enter(/^[0-7]$/.test(resume)?+resume:current(port));
 }
+export const loomCount=()=>orders.filter((_,i)=>finished(i)).length;

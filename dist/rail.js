@@ -101,3 +101,4 @@ export function openRail(start){
  load(start??(/^[0-7]$/.test(last)?+last:0));
  box.showModal();draw();
 }
+export {count as railCount};

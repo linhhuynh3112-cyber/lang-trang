@@ -2,6 +2,13 @@
   "name": "lang-trang",
   "type": "module",
   "private": true,
-  "version": "0.40.0",
-  "scripts": {"test":"node --test checks/*.test.js"}
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test checks/*.test.js",
+    "index": "node checks/offline.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
 }

@@ -3,6 +3,7 @@ import {chromium} from 'playwright-core'
 import {newGame} from '../dist/world.js'
 import {STORAGE_KEY as K,encodeSave} from '../dist/store.js'
 import assert from 'node:assert/strict'
+import {openGame} from './open-game.mjs';
 const url=process.argv[2]||'http://127.0.0.1:8000/'
 const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--disable-webgl']})
 try{
@@ -36,7 +37,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
   await p.screenshot({path:process.env.SHOTS+'/'+width+n+'.jpg',quality:83});
  }
  await act('learn');await snap('learn')
- await act('prints')
+ await openGame(p,'prints')
  const enter=async(page=p)=>page.locator('[data-bp=rail]').click()
  await enter()
  const button=(k,page=p)=>page.locator('[data-rt="'+k+'"]')
@@ -59,7 +60,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  await check('first');await snap('first')
  if(width===390){
   const tab=await ctx.newPage()
-  await tab.goto(url);await act('learn',tab);await act('prints',tab);await enter(tab)
+  await tab.goto(url);await act('learn',tab);await openGame(tab,'prints');await enter(tab)
   await go('r0');await button('r1',tab).click()
   assert.match(await tab.locator('.rt').innerText(),/Thẻ khác/)
   await tab.close();await go('r0')
@@ -83,7 +84,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
   if(width===768)assert.equal(await p.locator('.rt animateMotion').count(),0)
   await go('detour')
   if(!index){
-   await p.keyboard.press('Escape');await p.reload();await act('learn');await act('prints');await enter()
+   await p.keyboard.press('Escape');await p.reload();await act('learn');await openGame(p,'prints');await enter()
    assert.ok(await button('r1').isDisabled());await snap('lock')
   }
   await flip(end);await go(op);await check('count'+index);await part(y);await part(total)
@@ -98,7 +99,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  }
  await go('map');await check('map');await snap('tickets')
  await go('exit');assert.equal(await p.evaluate(()=>document.activeElement.dataset.bp),'rail')
- await p.reload();await act('learn');await act('prints');await enter();await go('map')
+ await p.reload();await act('learn');await openGame(p,'prints');await enter();await go('map')
  assert.equal(await p.locator('.rt-ticket').count(),8)
  assert.equal(await save(),orig);assert.deepEqual(errors,[])
  console.log('OK',width);await ctx.close()

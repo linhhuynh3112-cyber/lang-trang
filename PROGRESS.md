@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="dai-hoi-95"></a>
+## 28/12 · Mục 95 · [Đại hội làng](docs/95/README.md) · 1.0.0
+
+Nhánh `claude/lang-trang-1-0` từ 0f13b89. Gom 31 trò về Đại hội, thêm Đêm rước làng mình, đoàn rước 3D, cây nêu, quà lần đầu và bản phát hành gộp file. 515/515, bốn khổ, bản lưu cũ, hai thẻ, ngoại tuyến. Quà, trường lưu `fest` và cách triển khai cần duyệt riêng, xem phiếu. Chưa thử máy thật hoặc quan sát trẻ.
+
 <a id="ruoc-94"></a>
 ## 21/12 · Mục 94 · [Rước rồng đêm hội](docs/94/README.md) · 0.40.0
 

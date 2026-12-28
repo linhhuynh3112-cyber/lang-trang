@@ -99,3 +99,4 @@ export function openCloud(audio,refresh){
  const last=read('last');load(/^[0-3]$/.test(last)?+last:0);
  box.showModal();draw();
 }
+export {count as cloudCount};

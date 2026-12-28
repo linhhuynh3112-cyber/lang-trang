@@ -3,6 +3,7 @@ import {chromium} from 'playwright-core'
 import {newGame} from '../dist/world.js'
 import {STORAGE_KEY as K,encodeSave} from '../dist/store.js'
 import assert from 'node:assert/strict'
+import {openGame} from './open-game.mjs';
 const url=process.argv[2]||'http://127.0.0.1:8000/'
 const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--disable-webgl']})
 try{
@@ -36,7 +37,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
   await p.screenshot({path:process.env.SHOTS+'/'+width+n+'.jpg',quality:83});
  }
  await act('learn');await snap('learn')
- await act('prints')
+ await openGame(p,'prints')
  const bp=(k,page=p)=>page.locator('[data-bp='+k+']')
  let i=0
  const go=async(...keys)=>{for(const k of keys){let l=bp(k);i++;if(i%3===0)await l.press('Enter');else if(i%3===1)await l.tap();else await l.click()}}
@@ -46,7 +47,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  }
  await check(0);await snap('first')
  if(width===390){
-  const tab=await ctx.newPage();await tab.goto(url);await act('learn',tab);await act('prints',tab)
+  const tab=await ctx.newPage();await tab.goto(url);await act('learn',tab);await openGame(tab,'prints')
   await go('w0');await bp('w2',tab).click()
   assert.match(await tab.locator('.bp').innerText(),/Thẻ khác/)
   await tab.close()
@@ -61,7 +62,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
   if(!j)await snap('proof')
   await go('c'+proof)
   if(!j){
-   await p.keyboard.press('Escape');await p.reload();await act('learn');await act('prints')
+   await p.keyboard.press('Escape');await p.reload();await act('learn');await openGame(p,'prints')
    await go('w2','check')
    assert.match(await p.locator('.bp-panel').innerText(),/không đổi/)
    await go('w0');await snap('news')
@@ -82,10 +83,10 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
   if(j<8)await go('next')
  }
  await go('album');await check('album');await snap('album');await go('exit')
- assert.equal(await p.evaluate(()=>document.activeElement.dataset.act),'prints')
- await p.reload();await act('learn');await act('prints');await go('album')
+ assert.equal(await p.evaluate(()=>document.activeElement.dataset.ft),'play-prints')
+ await p.reload();await act('learn');await openGame(p,'prints');await go('album')
  assert.equal(await p.locator('.bp-book svg').count(),8)
- await go('exit');await act('cloud')
+ await go('exit');await openGame(p,'cloud')
  for(const k of ['a0','a0','a1','check','d2','d3','check','b0','b2','check','print'])await p.locator('[data-cm='+k+']').click()
  assert.match(await p.locator('.bp').innerText(),/Bản Đào · Tin 1/)
  await go('exit')

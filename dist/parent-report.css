@@ -13,7 +13,7 @@
  text-align:center;border-radius:15px;background:var(--lake);
  color:#fff9ec;padding:1rem .5rem .8rem
 }
-.family-total strong{font:700 1.65rem Georgia,serif}
+.family-total strong{font:800 1.65rem var(--round)}
 .family-total p{font-size:.9rem;margin:0}
 .family-metrics{
  display:grid;grid-template-columns:repeat(3,1fr);margin:.9rem 0 .7rem;
@@ -24,7 +24,7 @@
 .family-metrics b{display:block;font-size:1.45rem;line-height:1.2;color:var(--honey);margin-bottom:.25rem}
 .family-step{margin:.8rem 0;padding:.9rem;background:#e4f2df;border:1px solid #a5caa9;border-radius:14px}
 .family-step small{font-weight:700;color:#2c6049}
-.family-step h3,.family-more h3{font:700 1.28rem/1.3 Georgia,serif}
+.family-step h3,.family-more h3{font:800 1.28rem/1.3 var(--round)}
 .family summary{font-weight:700;cursor:pointer;min-height:48px;padding:.75rem .25rem}
 .family details{border-bottom:1px solid var(--edge)}
 .family ul,.family ol{list-style:none;margin:0;padding:0}

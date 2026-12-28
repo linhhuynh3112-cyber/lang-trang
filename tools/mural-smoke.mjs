@@ -3,6 +3,7 @@ import {chromium} from 'playwright-core'
 import {newGame} from '../dist/world.js'
 import {STORAGE_KEY as K,encodeSave} from '../dist/store.js'
 import assert from 'node:assert/strict'
+import {openGame} from './open-game.mjs';
 const url=process.argv[2]||'http://127.0.0.1:8000/'
 const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--disable-webgl','--mute-audio']})
 try{
@@ -36,7 +37,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
   await p.screenshot({path:process.env.SHOTS+'/'+width+n+'.jpg',quality:83});
  }
  const enter=async(page=p)=>{
-  await act('market',page)
+  await openGame(page,'market')
   await page.locator('[data-fm=chart]').click()
   await page.locator('[data-chart=mural]').click()
  }

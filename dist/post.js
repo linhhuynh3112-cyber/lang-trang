@@ -152,3 +152,4 @@ export function openPost(audio,scene){
  };
  modal.showModal();load(start);
 }
+export {total as postCount};

@@ -236,7 +236,7 @@ export function createWorldGL(canvas){
  gl.activeTexture(gl.TEXTURE0);
  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.frontFace(gl.CW);
  gl.uniform1f(loc.texel,1/side);
- let uploaded;
+ let uploaded,sunKey,shadowFrame=0,checked=0,healthy=true;
  function paint(buffer,mesh,selected,tracked=-1){
   if(!mesh?.used)return;
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
@@ -247,7 +247,8 @@ export function createWorldGL(canvas){
  function render(fixed,moving,view,lighting,selected=-1){
   if(gl.isContextLost())return false;
   const {width,height,right,down,near,center,span}=view;
-  if(uploaded!==fixed){
+  const ground=uploaded!==fixed;
+  if(ground){
    gl.bindBuffer(gl.ARRAY_BUFFER,terrain);gl.bufferData(gl.ARRAY_BUFFER,fixed.vertices,gl.STATIC_DRAW);
    const map=lightField(lighting.earth?fixed.lights:[]);
    gl.activeTexture(gl.TEXTURE1);
@@ -270,7 +271,12 @@ export function createWorldGL(canvas){
   gl.uniform1i(loc.earth,lighting.earth?1:0);
   gl.uniform1f(loc.detail,lighting.detail??0);
   gl.uniform2fv(loc['lamps[0]'],lighting.lamps);
-  for(const cast of [true,false]){
+  // Villagers walk slowly, so their shadows refresh on every other frame.
+  // A moved camera, new ground or a new sun always redraws them at once.
+  const nextSun=[center[0],center[1],span,lighting.sun[0],lighting.sun[1]].join();
+  const fresh=ground||nextSun!==sunKey||++shadowFrame%2===0;
+  if(fresh){sunKey=nextSun;shadowFrame=0;}
+  for(const cast of fresh?[true,false]:[false]){
    gl.bindTexture(gl.TEXTURE_2D,cast?null:texture);
    gl.bindFramebuffer(gl.FRAMEBUFFER,cast?shadow:null);
    gl.viewport(0,0,cast?side:canvas.width,cast?side:canvas.height);
@@ -288,7 +294,10 @@ export function createWorldGL(canvas){
    gl.disable(gl.BLEND);gl.depthMask(true);
    gl.uniform1i(loc.contactPass,0);
   }
-  return !gl.isContextLost()&&gl.getError()===gl.NO_ERROR;
+  // Asking for errors makes the browser wait for the graphics process. Check
+  // after new ground arrives and then once every couple of seconds.
+  if(ground||++checked%80===0)healthy=gl.getError()===gl.NO_ERROR;
+  return healthy&&!gl.isContextLost();
  }
  function dispose(){
   gl.deleteBuffer(terrain);gl.deleteBuffer(actors);gl.deleteProgram(program);

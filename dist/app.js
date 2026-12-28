@@ -1,12 +1,9 @@
-import {printEntry,openPrints} from './prints.js';
-import {cloudEntry,openCloud} from './cloud.js';
-import {openStreet,streetEntry} from './street.js';
-import {openMarket,marketEntry} from "./market.js";
+import {games,gameById,todayPicks,troupe,subjectNames} from './fest-list.js';
+import {readStars,totalStars,visited,giftsDue,claimGifts,finishNight} from './fest-ledger.js';
+import {festRoute} from './march-mesh.js';
+import {flyReward,askForSound} from './delight.js';
 import {inWorkshop} from './wood.js';
 import {logo,item,motes,soundButton,toggleChimes} from './festival-art.js';
-import {openKites,kiteEntry} from './kite-fair.js';
-import {openPost,postEntry} from './post.js';
-import {openFestival,litCount} from './festival.js';
 import {explorationBook} from './exploration.js';
 import {bookReference} from './grade4-pages.js';
 import {learningCoverage,learningSources,coverageGaps} from './learning-coverage.js';
@@ -268,6 +265,13 @@ async function transact(change,onDone=()=>{}){
 function balance(wallet,compact=false){
  return `<div class="balance ${compact?'compact':''}" aria-label="Kho tài nguyên dùng chung">${subjects.map(k=>`<span class="${k}" title="${CURRENCIES[k]}" aria-label="${CURRENCIES[k]} ${number(wallet[k])}">${icon(SUBJECTS[k].icon)}<span class="balance-label">${CURRENCIES[k]}</span><strong>${number(wallet[k])}</strong></span>`).join('')}</div>`;
 }
+// The purse in the village answers once the child can see it again.
+let shownWallet;
+function celebrateGain(){
+ if(dialog?.open||document.querySelector('.ft'))return;
+ if(shownWallet)for(const k of subjects)if(state.wallet[k]>shownWallet[k])document.querySelector('#wallet .'+k)?.classList.add('up');
+ shownWallet={...state.wallet};
+}
 function price(cost){
  return `<div class="price">${Object.entries(cost).filter(([,n])=>n>0).map(([k,n])=>`<span class="${k}" title="${CURRENCIES[k]}" aria-label="${n} ${CURRENCIES[k]}">${icon(SUBJECTS[k].icon)}${number(n)}</span>`).join('')}</div>`;
 }
@@ -289,8 +293,7 @@ function startScreen(action,value){
    ${logo()}
    <div class="sky-play">
     ${state?button('resume-village',item(0)+'Về làng của em','fair-play'):button('step',item(0)+'Bắt đầu xây làng','fair-play','1')}
-    <div class="fm-links">${button('river',item(5)+'Chơi Hội đèn','fair-play blue')}${marketEntry(true)}</div>
-    <div class="kd-links">${postEntry(true)}${kiteEntry(true)}</div>
+    ${button('fest',item(5)+'Đại hội '+games.length+' trò','fair-play blue fest-home')}
     ${warning?'<p class="save-warning">'+escape(warning)+'</p>':''}
    </div>
    <div class="sky-foot">${button('saves',icon('book')+' Sổ lưu làng · Khôi phục','sky-save')}${offlinePanel()}</div>`:
@@ -317,8 +320,7 @@ function enterGame(){
  app.innerHTML=`<main class="game">
   <canvas id="scene" tabindex="0" aria-label="Bản đồ xây làng. Chụm hoặc tách hai ngón để thu nhỏ hoặc phóng to. Em dùng các phím mũi tên để di chuyển và nhấn Enter để chọn ô giữa. Khi theo dấu, nhấn Enter để quan sát. Nhấn Escape để dừng quan sát hoặc hủy quy hoạch."></canvas>
   ${dock(button)}
-  ${button('river',item(5)+'<span>Hội đèn</span>','fair-invite')}
-  ${postEntry(false)}${kiteEntry(false)}${marketEntry(false)}
+  ${button('fest',item(5)+'<span>Đại hội</span>','fest-invite')}
   <header class="hud"><div class="village-head"></div><div class="hud-right"><div id="wallet"></div>${round('settings','settings','Cài đặt')}</div><section id="goal" aria-label="Việc cần làm"></section></header>
   <aside id="life-notice" aria-live="polite"></aside>
   <div class="map-actions" role="group" aria-label="Điều khiển bản đồ">
@@ -432,9 +434,11 @@ function enterGame(){
    (replacement||scene.canvas).focus({preventScroll:true});
   }
   layer=null;scene.paused=false;scene.eventsPaused=false;highlightDock();audio.sync();
+  document.querySelectorAll('#wallet .up').forEach(el=>el.classList.remove('up'));celebrateGain();
  });
  syncGame(true);
  canvas.focus({preventScroll:true});
+ askForSound(audio);
 }
 function villageName(v){return v.planet===state.origin?{valley:'Làng Bên Suối',plain:'Làng Đồng Xanh',plateau:'Làng Trên Đồi',coast:'Làng Ven Biển'}[v.terrain]:`Làng ${PLANETS[v.planet].name}`;}
 function syncGame(reset){
@@ -450,6 +454,7 @@ function syncGame(reset){
  syncFullscreen();
  document.querySelector('.village-head').innerHTML=`<div class="title-tile"><button data-act="journal" class="mayor-open" aria-label="Nhật ký phiêu lưu" title="Nhật ký phiêu lưu">${mayorPortrait()}</button><div><h1>${villageName(v)}</h1><p>${PLANETS[v.planet].name} <span>·</span> ${stage.name}</p><small id="village-weather"></small></div></div>`;
  document.querySelector('#wallet').innerHTML=balance(state.wallet);
+ celebrateGain();
  const story=villageStory(state);
  scene.storyIndex=story.index;scene.storyProgress=story.task.progress;scene.storyReady=story.task.done;
  document.querySelector('#goal').innerHTML=`<button class="map-letter" data-act="quest"><img alt="" src="${story.art}"><span><small>${story.task.done?'Phần thưởng đã sẵn sàng':story.who+' gửi lời nhắn'}</small><strong>${story.name}</strong></span>${icon('journal')}</button>`;
@@ -470,7 +475,7 @@ function syncGame(reset){
   document.querySelector('#goal').innerHTML=button('advice-plot','<span><small>Việc em đã hẹn</small><strong>'+goal+'</strong></span>','map-letter',v.promise);
  }
  document.querySelector('#goal').insertAdjacentHTML('beforeend',button('adviser',icon('people')+' Trợ lý Mây','map-adviser'));
- scene.riverLights=litCount();
+ syncFest();
  scene.seedFlowers=state.seedStory===3;
  scene.duoLights=state.active===state.origin&&state.duoWins?duoRound(state.seed,state.duoWins-1).order:null;
  scene.fairColour=state.active===state.origin&&state.flowerFair?.step===3?flowers[field(state).beds[state.flowerFair.bed]][2]:null;scene.festivalSeed=state.seed;scene.festivalLights=state.active===state.origin?(state.puzzleStage||0):0;
@@ -1029,9 +1034,104 @@ function lanternDigits(value,editable=true){
  if(editable&&value)return [...value].map((d,i)=>`<button type="button" data-act="edit-lamp" data-value="${i}" aria-pressed="false" aria-label="Sửa số ${escape(d)} ở vị trí ${i+1}">${escape(d)}</button>`).join('');
  return [...(value||'·')].map(d=>'<b>'+escape(d)+'</b>').join('');
 }
-function refreshPrints(){
- const entry=dialog.querySelector('[data-act=prints]');
- if(entry){entry.innerHTML=printEntry();entry.focus({preventScroll:true});}
+// The village only needs a summary. The games arrive when the fair opens.
+function syncFest(){
+ const stars=readStars(),fest=state.fest||{};
+ scene.riverLights=stars.river||0;
+ scene.fest=state.active===state.origin?{games:visited(stars).map(g=>g.subject),nights:fest.nights?.length||0,
+  troupes:fest.lineup?.map(troupe)}:null;
+ const n=giftsDue(state,stars).length,badge=document.querySelector('.fest-invite');
+ if(!badge)return;
+ badge.querySelector('b')?.remove();
+ if(n)badge.insertAdjacentHTML('beforeend','<b aria-label="'+n+' phần quà">'+n+'</b>');
+}
+let fairLoading;
+const fairCode=()=>fairLoading??=import('./fest-hub.js').catch(e=>{fairLoading=null;throw e;});
+async function openFair(){
+ if(document.querySelector('.ft'))return;
+ let hub;
+ try{hub=await fairCode();}
+ catch{toast('Chưa tải được Đại hội. Kiểm tra mạng rồi thử lại nhé.','error');return;}
+ if(document.querySelector('.ft')||dialog?.open)return;
+ const inside=mode==='game';
+ hub.openFest({audio,scene:inside?scene:null,village:!inside?null:{
+  state:()=>state,
+  refresh:()=>syncFest(),
+  claim:(stars,ok,fail)=>{let out;transact(s=>out=claimGifts(s,stars),()=>ok(out)).then(()=>{if(!out?.gifts)fail();});},
+  show:showMarch
+ }});
+}
+async function playFest(id){
+ let code;
+ try{code=await import('./fest-games.js');}
+ catch{toast('Chưa tải được trò chơi. Kiểm tra mạng rồi thử lại nhé.','error');return;}
+ if(!Object.hasOwn(gameById,id)||document.querySelector('.from-fest'))return;
+ const resume=()=>{
+  code.countStars();if(mode!=='game')return;
+  syncFest();
+  if(dialog.open){scene.paused=true;scene.eventsPaused=true;renderDialog();dialog.querySelector('[data-act="play-fest"][data-value="'+id+'"]')?.focus({preventScroll:true});}
+ };
+ code.play(id,audio,mode==='game'?scene:null,resume);
+}
+const festCard=(g,stars)=>button('play-fest','<img alt="" src="./assets/fest/'+g.id+'.webp" width="320" height="200"><span>'+g.name+'<small>'+subjectNames[g.subject]+' · '+g.skill+' ·\u00a0★\u00a0'+(stars[g.id]||0)+'/'+g.max+'</small></span>','fest-row',g.id);
+function festPicks(){
+ const stars=readStars();
+ return '<section class="fest-picks"><h3 class="journal-subhead">Hôm nay chơi gì?</h3>'+todayPicks(stars).map(g=>festCard(g,stars)).join('')+
+  button('fest-from-study',item(5)+'<span>Đại hội làng<small>'+games.length+' trò · ★ '+totalStars(stars)+'</small></span>','hl-entry')+'</section>';
+}
+// The chosen troupes walk the child's own village. Camera, sky and map
+// events all return to where they were.
+let endMarch;
+function showMarch(night,lineup,[each,left]){
+ endMarch?.();
+ const plaza=festRoute(scene);
+ if(!plaza){toast('Sân làng chưa có chỗ cho đoàn rước.','error');return;}
+ leaveMam(scene,true);if(scene.visit)stopWorkVisit();
+ picked=null;scene.selected=null;renderCallout();
+ const main=document.querySelector('main.game'),before={cx:scene.cx,cy:scene.cy,zoom:scene.zoom,sky:scene.skyPreset,events:scene.eventsPaused};
+ const troupes=lineup.map(troupe),began=performance.now();
+ scene.skyPreset='night';scene.eventsPaused=true;
+ scene.march={troupes,show:true,start:scene.clock||0,extra:left,fire:null,part:0};
+ if(scene.reduce)scene.march.at=0;
+ main.classList.add('show-on');
+ const bar=document.createElement('section');
+ bar.className='show-bar';bar.setAttribute('aria-label','Đêm rước làng');
+ bar.innerHTML='<p role="status" tabindex="-1"></p><div></div>';
+ main.append(bar);
+ const line=bar.querySelector('p'),row=bar.querySelector('div');
+ const total=Math.max(16,4.5*troupes.length)*1000,lines=troupes.map((t,i)=>(i?'Tiếp theo là ':'Mở đầu là ')+t.name+(i?'!':', mang '+each+' ngọn đèn!'));
+ let timer,part=-1,done=false;
+ function stop(){
+  clearInterval(timer);endMarch=null;
+  scene.march=null;scene.skyPreset=before.sky;scene.eventsPaused=before.events;
+  Object.assign(scene,{cx:before.cx,cy:before.cy,zoom:before.zoom});
+  main.classList.remove('show-on');bar.remove();
+  syncFest();
+ }
+ function finish(){
+  if(done)return;
+  done=true;clearInterval(timer);
+  if(scene.march)scene.march.fire=performance.now();
+  sound('festival');
+  let prize;
+  transact(s=>prize=finishNight(s,night,lineup),()=>{
+   line.textContent=(prize.gold?'Cả làng mở hội! Em nhận '+prize.gold+' vàng.':'Cả làng mở hội!')+(left?' '+left+' đèn dư đã treo lên cây nêu.':'')+' Tối nào các đoàn cũng dạo quanh sân.';
+   line.focus({preventScroll:true});
+  }).then(()=>{if(!prize)line.textContent='Đoàn rước đã về. Lần này chưa lưu được, em mở lại Đại hội nhé.';});
+  row.innerHTML='<button type="button" class="go">Về làng</button><button type="button">Đêm hội khác</button>';
+  const [home,more]=row.children;
+  home.onclick=()=>{stop();scene.canvas.focus({preventScroll:true});};
+  more.onclick=()=>{stop();openFair();};
+ }
+ function tick(){
+  const t=performance.now()-began,k=Math.min(lines.length-1,Math.floor(t/total*lines.length));
+  if(k!==part){part=k;if(scene.march)scene.march.part=k;line.textContent=lines[k];sound(k%2?'wood':'cheer');if(scene.march&&scene.reduce)scene.march.at=k*3;}
+  if(t>=total)finish();
+ }
+ row.innerHTML='<button type="button">Tới màn pháo hoa</button>';
+ row.firstChild.onclick=finish;
+ endMarch=stop;tick();timer=setInterval(tick,250);
+ line.focus({preventScroll:true});
 }
 function learningPanel(){
  const subject=learn.subject,sub=SUBJECTS[subject],story=villageStory(state);
@@ -1041,9 +1141,7 @@ function learningPanel(){
    const x=SUBJECTS[k];
    return button('study-subject',item({math:7,vi:2,en:4}[k])+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
   }).join('')}</div>
-  ${button('prints',printEntry(),'hl-entry bp-entry')}
-  ${button('street',streetEntry(),'hl-entry pd-entry')}
-  ${button('cloud',cloudEntry(),'hl-entry cm-entry')}
+  ${festPicks()}
   ${button('explore',item(5)+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
   ${reviewList(state,button)}${storyCard(story)}
   ${button('kite','Diều đón bạn · Giúp Vy ở điểm hẹn','button secondary')}`};
@@ -1151,7 +1249,6 @@ function learningPanel(){
  ${tools?`<div class="lesson-tool">${tools}</div>`:''}
  ${subject==='math'&&learn.pad?`<div class="scratchpad"><canvas aria-label="Giấy nháp để vẽ hoặc viết phép tính"></canvas>${button('erase-pad','Xóa nét','text-button')}</div>`:''}
  ${response}</div>
- ${subject==='math'&&!done?button('street',streetEntry(),'hl-entry pd-entry'):''}
  ${guide}${done?reviewFeedback(state,q,button,!!learn.skill):''}${done&&learn.result.cupChanged?cupFeedback():''}${done?guides.map((_,i)=>readyToReturn(state,i)&&guides[i].paths[state.journal[i].path][1]===subject?button('visit-guide','Báo tin cho '+guideName(state.race,i),'button secondary',i):'').join(''):''}${done?`<div class="actions learn-actions">${button('close','Về làng','button secondary')}${nextLesson}${claimReady?button('claim','Hoàn thành và nhận thưởng','button primary',story.task.id):''}</div>`:''}</div>`};
 }
 const meter=(now,total)=>`<span class="meter" role="progressbar" aria-valuenow="${Math.min(now,total)}" aria-valuemin="0" aria-valuemax="${total}"><i style="--fill:${Math.min(now/total,1)*100}%"></i></span>`;
@@ -1500,20 +1597,9 @@ const menuActions={
   const b=app.querySelector('[data-act=chimes]');
   b.outerHTML=soundButton(audio);app.querySelector('[data-act=chimes]').focus();
  },
- kiteFair:()=>openKites(audio,mode==='game'?scene:null),
- market:()=>openMarket(audio,mode==='game'?scene:null),
- post:()=>openPost(audio,mode==='game'?scene:null),
- river:()=>openFestival(audio,mode==='game'?scene:null),
- prints:()=>openPrints(audio,refreshPrints),
- cloud:()=>openCloud(audio,()=>{
-  refreshPrints();
-  const entry=dialog.querySelector('[data-act=cloud]');
-  if(entry){entry.innerHTML=cloudEntry();entry.focus({preventScroll:true});}
- }),
- street:()=>openStreet(audio,()=>{
-  const entry=dialog.querySelector('[data-act=street]');
-  if(entry){entry.innerHTML=streetEntry();entry.focus({preventScroll:true});}
- }),
+ fest:()=>openFair(),
+ 'fest-from-study':()=>{close();openFair();},
+ 'play-fest':id=>playFest(id),
  explore:()=>openBook('0'),
  'explore-quests':()=>openBook('3'),
  'explore-do':v=>{
@@ -1944,6 +2030,7 @@ const menuActions={
    card.focus({preventScroll:true});
    card.scrollIntoView({block:result.correct?'start':'nearest',behavior:'instant'});
    sound(result.correct?'cheer':'oops');
+   if(result.correct)flyReward(dialog,dialog.querySelector('.reaction .price')||card,q.subject,result.amount,state.wallet[q.subject],icon(SUBJECTS[q.subject].icon),number);
    if(result.correct)announce.textContent=`Em nhận ${result.amount} ${SUBJECTS[q.subject].currency}.`;
   });
  },
@@ -2101,7 +2188,7 @@ window.addEventListener('storage',e=>{
 // A transaction persists synchronously before its UI result. Never save a stale tab
 // over another one, or discard a form/placement that exists only on this page.
 function canRestart(manual){
- if(busy||warning||plan||document.querySelector('.save-panel[open],.river[open],.post[open],.kd[open],.fm[open]'))return false;
+ if(busy||warning||plan||document.querySelector('.save-panel[open],.river[open],.post[open],.kd[open],.fm[open],.ft[open],.mg[open],.from-fest[open],.show-bar'))return false;
  if(mode==='setup'&&setup.phase!==0)return false;
  if(layer&&!(manual&&layer==='settings'))return false;
  if(!manual&&(state?.pending||picked||scene?.watch||scene?.visit||scene?.production||scene?.mamFocus))return false;

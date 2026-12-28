@@ -113,3 +113,4 @@ export function showPuppets(port,audio){
  box.onclose=()=>box.remove();
  box.showModal();enter(get('last'+port)===String(port+4)?port+4:port);
 }
+export {count as puppetCount};

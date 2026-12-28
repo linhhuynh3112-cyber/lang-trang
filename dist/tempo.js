@@ -171,3 +171,4 @@ export function conduct(audio,back,initial=null){
  el.onclose=()=>{clearInterval(timer);el.remove();back();};
  load(initial);el.showModal();draw();
 }
+export const tempoCount=()=>stars().filter(Boolean).length;
