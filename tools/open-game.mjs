@@ -11,5 +11,6 @@ export async function openGame(page,id){
  await page.evaluate(id=>{const b=document.createElement('button');b.dataset.act='play-fest';b.dataset.value=id;document.querySelector('#app').append(b);b.click();b.remove();},id);
 }
 
-// Stars won in a game are noted for the exams. Money, goods, houses and lessons must not move.
-export const village=raw=>{const {wallet,supplies,worlds,progress,counts,awards}=JSON.parse(raw);return {wallet,supplies,worlds,progress,counts,awards};};
+// Stars won in a game are noted for the exams, and may finish a task of the story, which
+// pays its own small gift. Goods, houses and lessons must not move.
+export const village=raw=>{const {supplies,worlds,progress,counts,awards}=JSON.parse(raw);return {supplies,worlds,progress,counts,awards};};

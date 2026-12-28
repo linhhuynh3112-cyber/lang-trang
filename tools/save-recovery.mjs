@@ -21,7 +21,7 @@ p.on('dialog',d=>{throw Error('hộp trình duyệt '+d.message());});
 await p.addLocatorHandler(p.locator('dialog.ask'),()=>p.locator('dialog.ask [data-ask=yes]').click());
 try{
  if(scenario==='restore'){
- await act('step').first().tap();await p.locator('button[data-act=step][data-value="2"]').tap();await act('start').tap();
+ await act('step').first().tap();await p.locator('button[data-act=step][data-value="2"]').tap();await p.evaluate(()=>localStorage.setItem('lang-mo-het-tro-v1','1'));await act('start').tap();await p.locator('[data-tale=skip]').click();
  await act('settings').waitFor();const first=await read();console.log('started',first.rev,first.checksum);
  await open();await p.fill('.save-panel input[type=text]','Trước chuyến thám hiểm');await op('manual').tap();await op('restore').waitFor();
  const dl=p.waitForEvent('download');await op('export').click();const file=await dl;const path=await file.path();

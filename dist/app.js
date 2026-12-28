@@ -57,6 +57,9 @@ import {bonusRates,rewardQuote} from './reward-bonus.js';
 import {startSquareShow,joinEvent} from './life-events.js';
 import {structureArt} from './camp-art.js';
 import {roadPanel,dinoPanel,guildPanel,roadCall,roadLead,nextExam,inline} from './road.js';
+import {beginStory,noteStory,storyOf,taskNow,shortOf,sceneNow,tellScene,book as storyBook,canUse,doorFor,doorNames,doors,doorsBetween,isOpen,fairSize} from './story-rules.js';
+import {playScene,taskCard,taskFace,storyPage,drumFace,litRings,giftText} from './story-view.js';
+import {rings} from './story-book.js';
 import {nextStop,solveRiddle,passExam,comeHome,careFor,nameDino,dinoStage,dinoName,caresToday,chooseGuild,roadOf,exams,guilds,examNeeds,rank,starsPending,noteStars} from './road-rules.js';
 import {dinoArt} from './dino-art.js';
 import {guestsOf} from './fest-guests.js';
@@ -260,24 +263,28 @@ async function transact(change,onDone=()=>{}){
    if(typeof result==='string'&&result)throw new Error(result);
    if(result?.error)throw new Error(result.error);
    if(result?.readOnly)return {result};
+   let news=null;
    if(result?.correct!==false||result?.cupChanged||result?.attemptSaved){
-    checkEra(draft);
+    news=noteStory(draft);
+    if(checkEra(draft)){const more=noteStory(draft);news.tasks.push(...more.tasks);news.chapters.push(...more.chapters);}
+    news.doors=doorsBetween(current,draft);
     recordDay(current,draft);
     draft.rev=current.rev+1;
     persist(draft,expected);
    }
    const newEra=epoch(draft)!==epoch(state);
    state=draft;syncGame(false);
-   return {result,newEra};
+   return {result,newEra,news};
   };
   try{
-   const {result,newEra}=await exclusive(perform);
+   const {result,newEra,news}=await exclusive(perform);
    if(result?.receipt){
     scene.receipt=result.receipt;
     scene.startProduction(result.receipt.sites);
    }
    onDone(result);
-   if(newEra){toast(`Làng đã bước vào thời kỳ ${epoch(state)}!`,'success');bigDay({kicker:'Cả làng sang trang mới',title:epoch(state),line:'Nhà cửa, đồ dùng và việc làm trong làng đều đổi khác. Em ra xem nhé.',cta:'Ra xem làng',art:`<img alt="" src="${buildingSrc('school',state.era,periodIndex(state))}">`});}
+   if(news)hearNews(news);
+   if(newEra&&!news?.chapters.length){toast(`Làng đã bước vào thời kỳ ${epoch(state)}!`,'success');bigDay({kicker:'Cả làng sang trang mới',title:epoch(state),line:'Nhà cửa, đồ dùng và việc làm trong làng đều đổi khác. Em ra xem nhé.',cta:'Ra xem làng',art:`<img alt="" src="${buildingSrc('school',state.era,periodIndex(state))}">`});}
   }catch(e){showError(storageMessage(e)||'Trò chơi chưa lưu được thay đổi. Em hãy thử lại.');}
   finally{busy=false;}
 }
@@ -312,7 +319,7 @@ function startScreen(action,value){
    ${logo()}
    <div class="sky-play">
     ${state?button('resume-village',item(0)+'Về làng của em','fair-play'):button('step',item(0)+'Bắt đầu xây làng','fair-play','1')}
-    ${button('fest',item(5)+'Đại hội trò chơi','fair-play blue fest-home')}
+    ${state||totalStars(readStars())?button('fest',item(5)+'Đại hội trò chơi','fair-play blue fest-home'):button('fest',icon('lantern')+'Chơi thử vài trò','sky-sound')}
     ${soundOpen(audio)?button('sound-on',icon('sound')+'Bật nhạc và tiếng làng','sky-sound'):''}
     ${warning?'<p class="save-warning">'+escape(warning)+'</p>':''}
    </div>
@@ -397,15 +404,15 @@ function enterGame(){
  scene.onSign=followTrace;
  scene.scaleLabel=document.querySelector('.map-scale');
  scene.lanternColour=lanternColours[Number(preferences.getItem('lang-lantern-'+state.seed))]?.[1]||lanternColours[0][1];
- scene.visitGuide=i=>{visiting=i;if(!i)travel('cake');else show('visit');};
+ scene.visitGuide=i=>{if(!isOpen(state,'tales'))return notYet('tales');visiting=i;if(!i)travel('cake');else show('visit');};
  scene.eventChanged=event=>{
   const notice=document.querySelector('#life-notice');if(!notice)return;
   if(notice.contains(document.activeElement))scene.canvas.focus({preventScroll:true});
-  notice.innerHTML=event?button('join-event',icon('spark')+'<span><strong>'+event.words[0]+'</strong><small>'+event.words[1]+'</small></span>','event-button'):'';
+  notice.innerHTML=event&&isOpen(state,'meet')?button('join-event',icon('spark')+'<span><strong>'+event.words[0]+'</strong><small>'+event.words[1]+'</small></span>','event-button'):'';
  };
  scene.onManualPan=()=>{releaseCamera(scene);if(scene.visit){stopWorkVisit();renderCallout();}};
  scene.openMayor=()=>show('journal');
- scene.openCart=()=>approachMam(scene.canvas);
+ scene.openCart=()=>isOpen(state,'cart')?approachMam(scene.canvas):notYet('cart');
  scene.openLetter=()=>{if(!dialog?.open)travel(objective());};
  const canvas=scene.canvas;
  canvas.addEventListener('keydown',e=>{
@@ -458,6 +465,7 @@ function enterGame(){
   }
   layer=null;scene.paused=false;scene.eventsPaused=false;highlightDock();audio.sync();
   document.querySelectorAll('#wallet .up').forEach(el=>el.classList.remove('up'));celebrateGain();
+  setTimeout(tellStory,260);
  });
  syncGame(true);settle(app.querySelector('main.game'));
  canvas.focus({preventScroll:true});
@@ -505,8 +513,12 @@ function syncGame(reset){
   const side=begun?button(begun.dataset.act,'<small>Đang dở:</small> '+begun.querySelector('strong').textContent,'map-side',begun.dataset.value||''):'';
   goalBox.innerHTML=button('road',print('road')+'<span><small>'+call.small+'</small><strong>'+escape(call.ask||call.title)+'</strong></span>','map-letter road-card')+side;
  }
+ storyGoal();
  document.querySelector('#goal').insertAdjacentHTML('beforeend',button('adviser',icon('people')+' Trợ lý Mây','map-adviser'));
  syncFest();
+ // Parts of the village the story has not reached yet stay out of sight.
+ scene.hushCart=!isOpen(state,'cart');scene.hushGuides=!isOpen(state,'tales');scene.hushWild=!isOpen(state,'wild');
+ hideLocked(app.querySelector('main.game'));
  scene.seedFlowers=state.seedStory===3;
  const home=state.active===state.origin;
  scene.dino=home?dinoStage(state):null;scene.dinoCalls=home&&(scene.dino==='egg'||!!scene.dino&&caresToday(state).length<3);scene.steles=home?roadOf(state).passed:0;
@@ -529,6 +541,60 @@ function syncGame(reset){
  }
  if(plan||picked||scene.visit?.follow||scene.watch)renderCallout();
  else document.querySelector('#build-callout').innerHTML='';
+}
+// Hide every button that leads to a part of the game the story has not opened.
+function hideLocked(root){
+ if(!root||!state)return;
+ for(const b of root.querySelectorAll('button[data-act]')){const shut=!canUse(state,b.dataset.act);if(shut||b.hidden&&b.dataset.shut){b.hidden=shut;b.dataset.shut='1';}}
+ for(const g of root.querySelectorAll('.quest-section,.meet-link,article.letter')){const all=[...g.querySelectorAll('button[data-act]')];if(all.length)g.hidden=all.every(b=>b.hidden);}
+}
+function notYet(door){toast(doorNames[door]+' mở ở chương '+(doors[door][0]+1)+'. Em làm tiếp nhiệm vụ đang chờ nhé.');}
+function storyGoal(){
+ const t=taskNow(state),box=document.querySelector('#goal');
+ if(!t||t.stop){box.querySelector('.road-card')?.classList.toggle('guide',!!t&&!storyOf(state).old);if(storyOf(state).old||!t)return;}
+ if(t.stop)return;
+ const away=t.planet&&state.active!==t.planet&&state.worlds[t.planet],[act,val]=away?['switch-world',t.planet]:t.go,note=away?'Bay tới '+PLANETS[t.planet].name:shortOf(state,t);
+ const side=box.querySelector('.map-side')?.outerHTML||'';
+ box.innerHTML=button(act,taskFace(t)+'<span><small>'+(note?escape(note):'Chương '+(storyOf(state).at+1))+'</small><strong>'+escape(t.title)+'</strong></span>','map-letter road-card'+(storyOf(state).old?'':' guide'),val||'')+(isOpen(state,'cart')?side:'');
+}
+// News of the story waits until the child is back on the map: first what was
+// earned, then the end of the chapter, the ring that lights up and the next page.
+let earned=[],lighting=[],telling=false;
+function hearNews(news){
+ if(!news.tasks.length&&!news.chapters.length&&!news.doors?.length)return;
+ earned.push(...news.tasks.map(t=>({title:t.title,gift:t.gift})));
+ lighting.push(...news.chapters.map(c=>({c,doors:[]})));
+ if(news.doors?.length){if(news.chapters.length)lighting.at(-1).doors=news.doors;else earned.push({doors:news.doors});}
+ if(dialog?.open&&layer)storyBar();else tellStory();
+}
+function newsText(){
+ const done=earned.filter(x=>x.title),open=earned.flatMap(x=>x.doors||[]),sum=done.reduce((a,x)=>a.map((n,i)=>n+x.gift[i]),[0,0,0]);
+ return [done.length?'Xong: '+done.map(x=>x.title).join(', '):'Có phần mới',[done.length?giftText(sum):'',open.length?'Mở thêm: '+open.map(d=>doorNames[d]).join(', '):''].filter(Boolean).join(' · ')];
+}
+function storyBar(){
+ dialog.querySelector('.story-done')?.remove();
+ if(!earned.length&&!lighting.length)return;
+ const [big,small]=newsText();
+ dialog.querySelector('.panel-inner')?.insertAdjacentHTML('beforeend','<section class="story-done" role="status"><strong>'+escape(big)+'</strong><small>'+escape(small)+'</small>'+button('story-next',lighting.length?'Xem truyện':'Việc tiếp theo','button primary')+'</section>');
+}
+async function tellStory(){
+ if(telling||mode!=='game'||!state||busy||plan||document.querySelector('dialog[open],.show-bar'))return;
+ if(!earned.length&&!lighting.length&&!sceneNow(state))return;
+ telling=true;
+ try{
+  if(earned.length){const [big,small]=newsText();earned=[];sound('good');toast(big+(small?'. '+small:'')+'.','success');}
+  for(let x;(x=sceneNow(state))&&!document.querySelector('dialog[open]');){
+   scene.paused=true;
+   await playScene({chapter:x.chapter,part:x.part,first:x.id==='mo-lua'});
+   await transact(s=>tellScene(s,x.id));
+   if(!storyOf(state).told.includes(x.id))break;
+   if(x.part==='close'){
+    const i=lighting.findIndex(l=>l.c.id===x.chapter.id),gone=i<0?null:lighting.splice(i,1)[0],c=x.chapter,open=gone?.doors.length?'Mở thêm: '+gone.doors.map(d=>doorNames[d]).join(', ')+'.':'';
+    sound('festival');
+    await moment({kicker:'Bài học của chương: '+c.meaning,title:c.ring!==undefined?rings[c.ring]+' sáng lên!':c.beat===2?'Em là Người giữ trống':c.beat!==undefined?['Dùi Trăng','Dùi Lửa'][c.beat]+' đã về tay em':'Xong chương '+(c.n+1),line:[gone?'Quà của làng: +10 vàng, +10 năng lượng, +10 ngoại giao.':'',open].filter(Boolean).join(' '),art:drumFace(storyBook.filter(b=>b.n<=c.n&&b.ring!==undefined).length,c.beat===2)});
+   }
+  }
+ }finally{telling=false;lighting=[];if(!dialog?.open)scene.paused=false;syncGame(false);}
 }
 function highlightDock(){
  document.querySelectorAll('.dock-button').forEach(el=>el.classList.toggle('current',el.dataset.act===layer||(el.dataset.act==='build'&&!!plan)));
@@ -661,6 +727,7 @@ function renderDialog(fromStep){
  audio.sync();
  refreshAudio();
  if(layer==='settings')offline.refresh();
+ hideLocked(dialog);if(layer!=='build')storyBar();
  dialog.querySelector('.panel-body').scrollTop=former;
  if(layer==='cart'&&loadingHere(state)){
   loadingYard=mountLoad(dialog,state,scene.budget.mode==='eco'||!scene.world,scene.reduce,actOnCart);
@@ -1241,7 +1308,7 @@ async function openFair(){
   state:()=>state,
   refresh:()=>noteFair(),
   claim:(stars,ok,fail)=>{let out;transact(s=>out=claimGifts(s,stars),()=>ok(out)).then(()=>{if(!out?.gifts)fail();});},
-  show:showMarch
+  show:showMarch,size:fairSize(state),march:isOpen(state,'march')
  }});
 }
 async function playFest(id){
@@ -1260,8 +1327,8 @@ async function playFest(id){
 const festCard=(g,stars)=>button('play-fest','<img alt="" src="./assets/fest/'+g.id+'.webp" width="320" height="200"><span>'+g.name+'<small>'+subjectNames[g.subject]+' · '+g.skill+' ·\u00a0★\u00a0'+(stars[g.id]||0)+'/'+g.max+'</small></span>','fest-row',g.id);
 function festPicks(need){
  const stars=readStars(),wanted=g=>Number(!need?.lessons[g.subject]);
- return '<section class="fest-picks"><h3 class="journal-subhead">Hôm nay chơi gì?</h3>'+todayPicks(stars,undefined,openGames(stars)).sort((a,b)=>wanted(a)-wanted(b)).map(g=>festCard(g,stars)).join('')+
-  button('fest-from-study',item(5)+'<span>Đại hội làng<small>'+openGames(stars).length+' trò đã mở · ★ '+totalStars(stars)+'</small></span>','hl-entry')+'</section>';
+ return '<section class="fest-picks"><h3 class="journal-subhead">Hôm nay chơi gì?</h3>'+todayPicks(stars,undefined,openGames(stars,false,fairSize(state))).sort((a,b)=>wanted(a)-wanted(b)).map(g=>festCard(g,stars)).join('')+
+  button('fest-from-study',item(5)+'<span>Đại hội làng<small>'+openGames(stars,false,fairSize(state)).length+' trò đã mở · ★ '+totalStars(stars)+'</small></span>','hl-entry')+'</section>';
 }
 // The chosen troupes walk the child's own village. Camera, sky and map
 // events all return to where they were.
@@ -1328,23 +1395,25 @@ function showMarch(night,lineup,[each,left],homecoming=null){
  endMarch=stop;tick();timer=setInterval(tick,250);
  line.focus({preventScroll:true});
 }
+const leadCard=study=>{const t=taskNow(state);return t&&!t.stop?taskCard(state,button,study):roadLead(state,button,study);};
 function learningPanel(){
  const subject=learn.subject,sub=SUBJECTS[subject],story=villageStory(state);
  if(!sub){
-  const need=nextExam(state),left=k=>need?.lessons[k]||0;
-  return {title:'Luyện tập',glyph:'book',style:'wide field-journal study-home',body:`${roadLead(state,button,true)}
+  // Counting down to an exam only helps once that exam is the next thing to do.
+  const need=storyOf(state).old||/^(huong|hoi|dinh)$/.test(taskNow(state)?.stop)?nextExam(state):null,left=k=>need?.lessons[k]||0;
+  return {title:'Luyện tập',glyph:'book',style:'wide field-journal study-home',body:`${leadCard(true)}
   <h3 class="journal-subhead">Em muốn luyện môn nào?</h3><div class="study-routes">${subjects.map(k=>{
    const x=SUBJECTS[k];
    return button('study-subject',print(k)+'<span>'+x.name+'<small>'+x.currency+'</small>'+(need?'<b class="'+(left(k)?'':'done')+'">'+(left(k)?'Còn '+left(k)+' bài':'Đủ bài thi')+'</b>':'')+'</span>','study-route '+k+(left(k)?' wanted':''),k);
   }).join('')}</div>
-  ${festPicks(need)}
+  ${isOpen(state,'fest')?festPicks(need):''}
   ${button('explore',item(5)+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
-  ${reviewList(state,button)}${storyCard(story)}
+  ${reviewList(state,button)}${isOpen(state,'tales')?storyCard(story):''}
   ${button('kite','Diều đón bạn · Giúp Vy ở điểm hẹn','button secondary')}`};
  }
  const q=learn.result?.q??questionFrom(state);
  if(!q)return {title:sub.name,body:button('next-question','Mở câu hỏi','button primary')};
- const chapter=storyAt(story.index-story.part+subjects.indexOf(subject)),inStory=story.task.subject===subject;
+ const chapter=storyAt(story.index-story.part+subjects.indexOf(subject)),inStory=isOpen(state,'tales')&&story.task.subject===subject;
  const promptText=inStory&&subject==='math'?workshopPrompt(q,story.episode):q.prompt;
  const done=learn.result?.correct===true,wrong=learn.result?.correct===false;
  const pending=state.pending;
@@ -1529,10 +1598,11 @@ function adviserPanel(){
  return {title:'Trợ lý Mây',glyph:'people',body:`<div class="guide-story"><img class="guide-figure" alt="" src="${characterAsset('adviser-'+state.race,state.era)}"><div><h3>Thị trưởng ơi!</h3><p>${line}</p></div></div><div class="actions">${button(action,label,'button primary',value)}</div><section class="puzzle-card"><h3>Kinh tế làng</h3><p>${tip}</p>${button(op,cta,'button secondary',val)}</section>`};
 }
 function questPanel(){
- const lead=roadLead(state,button);
+ const lead=leadCard(),story=storyPage(state,button);
+ if(!isOpen(state,'tales'))return {title:'Nhiệm vụ',glyph:'journal',style:'quest-board story-only',body:storyOf(state).old&&!lead.includes('story-lead')?lead+story:story};
  const dinner=state.active==='earth'&&supper(trip(state));
  const entry=dinner?'<div class="supper-log"><b>Phần cơm của Mực</b><p>'+dinner.log+'</p></div>':'';
- const job=fieldJob(state),destination=job?.place||'archive',story=villageStory(state);
+ const job=fieldJob(state),destination=job?.place||'archive',tale=villageStory(state);
  const groups=[
   ['Khám phá trong làng',[['seasons','Lễ hội bốn mùa','','sun'],['kite','Diều đón bạn','','flag'],['seeds','Bí mật của ba hạt giống','','planet'],['nature','Sổ tay thiên nhiên','','leaf'],['field-go','Bếp bánh','cake','market'],['field-go','Vườn bướm','garden','leaf'],['flowerFair','Ghe bánh đi hội hoa','','boat'],['trail','Mật mã cổng đình','','spark']]],
   ['Quản lý làng',[['development','Phát triển làng','','flag'],['economy','Sinh hoạt & kinh tế','','coin'],['adviser','Hỏi trợ lý Mây','','people']]],
@@ -1544,7 +1614,7 @@ function questPanel(){
  }).join('');
  const f=field(state);
  const memory=state.duoWins?'Ở sân chung, hai bạn đã thắp đèn theo thứ tự '+duoRound(state.seed,state.duoWins-1).order.map(i=>['hoa sen','cá chép','ngôi sao'][i]).join(', ')+'.':state.flowerFair?.step===3?'Gian bánh đang mở với vòng hoa '+flowers[f.beds[state.flowerFair.bed]][0]+'.':f.garden===4?'Vườn của em có '+f.beds.map(i=>flowers[i][0]).join(' và ')+'.':f.cake===3?chef(state)+' đang dùng khuôn hoa em đã mang về.':'';
- return {title:'Sổ thị trưởng',glyph:'journal',style:'quest-board',body:`${lead}<section class="field-hub quest-feature${lead?' side':''}" data-place="${destination}" style="--field-art:url('./assets/field-${job?.art||'garden'}.webp')"><small>${lead?'Việc phụ · ':''}${job?job.who+' đang chờ em':'Chuyện làng'}</small><h3>${job?.title||story.name}</h3><p>${job?.task||story.line}</p>${button('field-go',job?.cta||'Mở thư','button primary',destination)}</section>${memory?`<aside class="village-memory"><strong>Dấu tay em trong làng</strong><p>${memory}</p>${state.duoWins||state.flowerFair?.step===3?button('trail-view','Ghé sân chung','button secondary'):button('field-go',f.garden===4?'Ghé vườn':'Ghé bếp','button secondary',f.garden===4?'garden':'cake')}</aside>`:''}<section class="shift-status">${entry}<h3>Việc buổi sau</h3>${button('cart-open','Chuyến xe của Mầm','button primary')}${Object.values(activeVillage(state).buildings).filter(b=>b.type==='school'&&b.level<3).slice(0,1).map(b=>button('pin-upgrade',b.level===1?'Hẹn mở góc đọc':'Hẹn mở lớp thực hành','button secondary',key(b.x,b.y))).join('')}${button('economy','Xem dự án và phiên chợ','button secondary')}</section>${paths}`};
+ return {title:'Sổ thị trưởng',glyph:'journal',style:'quest-board',body:`${storyOf(state).old&&!lead.includes('story-lead')?lead:''}${story}<section class="field-hub quest-feature${lead?' side':''}" data-place="${destination}" style="--field-art:url('./assets/field-${job?.art||'garden'}.webp')"><small>Việc phụ · ${job?job.who+' đang chờ em':'Chuyện làng'}</small><h3>${job?.title||tale.name}</h3><p>${job?.task||tale.line}</p>${button('field-go',job?.cta||'Mở thư','button primary',destination)}</section>${memory?`<aside class="village-memory"><strong>Dấu tay em trong làng</strong><p>${memory}</p>${state.duoWins||state.flowerFair?.step===3?button('trail-view','Ghé sân chung','button secondary'):button('field-go',f.garden===4?'Ghé vườn':'Ghé bếp','button secondary',f.garden===4?'garden':'cake')}</aside>`:''}<section class="shift-status">${entry}<h3>Việc buổi sau</h3>${button('cart-open','Chuyến xe của Mầm','button primary')}${Object.values(activeVillage(state).buildings).filter(b=>b.type==='school'&&b.level<3).slice(0,1).map(b=>button('pin-upgrade',b.level===1?'Hẹn mở góc đọc':'Hẹn mở lớp thực hành','button secondary',key(b.x,b.y))).join('')}${button('economy','Xem dự án và phiên chợ','button secondary')}</section>${paths}`};
 }
 function archivePanel(){
  const quests=questList(state),story=villageStory(state),d=story.task;
@@ -1699,6 +1769,7 @@ function settingsPanel(){
   <label class="setting-row motion-option"><input type="checkbox" id="reduce-field" ${preferences.getItem('lang-motion')==='reduce'?'checked':''}> Giảm chuyển động</label>
   <label class="setting-row"><span><strong>Bầu trời trong làng</strong><br>Tự đổi theo ngày và mùa trong game.</span><select id="sky-preset"><option value="">Tự nhiên</option>${skies[state.active].map(([v,n])=>`<option value="${v}" ${scene.skyPreset===v?'selected':''}>${n}</option>`).join('')}</select></label>
   ${canSpaceVillage(activeVillage(state))?`<div class="setting-row"><div><strong>Làng mở đầu</strong><p>Giãn nhà, trường và vườn để chừa thêm lối đi.</p></div>${button('space-village','Giãn bố cục','button secondary')}</div>`:''}
+  ${storyOf(state).old?'':`<label class="setting-row motion-option"><input type="checkbox" id="story-all" ${storyOf(state).all?'checked':''}> <span><strong>Mở hết các phần của game</strong><br>Dành cho bố mẹ, thầy cô. Tắt thì game mở dần theo truyện.</span></label>`}
   <div class="setting-row"><div><strong>Lưu và khôi phục</strong><p>${archiveWarning?'Chưa sao lưu được lịch sử. Hãy tải tệp về máy.':'Tạo mốc, tải bản sao hoặc mở lại làng cũ.'}</p></div>${button('saves','Sổ lưu làng','button secondary')}</div>
   <div class="setting-row"><div><strong>Thông tin học tập</strong><p>Xem những kỹ năng có thể luyện và phần chưa có trong game.</p></div>${button('about','Xem học liệu','button secondary')}</div>
   <div class="setting-row"><div><strong>Thế giới mới</strong><p>Em có thể tải bản sao của thế giới đang chơi trước khi tạo thế giới mới.</p></div>${button('reset','Tạo thế giới mới','button secondary warning')}</div></div>`};
@@ -1717,7 +1788,7 @@ function aboutPanel(){
  <h3>Sổ khám phá · Lớp 4</h3>
  <p>42 câu Toán, 20 câu Tiếng Việt, 16 câu A1 Movers và 6 câu thử sức <a target="_blank" rel="noopener noreferrer" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/format/">A2 Flyers</a>. Bài tiếng Anh luyện đọc và dùng từ, chưa đánh giá nghe và nói.</p>
  <p>16 câu đố phụ về Lịch sử, Địa lí, Khoa học và Công nghệ. Phần Công nghệ là tài liệu bổ sung, chưa đối chiếu sách gốc. Dấu và câu đang làm lưu trên trình duyệt này và đi theo tệp tải từ Sổ lưu làng.</p>
- <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li><li>Hình minh họa trong bài học: <a target="_blank" rel="noopener noreferrer" href="https://openmoji.org/">OpenMoji</a>, giấy phép <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>. Làng Trạng đã đổi màu và nét, dùng cùng giấy phép.</li></ul>
+ <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li>Trống đồng trong cốt truyện: báo Đại biểu Nhân Dân, bài “Cận cảnh trống đồng Đông Sơn được đề nghị công nhận là Bảo vật quốc gia”.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li><li>Hình minh họa trong bài học: <a target="_blank" rel="noopener noreferrer" href="https://openmoji.org/">OpenMoji</a>, giấy phép <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>. Làng Trạng đã đổi màu và nét, dùng cùng giấy phép.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
 function resetPanel(){
@@ -1796,7 +1867,7 @@ const menuActions={
   const b=app.querySelector('[data-act=chimes]');
   b.outerHTML=soundButton(audio);app.querySelector('[data-act=chimes]').focus();
  },
- fest:()=>openFair(),
+ fest:()=>{if(dialog?.open)close();openFair();},
  'fest-from-study':()=>{close();openFair();},
  'play-fest':id=>playFest(id),
  explore:()=>openBook('0'),
@@ -2029,6 +2100,9 @@ const menuActions={
   const expected=stored;
   const seed=crypto.getRandomValues(new Uint32Array(1))[0];
   try{const draft=newGame(setup.planet,setup.terrain,setup.race,setup.gender,seed);
+   // A new village starts at the first page. A grown-up who has already opened every
+   // game on this device gets every part of the village too.
+   draft.story=beginStory();if(preferences.getItem('lang-mo-het-tro-v1')==='1')draft.story.all=true;
    await exclusive(()=>persist(draft,expected));
    state=draft;enterGame();keepStorage();
   }catch(e){toast(storageMessage(e),'error');}finally{busy=false;}
@@ -2131,6 +2205,9 @@ const menuActions={
  'wild-view':()=>{close();const trail=scene.woodTrail;if(trail.length){[scene.cx,scene.cy]=trail[Math.floor(trail.length*.7)];scene.zoom=2;}},
  'see-service':()=>{close();scene.cx=-1;scene.cy=0;scene.zoom=Math.max(1.6,scene.zoom);picked={x:-1,y:0};plan=null;renderCallout();},
  'check-update':()=>offline.check(),'open-update':()=>offline.openUpdate(),'install-game':()=>offline.install(),
+ 'story-tip':text=>{close();scene.recenter();toast(text);},
+ 'story-next':()=>{earned=[];close();setTimeout(tellStory,240);},
+ tale:id=>{const c=storyBook.find(c=>id.endsWith('-'+c.id));if(c)playScene({chapter:c,part:id.startsWith('mo-')?'open':'close'});},
  village:()=>show('village'),quest:()=>show('quest'),world:()=>show('world'),settings:()=>show('settings'),'notice-on':()=>notices.on(),'notice-off':()=>notices.off(),'notice-try':()=>notices.test(),about:()=>show('about'),reset:()=>show('reset'),
  coordinates:()=>show('coordinates'),close:()=>close(),filter:v=>{filter=v;renderDialog();},
  'build-see':seeBuilding,
@@ -2296,6 +2373,7 @@ const menuActions={
 app.addEventListener('click',e=>{
  const target=e.target.closest('button[data-act]');
  if(target?.matches('.yard-work [aria-disabled=true]'))return;
+ if(target&&mode==='game'&&state&&!canUse(state,target.dataset.act))return notYet(doorFor(target.dataset.act));
  if(target)menuActions[target.dataset.act]?.(target.dataset.value);
 });
 app.addEventListener('dragstart',e=>{
@@ -2347,6 +2425,7 @@ app.addEventListener('keydown',e=>{
 });
 app.addEventListener('change',async e=>{
  if(e.target.dataset.bao)return notices.change(e.target);
+ if(e.target.id==='story-all'){const on=e.target.checked;return transact(s=>{if(!s.story||s.story.old)return;if(on)s.story.all=true;else delete s.story.all;},()=>{earned=[];syncGame(false);renderDialog();});}
  const {id,value}=e.target;
  if(layer==='parent'&&(id==='report-days'||id==='report-subject')){
   reportFilter={days:Number(dialog.querySelector('#report-days').value),subject:dialog.querySelector('#report-subject').value};
@@ -2423,7 +2502,7 @@ const notices=phoneNotices(()=>state,text=>{
  if(said)said.textContent=text;else toast(text);
 });
 // A tapped notice leads to what it talked about, unless the child is busy.
-const openNotice=place=>{if(state&&mode==='game'&&['dino','road'].includes(place)&&!document.querySelector('dialog[open]'))show(place);};
+const openNotice=place=>{if(state&&mode==='game'&&['dino','road','quest'].includes(place)&&!document.querySelector('dialog[open]'))show(place);};
 navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='notice-open')openNotice(e.data.open);});
 const called=location.hash.startsWith('#mo=')?location.hash.slice(4):'';
 if(called)history.replaceState(null,'',location.pathname+location.search);
@@ -2432,4 +2511,5 @@ if(home)history.replaceState(null,'',location.pathname+location.search);
 if(state&&!home){enterGame();mirror(state,true);keepStorage();}else startScreen();
 offline.presentNotes();
 liftSplash(app);
+setInterval(tellStory,1500);
 openNotice(called);

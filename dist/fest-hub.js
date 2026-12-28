@@ -46,15 +46,15 @@ export function openFest({audio,scene,village,today}){
  function draw(focus){
   const total=totalStars(stars),count=visited(stars).length;
   const nights=village?.state().fest?.nights?.length||0;
-  const everything=preferences.getItem(allKey)==='1',open=openGames(stars,everything),picks=todayPicks(stars,today,open),coming=everything?[]:comingGames(stars);
+  const everything=preferences.getItem(allKey)==='1',size=village?.size??8,open=openGames(stars,everything,size),picks=todayPicks(stars,today,open),coming=everything||size<8?[]:comingGames(stars);
   el.innerHTML=`${motes(10)}<header>${btn('exit',icon('close'),'class="fair-round" aria-label="Rời Đại hội"')}
-   <div><h2 tabindex="-1">Đại hội làng</h2><small>${coming.length?`★ ${total} · còn ${3-total%3} sao mở trò mới`:`★ ${total}/${maxStars}`} · ${count}/${open.length} trò</small></div>${soundButton(audio)}</header>
+   <div><h2 tabindex="-1">Đại hội làng</h2><small>${coming.length?`★ ${total} · còn ${3-total%3} sao mở trò mới`:`★ ${total}`} · ${count}/${open.length} trò</small></div>${soundButton(audio)}</header>
    <div class="ft-scroll">
    ${gifts()}<div class="ft-road">${road()}</div>
-   <section class="ft-march"><div><h3>Đêm rước làng mình</h3><p>${village?'Xếp đoàn, tính giờ rồi xem cả đoàn đi quanh sân làng em.':'Tạo làng trước, rồi mời các đoàn về rước quanh sân.'}</p>
-    ${village?btn('march',nights?'Mở đêm rước · ☾ '+nights+'/4':'Làm trưởng ban hội','class="ft-go"'):''}</div></section>
+   ${village&&!village.march?'':`<section class="ft-march"><div><h3>Đêm rước làng mình</h3><p>${village?'Xếp đoàn, tính giờ rồi xem cả đoàn đi quanh sân làng em.':'Tạo làng trước, rồi mời các đoàn về rước quanh sân.'}</p>
+    ${village?btn('march',nights?'Mở đêm rước · ☾ '+nights+'/4':'Làm trưởng ban hội','class="ft-go"'):''}</div></section>`}
    <section><h3>Hôm nay chơi gì?</h3><div class="ft-today">${picks.map(g=>card(g,true)).join('')}</div></section>
-   <section class="ft-all"><h3 id="ft-all">Trò đã mở</h3><div class="ft-tabs" role="tablist" aria-labelledby="ft-all">${Object.entries(subjectNames).map(([k,n])=>btn('tab-'+k,n+' <i>'+open.filter(g=>g.subject===k).length+'</i>',`role="tab" aria-selected="${tab===k}"`)).join('')}</div>
+   <section class="ft-all"><h3 id="ft-all">Trò đã mở</h3><div class="ft-tabs" role="tablist" aria-labelledby="ft-all">${Object.entries(subjectNames).filter(([k])=>size>7||open.some(g=>g.subject===k)).map(([k,n])=>btn('tab-'+k,n+' <i>'+open.filter(g=>g.subject===k).length+'</i>',`role="tab" aria-selected="${tab===k}"`)).join('')}</div>
    <div role="tabpanel">${[[2,'Học kì 2'],[1,'Ôn học kì 1']].map(([term,name])=>{const list=open.filter(g=>g.subject===tab&&(g.term||1)===term);return list.length?(tab==='math'||tab==='vi'?`<h4>${name}</h4>`:'')+`<div class="ft-grid">${(term===2?list.reverse():list).map(g=>card(g)).join('')}</div>`:'';}).join('')||'<p class="ft-soon">Môn này sẽ có trò khi em thêm sao.</p>'}</div>
    ${coming.length?`<div class="ft-coming"><div>${coming.slice(0,2).map(g=>`<span><img src="./assets/fest/${g.id}.webp" alt="" width="320" height="200" loading="lazy">${g.name}</span>`).join('')}</div><p>Thêm ${3-total%3} sao nữa là hai trò này mở. Còn ${coming.length} trò đang chờ em.</p>${btn('all','Bố mẹ, thầy cô: mở hết các trò')}</div>`:''}</section></div>`;
   const scroll=el.querySelector('.ft-scroll');scroll.scrollTop=lastTop;

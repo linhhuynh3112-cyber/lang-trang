@@ -69,9 +69,9 @@ export const guests=[
 // and a game that already has a star never goes away again.
 export const featured=['bakery','puppet','movers','lion','nature','train','market','ruoc'];
 const later=['craft','journey','stall','flyers','cloud','mural','census','ferry','loom','lac','street','rescueFair','pond','prints','rail','post','kites','river','shadow','tre','twin','tempo','gach','parade','paddy','chart','courier','flume','pilot','light','sluice','rescue'];
-export function openGames(stars,all=false){
+export function openGames(stars,all=false,size=8){
  const total=Object.values(stars).reduce((a,b)=>a+b,0),n=all?later.length:2*Math.floor(total/3);
- const ids=new Set([...featured,...later.slice(0,n),...Object.keys(stars)]);
+ const ids=new Set([...featured.slice(0,all?8:size),...later.slice(0,size<8&&!all?0:n),...Object.keys(stars)]);
  return games.filter(g=>ids.has(g.id));
 }
 export const comingGames=stars=>{const open=new Set(openGames(stars).map(g=>g.id));return later.filter(id=>!open.has(id)).map(id=>gameById[id]);};
@@ -92,7 +92,7 @@ export const dayKey=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()]
 export function todayPicks(stars,day=dayKey(),open=games){
  // Three core subjects every day, and the other three take turns.
  const names=Object.keys(subjectNames),rest=names.slice(3).filter(k=>open.some(g=>g.subject===k)),turn=rest[hash(day)%rest.length];
- return [...names.slice(0,3),turn].map(subject=>{
+ return [...names.slice(0,3).filter(k=>open.some(g=>g.subject===k)),turn].filter(Boolean).map(subject=>{
   const all=open.filter(g=>g.subject===subject);
   return all.map(g=>({g,done:(stars[g.id]||0)>=g.max,rank:hash(day+g.id)}))
    .sort((a,b)=>a.done-b.done||(b.g.term||1)-(a.g.term||1)||a.rank-b.rank)[0].g;

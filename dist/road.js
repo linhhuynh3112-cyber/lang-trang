@@ -9,6 +9,7 @@ const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const canvas=(stage,extra='')=>`<canvas width="320" height="320" data-dino="${stage}" ${extra} aria-hidden="true"></canvas>`;
 const stageName={egg:'Quả trứng',baby:growth[0].name,young:growth[1].name,adult:growth[2].name};
 const short={math:'Toán',vi:'Tiếng Việt',en:'Tiếng Anh'};
+export {taskCard} from './story-view.js';
 export const inline=name=>name[0].toLocaleLowerCase('vi')+name.slice(1);
 export function lacking(s,need){
  const rows=Object.entries(need.lessons).filter(([,n])=>n),all=rows.reduce((t,[,n])=>t+n,0);

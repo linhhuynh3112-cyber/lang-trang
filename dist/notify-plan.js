@@ -2,6 +2,7 @@
 import {cropStage} from './village-work.js';
 import {BUILDINGS} from './world.js';
 import {dinoStage,dinoName,nextStop} from './road-rules.js';
+import {chapterNow,taskNow,storyOf} from './story-rules.js';
 
 export const hours=[16,17,18,19];
 export const gap=3*3600e3;
@@ -11,6 +12,9 @@ export const quiet=at=>{const d=new Date(at),m=d.getHours()*60+d.getMinutes();re
 const doneAt=b=>Number.isFinite(b.startedAt)?b.startedAt+1000*(30+10*b.level):0;
 
 function invite(s,turn){
+ // A child inside the long story hears about the page they are on.
+ const task=s.story&&!s.story.old&&taskNow(s);
+ if(task&&(turn%2||!dinoStage(s)))return {title:'Chương '+(storyOf(s).at+1)+' · '+chapterNow(s).name,body:task.title+'.',open:'quest'};
  const stage=dinoStage(s),name=dinoName(s),stop=nextStop(s);
  const dino=stage==='egg'?{title:'Quả trứng vẫn ấm',body:'Ghé làng xem Trạng Cóc bày cách ấp trứng nhé.'}:
   stage?{title:name+' có ba việc mới',body:'Chia khẩu phần, đọc sổ chăm sóc và tập lệnh tiếng Anh.'}:null;
