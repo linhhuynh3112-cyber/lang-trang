@@ -5,7 +5,8 @@ export function mayorSheet(race,era=0){
  return characterSheet('mayor-'+race,era);
 }
 export function addMayor(walkers){
- const route=walkers.find(w=>w.job.type==='plaza')||walkers[0];
+ // The longest working street shows the mayor off, and keeps the hearth free.
+ const route=walkers.filter(w=>w.job.type!=='plaza').reduce((best,w)=>!best||w.total>best.total?w:best,null)||walkers[0];
  if(!route)return;
  const rest=3,workTime=6,period=2*route.travel+rest+workTime;
  walkers.push({...route,id:mayorId,rest,workTime,period,offset:rest+route.travel*.47});

@@ -8,7 +8,7 @@ Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duy
 
 ## Mục 97 · [Làng có việc](docs/97/README.md) · 1.2.0
 
-Cư dân có động tác 3D, thay ca và gánh hàng. Đợt sau có thể giãn sân chung và cho trẻ bấm vào người đang làm để phụ một tay.
+Cư dân có động tác 3D, thay ca và gánh hàng. Đợt sau có thể cho trẻ bấm vào người đang làm để phụ một tay.
 
 ## Mục 96 · [Học kì 2 và Trạm Movers](docs/96/README.md) · 1.1.0
 

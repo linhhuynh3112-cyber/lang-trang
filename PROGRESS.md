@@ -4,7 +4,7 @@
 <a id="lang-co-viec-97"></a>
 ## 28/12 · Mục 97 · [Làng có việc](docs/97/README.md) · 1.2.0
 
-Nhánh `claude/lang-co-viec` từ 59a7665. Động tác 3D cho mọi hoạt động, thay ca ra ngoài, gánh hàng, quây nhóm. 536/536. Kinh tế và bản lưu không đổi. Chưa thử máy thật.
+Nhánh `claude/lang-co-viec` từ 59a7665. Động tác 3D cho mọi hoạt động, thay ca ra ngoài, gánh hàng, quây nhóm. Ba trợ lý về ba góc làng. 538/538. Kinh tế và bản lưu không đổi. Chưa thử máy thật.
 
 <a id="hoc-ki-2-96"></a>
 ## 28/12 · Mục 96 · [Học kì 2 và Trạm Movers](docs/96/README.md) · 1.1.0

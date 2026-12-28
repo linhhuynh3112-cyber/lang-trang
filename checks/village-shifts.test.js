@@ -10,6 +10,8 @@ import {motions,posture} from '../dist/work-mesh.js';
 import {actorMesh} from '../dist/world-actors.js';
 import {Mesh} from '../dist/world-geometry.js';
 import {forecast} from '../dist/village-economy.js';
+import {makeVillage,TERRAINS,terrainAt} from '../dist/world.js';
+import {addMayor} from '../dist/mayor-map.js';
 
 function busy(){
  const s=newGame('earth','valley','human','female',82),v=s.worlds.earth;
@@ -101,4 +103,33 @@ test('mưa thì người đang làm đội nón, chỉ người đi đường ch
  const s={v:{planet:'earth'},race:'human',period:0,reduce:true,yaw:0};
  const top=(walking,sky)=>{const m=new Mesh();actorMesh(m,{...s,weather:{sky}},{id:3,x:0,y:0,dx:1,dy:0,role:'trader',activity:'pack',walking},0,1,false);let z=0;for(let i=2;i<m.used;i+=7)z=Math.max(z,m.vertices[i]);return z;};
  assert.ok(top(true,'rain')>1.1);assert.ok(top(false,'rain')<1.05);assert.ok(top(false,'sun')<.95);
+});
+test('ba trợ lý mỗi người một góc, tránh bếp lửa, ruộng, cửa nhà và nước ở mọi địa hình',async()=>{
+ globalThis.Image??=class{};globalThis.document??={baseURI:'http://x/'};
+ const {mapGuides}=await import('../dist/guide-map.js');
+ for(const terrain of Object.keys(TERRAINS))for(let seed=1;seed<40;seed++){
+  const v=makeVillage('earth',terrain,seed);
+  for(const x of [-4,-3,-1,0,1])v.buildings[key(x,2)]={type:'house',x,y:2,level:2};
+  const list=mapGuides(v,'human'),cells=list.map(g=>[Math.round(g.x),Math.round(g.y)]);
+  assert.equal(list.length,3);assert.deepEqual(list.map(g=>g.guide),[0,1,2]);
+  cells.forEach(([x,y],i)=>{
+   assert.ok(!terrainAt(v,x,y).wet&&!v.buildings[key(x,y)]);
+   assert.ok(Math.hypot(x+1,y)>=2);
+   for(const [a,b] of cells.slice(0,i))assert.ok(Math.hypot(a-x,b-y)>=3);
+  });
+ }
+ // Every dry lawn is taken: they fall back to the lanes instead of vanishing.
+ const full=makeVillage('earth','valley',82);
+ for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++)full.buildings[key(x,y)]??={type:(x+y)%2?'path':'house',x,y,level:1};
+ assert.equal(mapGuides(full,'human').length,3);
+});
+test('trợ lý nấu bếp, cầm thư, gảy đàn; thị trưởng đi con đường dài nhất ngoài sân chung',()=>{
+ const s={v:{planet:'earth'},race:'human',period:0,reduce:false,yaw:0,weather:{sky:'sun'}},shapes=new Set();
+ for(const guide of [0,1,2]){
+  const draw=t=>{const m=new Mesh();actorMesh(m,s,{guide,id:-1-guide,x:0,y:0},0,t,false);assert.ok(m.vertices.every(Number.isFinite));return m.vertices.join();};
+  assert.notEqual(draw(1),draw(1.7));shapes.add(draw(1));
+ }
+ assert.equal(shapes.size,3);
+ const {walkers}=busy(),far=Math.max(...walkers.filter(w=>w.job.type!=='plaza').map(w=>w.total));
+ addMayor(walkers);assert.equal(walkers.at(-1).total,far);assert.notEqual(walkers.at(-1).job.type,'plaza');
 });

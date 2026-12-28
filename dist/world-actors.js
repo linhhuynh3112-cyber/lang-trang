@@ -8,7 +8,7 @@ import {LAMP,rgb,rise,SKIN,WOOD,CLOTH} from './world-geometry.js';
 import {architecture,facing,groundZ} from './world-land.js';
 import {skits,patterns,palette} from './square-comedy.js';
 import {kiteDesign} from './kite.js';
-import {motion,posture,tools,shuttlecock,shoulderPole} from './work-mesh.js';
+import {motion,guideMotions,posture,tools,shuttlecock,shoulderPole} from './work-mesh.js';
 
 const ink=0x302636,cream=0xffedbd,gold=0xffb632,wood=0x89503b;
 const uniforms={pupil:0x3284aa,trader:0xd65a42,farmer:0x438462};
@@ -123,7 +123,7 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  const scale=p.mam?1.24:mayor?1.13:child?.85:1;
  const part=mesh.part({p,tracked},p.x,p.y,z,angle,scale);
  const {box,round,contact}=part;
- const kind=mayor||guide||p.mam?null:motion(p),pose=kind&&posture(kind,s.reduce?1:time,p);
+ const kind=mayor||p.mam?null:guide?guideMotions[p.guide]:motion(p),pose=kind&&posture(kind,s.reduce?1:time,p);
  const walk=p.walking&&!s.reduce?Math.sin(p.phase||0)*.57:0;
  if(p.animal){animal({box},walk);return;}
  if(p.mam){mamMesh(part,p,skin,hair);return;}

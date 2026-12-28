@@ -1,17 +1,30 @@
 import {terrainAt} from './world.js';
 import {characterSheet,footShadow} from './art.js';
-const preferred=[[-2,-1],[1,0],[-1,1]];
+// The cook, the post and the musician each keep a corner of their own, away
+// from the hearth where everybody else meets.
+const preferred=[[-4,-1],[0,-3],[-2,3]];
+const fields=new Set(['1,2','2,2','1,3','2,3','0,3']);
 export function mapGuides(v,race,era=0){
- const spots=new Set();
- return preferred.map(([ox,oy],guide)=>{
-  let best=null,dist=Infinity;
+ const spots=[],hub=Object.values(v.buildings).find(b=>b.type==='plaza')||{x:-1,y:0};
+ const choose=([ox,oy],strict)=>{
+  let best=null,score=Infinity;
   for(let x=-5;x<=5;x++)for(let y=-5;y<=5;y++){
-   const k=x+','+y,b=v.buildings[k],t=terrainAt(v,x,y);
-   if(spots.has(k)||t.wet||t.vegetation&&Math.abs(x)+Math.abs(y)>5||b&&!['plaza','path'].includes(b.type))continue;
-   const d=(x-ox)**2+(y-oy)**2;if(d<dist){dist=d;best=[x,y];}
+   const k=x+','+y,b=v.buildings[k],t=terrainAt(v,x,y),apart=(a,c)=>Math.hypot(x-a,y-c);
+   if(t.wet||t.vegetation&&(strict||Math.abs(x)+Math.abs(y)>5)||b&&!['plaza','path'].includes(b.type)||spots.some(p=>p[0]===x&&p[1]===y))continue;
+   if(strict&&(b||fields.has(k)||apart(hub.x,hub.y)<2||spots.some(p=>apart(...p)<3)))continue;
+   // Leave front doors and the lanes beside houses clear.
+   const crowd=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>{const n=v.buildings[x+dx+','+(y+dy)];return n&&n.type!=='path';}).length;
+   if(strict&&crowd>1)continue;
+   const d=(x-ox)**2+(y-oy)**2+crowd*6;
+   if(d<score){score=d;best=[x,y];}
   }
+  return best;
+ };
+ return preferred.map((want,guide)=>{
+  // A village with no lawn left still finds room on a path.
+  const best=choose(want,true)||choose(want,false);
   if(!best)return null;
-  spots.add(best.join(','));
+  spots.push(best);
   return {guide,id:-1-guide,x:best[0]+.08,y:best[1]+.12,art:characterSheet('guide-'+race+'-'+guide,era)};
  }).filter(Boolean);
 }

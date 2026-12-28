@@ -11,7 +11,8 @@ const groups={
 };
 export const motions=Object.fromEntries(Object.entries(groups).flatMap(([kind,list])=>list.split(' ').map(a=>[a,kind])));
 export const motion=p=>p.walking||p.animal?null:motions[p.activity]||null;
-const seated=new Set(['fish','pot','weave','study','tea','meal']);
+export const guideMotions=['cook','mail','lute'];
+const seated=new Set(['lute','fish','pot','weave','study','tea','meal']);
 const fall=(u,up)=>u<up?.5-.5*Math.cos(Math.PI*u/up):1-((u-up)/(1-up))**2;
 
 // Hands are [forward, height] for the left and right arm. drop lowers the
@@ -20,6 +21,10 @@ export function posture(kind,time,p){
  const t=time+p.id*.73,wave=Math.sin(t*3),sit=seated.has(kind),drop=sit?.135:0;
  const make=(left,right,extra={})=>({sit,drop,hop:0,sway:0,...extra,hands:[left,right]});
  switch(kind){
+  case 'cook':return make([.17,.27],[.24+.05*Math.cos(t*2.4),.37+.02*Math.sin(t*2.4)]);
+  // The postwoman reads the address, then waves the letter about.
+  case 'mail':{const call=t%7<2;return make([.21,.30],call?[.05,.60+.03*Math.sin(t*9)]:[.22,.30],{call});}
+  case 'lute':return make([.18,.35],[.19,.22+.045*Math.sin(t*7)]);
   case 'hoe':{const lift=fall(t*.8%1,.68);return make([.20,.26+.16*lift],[.24,.21+.29*lift],{drop:.05*(1-lift),lift});}
   case 'water':return make([.19,.30],[.21,.31+.025*wave],{drop:.02});
   case 'pick':{const u=(t*.55%1),down=Math.max(0,Math.sin(u*Math.PI*2)),back=Math.max(0,-Math.sin(u*Math.PI*2));return make([.21,.27-.16*back],[.21,.27-.16*down],{drop:.095,u});}
@@ -49,6 +54,31 @@ export function tools({box,round},kind,time,p,pose,s){
  const rod=(x,y,z,l,angle,w=.03,col=wood)=>{box(x,y,z-l,w,w,l,col,w,w,angle);return [y+l*Math.sin(angle),z-l*Math.cos(angle)];};
  const sprout=(x,y,k=1)=>{for(const n of [-1,0,1])box(x+n*.028,y,.01,.024,.03,.085*k,LEAF+green,.01,.012,n*.45);};
  switch(kind){
+  case 'cook':{
+   round(0,.44,0,.21,.18,.17,0xb8683f,9);box(0,.60,.03,.14,.05,.09,LAMP+0xff8a2a);
+   round(0,.44,.17,.17,.20,.10,0x4d5560,10);round(0,.44,.27,.17,.17,.012,0xf4d9a0,10);
+   box(.10*Math.cos(t*2.4),.42+.06*Math.sin(t*2.4),.25,.024,.024,.2,wood,.024,.024,-.35);
+   // Bamboo steamers wait beside the stove, one bun peeping out on top.
+   for(let i=0;i<3;i++){round(.44,.30,i*.10,.15,.15,.085,WOOD+pale,10);round(.44,.30,i*.10+.085,.155,.155,.015,wood,10);}
+   for(const k of [-1,1])round(.44+k*.055,.30,.30,.05,.025,.05,cream,7);
+   if(!s.reduce)for(let i=0;i<4;i++){const u=(t*.4+i/4)%1;round((i%2?.44:0)+.03*Math.sin(t*2+i*2),i%2?.30:.44,.34+.36*u,.045*(1-u),.03*(1-u),.05,cream,5);}
+   break;
+  }
+  case 'mail':{
+   box(-.38,.10,0,.06,.06,.36,wood);box(-.38,.10,.36,.25,.2,.17,CLOTH+0x7165b5);box(-.38,.10,.53,.29,.24,.035,gold,.2,.16);box(-.38,.205,.44,.13,.012,.025,ink);
+   box(.34,.16,0,.24,.2,.16,WOOD+wood,.27,.23);for(let i=0;i<3;i++)box(.27+i*.07,.16,.15,.05,.15,.05+.02*(i%2),cream);
+   const [y,z]=pose.hands[1];box(.13,y+.03,z+.01,.15,.02,.10,cream);box(.13,y+.042,z+.045,.035,.01,.035,red);
+   break;
+  }
+  case 'lute':{
+   mat(.66,.62,.05);
+   box(.10,.235,.14,.24,.06,.2,WOOD+pale,.18,.06);box(.10,.27,.17,.17,.012,.14,cream,.13,.012);
+   box(-.12,.235,.29,.30,.035,.04,wood);box(-.28,.235,.27,.07,.05,.09,wood);
+   for(let i=0;i<3;i++)box(-.05,.28,.295+i*.014,.36,.006,.005,gold);
+   round(.36,.34,0,.10,.13,.07,WOOD+wood,9);
+   if(!s.reduce)for(let i=0;i<2;i++){const u=(t*.5+i/2)%1,k=1-u*.5;box(.20+.16*u+.03*Math.sin(t*3+i),.2,.55+.45*u,.05*k,.03,.035*k,gold);box(.225+.16*u+.03*Math.sin(t*3+i),.2,.58+.45*u,.012,.02,.10*k,gold);}
+   break;
+  }
   case 'hoe':{
    box(0,.46,0,.5,.3,.035,SOIL+0x8a5b34,.42,.24);
    const [y,z]=rod(.03,.17,.44+.20*pose.lift,.46,.72+1.5*pose.lift);
