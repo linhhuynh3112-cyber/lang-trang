@@ -1,5 +1,9 @@
 # Làng Trạng
 
+## Đường thành Trạng · 1.4.0
+
+Giải câu đố của Trạng Cóc bằng cách thử trên đồ vật, ấp trứng và nuôi khủng long Ba sừng, qua ba khoa thi rồi cưỡi nó về làng vinh quy. [Xem ảnh](docs/99/README.md).
+
 ## Làng có nghề, có nét · 1.3.0
 
 Mỗi thời kỳ và hành tinh có kiến trúc riêng. Bấm vào cư dân để phụ một tay. Lập sạp hàng, tính lãi lỗ và chia tiền vào ba hũ. [Xem ảnh](docs/98/README.md).

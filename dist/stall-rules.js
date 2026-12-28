@@ -9,7 +9,13 @@ export const wares={
  kites:{name:'Diều giấy',unit:'cánh',cost:4,price:8,keeps:true,sky:'sun',note:'Trời nắng rất đắt hàng, trời mưa hầu như ế. Cất lại được.'},
  hats:{name:'Áo tơi lá',unit:'chiếc',cost:4,price:8,keeps:true,sky:'rain',note:'Trời mưa rất đắt hàng, trời nắng hầu như ế. Cất lại được.'}
 };
+// Made by hand in the child's own craft village: a good price, but only a few
+// pieces are ready for each session.
+const byHand=(name,unit)=>({name,unit,cost:5,price:9,keeps:true,craft:true,note:'Hàng của làng nghề. Làm tay nên mỗi phiên chỉ có 4 món.'});
+Object.assign(wares,{gom:byHand('Bát gốm','chiếc'),lua:byHand('Khăn lụa','chiếc'),tranh:byHand('Tranh Tết','tờ'),non:byHand('Nón lá','chiếc')});
 export const kinds=Object.keys(wares);
+export const kindsOf=s=>kinds.filter(k=>!wares[k].craft||s.worlds[s.origin].guild===k||stallOf(s).stock[k]>0);
+export const most=(s,k)=>wares[k].craft?s.worlds[s.origin].guild===k?4:0:room(stallOf(s));
 export const tags={low:{name:'Rẻ',step:-1,pull:1.5},fair:{name:'Vừa',step:0,pull:1},high:{name:'Cao',step:2,pull:.5}};
 // Bought from the spending jar. "need" helps the stall work, "want" is for joy.
 export const things={
@@ -55,8 +61,8 @@ export function weather(s){
 }
 export function demand(s,k,tag){
  const m=stallOf(s),w=weather(s),g=wares[k];
- let n=g.sky?(g.sky===w.sky?7+Math.floor(w.roll[k]*3):Math.floor(w.roll[k]*2)):5+Math.floor(w.roll[k]*4);
- if(!g.sky&&w.sky==='rain'&&!m.owned.includes('awning'))n-=2;
+ let n=g.sky?(g.sky===w.sky?7+Math.floor(w.roll[k]*3):Math.floor(w.roll[k]*2)):(g.craft?3:5)+Math.floor(w.roll[k]*4);
+ if(!g.sky&&!g.craft&&w.sky==='rain'&&!m.owned.includes('awning'))n-=2;
  if(m.goals.includes('boat'))n++;
  return Math.max(0,Math.round(n*tags[tag].pull));
 }
@@ -77,7 +83,7 @@ export function trade(s,buy,price){
  const m=make(s);
  if(m.open)return 'Phiên trước còn chờ em tính sổ.';
  if(!tickets(s))return 'Em học thêm vài câu để mở phiên chợ mới nhé.';
- if(!kinds.every(k=>whole(buy[k]||0)&&(buy[k]||0)<=room(m)&&Object.hasOwn(tags,price[k]||'fair')))return 'Em xem lại số hàng nhập nhé.';
+ if(!kinds.every(k=>whole(buy[k]||0)&&(buy[k]||0)<=most(s,k)&&Object.hasOwn(tags,price[k]||'fair')))return 'Em xem lại số hàng nhập nhé.';
  const cost=costOf(buy),have=k=>(m.stock[k]||0)+(buy[k]||0);
  if(!kinds.some(have))return 'Sạp chưa có hàng. Em nhập ít nhất một món nhé.';
  if(cost>m.spend)return 'Hũ tiêu chỉ còn '+m.spend+' xu, chưa đủ '+cost+' xu tiền hàng.';

@@ -1,4 +1,5 @@
 import {paintFest,directShow} from './march-mesh.js';
+import {paintDino} from './dino-map.js';
 import {festivalCanvas} from './river-lights.js';
 import {advanceFocus,releaseCamera} from './mam-focus.js';
 import {identity} from './villagers.js';
@@ -58,7 +59,7 @@ function drawBuilding(c,x,y,u,b,race,era,questGarden=false,period=4,motif,planet
  if(b.type==='bridge'){paintBridge(c,x,y,u,b,[0,0],false,era);paintBridge(c,x,y,u,b,[0,0],true,era);return;}
  // Drawn from the same solid model as the 3D map, one drawing per style.
  const width=u,height=width*1.25;
- c.drawImage(structureArt(b.type,{period,planet,race,level:b.level,gate:b.gate??(b.flipped?0:1)}),x-width/2,y-width,width,height);
+ c.drawImage(structureArt(b.type,{period,planet,race,level:b.level,gate:b.gate??(b.flipped?0:1),guild:b.guild,plot:b}),x-width/2,y-width,width,height);
  // Replace the usual awning so that it cannot cover the new landmark.
  if(motif&&b.type==='school')landmark(c,x-width*.14,y-width*.045,width*.78,motif);
  else if(motif&&b.type==='plaza')landmark(c,x,y,width,motif);
@@ -377,7 +378,7 @@ export class Scene {
     if(kite)paintKite(c,sx,sy,u,this.v.kite,this.kitePlan);
     return;
    }
-   drawBuilding(c,sx,sy,u,b,this.race,this.era,questGarden,this.period,this.motif,this.v.planet);
+   drawBuilding(c,sx,sy,u,this.v.guild?{...b,guild:this.v.guild}:b,this.race,this.era,questGarden,this.period,this.motif,this.v.planet);
    if(!this.guestView&&this.helped?.has(b.x+','+b.y))for(const k of [-1,1]){c.fillStyle='#b93420';c.fillRect(sx+u*(k*.3-.035),sy+u*.02,u*.07,u*.07);c.fillStyle='#5c9a3f';c.fillRect(sx+u*(k*.3-.05),sy-u*.05,u*.1,u*.07);c.fillStyle='#ffd75b';c.fillRect(sx+u*(k*.3-.02),sy-u*.08,u*.04,u*.04);}
    if(b.type==='school'&&b.level>=2){
     const colors=['#6b9981','#4185ab','#8665ad'];
@@ -630,7 +631,7 @@ export class Scene {
   if(this.world){
    if(this.world.draw(people,following,time,light)){
     c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,this.width,this.height);
-    this.worldHints(c,time,following,light);paintFest(this,c,time);
+    this.worldHints(c,time,following,light);paintFest(this,c,time);paintDino(this,c,time);
     return;
    }
    // Recover on the same map and simulation frame, including an active draft.
@@ -750,7 +751,7 @@ export class Scene {
   }
   drawPeopleBefore(Infinity);c.restore();
   this.clock=time/1000;
-  paintVillageEffects(this,c,time,light);paintFest(this,c,time);
+  paintVillageEffects(this,c,time,light);paintFest(this,c,time);paintDino(this,c,time);
   this.atmosphere(c,time,shiftX,shiftY);
   paintSky(this,c,time/1000,this.weather);
   lanterns(this,c,sites,time,shiftX,shiftY,light.lamps);
@@ -907,10 +908,12 @@ export class Scene {
    return;
   }
   if(!this.placement&&this.mayorBadge&&Math.abs(x-this.mayorBadge[0])<42&&Math.abs(y-this.mayorBadge[1])<12){this.openMayor?.();return;}
+  if(!this.placement&&this.dinoBadge&&Math.hypot(x-this.dinoBadge[0],y-this.dinoBadge[1])<23){this.openDino?.();return;}
   if(!this.placement&&this.letterAnchor&&Math.hypot(x-this.letterAnchor[0],y-this.letterAnchor[1])<20){
    this.openLetter?.();return;
   }
   const front=!this.placement&&this.world?.pick(x,y);
+  if(front?.p?.dino||!this.world&&!this.placement&&this.dinoAt&&Math.hypot(x-this.dinoAt[0],y-this.dinoAt[1])<this.unit()*.3){this.openDino?.();return;}
   const o=this.placement?null:this.world?front?.t?front:null:this.objectAt(x,y);
   if(!this.placement){
    const u=this.unit();

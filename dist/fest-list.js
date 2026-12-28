@@ -57,8 +57,26 @@ export const locals=[
  {id:'co',troupe:['Cờ ngũ sắc','flags',0x31a9bc,9]},
  {id:'chep',troupe:['Cá chép đỏ','fish',0xf2602e,14]}
 ];
+// Village guests who join the march once the child has earned them.
+export const guests=[
+ {id:'basung',troupe:['Ba sừng rước đèn','dino',0x4fa58c,20]},
+ {id:'gom',troupe:['Kiệu gốm men xanh','litter',0x2f6fa8,17]},
+ {id:'lua',troupe:['Đoàn cờ lụa','flags',0xd8406a,11]},
+ {id:'tranh',troupe:['Lân giấy điệp','lion',0xe9a13c,16]},
+ {id:'non',troupe:['Đoàn đèn nón lá','lantern',0xf3dfa0,10]}
+];
+// Eight games welcome a new child. The rest arrive two at a time with stars,
+// and a game that already has a star never goes away again.
+export const featured=['bakery','puppet','movers','lion','nature','train','market','ruoc'];
+const later=['craft','journey','stall','flyers','cloud','mural','census','ferry','loom','lac','street','rescueFair','pond','prints','rail','post','kites','river','shadow','tre','twin','tempo','gach','parade','paddy','chart','courier','flume','pilot','light','sluice','rescue'];
+export function openGames(stars,all=false){
+ const total=Object.values(stars).reduce((a,b)=>a+b,0),n=all?later.length:2*Math.floor(total/3);
+ const ids=new Set([...featured,...later.slice(0,n),...Object.keys(stars)]);
+ return games.filter(g=>ids.has(g.id));
+}
+export const comingGames=stars=>{const open=new Set(openGames(stars).map(g=>g.id));return later.filter(id=>!open.has(id)).map(id=>gameById[id]);};
 export const gameById=Object.fromEntries(games.map(g=>[g.id,g]));
-const troupes=new Map([...locals,...games].map(({id,troupe:[name,kind,colour,minutes]})=>[id,{id,name,kind,colour,minutes}]));
+const troupes=new Map([...locals,...guests,...games].map(({id,troupe:[name,kind,colour,minutes]})=>[id,{id,name,kind,colour,minutes}]));
 export const troupe=id=>troupes.get(id);
 export const maxStars=games.reduce((n,g)=>n+g.max,0);
 
@@ -71,11 +89,11 @@ function hash(text){
 export const dayKey=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
 // One pick per subject. The choice stays put for the whole day and prefers
 // something the child has not finished.
-export function todayPicks(stars,day=dayKey()){
+export function todayPicks(stars,day=dayKey(),open=games){
  // Three core subjects every day, and the other three take turns.
- const names=Object.keys(subjectNames),turn=names.slice(3)[hash(day)%3];
+ const names=Object.keys(subjectNames),rest=names.slice(3).filter(k=>open.some(g=>g.subject===k)),turn=rest[hash(day)%rest.length];
  return [...names.slice(0,3),turn].map(subject=>{
-  const all=games.filter(g=>g.subject===subject);
+  const all=open.filter(g=>g.subject===subject);
   return all.map(g=>({g,done:(stars[g.id]||0)>=g.max,rank:hash(day+g.id)}))
    .sort((a,b)=>a.done-b.done||(b.g.term||1)-(a.g.term||1)||a.rank-b.rank)[0].g;
  });

@@ -1,5 +1,6 @@
 import {LAMP,WOOD,CLOTH,LEAF,rise} from './world-geometry.js';
 import {ring,poleSpot,places,speed} from './march-route.js';
+import {dinoMesh} from './dino-mesh.js';
 
 const wood=WOOD+0x89503b,gold=0xffc233,cream=0xfff2cf,dark=0x33262f;
 const subjectColour={math:0xffb72c,vi:0x5fd07f,en:0xb38cff,khoa:0x8fd14f,cong:0xff8f4a,sudia:0xf26d6d};
@@ -87,6 +88,11 @@ export function festMesh(mesh,s,time,draw){
    return;
   }
   const p=part(at);
+  if(kind==='dino'){
+   if(!now.m.home){people(at+.62,0,id);globe(p,0,-.06,.82+bob,.9,0xffa02e);}
+   dinoMesh(part(at),'adult',{phase:at*11,walking:!still,time:still?0:time,...(now.m.home||{})});
+   return;
+  }
   if(kind==='lion'){
    people(at-.05,0,id);people(at-.42,0,id+1);
    const h=.5+.07*Math.abs(beat);

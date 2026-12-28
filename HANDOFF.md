@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 99](docs/99/README.md) và [tiến độ](PROGRESS.md#duong-trang-99). Thứ tự chặng, điều kiện thi, chăm Ba sừng và nghề làng ở `dist/road-rules.js`. Luật câu đố ở `dist/riddle-rules.js`, hình ở `dist/riddle-art.js`. Đề thi và việc chăm ở `dist/exam.js`. Dáng Ba sừng ở `dist/dino-mesh.js`, đồ làng nghề ở `dist/guild-mesh.js`. Thứ tự mở trò ở `dist/fest-list.js`. Đi trọn đường bằng `node tools/road-smoke.mjs [dist|site]`.
+
 Xem [phiếu Mục 98](docs/98/README.md) và [tiến độ](PROGRESS.md#lang-co-nghe-98). Dáng công trình ở `dist/heritage.js`. Giao diện bảng ở `dist/folk.css`, hình khắc ở `dist/folk-art.js`. Câu hỏi phụ việc ở `dist/helping.js`. Luật tiền ở `dist/stall-rules.js`, màn hình ở `dist/stall.js`. Sửa bất kỳ tệp nào trong dist, kể cả CSS, phải chạy lại `npm run index`, nếu không bản ngoại tuyến sẽ không sẵn sàng.
 
 Xem [phiếu Mục 97](docs/97/README.md) và [tiến độ](PROGRESS.md#lang-co-viec-97). Thêm hoạt động mới thì khai tên ở `dist/resident-life.js` và dáng 3D ở `dist/work-mesh.js`. Số người ngoài trời ở `dist/village-shifts.js`.

@@ -35,7 +35,7 @@ try{
   await p.goto(url);await p.waitForSelector('[data-act=fest]');
   await p.evaluate(([k,v])=>{
    localStorage.setItem(k,v);
-   for(const x of ['lang-hoi-den-v1-0','lang-hoi-den-v1-1','lang-hoi-den-v1-2','lang-hoi-den-v1-3','lang-chonoi-v1-flag0','lang-roinuoc-v1-seal1'])localStorage.setItem(x,'1');
+   for(const x of ['lang-mo-het-tro-v1','lang-hoi-den-v1-0','lang-hoi-den-v1-1','lang-hoi-den-v1-2','lang-hoi-den-v1-3','lang-chonoi-v1-flag0','lang-roinuoc-v1-seal1'])localStorage.setItem(x,'1');
   },[STORAGE_KEY,encodeSave(old)]);
   await p.reload();await p.waitForSelector('#scene');
   assert.equal((await save()).fest,undefined);

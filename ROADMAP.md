@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 99 · [Đường thành Trạng](docs/99/README.md) · 1.4.0
+
+Bản sắc chính của trò chơi: Trạng Cóc đối đáp, ba khoa thi, Ba sừng và làng nghề. Trước khi làm thêm khủng long hoặc câu đố, cho 3 đến 5 bé chơi thử và hỏi các bé kể lại trò chơi này là gì.
+
 ## Mục 98 · [Làng có nghề, có nét](docs/98/README.md) · 1.3.0
 
 Công trình riêng theo thời kỳ, năm bảng chính theo tranh khắc gỗ, phụ việc và sạp hàng. Đợt sau nên quan sát trẻ dùng sạp hàng, rồi mới chỉnh giá và lãi.
