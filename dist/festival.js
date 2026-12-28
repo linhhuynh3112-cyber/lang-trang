@@ -18,7 +18,7 @@ const burst=()=>'<div aria-hidden="true" class="shower">'+Array.from({length:44}
 let resume=null;
 const trips=new Map();
 export function openFestival(audio,scene){
- if(document.querySelector('.river'))return;
+ if(document.querySelector('dialog.river'))return;
  const modal=document.createElement('dialog');
  modal.className='river';
  modal.setAttribute('aria-label','Hội đèn trăng');

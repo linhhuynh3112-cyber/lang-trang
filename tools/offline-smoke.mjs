@@ -141,7 +141,7 @@ try{
   await history(releases);
   await capture('ban-cap-nhat');
   assert.deepEqual(await read(),saved);
-  const prompt=p.locator('.game-update[open]');
+  const prompt=p.locator('dialog.game-update[open]');
   await tap('open-update');await prompt.locator('summary').press('Enter');
   assert.equal(await prompt.locator('li').first().innerText(),future.changes[0]);
   await capture('xem-thay-doi');
@@ -172,9 +172,9 @@ try{
   }
   await p.waitForSelector('body[data-updated] #scene',{timeout:35000});
   await p.waitForSelector('.game-update[open]');
-  assert.match(await p.locator('.game-update h2').innerText(),/99\.0\.0/);
+  assert.match(await p.locator('dialog.game-update h2').innerText(),/99\.0\.0/);
   await capture('da-cap-nhat');
-  await p.locator('.game-update .primary').tap();
+  await p.locator('dialog.game-update .primary').tap();
   await tap('settings');
   await history([future,...releases]);
   await p.keyboard.press('Escape');

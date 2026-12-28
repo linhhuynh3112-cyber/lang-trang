@@ -21,7 +21,7 @@ export function kiteEntry(home){
  return `<button class="${home?'fair-play kd-home':'kd-invite'}" data-act="kiteFair">${sail(Math.max(0,skin))}<span>Hội diều${n?' '+n+'/4':''}</span></button>`;
 }
 export function openKites(audio,scene){
- if(document.querySelector('.kd'))return;
+ if(document.querySelector('dialog.kd'))return;
  const el=document.createElement('dialog');
  el.className='kd';el.setAttribute('aria-label','Hội diều bốn gió');
  document.body.append(el);

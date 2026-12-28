@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="cam-giac-cham-101"></a>
+## 28/12 · Mục 101 · [Chạm là có đáp lại](docs/101/README.md) · 1.6.0
+
+Nhánh `claude/cam-giac-cham` từ 0d58ff2. Màn chào hiện trước mọi tệp giao diện, bảng và trò có chuyển cảnh từ nút chạm, tiếng gỗ và rung khi chạm, trang không bị kéo hay bôi đen. 569/569, `touch-smoke` ở ba khổ và chế độ giảm chuyển động. Bản lưu làng không đổi. Chưa thử máy thật.
+
 <a id="mot-con-duong-100"></a>
 ## 28/12 · Mục 100 · [Một con đường](docs/100/README.md) · 1.5.0
 
