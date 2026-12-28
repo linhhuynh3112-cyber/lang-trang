@@ -1,12 +1,13 @@
 // Activities share the route clock so a gesture and its prop always agree.
 const workplaces={
- garden:['water','harvest'],greenhouse:['water','harvest'],pond:['fish','pack'],
+ garden:['water','hoe','harvest'],greenhouse:['water','hoe','harvest'],pond:['fish','pack'],
  school:['read','draw'],library:['read','draw'],centre:['draw','repair'],
  workshop:['repair','pack'],station:['repair','draw'],market:['arrange','pack'],
  dock:['tie','pack'],hall:['draw','read'],plaza:['shuttle','tea']
 };
 const home=['sweep','tea','shuttle'];
 export const activityNames={
+ hoe:'Đang cuốc đất',
  grind:'Đang xay hạt',sift:'Đang rây bột',hoist:'Đang kéo buồm',chart:'Đang vẽ hải đồ',
  bake:'Đang canh lò bánh',circuit:'Đang thử mạch đèn',replant:'Đang trồng cây trong thùng cũ',reuse:'Đang ghép kệ gỗ',
  meal:'Đang ăn trưa',sleep:'Đang ngủ',
@@ -22,7 +23,7 @@ export function chooseActivity(job,working,id,elapsed,cycle){
 }
 export function meetNeighbours(people){
  const paired=new Set();
- const busy=p=>p.waiting||p.walking||p.id<0||paired.has(p.id)||['sleep','meal'].includes(p.activity)||p.plan?.need==='tea';
+ const busy=p=>p.opacity===0||p.errand||p.waiting||p.walking||p.id<0||paired.has(p.id)||['sleep','meal','shuttle'].includes(p.activity)||p.plan?.need==='tea';
  for(let i=0;i<people.length;i++){
   const a=people[i];
   if(busy(a))continue;
@@ -62,6 +63,8 @@ export function paintActivity(c,p,x,y,h){
  };
 
  switch(p.activity){
+ case 'hoe':
+  line(.13,-.44-.16*wave,.46,-.12-.42*wave,wood,.045);block(.43,-.10-.42*wave,.11,.06,.04,'#c9d6d8','#8aa0a6','#5f757c');break;
  case 'grind':
   for(const dy of [-.11,-.20])block(.17,dy,.33,.08,.055,'#c8c5b3','#918b7d','#64594b');
   line(.34,-.22,.34,-.34,wood);

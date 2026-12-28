@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 97](docs/97/README.md) và [tiến độ](PROGRESS.md#lang-co-viec-97). Thêm hoạt động mới thì khai tên ở `dist/resident-life.js` và dáng 3D ở `dist/work-mesh.js`. Số người ngoài trời ở `dist/village-shifts.js`.
+
 Xem [phiếu Mục 96](docs/96/README.md) và [tiến độ](PROGRESS.md#hoc-ki-2-96). Chín trò mới dùng chung khung `dist/station.js`, luật chấm ở `dist/station-rules.js`, nội dung ở `dist/st-*.js`. Thêm câu cho ngân hàng luyện tập ở `dist/hk2-*.js`, luôn nối vào cuối để giữ bản lưu cũ. Kiểm tra bằng `node tools/station-smoke.mjs [dist|site] [mã trò]`.
 
 Xem [phiếu Mục 95](docs/95/README.md) và [tiến độ](PROGRESS.md#dai-hoi-95). Vào **Đại hội** từ màn hình đầu hoặc trong làng. Thêm trò mới ở `dist/fest-list.js` và `dist/fest-games.js`, kèm tranh trong `dist/assets/fest`. Chạy `npm ci`, `npm run index`, `npm test`, `npm run build`, rồi `node tools/fest-smoke.mjs site`.

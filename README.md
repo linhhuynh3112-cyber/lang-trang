@@ -1,5 +1,9 @@
 # Làng Trạng
 
+## Làng có việc · 1.2.0
+
+Cư dân có việc làm nhìn thấy được, thay ca ra ngoài và gánh hàng giữa các nhà. [Xem ảnh trước, sau](docs/97/README.md).
+
 ## Học kì 2 và Trạm Movers · 1.1.0
 
 Chín trò mới trong **Đại hội**: 15 phần luyện A1 Movers, Cầu sang Flyers, Toán và Tiếng Việt học kì 2, Khoa học, Công nghệ, Lịch sử và Địa lí lớp 4. [Xem ảnh và phạm vi bài học](docs/96/README.md).

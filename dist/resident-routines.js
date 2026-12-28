@@ -1,6 +1,7 @@
 import {dailyTrip,pedestrianFrame} from './residents.js';
 import {activityNames} from './resident-life.js';
 import {key} from './world.js';
+import {shifts,errandStop} from './village-shifts.js';
 
 // Needs are derived from the village clock, never accumulated per frame or
 // written to a save. Each part of the day lasts five real minutes.
@@ -27,26 +28,44 @@ export function intention(w,hour,second,sky){
  return {need:'work',goal:'work',reason:'Nghỉ một lát, tớ lại đầy sức rồi!',next:hour===0?'Ăn trưa':'Về nhà ngủ'};
 }
 
+// Fit one resident's own needs to the shift they have on the map today.
+function assigned(w,duty,plan,v,hour,second,sky,seated){
+ if(hour===3){
+  if(duty!=='night')return {...plan,inside:true};
+  return {need:'tea',goal:seated?'plaza':'home',reason:'Trăng sáng quá, tớ ra hóng mát với bà con một lát.',next:'Về nhà ngủ'};
+ }
+ if(!duty)return {...plan,need:'indoors',goal:'home',inside:true,inSeconds:undefined,
+  reason:['rain','snow','dust'].includes(sky)?'Thời tiết xấu, tớ làm việc trong nhà.':'Tớ làm nốt việc trong nhà, lát nữa sẽ ra thay ca.',next:'Ra thay ca cho bạn'};
+ if(duty==='errand'&&plan.need==='work'){
+  const stop=errandStop(v,w,second);
+  return {...plan,need:'errand',goal:'site',site:stop.site,inSeconds:undefined,
+   reason:stop.back?'Tớ quay về '+stop.name+' lấy thêm hàng.':'Tớ mang đồ tới '+stop.name+' cho bà con.',next:stop.back?'Chở chuyến mới':'Quay về lấy hàng'};
+ }
+ return plan;
+}
+const sameTrip=(a,b)=>a.need===b.need&&!a.inside===!b.inside&&a.site?.x===b.site?.x&&a.site?.y===b.site?.y;
+
 // Replan only at a change of need or layout. The base walker keeps its job
 // and household so visits, trading, and the mayor's route stay independent.
 export function dayFrame(walkers,seconds,v,traffic,obstacles,day){
  const {hour,second,sky,reduce}=day;
  const tick=[hour,second,sky,reduce,!!v.service?.served.food].join('/');
+ const duty=shifts(walkers,hour,second,sky);
  let squares;
  const routes=walkers.map(w=>{
   if(w.id<0)return w;
   const old=traffic.get(w.id),current=w.daily;
   if(current?.tick===tick)return current;
-  let plan=intention(w,hour,second,sky);
+  let plan=assigned(w,duty.get(w.id),intention(w,hour,second,sky),v,hour,second,sky,v.buildings&&Object.values(v.buildings).some(b=>b.type==='plaza'));
   // On long routes or a busy bridge, finish the break before returning.
   // Manually changing the time of day always takes precedence.
   if(current&&current.hour===hour&&current.reduce===reduce&&!reduce&&second>=current.second&&
-     plan.need==='work'&&['meal','tea','shuttle'].includes(current.plan.need)){
+     !sameTrip(plan,current.plan)&&(plan.need==='work'||current.plan.need==='errand'&&plan.need==='errand')&&['meal','tea','shuttle','errand'].includes(current.plan.need)){
    const remaining=Math.ceil(current.travel+8-(seconds-(old?.delay||0)+current.offset));
    if(remaining>0)plan={...current.plan,inSeconds:remaining};
   }
   let trip=current;
-  if(!trip||trip.plan.need!==plan.need||trip.reduce!==reduce){
+  if(!trip||!sameTrip(trip.plan,plan)||trip.reduce!==reduce){
    if(plan.goal==='plaza'&&!squares){
     squares=new Map(Object.values(v.buildings).filter(b=>b.type==='plaza').map(b=>[key(b.x,b.y),0]));
    }
@@ -55,10 +74,12 @@ export function dayFrame(walkers,seconds,v,traffic,obstacles,day){
    // must keep their spot even when another resident changes shifts.
    const occupied=obstacles.filter(p=>p.id!==w.id).map(p=>[p.x,p.y]);
    for(const other of walkers){
-    if(other!==w&&other.daily)occupied.push(other.daily.points.at(-1));
+    if(other!==w&&other.daily&&!other.daily.plan?.inside)occupied.push(other.daily.points.at(-1));
    }
    const start=origin=>{
-    let leg=dailyTrip(v,w,origin,plan.goal,squares,occupied);
+    let leg=dailyTrip(v,w,origin,plan.goal,squares,plan.inside?null:occupied,plan.site);
+    // A call that cannot be reached becomes an ordinary shift at work.
+    if(!leg&&plan.goal==='site'){leg=dailyTrip(v,w,origin,'work',null,occupied);}
     if(!leg&&plan.goal==='plaza'){
      leg=dailyTrip(v,w,origin,'home',null,occupied);
      if(leg)leg.blocked=true;
@@ -91,8 +112,8 @@ export function dayFrame(walkers,seconds,v,traffic,obstacles,day){
 export function describeDay(p,work){
  if(!p?.plan)return null;
  const {need,goal,reason,next,inSeconds}=p.plan;
- const place=goal==='home'?'Nhà ở':goal==='plaza'?'Sân chung':work;
- const action=p.waiting?'Đợi qua cầu':p.walking?'Đang trên đường':activityNames[p.activity]||'Đang làm việc';
+ const place=goal==='home'?'Nhà ở':goal==='plaza'?'Sân chung':goal==='site'?'Trên đường làng':work;
+ const action=p.opacity===0?need==='sleep'?'Đang ngủ trong nhà':'Đang ở trong nhà':p.errand&&p.walking?'Đang gánh hàng':p.waiting?'Đợi qua cầu':p.walking?'Đang trên đường':activityNames[p.activity]||'Đang làm việc';
  const upcoming=inSeconds!=null?next+' sau '+inSeconds+' giây':'Tiếp theo · '+next;
  return {action,place,reason,next:upcoming,need};
 }

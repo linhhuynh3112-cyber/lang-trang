@@ -8,6 +8,7 @@ import {LAMP,rgb,rise,SKIN,WOOD,CLOTH} from './world-geometry.js';
 import {architecture,facing,groundZ} from './world-land.js';
 import {skits,patterns,palette} from './square-comedy.js';
 import {kiteDesign} from './kite.js';
+import {motion,guideMotions,posture,tools,shuttlecock,shoulderPole} from './work-mesh.js';
 
 const ink=0x302636,cream=0xffedbd,gold=0xffb632,wood=0x89503b;
 const uniforms={pupil:0x3284aa,trader:0xd65a42,farmer:0x438462};
@@ -122,6 +123,7 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  const scale=p.mam?1.24:mayor?1.13:child?.85:1;
  const part=mesh.part({p,tracked},p.x,p.y,z,angle,scale);
  const {box,round,contact}=part;
+ const kind=mayor||p.mam?null:guide?guideMotions[p.guide]:motion(p),pose=kind&&posture(kind,s.reduce?1:time,p);
  const walk=p.walking&&!s.reduce?Math.sin(p.phase||0)*.57:0;
  if(p.animal){animal({box},walk);return;}
  if(p.mam){mamMesh(part,p,skin,hair);return;}
@@ -136,7 +138,7 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  const coat=CLOTH+(shirt?rgb(shirt.ink):mayor?0x21677d:guide?[0xe65543,0x7165b5,0xda9327][p.guide]:uniforms[p.role]||0x457da5);
  const band=shirt?rgb(shirt.trim):motifInk[s.motif]||belts[s.period];
  const working=p.working&&!p.walking,beat=s.reduce?0:Math.sin(time*4+p.id);
- const bob=.019*Math.abs(walk)+(!s.reduce?.006*Math.sin(time*2+p.id):0);
+ const bob=.019*Math.abs(walk)+(!s.reduce?.006*Math.sin(time*2+p.id):0)+(pose?pose.hop-pose.drop:0);
  if(asleep){
   // A sleeping villager rests on a woven mat at the home waypoint.
   box(0,0,0,.91,.48,.061,wood);
@@ -152,9 +154,25 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  // During a stride only the recovering foot lifts. Keep the support
  // foot on the ground, and solve each leg back to its own hip.
  const drink=p.activity==='meal'||p.activity==='tea';
- const carrying=drink||working||p.crew||p.shipment||p.cartIcon;
+ const carrying=drink||working||p.errand&&s.period>=6||p.crew||p.shipment||p.cartIcon;
  const load=drink?.31+.06*beat:.29+.035*beat;
- for(const k of [-1,1]){
+ if(pose){
+  for(const k of [-1,1]){
+   if(pose.sit){box(k*.078,.13,.022,.105,.25,.09,0x43405d);box(k*.078,.25,.022,.105,.09,.075,wood);}
+   else{
+    // Bent knees come forward so the feet stay planted.
+    const lift=k>0&&pose.kick?.13*pose.kick:0,bend=.62*Math.min(1,pose.drop*7);
+    box(k*.075,0,pose.hop+lift*.4,.095,.105,Math.max(.05,.196+bob-pose.hop-lift*.4),0x43405d,.11,.11,lift?1.1*pose.kick:0);
+    if(bend)box(k*.075,.045,.05,.10,.10,.09,0x43405d);
+    box(k*.075,.02+lift*1.2,pose.hop+lift,.115,.15,.063,wood);
+   }
+   const [y,hand]=pose.hands[k<0?0:1],drop=.425+bob-hand,arm=Math.hypot(y,drop);
+   box(k*.157,0,.425+bob-arm,.085,.092,arm,coat,.09,.1,Math.atan2(y,drop));
+   box(k*.15,y,hand-.038,.082,.084,.085,skin);
+  }
+  tools(part,kind,s.reduce?1:time,p,pose,s);
+  if(kind==='shuttle')shuttlecock(part,p);
+ }else for(const k of [-1,1]){
   const step=.19*Math.sin(walk*k);
   const heel=p.walking&&!s.reduce?.056*Math.max(0,k*Math.cos(p.phase||0)):0;
   const leg=.196+bob-heel,len=Math.hypot(step,leg);
@@ -182,12 +200,13 @@ export function actorMesh(mesh,s,p,z,time,tracked){
   box(k*.077-.01,.162,.576+bob,.016,.008,.018,cream);
   box(k*.072,.144,.622+bob,.065,.019,.015,hair);
   box(k*.112,.148,.506+bob,.043,.017,.023,0xed8262);
-  if(s.race==='fairy')box(k*.196,-.109,.29,.19,.052,.24,0xffaed3,.086,.03);
-  if(['demon','beast','woodland'].includes(s.race))box(k*.153,0,.69,.091,.117,.152,s.race==='demon'?gold:hair,.026,.03);
+  if(s.race==='fairy')box(k*.196,-.109,.29+bob,.19,.052,.24,0xffaed3,.086,.03);
+  if(['demon','beast','woodland'].includes(s.race))box(k*.153,0,.69+bob,.091,.117,.152,s.race==='demon'?gold:hair,.026,.03);
  }
- if(hat||p.role==='farmer'||guide||s.period>=5){
+ const wet=s.weather.sky==='rain'&&!!pose;
+ if(hat||wet||p.role==='farmer'||guide||s.period>=5){
   const color=hat?rgb(hat.ink):guide?coat-CLOTH:s.period>=6?0x75d2df:0xf6bd61;
-  const conical=hat?hat.style===2:p.role==='farmer'&&s.period<5;
+  const conical=hat?hat.style===2:wet||p.role==='farmer'&&s.period<5;
   if(conical){
    round(0,0,.711+bob,.294,.294,.024,0x99582c,12);
    round(0,0,.81+bob,.189,.17,.014,0xffe293,12);
@@ -202,11 +221,13 @@ export function actorMesh(mesh,s,p,z,time,tracked){
   round(0,0,1.043+bob,.085,.004,.093,LAMP+gold,4);
  }
  if(bag)box(.183,.115,.205,.11,.11,.171,rgb(bag.ink));
- if(drink){
+ if(pose);
+ else if(p.errand&&p.walking&&s.period<6)shoulderPole(part,p,time,s,bob);
+ else if(drink){
   const tea=p.activity==='tea',h=load;
   round(0,.233,h,.069,tea?.081:.136,.111,tea?0x239769:cream);
   round(0,.233,h+.111,tea?.061:.11,.044,.038,tea?wood:gold);
- }else if(working||p.crew||p.shipment||p.cartIcon){
+ }else if(working||p.errand||p.crew||p.shipment||p.cartIcon){
   const y=.219,h=load;
   if(p.historical&&s.period>=6){
    box(0,y,h,.269,.082,.204,ink);
@@ -236,7 +257,8 @@ export function actorMesh(mesh,s,p,z,time,tracked){
   box(0,-.318,.09,.37,.258,.165,WOOD+wood);
   for(const k of [-1,1])box(k*.19,-.315,.01,.072,.209,.204,ink);
  }
- if(s.weather.sky==='rain'){
+ // Hands at work are busy: conical hats outside, umbrellas only on the road.
+ if(s.weather.sky==='rain'&&!pose){
   // Held high and small enough to leave faces and neighbours in view.
   box(.17,.1,.31,.022,.022,.76,wood);round(.06,-.04,1.02,.25,.04,.13,coat);
  }
