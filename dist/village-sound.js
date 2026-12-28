@@ -66,7 +66,7 @@ function channel(ctx){
 
 export function villageSound(current,changed){
  let ducked=false,mix=audioSettings(),ctx,noise,timer,clip,reading,unlocked=false,away=false;
- let sceneKey='',lastScene,pausing;
+ let sceneKey='',lastScene,pausing,ringing=0;
  let supported=!!(window.AudioContext||window.webkitAudioContext);
  const buses={},tracks={music:scoreBar,env:surroundings},next={},index={};
  const visible=()=>!away&&!document.hidden&&document.hasFocus();
@@ -156,6 +156,10 @@ export function villageSound(current,changed){
   if(!enabled('feedback')||!visible())return;
   unlocked=true;
   if(!wake())return;
+  const now=ctx.currentTime;
+  // A tap is quieter than anything it leads to, and never cuts a tune short.
+  if(kind==='tap'){if(now>=ringing)buses.feedback.at(now,pan)(560,300,0,.05,.034,'triangle');return;}
+  ringing=now+(kind==='festival'||kind==='cheer'?.8:.3);
   stop('feedback');
   const tone=buses.feedback.at(ctx.currentTime,pan),oops=kind==='oops';
   if(kind==='wheel'){tone(144,82,0,.13,.055,'triangle');tone(292,199,.06,.08,.032);return;}

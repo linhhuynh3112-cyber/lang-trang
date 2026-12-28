@@ -22,7 +22,7 @@ export function postEntry(home){
  return `<button type="button" data-act="post" class="${home?'fair-play post-launch':'post-invite'}">${total()===4?kite:swallow}<span>${home?'Bưu trạm Cánh Én':'Bưu trạm'}${total()?' '+total()+'/4':''}</span></button>`;
 }
 export function openPost(audio,scene){
- if(document.querySelector('.post'))return;
+ if(document.querySelector('dialog.post'))return;
  const modal=document.createElement('dialog');
  modal.className='post';modal.setAttribute('aria-label','Bưu trạm Cánh Én');
  document.body.append(modal);

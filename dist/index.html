@@ -10,6 +10,27 @@
   <meta name="apple-mobile-web-app-title" content="Làng Trạng">
   <title>Làng Trạng</title>
   <link rel="icon" sizes="32x32" href="./assets/trau-trang-32.png" type="image/png">
+  <link rel="preload" as="image" href="./assets/chao.webp">
+  <style>
+   html{background:#1fa3dd}
+   #chao{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center;color:#fff;background:radial-gradient(circle at 50% 42%,#7fdcff,#22b8ef 45%,#127fb4);font:800 17px/1.4 "Baloo 2","Trebuchet MS",system-ui,sans-serif}
+   #chao img{width:min(46vw,210px,34vh);height:auto;aspect-ratio:1;border-radius:50%;border:6px solid #fff1b6;box-shadow:0 8px 0 #0d5f88,0 16px 30px #06314955;animation:chao 1.5s ease-in-out infinite alternate}
+   #chao strong{font-size:clamp(38px,11vw,64px);line-height:1;color:#ffe45c;-webkit-text-stroke:7px #7c2f14;paint-order:stroke fill}
+   #chao span{display:block;width:min(62vw,260px);height:16px;border-radius:9px;border:3px solid #fff1b6;background:#0d5f88;overflow:hidden}
+   #chao i{display:block;height:100%;background:linear-gradient(#ffe961,#ffac16);transform-origin:0 0;transform:scaleX(.04);animation:cho 9s cubic-bezier(.1,.7,.3,1) forwards}
+   #chao p{margin:0;min-height:1.4em}
+   #chao button{min-height:48px;padding:8px 24px;border:0;border-radius:24px;background:#ffc53d;color:#5b2410;font:inherit;box-shadow:0 4px 0 #a45313}
+   @keyframes chao{to{transform:translateY(-10px)}}
+   @keyframes cho{to{transform:scaleX(.6)}}
+   @media(prefers-reduced-motion:reduce){#chao img{animation:none}}
+  </style>
+</head>
+<body>
+  <div id="chao" role="status"><img alt="" src="./assets/chao.webp" width="256" height="256"><strong>Làng Trạng</strong><span aria-hidden="true"><i></i></span><p>Đang mở cổng làng…</p></div>
+  <script>
+   function chaoStuck(){var box=document.getElementById('chao');if(!box||box.className)return;box.className='stuck';box.querySelector('p').textContent=navigator.onLine===false?'Máy đang mất mạng. Em kiểm tra rồi thử lại nhé.':'Chưa mở được cổng làng. Em thử lại nhé.';var b=document.createElement('button');b.type='button';b.textContent='Thử lại';b.onclick=function(){location.reload();};box.appendChild(b);}
+   window.chaoTimer=setTimeout(chaoStuck,30000);
+  </script>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./adventure-ui.css">
   <link rel="stylesheet" href="./development.css">
@@ -48,11 +69,10 @@
   <link rel="stylesheet" href="./station.css">
   <link rel="stylesheet" href="./folk.css">
   <link rel="stylesheet" href="./road.css">
-</head>
-<body>
+  <link rel="stylesheet" href="./touch.css">
   <div id="app"></div>
   <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
-  <noscript>Em hãy bật JavaScript trong trình duyệt để chơi Làng Trạng.</noscript>
-  <script type="module" src="./app.js"></script>
+  <noscript><style>#chao{display:none}</style>Em hãy bật JavaScript trong trình duyệt để chơi Làng Trạng.</noscript>
+  <script type="module" src="./app.js" onerror="chaoStuck()"></script>
 </body>
 </html>

@@ -36,14 +36,14 @@ try{for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]].filt
  const look=async(box,name)=>{for(const x of await p.locator(box).last().evaluate(el=>{const out=[];for(const b of [el,...el.querySelectorAll('.rd-body,.panel-body,.st-body')])if(b.scrollWidth>b.clientWidth+1)out.push('tràn ngang '+b.className);for(const b of el.querySelectorAll('button')){const r=b.getBoundingClientRect();if(r.width&&(r.width<43.5||r.height<43.5))out.push('nút nhỏ '+b.textContent.slice(0,16));if(b.scrollWidth>b.clientWidth+3)out.push('chữ tràn '+b.textContent.slice(0,16));}return out;}))odd.add(name+': '+x);};
  const act=(a,v)=>p.locator(`dialog[open] [data-act="${a}"]${v===undefined?'':`[data-value="${v}"]`}`).first().click();
  async function riddle(id,seed,hard,name){
-  await p.waitForSelector('.rd');await look('.rd',name);await shot(name);
-  for(const op of taps(id,seed,hard)){if(op[0]==='=')await p.fill('.rd [data-rd-input]',op.slice(1));else await p.locator(`.rd [data-rd="${op}"]`).click();}
-  await p.waitForSelector('.rd [data-rd=end]');await look('.rd',name+' xong');await shot(name+'-xong');await p.locator('.rd [data-rd=end]').click();
+  await p.waitForSelector('dialog.rd');await look('dialog.rd',name);await shot(name);
+  for(const op of taps(id,seed,hard)){if(op[0]==='=')await p.fill('dialog.rd [data-rd-input]',op.slice(1));else await p.locator(`dialog.rd [data-rd="${op}"]`).click();}
+  await p.waitForSelector('dialog.rd [data-rd=end]');await look('dialog.rd',name+' xong');await shot(name+'-xong');await p.locator('dialog.rd [data-rd=end]').click();
  }
  async function station(steps){
-  await p.waitForSelector('.st');const tap=k=>p.locator(`.st [data-st="${k}"]`).first().click(),on=async k=>{if(await p.locator(`.st [data-st="${k}"]`).first().getAttribute('aria-pressed')!=='true')await tap(k);};
-  for(const s of steps){const v=solution(s);await look('.st','bước '+s.type);
-   if(s.type==='choice')await tap('pick-'+v);else if(s.type==='input')await p.fill('.st [data-st-input]',v);else if(s.type==='order')for(const i of v)await tap('add-'+i);
+  await p.waitForSelector('dialog.st');const tap=k=>p.locator(`dialog.st [data-st="${k}"]`).first().click(),on=async k=>{if(await p.locator(`dialog.st [data-st="${k}"]`).first().getAttribute('aria-pressed')!=='true')await tap(k);};
+  for(const s of steps){const v=solution(s);await look('dialog.st','bước '+s.type);
+   if(s.type==='choice')await tap('pick-'+v);else if(s.type==='input')await p.fill('dialog.st [data-st-input]',v);else if(s.type==='order')for(const i of v)await tap('add-'+i);
    else if(s.type==='multi')for(const i of v)await tap((s.scene?'spot-':'tick-')+i);else if(s.type==='sort')for(const [i,b] of Object.entries(v)){await on('hold-'+i);await tap((s.scene?'spot-':'bin-')+b);}
    else if(s.type==='chart')for(const [i,n] of v.entries())for(let k=0;k<n/(s.step||1);k++)await tap('up-'+i);else if(s.type==='cut')for(const [i,[,d]] of s.bars.entries())for(let k=d;k<v[i];k+=d)await tap('more-'+i);else throw Error(s.type);
    await tap('check');await tap('next');}
@@ -55,7 +55,7 @@ try{for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]].filt
   assert.equal(nextStop(await save()).id,x.id);await p.waitForTimeout(150);
   if(x.kind==='riddle'){
    await act('road-go',x.id);
-   if(x.id==='hole'){await p.waitForSelector('.rd');await p.locator('.rd [data-rd=stone]').click();assert.match(await p.locator('.rd [role=status]').innerText(),/vỡ/);await p.locator('.rd [data-rd=small]').click();await p.locator('.rd [data-rd=undo]').click();await p.locator('.rd [data-rd=exit]').click();assert.equal((await save()).road,undefined);await act('road-go','hole');}
+   if(x.id==='hole'){await p.waitForSelector('dialog.rd');await p.locator('dialog.rd [data-rd=stone]').click();assert.match(await p.locator('dialog.rd [role=status]').innerText(),/vỡ/);await p.locator('dialog.rd [data-rd=small]').click();await p.locator('dialog.rd [data-rd=undo]').click();await p.locator('dialog.rd [data-rd=exit]').click();assert.equal((await save()).road,undefined);await act('road-go','hole');}
    await riddle(x.id,82,false,x.id);
    if(x.id==='hole'||x.id==='jugs'){
     await p.waitForSelector('.dino-page');await p.waitForTimeout(250);await look('.panel','Ba sừng');await shot('ba-sung-'+x.id);
@@ -65,7 +65,7 @@ try{for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]].filt
   }else if(x.kind==='exam'){
    // The daily limit is real. Tomorrow comes early for this check.
    if(x.n===2){assert.equal(await p.locator('[data-act=road-go]').count(),0);const s=await save();s.dino.care=5;await p.evaluate(([k,v])=>localStorage.setItem(k,v),[STORAGE_KEY,encodeSave(s)]);await p.reload();await p.waitForSelector('#scene');await p.locator('#goal [data-act=road]').click();}
-   const s=await save();await act('road-go',x.id);await p.waitForSelector('.st');await shot('thi-'+x.n);await station(paper(s,x.n));
+   const s=await save();await act('road-go',x.id);await p.waitForSelector('dialog.st');await shot('thi-'+x.n);await station(paper(s,x.n));
    await riddle(exams[x.n].final,82+x.n*101+(s.road?.tries||0),true,'cuối '+x.id);
    await p.waitForFunction(()=>/Đỗ rồi/.test(document.querySelector('.panel-toast')?.textContent||''));assert.equal((await save()).road.passed,x.n+1);
   }else{

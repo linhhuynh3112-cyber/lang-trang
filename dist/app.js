@@ -2,7 +2,9 @@ import {openGames,gameById,todayPicks,troupe,subjectNames} from './fest-list.js'
 import {readStars,totalStars,visited,giftsDue,claimGifts,finishNight} from './fest-ledger.js';
 import {dinoSpot} from './dino-mesh.js';
 import {festRoute} from './march-mesh.js';
-import {flyReward,askForSound} from './delight.js';
+import {liveDialogs,liveTaps,settle,buzz,canBuzz,buzzes,setBuzz} from './touch.js';
+import {liftSplash} from './splash.js';
+import {flyReward,askForSound,soundOpen,welcomeSound} from './delight.js';
 import {inWorkshop} from './wood.js';
 import {logo,item,motes,soundButton,toggleChimes} from './festival-art.js';
 import {explorationBook} from './exploration.js';
@@ -154,12 +156,15 @@ let worldForm={planet:'',terrain:'valley'};
 let setup={phase:0,planet:'earth',terrain:'valley',race:'woodland',gender:'female'};
 let toastTimer;
 let neighbourIndex=0,neighbourScene;
+// The title screen plays the village tune too, once sound is on.
+const porch={v:{planet:'earth',terrain:'valley',seed:82,buildings:{}},period:3,era:0,paused:true};
 const audio=villageSound(()=>{
- if(mode!=='game')return null;
+ if(mode!=='game')return mode==='setup'?porch:null;
  if(layer==='neighbour')return neighbourScene;
  return !layer||layer==='settings'?scene:null;
 },refreshAudio);
-const sound=audio.feedback;
+const sound=(kind,pan)=>{buzz(kind);audio.feedback(kind,pan);};
+liveDialogs();liveTaps(audio);
 let busy=false,visiting=0,previewItem=null;
 
 let trailTokens=[],trailMessage='';
@@ -278,7 +283,7 @@ function balance(wallet,compact=false){
 // The purse in the village answers once the child can see it again.
 let shownWallet;
 function celebrateGain(){
- if(dialog?.open||document.querySelector('.ft'))return;
+ if(dialog?.open||document.querySelector('dialog.ft'))return;
  if(shownWallet)for(const k of subjects)if(state.wallet[k]>shownWallet[k])document.querySelector('#wallet .'+k)?.classList.add('up');
  shownWallet={...state.wallet};
 }
@@ -304,6 +309,7 @@ function startScreen(action,value){
    <div class="sky-play">
     ${state?button('resume-village',item(0)+'Về làng của em','fair-play'):button('step',item(0)+'Bắt đầu xây làng','fair-play','1')}
     ${button('fest',item(5)+'Đại hội trò chơi','fair-play blue fest-home')}
+    ${soundOpen(audio)?button('sound-on',icon('sound')+'Bật nhạc và tiếng làng','sky-sound'):''}
     ${warning?'<p class="save-warning">'+escape(warning)+'</p>':''}
    </div>
    <div class="sky-foot">${button('saves',icon('book')+' Sổ lưu làng · Khôi phục','sky-save')}${offlinePanel()}</div>`:
@@ -317,7 +323,7 @@ function startScreen(action,value){
    <div class="gender"><span>Thị trưởng</span><div><button type="button" class="choice${setup.gender==='female'?' active':''}" data-act="gender" data-value="female"${selected(setup.gender==='female')}>Nữ</button><button type="button" class="choice${setup.gender==='male'?' active':''}" data-act="gender" data-value="male"${selected(setup.gender==='male')}>Nam</button></div></div>
    <div class="actions">${button('step','Quay lại','button secondary','1')}${button('start','Tạo làng','button primary')}</div>`;
  app.innerHTML=`<main class="setup-page ${p?'choosing':'sky'}"><section class="cover ${setup.planet}" aria-label="${art.name} · ${signs[setup.terrain]}"><div class="cover-note">${p?`${sphere(setup.planet)}<div><strong>${art.name}</strong><span>${art.story}</span></div>`:`<div class="village-stamp">${icon('leaf')} Làng Bên Suối</div>`}</div></section><section class="setup-content" aria-label="Thiết lập trò chơi">${content}</section></main><div class="toast" role="status"></div>`;
- motion();syncFullscreen();offline.refresh();
+ motion();syncFullscreen();offline.refresh();settle(app.querySelector(p?'.setup-content':'.sky-play'));
  if(action){
   const next=action==='step'?app.querySelector('.setup-content h2,.setup-content h1'):[...app.querySelectorAll('button[data-act]')].find(b=>b.dataset.act===action&&b.dataset.value===value);
   if(next?.matches('h1,h2'))next.tabIndex=-1;
@@ -447,7 +453,7 @@ function enterGame(){
   layer=null;scene.paused=false;scene.eventsPaused=false;highlightDock();audio.sync();
   document.querySelectorAll('#wallet .up').forEach(el=>el.classList.remove('up'));celebrateGain();
  });
- syncGame(true);
+ syncGame(true);settle(app.querySelector('main.game'));
  canvas.focus({preventScroll:true});
  askForSound(audio);
 }
@@ -779,7 +785,7 @@ let dinoSaid='';
 async function playRiddle(id,first,options={}){
  let code;
  try{code=await import('./riddle.js');}catch{toast('Chưa tải được câu đố. Kiểm tra mạng rồi thử lại nhé.','error');return;}
- if(document.querySelector('.rd'))return;
+ if(document.querySelector('dialog.rd'))return;
  code.openRiddle({id,seed:first?state.seed:Date.now(),audio,after:first?'Đi tiếp':'Về con đường',done:won=>{
   if(!won||!first)return;
   transact(s=>solveRiddle(s,id),()=>{
@@ -1178,13 +1184,13 @@ async function noteFair(){
  if(won.length)toast('Sao mới tính cho '+'kỳ '+inline(need.name)+': +'+won.map(k=>out.add[k]+' '+SUBJECTS[k].name).join(', ')+'.','success');
 }
 async function openFair(){
- if(document.querySelector('.ft'))return;
+ if(document.querySelector('dialog.ft'))return;
  let hub;
  try{hub=await fairCode();}
  catch{toast('Chưa tải được Đại hội. Kiểm tra mạng rồi thử lại nhé.','error');return;}
- if(document.querySelector('.ft')||dialog?.open)return;
+ if(document.querySelector('dialog.ft')||dialog?.open)return;
  const inside=mode==='game';
- if(inside){(await import('./fest-games.js')).countStars();await noteFair();if(document.querySelector('.ft')||dialog?.open)return;}
+ if(inside){(await import('./fest-games.js')).countStars();await noteFair();if(document.querySelector('dialog.ft')||dialog?.open)return;}
  hub.openFest({audio,scene:inside?scene:null,village:!inside?null:{
   state:()=>state,
   refresh:()=>noteFair(),
@@ -1196,7 +1202,7 @@ async function playFest(id){
  let code;
  try{code=await import('./fest-games.js');}
  catch{toast('Chưa tải được trò chơi. Kiểm tra mạng rồi thử lại nhé.','error');return;}
- if(!Object.hasOwn(gameById,id)||document.querySelector('.from-fest'))return;
+ if(!Object.hasOwn(gameById,id)||document.querySelector('dialog.from-fest'))return;
  code.countStars();if(mode==='game')await noteFair();
  const resume=async()=>{
   code.countStars();if(mode!=='game')return;
@@ -1613,6 +1619,7 @@ function audioPanel(){
    <span aria-hidden="true"></span>
   </div>`).join('')}
   <small role="status"></small>
+  ${canBuzz()?`<label class="mix-buzz"><input type="checkbox" id="buzz" ${buzzes()?'checked':''}> Rung nhẹ khi chạm</label>`:''}
  </section>`;
 }
 function refreshAudio(){
@@ -1737,6 +1744,7 @@ function openBook(group){
 const menuActions={
  'home-screen':()=>{location.hash='home';location.reload();},
  'resume-village':()=>{enterGame();mirror(state,true);},
+ 'sound-on':()=>{welcomeSound(audio);startScreen();app.querySelector('.fair-play')?.focus({preventScroll:true});},
  chimes:()=>{
   toggleChimes(audio);
   const b=app.querySelector('[data-act=chimes]');
@@ -2270,6 +2278,7 @@ app.addEventListener('input',e=>{
  if(input.name==='ribbon')updateCord(dialog);
  if(input.dataset.channel){audio.update(input.dataset.channel,'on',input.checked);return;}
  if(input.dataset.volume){audio.update(input.dataset.volume,'level',Number(input.value)/100);return;}
+ if(input.id==='buzz'){setBuzz(input.checked);return;}
  if(input.id==='reduce-field'){preferences.setItem('lang-motion',input.checked?'reduce':'auto');motion();return;}
  if(!input.dataset.model)return;
  const q=learn.result?.q??questionFrom(state);if(!q)return;
@@ -2363,3 +2372,4 @@ const home=location.hash==='#home';
 if(home)history.replaceState(null,'',location.pathname+location.search);
 if(state&&!home){enterGame();mirror(state,true);keepStorage();}else startScreen();
 offline.presentNotes();
+liftSplash(app);

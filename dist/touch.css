@@ -1,0 +1,22 @@
+/* The page behaves like a game board: no rubber band, no blue flash, no text selection. */
+html,body{overscroll-behavior:none}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,.family-report,.family-report *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
+button,summary,select,label,[role=button]{touch-action:manipulation}
+/* Individual properties add to whatever tilt or lift a button already has. */
+button:not(:disabled):not([aria-disabled=true]):active{scale:.965;transition:scale 60ms}
+button{transition:scale 140ms cubic-bezier(.3,1.7,.5,1)}
+.low-motion button:active{scale:1}
+.panel[open]::backdrop,.save-panel[open]::backdrop{animation:dim .2s ease-out}
+@keyframes dim{from{opacity:0}}
+.leaving{box-sizing:border-box}.leaving *,.leaving *::before,.leaving *::after{animation:none!important;transition:none!important}
+.leaving::backdrop{animation:undim .17s ease-in forwards!important}
+@keyframes undim{to{opacity:0}}
+.low-motion .panel[open]::backdrop{animation:none}
+@media(prefers-reduced-motion:reduce){.panel[open]::backdrop{animation:none}button:active{scale:1!important}}
+/* First visit: sound is offered where everybody looks, and never decides for the child. */
+.sky .sky-sound{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:6px 20px 6px 14px;border:2.5px solid #fff1b6;border-radius:26px;background:#073345e6;color:#fff;font:800 17px/1.2 var(--round);cursor:pointer}
+.sky .sky-sound .icon{width:24px;height:24px}
+@media(max-height:480px){.sky .sky-sound{min-height:44px;font-size:15px}}

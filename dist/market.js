@@ -31,7 +31,7 @@ export function marketEntry(home){
 const btn=(key,html,attrs='')=>`<button type="button" data-fm="${key}" ${attrs}>${html}</button>`;
 const prompts=['Chọn hàng theo thứ tự giỏ 1, 2, 3.','Chạm giỏ cần đổi rồi chọn món mới.','Chạm thuyền đúng màu cờ và số đèn.'];
 export function openMarket(audio,scene){
- if(document.querySelector('.fm'))return;
+ if(document.querySelector('dialog.fm'))return;
  const el=document.createElement('dialog');
  el.className='fm';el.setAttribute('aria-label','Chợ nổi');
  document.body.append(el);

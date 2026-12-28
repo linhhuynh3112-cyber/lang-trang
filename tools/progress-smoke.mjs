@@ -24,12 +24,12 @@ async function device(size,rows={}){
 }
 async function ready(p){await p.waitForSelector('#scene');await p.waitForTimeout(1200);const note=p.locator('dialog.game-update[open] button').last();if(await note.count())await note.click();}
 async function enter(p){if(!await p.locator('dialog.panel[open]').count())await p.locator('#goal [data-act]').first().click();const go=p.locator('dialog[open] [data-act=road-go]');await go.waitFor();await go.click();}
-const step=async p=>{await p.waitForSelector('.st .st-dots');return p.locator('.st .st-dots').getAttribute('aria-label');};
+const step=async p=>{await p.waitForSelector('dialog.st .st-dots');return p.locator('dialog.st .st-dots').getAttribute('aria-label');};
 async function answer(p,s,{next=true}={}){
- const tap=k=>p.locator(`.st [data-st="${k}"]`).first().click(),v=solution(s);
+ const tap=k=>p.locator(`dialog.st [data-st="${k}"]`).first().click(),v=solution(s);
  if(s.type==='choice')await tap('pick-'+v);else if(s.type==='input')await p.fill('.st [data-st-input]',v);else if(s.type==='order')for(const i of v)await tap('add-'+i);
  else if(s.type==='multi')for(const i of v)await tap((s.scene?'spot-':'tick-')+i);
- else if(s.type==='sort')for(const [i,b] of Object.entries(v)){if(await p.locator(`.st [data-st="hold-${i}"]`).first().getAttribute('aria-pressed')!=='true')await tap('hold-'+i);await tap((s.scene?'spot-':'bin-')+b);}
+ else if(s.type==='sort')for(const [i,b] of Object.entries(v)){if(await p.locator(`dialog.st [data-st="hold-${i}"]`).first().getAttribute('aria-pressed')!=='true')await tap('hold-'+i);await tap((s.scene?'spot-':'bin-')+b);}
  else throw Error(s.type);
  await tap('check');if(next)await tap('next');
 }
@@ -38,14 +38,14 @@ try{for(const size of [{width:390,height:844},{width:768,height:1024}]){
  const a=await device(size,{'lang-tram-bakery-v1':won([0,1,2,3,4,5,6]),'lang-tram-train-v1':won([0,1,2]),'lang-lan-v1-lit0':'1'});
  await enter(a);assert.equal(await step(a),`Bước 1 trên ${total}`);
  for(const s of steps.slice(0,3))await answer(a,s);
- await answer(a,steps[3],{next:false});await a.click('.st [data-st=home]');
+ await answer(a,steps[3],{next:false});await a.click('dialog.st [data-st=home]');
  await enter(a);assert.equal(await step(a),`Bước 5 trên ${total}`,'Để sau giữ đúng câu');
  await a.reload();await ready(a);await enter(a);assert.equal(await step(a),`Bước 5 trên ${total}`,'tải lại giữ đúng câu');
  for(const s of steps.slice(4))await answer(a,s);
- await a.waitForSelector('.rd');await a.reload();await ready(a);await enter(a);await a.waitForSelector('.rd');assert.equal(await a.locator('.st').count(),0,'bài đã xong vào thẳng câu đố cuối');
+ await a.waitForSelector('dialog.rd');await a.reload();await ready(a);await enter(a);await a.waitForSelector('dialog.rd');assert.equal(await a.locator('dialog.st').count(),0,'bài đã xong vào thẳng câu đố cuối');
  await a.click('.rd [data-rd=exit]');await a.keyboard.press('Escape');
  // Open the fair once so its summary counts the stars, then export.
- const fair=async p=>{await p.click('.fest-invite');await p.waitForSelector('.ft');const t=await p.locator('.ft').innerText();await p.locator('.ft header button').first().click();return /★ (\d+).*? · \d+\/(\d+) trò/.exec(t.replace(/\s+/g,' ')).slice(1).map(Number);};
+ const fair=async p=>{await p.click('.fest-invite');await p.waitForSelector('dialog.ft');const t=await p.locator('dialog.ft').innerText();await p.locator('dialog.ft header button').first().click();return /★ (\d+).*? · \d+\/(\d+) trò/.exec(t.replace(/\s+/g,' ')).slice(1).map(Number);};
  assert.deepEqual(await fair(a),[11,14]);
  await a.click('[data-act=settings]');await a.click('dialog [data-act=saves]');const wait=a.waitForEvent('download');await a.click('.save-panel [data-op=export]');
  const file=await (await wait).path(),data=decodeSave(readFileSync(file,'utf8'));assert.ok(Object.keys(data.games).length>=3);assert.equal(data.games['lang-bai-do-v1'],undefined);

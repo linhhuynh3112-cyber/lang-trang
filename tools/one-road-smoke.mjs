@@ -28,23 +28,23 @@ try{for(const [width,height] of [[390,844],[768,1024],[320,568],[844,390]]){
  const agree=async (text,n)=>{
   assert.ok((await p.locator('#goal .road-card strong').innerText()).includes(text),'bản đồ');await fits();await shot(n+'-ban-do');
   for(const [act,name] of [['quest','so'],['learn','luyen-tap']]){
-   await p.locator(`[data-act=${act}]:visible`).first().click();assert.ok((await p.locator('.road-lead h3').innerText()).includes(text),name);await fits();await shot(n+'-'+name);
+   await p.locator(`[data-act=${act}]:visible`).first().click();assert.ok((await p.locator('dialog .road-lead h3').innerText()).includes(text),name);await fits();await shot(n+'-'+name);
    await p.locator('dialog.panel [data-act=close]').click();
   }
  };
  await agree('Còn 2 bài Toán','1');
- await p.locator('[data-act=learn]:visible').first().click();assert.match(await p.locator('.study-route.math').innerText(),/Còn 2 bài/);assert.match(await p.locator('.study-route.vi').innerText(),/Đủ bài thi/);
- assert.equal(await p.locator('.fest-picks .fest-row').first().getAttribute('data-value'),'bakery');
+ await p.locator('[data-act=learn]:visible').first().click();assert.match(await p.locator('dialog .study-route.math').innerText(),/Còn 2 bài/);assert.match(await p.locator('dialog .study-route.vi').innerText(),/Đủ bài thi/);
+ assert.equal(await p.locator('dialog .fest-picks .fest-row').first().getAttribute('data-value'),'bakery');
  // Win one new star, then play the same stage again.
  for(let turn=0;turn<2;turn++){
-  await p.locator('.fest-row[data-value=bakery]').click();await p.waitForSelector('.st [data-st=stage-0]');await p.click('.st [data-st=stage-0]');
+  await p.locator('dialog .fest-row[data-value=bakery]').click();await p.waitForSelector('.st [data-st=stage-0]');await p.click('.st [data-st=stage-0]');
   for(const step of bakery.stages[0].build(dice(hash(['bakery','0',turn].join('|'))))){
    const v=solution(step),tap=k=>p.locator(`.st [data-st="${k}"]`).first().click();
    if(step.type==='choice')await tap('pick-'+v);else if(step.type==='input')await p.fill('.st [data-st-input]',v);else if(step.type==='cut'){for(const [i,[,d]] of step.bars.entries())for(let k=d;k<v[i];k+=d)await tap('more-'+i);}else throw Error(step.type);
    await tap('check');await tap('next');
   }
   await p.waitForSelector('.st-end');await p.click('.st [data-st=home]');await p.click('.st [data-st=exit]');
-  await p.waitForFunction(()=>/Còn 1 bài Toán/.test(document.querySelector('.road-lead h3')?.textContent));
+  await p.waitForFunction(()=>/Còn 1 bài Toán/.test(document.querySelector('dialog .road-lead h3')?.textContent));
   const now=await save();assert.equal(now.starred.math,1);assert.equal(now.counts.math,0);
  }
  await p.locator('dialog.panel [data-act=close]').click();await agree('Còn 1 bài Toán','2');
@@ -53,7 +53,7 @@ try{for(const [width,height] of [[390,844],[768,1024],[320,568],[844,390]]){
  const mid=await save();mid.worlds.earth.promise=Object.keys(mid.worlds.earth.buildings).find(k=>mid.worlds.earth.buildings[k].type==='school');
  await p.evaluate(([k,v])=>localStorage.setItem(k,v),[STORAGE_KEY,encodeSave(mid)]);await p.reload();await p.waitForSelector('#goal .map-side');
  assert.match(await p.locator('#goal .road-card').innerText(),/Còn 1 bài Toán/);assert.match(await p.locator('#goal .map-side').innerText(),/Đang dở/);await fits();await shot('dang-do');
- await p.click('#goal .road-card');assert.equal(await p.locator('.road-line').count(),1);await p.keyboard.press('Escape');
- await p.click('.mayor-open');assert.match(await p.locator('.rpg-id').innerText(),/Học trò/);
+ await p.click('#goal .road-card');assert.equal(await p.locator('dialog .road-line').count(),1);await p.keyboard.press('Escape');
+ await p.click('.mayor-open');assert.match(await p.locator('dialog .rpg-id').innerText(),/Học trò/);
  assert.deepEqual(errors,[]);console.log(width,height,'OK',root);await ctx.close();
 }}finally{await browser.close();server.close();}
