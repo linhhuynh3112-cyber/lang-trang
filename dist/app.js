@@ -172,6 +172,14 @@ const audio=villageSound(()=>{
 },refreshAudio);
 const sound=(kind,pan)=>{buzz(kind);audio.feedback(kind,pan);};
 liveDialogs();liveTaps(audio);liveSelects();
+// The fair and the lantern march have their own tune. Everything else that opens over
+// the village keeps the village tune, only softer. A story scene chooses for itself.
+let lastTheme='';
+new MutationObserver(()=>{
+ if(document.querySelector('dialog.tale'))return void(lastTheme='tale');
+ const now=document.querySelector('dialog.ft,.show-bar')?'hoi':document.querySelector('dialog[open]')?'soft':'';
+ if(now===lastTheme)return;lastTheme=now;audio.theme(now==='hoi'?'hoi':null,now==='soft');
+}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
 let busy=false,visiting=0,previewItem=null;
 
 let trailTokens=[],trailMessage='';
@@ -577,6 +585,7 @@ function storyBar(){
  const [big,small]=newsText();
  dialog.querySelector('.panel-inner')?.insertAdjacentHTML('beforeend','<section class="story-done" role="status"><strong>'+escape(big)+'</strong><small>'+escape(small)+'</small>'+button('story-next',lighting.length?'Xem truyện':'Việc tiếp theo','button primary')+'</section>');
 }
+const calm=()=>document.documentElement.classList.contains('low-motion');
 async function tellStory(){
  if(telling||mode!=='game'||!state||busy||plan||document.querySelector('dialog[open],.show-bar'))return;
  if(!earned.length&&!lighting.length&&!sceneNow(state))return;
@@ -585,7 +594,7 @@ async function tellStory(){
   if(earned.length){const [big,small]=newsText();earned=[];sound('good');toast(big+(small?'. '+small:'')+'.','success');}
   for(let x;(x=sceneNow(state))&&!document.querySelector('dialog[open]');){
    scene.paused=true;
-   await playScene({chapter:x.chapter,part:x.part,first:x.id==='mo-lua'});
+   await playScene({chapter:x.chapter,part:x.part,first:x.id==='mo-lua',audio,calm:calm()});
    await transact(s=>tellScene(s,x.id));
    if(!storyOf(state).told.includes(x.id))break;
    if(x.part==='close'){
@@ -1788,7 +1797,7 @@ function aboutPanel(){
  <h3>Sổ khám phá · Lớp 4</h3>
  <p>42 câu Toán, 20 câu Tiếng Việt, 16 câu A1 Movers và 6 câu thử sức <a target="_blank" rel="noopener noreferrer" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/format/">A2 Flyers</a>. Bài tiếng Anh luyện đọc và dùng từ, chưa đánh giá nghe và nói.</p>
  <p>16 câu đố phụ về Lịch sử, Địa lí, Khoa học và Công nghệ. Phần Công nghệ là tài liệu bổ sung, chưa đối chiếu sách gốc. Dấu và câu đang làm lưu trên trình duyệt này và đi theo tệp tải từ Sổ lưu làng.</p>
- <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li>Trống đồng trong cốt truyện: báo Đại biểu Nhân Dân, bài “Cận cảnh trống đồng Đông Sơn được đề nghị công nhận là Bảo vật quốc gia”.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li><li>Hình minh họa trong bài học: <a target="_blank" rel="noopener noreferrer" href="https://openmoji.org/">OpenMoji</a>, giấy phép <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>. Làng Trạng đã đổi màu và nét, dùng cùng giấy phép.</li></ul>
+ <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li>Giọng đọc truyện là giọng máy, tạo bằng <a target="_blank" rel="noopener noreferrer" href="https://github.com/pnnbao97/VieNeu-TTS">VieNeu-TTS</a>. Nhạc và tiếng động soạn riêng cho Làng Trạng.</li><li>Trống đồng trong cốt truyện: báo Đại biểu Nhân Dân, bài “Cận cảnh trống đồng Đông Sơn được đề nghị công nhận là Bảo vật quốc gia”.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li><li>Hình minh họa trong bài học: <a target="_blank" rel="noopener noreferrer" href="https://openmoji.org/">OpenMoji</a>, giấy phép <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>. Làng Trạng đã đổi màu và nét, dùng cùng giấy phép.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
 function resetPanel(){
@@ -1860,7 +1869,7 @@ function openBook(group){
 }
 const menuActions={
  'home-screen':()=>{location.hash='home';location.reload();},
- 'resume-village':()=>{enterGame();mirror(state,true);},
+ 'resume-village':()=>{if(soundOpen(audio))welcomeSound(audio);enterGame();mirror(state,true);},
  'sound-on':()=>{welcomeSound(audio);startScreen();app.querySelector('.fair-play')?.focus({preventScroll:true});},
  chimes:()=>{
   toggleChimes(audio);
@@ -2087,7 +2096,7 @@ const menuActions={
  buy:v=>transact(s=>buy(s,Number(v)),()=>{sound('good');renderDialog();toast('Đã cất món mới vào tủ đồ.','success');}),
  wear:v=>transact(s=>wear(s,Number(v)),()=>{previewItem=null;renderDialog();}),
 
- step:v=>{setup.phase=Number(v);startScreen('step',v);},
+ step:v=>{if(v==='1'&&soundOpen(audio))welcomeSound(audio);setup.phase=Number(v);startScreen('step',v);},
  planet:v=>{setup.planet=v;startScreen('planet',v);},
  terrain:v=>{setup.terrain=v;startScreen('terrain',v);},
  race:v=>{setup.race=v;startScreen('race',v);},
@@ -2207,7 +2216,8 @@ const menuActions={
  'check-update':()=>offline.check(),'open-update':()=>offline.openUpdate(),'install-game':()=>offline.install(),
  'story-tip':text=>{close();scene.recenter();toast(text);},
  'story-next':()=>{earned=[];close();setTimeout(tellStory,240);},
- tale:id=>{const c=storyBook.find(c=>id.endsWith('-'+c.id));if(c)playScene({chapter:c,part:id.startsWith('mo-')?'open':'close'});},
+ 'task-voice':id=>{audio.tell('viec-'+id);},
+ tale:id=>{const c=storyBook.find(c=>id.endsWith('-'+c.id));if(c)playScene({chapter:c,part:id.startsWith('mo-')?'open':'close',audio,calm:calm()});},
  village:()=>show('village'),quest:()=>show('quest'),world:()=>show('world'),settings:()=>show('settings'),'notice-on':()=>notices.on(),'notice-off':()=>notices.off(),'notice-try':()=>notices.test(),about:()=>show('about'),reset:()=>show('reset'),
  coordinates:()=>show('coordinates'),close:()=>close(),filter:v=>{filter=v;renderDialog();},
  'build-see':seeBuilding,
