@@ -42,7 +42,7 @@ export function startWorld(s){
  if(!gpu)return null;
  s.canvas.before(canvas);
  const moving=new Mesh(65536);
- let land,view,cache,lost=false;
+ let land,view,cache,lost=false,plain=false;
  canvas.addEventListener('webglcontextlost',()=>{lost=true;});
  function draw(people,following,clock,light){
   if(lost)return false;
@@ -74,10 +74,14 @@ export function startWorld(s){
    const distance=([x,y])=>(x-s.cx)**2+(y-s.cy)**2;
    land.lights.slice().sort((a,b)=>distance(a)-distance(b)).slice(0,6).forEach((xy,i)=>lamps.set(xy,i*2));
   }
+  // Once a phone has had to slow down, the lines stay off, or they would flicker on and off.
+  if(s.renderScale<1&&s.requestedMode!=='detail')plain=true;else if(s.requestedMode==='detail')plain=false;
   const selection=s.selected||s.hover;
   const sun=[light.dx+2*light.dy,2*light.dy-light.dx];
   return gpu.render(land,moving,view,{time,lamps,earth,
    detail:s.renderScale<1||s.reduce?0:Math.min(1,Math.max(0,(u-55)/43)),
+   // Lines thin out in the overview, and leave altogether on a phone that is struggling.
+   ink:plain?null:{width:Math.max(1,Math.min(1.6,density*.72)),line:.82*Math.min(1,Math.max(0,(u-34)/30)),bloom:s.reduce||s.pinching?0:.55},
    night:light.lamps,shadow:light.alpha,range:s.v.radius,sun},
    selection?land.indexes.get(key(selection.x,selection.y)):-1);
  }
