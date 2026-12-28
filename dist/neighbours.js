@@ -7,8 +7,9 @@ export const teams=[
  {name:'Làng Cánh Đèn',mayor:'Hương Đêm',race:'fairy',gender:'female',terrain:'valley',banner:'story-1-0',sign:'leaf',colour:'#4e7c63',landmark:'greenhouse',greeting:'Chúng mình thay nhau giải bài dưới giàn đèn hoa. Hôm nay em cùng thi chứ?',finish:'Đội Cánh Đèn giương cao lá cờ hội.'}
 ];
 export const rounds=5;
-export function visitingVillage(s,index){
- const team=teams[index],seed=hash(s.seed+'-lang-ban-'+index);
+const grown=['garden','school','path','house','market','house','workshop','path','house','library','pond','house'];
+export function visitingVillage(s,index,level=1,team=teams[index]){
+ const seed=hash(s.seed+'-lang-ban-'+index);
  const village=makeVillage(s.origin,team.terrain,seed);
  const rng=random(seed),choices=[];
  for(let x=-4;x<=3;x++)for(let y=-3;y<=3;y++){
@@ -16,8 +17,8 @@ export function visitingVillage(s,index){
   if(!village.buildings[k]&&!t.wet&&!(t.vegetation&&Math.abs(x)+Math.abs(y)>5))choices.push({x,y,k,order:Math.abs(x+1)+Math.abs(y)+rng()*3});
  }
  choices.sort((a,b)=>a.order-b.order);
- for(const [n,type] of [team.landmark,'house','path','house','plaza'].entries()){
-  const spot=choices[n];if(spot)village.buildings[spot.k]={type,x:spot.x,y:spot.y,level:n===0?2:1};
+ for(const [n,type] of [team.landmark,'house','path','house','plaza',...grown.slice(0,Math.max(0,level-1))].entries()){
+  const spot=choices[n];if(spot)village.buildings[spot.k]={type,x:spot.x,y:spot.y,level:n===0?Math.min(3,1+Math.ceil(level/4)):1};
  }
  return village;
 }

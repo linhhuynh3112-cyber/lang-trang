@@ -48,7 +48,7 @@ import {buildProgress,cropStage,harvestSize,tend,barter} from './village-work.js
 import {calendar,finishFair,shareBread} from './seasonal-fairs.js';
 import {seasonPanel} from './season-view.js';
 import {fairPanel,fairDecision,fieldJob} from './flower-fair.js';
-import {recordDay,weekHistory} from './village-history.js';
+import {dayKey,recordDay,weekHistory} from './village-history.js';
 import {duoRound,finishDuo} from './lantern-duo.js';
 import {developmentPanel,paintStages} from './development.js';
 
@@ -120,6 +120,8 @@ import {burst as throwPaper,pop} from './juice.js';
 import {actor} from './cast-art.js';
 import {heroLevel,heroCalls,caseOpen,learnCraft,nameHero,settleCase,caseNow,quicken,heroName,crafts as heroCrafts,pointsLeft} from './hero.js';
 import {heroPanel,casePanel,medal} from './hero-view.js';
+import {rivals,turnWeek,weekDue,ourRank,news as riverNews,villageLevel,racePays,finishRace} from './region.js';
+import {regionPanel,rivalIntro,duelLine} from './region-view.js';
 
 const app=document.querySelector('#app'),announce=document.querySelector('#announce');
 const subjects=Object.keys(SUBJECTS);
@@ -361,7 +363,7 @@ function enterGame(){
  app.innerHTML=`<main class="game">
   <canvas id="scene" tabindex="0" aria-label="Bản đồ xây làng. Chụm hoặc tách hai ngón để thu nhỏ hoặc phóng to. Em dùng các phím mũi tên để di chuyển và nhấn Enter để chọn ô giữa. Khi theo dấu, nhấn Enter để quan sát. Nhấn Escape để dừng quan sát hoặc hủy quy hoạch."></canvas>
   ${dock(button)}
-  ${button('fest',item(5)+'<span>Đại hội</span>','fest-invite')}
+  ${button('fest',item(5)+'<span>Đại hội</span>','fest-invite')}${button('region','<svg viewBox="0 0 40 40" aria-hidden="true" stroke="#2b211c" stroke-width="3" stroke-linejoin="round"><path d="M9 3v35" stroke-width="4"/><path d="M10 5h27l-7 9 7 9H10z" fill="#f2b632"/></svg><span>Tám làng</span>','region-flag')}
   <header class="hud"><div class="village-head"></div><div class="hud-right"><div id="wallet"></div>${round('settings','settings','Cài đặt')}</div><section id="goal" aria-label="Việc cần làm"></section></header>
   <aside id="life-notice" aria-live="polite"></aside>
   <div class="map-actions" role="group" aria-label="Điều khiển bản đồ">
@@ -529,7 +531,7 @@ function syncGame(reset){
  }
  storyGoal();
  document.querySelector('#goal').insertAdjacentHTML('beforeend',button('adviser',icon('people')+' Trợ lý Mây','map-adviser'));
- syncFest();
+ syncFest();syncRegion();
  // Parts of the village the story has not reached yet stay out of sight.
  scene.hushCart=!isOpen(state,'cart');scene.hushGuides=!isOpen(state,'tales');scene.hushWild=!isOpen(state,'wild');
  hideLocked(app.querySelector('main.game'));
@@ -598,14 +600,55 @@ async function levelMoment(){
  setTimeout(()=>document.querySelector('dialog.moment')&&teu.say('cap'),1500);
  await moment({kicker:name?'Thị trưởng '+name:'Thị trưởng của làng',title:'Lên cấp '+level+'!',line:free>0?'Em có '+free+' điểm để học nghề. Mở ảnh em ở góc trên nhé.':'Cả làng nhìn em mà vui.',burst:'cap',art:'<div class="hero-pic">'+mayorPortrait()+medal(level)+'</div>'});
 }
+// ---- The river region -------------------------------------------------------------
+let weekEnd=null,lastRank=0,noteAt=0,toldNews='';
+function keepWeek(){
+ if(mode!=='game'||busy||!isOpen(state,'region')||!weekDue(state)||document.querySelector('dialog[open]'))return;
+ lastRank=0;transact(s=>{const r=turnWeek(s);return r?{week:r}:undefined;},r=>{if(r?.week){weekEnd=r.week;tellStory();}syncRegion();});
+}
+async function weekMoment(){
+ const w=weekEnd;weekEnd=null;scene.paused=true;audio.feedback(w.flag?'cap':'good');
+ const c={vang:'#ffd45e',bac:'#dfe5e6',dong:'#d99a5b'}[w.flag]||'#fff3d6';
+ await moment({kicker:'Hết phiên hội tuần',title:w.rank===1?'Làng em đứng đầu tám làng!':'Làng em về hạng '+w.rank,line:'Em góp '+w.points+' điểm. Quà của phiên hội: mỗi loại tài nguyên thêm '+w.gift+'.',art:'<div class="week-prize"><svg viewBox="0 0 200 200" fill="none" stroke="#2b211c" stroke-width="7" stroke-linejoin="round"><path d="M46 14v176" stroke-width="12"/><path d="M50 24h128l-30 38 30 38H50z" fill="'+c+'"/><text x="104" y="80" text-anchor="middle" font-size="52" font-weight="900" fill="#c33d27" stroke="none">'+w.rank+'</text></svg></div>'});
+}
+function syncRegion(){
+ const flag=document.querySelector('.region-flag');if(!flag)return;
+ const open=isOpen(state,'region');flag.hidden=!open;if(!open||!state.region||weekDue(state))return;
+ const rank=ourRank(state);flag.querySelector('span').textContent='Hạng '+rank;flag.setAttribute('aria-label','Tám làng ven sông. Làng em đang hạng '+rank);
+ if(lastRank&&rank!==lastRank&&!document.querySelector('dialog[open]')){const up=rank<lastRank;noteFromRiver({colour:'#c33d27',text:up?'Làng em vươn lên hạng '+rank+'!':'Làng em vừa bị vượt, giờ đứng hạng '+rank+'.'});teu.say(up?'teu-dau-1':'teu-dau-2',{mood:up?'vui':'ngac'});if(up)audio.feedback('coin');}
+ if(!document.querySelector('dialog[open]')||!lastRank)lastRank=rank;
+}
+// A slip of paper with news from the other villages. A tap opens the region.
+function noteFromRiver({colour,text}){
+ document.querySelector('.region-note')?.remove();
+ const b=document.createElement('button');b.type='button';b.className='region-note';b.dataset.act='region';b.style.setProperty('--c',colour);b.textContent=text;
+ document.querySelector('main.game')?.append(b);noteAt=Date.now();
+ setTimeout(()=>{b.classList.add('gone');setTimeout(()=>b.remove(),320);},6500);
+}
+function riverTick(){
+ if(mode!=='game'||document.hidden||!state)return;
+ keepWeek();syncRegion();
+ if(!state.region||!isOpen(state,'region')||telling||plan||picked||document.querySelector('dialog[open],.show-bar,.region-note,.teu-pop')||Date.now()-noteAt<150000)return;
+ const duel=duelLine(state,new Date()),day=dayKey(new Date()),key='lang-thach-'+state.seed;
+ if(duel&&preferences.getItem(key)!==day){preferences.setItem(key,day);noteFromRiver({colour:rivals[duel.i].colour,text:duel.text+' Chạm để xem.'});audio.feedback('tung2');teu.say('teu-dau-0');return;}
+ const n=riverNews(state,new Date(),1)[0];if(n&&n.text!==toldNews){toldNews=n.text;noteFromRiver({colour:rivals[n.team].colour,text:n.text});audio.feedback('page');}
+}
+setInterval(riverTick,20000);
+function openRegion(){if(!state.region)return void transact(s=>{turnWeek(s);},()=>{syncRegion();show('region');});show('region');}
+async function raceWith(i){
+ const [{openRace}]=await Promise.all([import('./race.js')]);
+ close();await openRace({team:i,seed:Math.floor(Math.random()*1e9),ease:state.region.ease,pays:racePays(state,i),audio,finish:won=>new Promise(ok=>transact(s=>finishRace(s,i,won),r=>ok(r)).then(()=>ok({points:0})))});
+ if(mode==='game')show('region');
+}
 const calm=()=>document.documentElement.classList.contains('low-motion');
 async function tellStory(){
  if(telling||mode!=='game'||!state||busy||plan||document.querySelector('dialog[open],.show-bar'))return;
- if(!earned.length&&!lighting.length&&!risen&&!sceneNow(state))return;
+ if(!earned.length&&!lighting.length&&!risen&&!weekEnd&&!sceneNow(state))return;
  telling=true;
  try{
   if(earned.length){const [big,small]=newsText();const gave=earned.some(x=>x.title);earned=[];if(gave&&!risen){buzz('good');teu.done();}else if(!risen)sound('good');toast(big+(small?'. '+small:'')+'.','success');}
   if(risen)await levelMoment();
+  if(weekEnd)await weekMoment();
   for(let x;(x=sceneNow(state))&&!document.querySelector('dialog[open]');){
    scene.paused=true;
    await playScene({chapter:x.chapter,part:x.part,first:x.id==='mo-lua',audio,calm:calm()});
@@ -719,6 +762,7 @@ function renderDialog(fromStep){
   space:()=>spacePanel(state,button,sphere,flight),
   seasons:seasonalView,
   kite:()=>kitePanel(state,button),
+  region:()=>regionPanel(state,button),
   hero:()=>heroPanel(state,button,mayorPortrait(),renaming),case:()=>casePanel(state,button,verdict),
   seeds:()=>seedPanel(state,button,sphere),
   nature:()=>notebook(activeVillage(state),button),
@@ -737,7 +781,7 @@ function renderDialog(fromStep){
  if(layer==='neighbour'){
   const canvas=dialog.querySelector('.visiting-map');
   neighbourScene=new Scene(canvas,()=>{},scene.budget.mode);neighbourScene.guestView=true;
-  neighbourScene.use(visitingVillage(state,neighbourIndex),teams[neighbourIndex].race,true,state.era,scene.period,scene.motif);
+  neighbourScene.use(visitingVillage(state,neighbourIndex,state.region?villageLevel(state,neighbourIndex):1,rivals[neighbourIndex]),rivals[neighbourIndex].race,true,state.era,scene.period,scene.motif);
   neighbourScene.zoom=1;neighbourScene.storyIndex=neighbourIndex*3;
   const turn=dialog.querySelector('[data-act=neighbour-turn]');
   neighbourScene.onGraphics=active=>{turn.hidden=!active;};
@@ -1691,17 +1735,17 @@ function scorePanel(){
  <h3 class="journal-subhead">Ghé thăm làng bạn</h3><div class="neighbour-grid">${teams.map((team,i)=>`<button type="button" data-act="visit-neighbour" data-value="${i}" style="--ink-team:${team.colour};--village-art:url('./assets/${team.banner}.webp')">${portrait(team.race,team.gender)}<strong>${team.name}</strong><small>${TERRAINS[team.terrain].name} · ${RACES[team.race].name}</small></button>`).join('')}</div>`};
 }
 function neighbourPanel(){
- const team=teams[neighbourIndex];
- return {title:team.name,glyph:team.sign,style:'wide field-journal',body:`
- <div class="neighbour-intro">${portrait(team.race,team.gender)}<div><strong>Thị trưởng ${team.mayor}</strong><p>“${team.greeting}”</p></div></div>
+ const team=rivals[neighbourIndex],river=state.region&&isOpen(state,'region');
+ return {title:team.name,glyph:team.sign||'flag',style:'wide field-journal',body:`
+ ${river?rivalIntro(state,neighbourIndex,button,portrait(team.race,team.gender)):`<div class="neighbour-intro">${portrait(team.race,team.gender)}<div><strong>Thị trưởng ${team.mayor}</strong><p>“${team.greeting}”</p></div></div>`}
  <div class="guest-map"><canvas class="visiting-map" aria-label="Toàn cảnh ${team.name}, kéo để xem quanh làng" tabindex="0"></canvas></div>
- <div class="meet-actions">${button('neighbours','Về sân hội','button primary')}${round('neighbour-out','minus','Thu nhỏ làng bạn')}${round('neighbour-in','plus','Phóng to làng bạn')}${round('neighbour-turn','turn','Xoay làng bạn')}<small id="neighbour-weather"></small></div>`};
+ <div class="meet-actions">${button(river?'region':'neighbours',river?'Về bản đồ vùng':'Về sân hội','button '+(river?'secondary':'primary'))}${round('neighbour-out','minus','Thu nhỏ làng bạn')}${round('neighbour-in','plus','Phóng to làng bạn')}${round('neighbour-turn','turn','Xoay làng bạn')}<small id="neighbour-weather"></small></div>`};
 }
 
 function worldPanel(){
  const v=activeVillage(state),newPrice=expansionPrice(v);
  return {title:'Bản đồ hành tinh',caption:'Các làng dùng chung Vàng, Năng lượng và Điểm ngoại giao.',glyph:'planet',style:'wide map-panel',body:`
- <div class="meet-link"><div>${icon('flag')} <strong>Hội làng láng giềng</strong></div>${button('neighbours','Thăm làng & thi tài','button secondary')}</div>
+ <div class="meet-link"><div>${icon('flag')} <strong>Tám làng ven sông</strong></div>${button('region','Xem bảng & đua thuyền','button secondary')}</div>
  <div class="meet-link"><div>${icon('rocket')} <strong>Giao thương vũ trụ</strong></div>${button('space','Bến tàu vũ trụ','button primary')}</div>
  <div class="drum-stage">${drum()}<div class="planet-stage">${Object.entries(PLANETS).map(([p,x])=>{
   const w=state.worlds[p],reason=planetAvailability(state,p);
@@ -2103,6 +2147,7 @@ const menuActions={
  'begin-cup':v=>transact(s=>beginCup(s,Number(v)),()=>show('neighbours')),
  'cup-study':()=>{const turn=state.cup?.marks.length??0;ask(state.pending?.subject??subjects[turn%subjects.length]);},
  journal:()=>show('journal'),
+ region:openRegion,'region-home':()=>{close();scene.recenter();},'region-visit':v=>{neighbourIndex=Number(v);show('neighbour');},'region-race':v=>raceWith(Number(v)),
  hero:()=>{renaming=false;verdict=null;show('hero');},
  'hero-rename':()=>{renaming=true;renderDialog();dialog.querySelector('#hero-name')?.focus();},
  'hero-name':()=>{const typed=dialog.querySelector('#hero-name')?.value;transact(s=>nameHero(s,typed),()=>{renaming=false;renderDialog();sound('good');toast('Chào thị trưởng '+heroName(state)+'!','success');});},
