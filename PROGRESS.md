@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="duong-trang-99"></a>
+## 28/12 · Mục 99 · [Đường thành Trạng](docs/99/README.md) · 1.4.0
+
+Nhánh `claude/duong-trang` từ 9cfadcb. Bảy câu đố thao tác của Trạng Cóc, ba khoa thi, lễ vinh quy, khủng long Ba sừng, bốn làng nghề, Đại hội mở dần từ tám trò. 561/561, đi trọn đường ở bốn khổ. Ba trường lưu mới và phần thưởng thi, chăm cần duyệt riêng, xem phiếu. Chưa thử máy thật hoặc quan sát trẻ.
+
 <a id="lang-co-nghe-98"></a>
 ## 28/12 · Mục 98 · [Làng có nghề, có nét](docs/98/README.md) · 1.3.0
 

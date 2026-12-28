@@ -1,6 +1,6 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='dd02fa43b772ec6f';
-const release={"version":"1.3.0","date":"2026-12-28","title":"Làng có nghề, có nét","changes":["Mỗi loại nhà có dáng riêng theo từng thời kỳ, từ nhà sàn, đình ngói đến vòm trên Mặt Trăng và tháp đất Sao Hỏa.","Làng em, Xây dựng, Luyện tập, Sổ thị trưởng và Bản đồ có giao diện mới theo nét tranh khắc gỗ.","Bấm vào cư dân, chọn Phụ một tay để làm ba câu ngắn, nhận quà và 6 xu tiền công.","Mở sạp hàng ở Làng em: nhập hàng, đặt giá, tính lãi lỗ rồi chia tiền vào hũ tiêu, để dành và sẻ chia."]};
+const version='f73f891718f7b36b';
+const release={"version":"1.4.0","date":"2026-12-28","title":"Đường thành Trạng","changes":["Trạng Cóc thách em bảy câu đố giải bằng cách thử trên đồ vật: lấy trứng dưới hố, đong nước, cân khủng long, chở đò.","Ấp quả trứng lạ, nuôi Ba sừng lớn lên, dạy nó nghe lệnh rồi xem nó kéo cày trong làng.","Đi từ học trò qua thi Hương, thi Hội, thi Đình, rồi cưỡi Ba sừng về làng trong lễ vinh quy.","Chọn nghề gốm, lụa, tranh hoặc nón cho làng: trước nhà, sạp hàng và đêm rước đều đổi theo.","Đại hội mở đầu bằng tám trò. Có thêm sao thì trò mới mở dần. Trò em đã có sao vẫn còn nguyên."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
  "advanced-math.js": "sha256-Mk+dGhXPFQfT23FXuN+3QFMwCtmfMnjhnIzawng2LKc=",
@@ -636,7 +636,7 @@ const assets={
  "rail-grade4.js": "sha256-XrwKwAd+wGb/7HW+8SG3QkkamF8Flow5b4z151R3Tdc=",
  "rail.js": "sha256-4zlDmWqnLYr7dfPKNmMcd0sDfCHTaz5iXPCxqL6fBdA=",
  "reading-grade4.js": "sha256-SbsjqFOFlObE2eN+SgvFpcfKfxU51efghcbfXSxSaro=",
- "releases.js": "sha256-qjg1l+jk0Nbf/GUea1XXlWPEepv/3lmQinHgzVUWRSs=",
+ "releases.js": "sha256-BI+HIxSW8my1IaKQkUSATaszXGgmHJR4etCFjqu+FS0=",
  "rescue-art.js": "sha256-lCouhjN5QoEuriBmKejeWbAOVPUG/eROCm5c610DPdg=",
  "rescue-game.js": "sha256-17E4Lrzivw5fiOSvFsL3CETUaNxVsnOQkAEnSFZQuy0=",
  "rescue-grade4.js": "sha256-HrTRzbBZYqDG6kUrYnOcq0rA66XB4nTGdXZUUsQUawA=",
@@ -653,7 +653,7 @@ const assets={
  "river-lights.js": "sha256-jy6Els+Wqo1BcU0nrjbAsdmifk+KTe9pkhBwdchiA+c=",
  "riverside.js": "sha256-KdINjWpYH4Kw927v2xm8oJrjL6csy0mJOkXiu+BvSeo=",
  "road-rules.js": "sha256-UI1YmVDuxFC3thsvOC9rGzhbhr3xtvkvn3LAJ7KjKhM=",
- "road.css": "sha256-lrP0cpsFnYDLPFeGPIeAuniG77J9hZpN28YqWYJuIyw=",
+ "road.css": "sha256-r5xF/LSydXC5a22+LipJ8o5yyFohxtx+qpKKyMx7YQs=",
  "road.js": "sha256-mYGyA9q/5odaJtde01ZlBkZMqZSv9sZcJxU6r3KTvGE=",
  "ruler.js": "sha256-IKuBQFYmeTGdlGMYSxnM5a9hjJXCHIFuy0VsDjh7GTs=",
  "ruoc-art.js": "sha256-8PNbHj6FfHGLTDsK8hFeZRvMF1k2EmJ2o1JfbS5PbCg=",

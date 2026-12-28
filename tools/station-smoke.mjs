@@ -33,7 +33,7 @@ try{
   const p=await ctx.newPage(),errors=[],odd=new Set();
   p.on('pageerror',e=>errors.push(e.stack));
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});if(process.env.LOUD)p.on('console',m=>console.log(m.text()));
-  await p.goto(url);await p.waitForSelector('[data-act=fest]');
+  await p.goto(url);await p.waitForSelector('[data-act=fest]');await p.evaluate(()=>localStorage.setItem('lang-mo-het-tro-v1','1'));
   if(width===390){
    await p.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return !!r?.active;});
    await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);await p.waitForSelector('[data-act=fest]');await p.waitForTimeout(800);await ctx.setOffline(true);
