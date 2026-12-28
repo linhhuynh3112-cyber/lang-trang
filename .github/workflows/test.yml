@@ -2,6 +2,11 @@ name: Game tests
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+# Merging several pull requests in a row starts several runs. Only the newest commit of
+# a branch may finish, so an older version can never push the latest one out of the queue.
+concurrency:
+  group: game-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
