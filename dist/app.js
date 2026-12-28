@@ -120,7 +120,7 @@ import {burst as throwPaper,pop} from './juice.js';
 import {actor} from './cast-art.js';
 import {heroLevel,heroCalls,caseOpen,learnCraft,nameHero,settleCase,caseNow,quicken,heroName,crafts as heroCrafts,pointsLeft} from './hero.js';
 import {heroPanel,casePanel,medal} from './hero-view.js';
-import {rivals,turnWeek,weekDue,ourRank,news as riverNews,villageLevel,racePays,finishRace} from './region.js';
+import {rivals,turnWeek,weekDue,ourRank,ourPoints,notePlay,chase,news as riverNews,villageLevel,racePays,finishRace} from './region.js';
 import {regionPanel,rivalIntro,duelLine} from './region-view.js';
 
 const app=document.querySelector('#app'),announce=document.querySelector('#announce');
@@ -284,7 +284,7 @@ async function transact(change,onDone=()=>{}){
     if(checkEra(draft)){const more=noteStory(draft);news.tasks.push(...more.tasks);news.chapters.push(...more.chapters);}
     news.doors=doorsBetween(current,draft);
     const grown=heroLevel(draft);if(grown>heroLevel(current))news.level=grown;
-    recordDay(current,draft);
+    recordDay(current,draft);notePlay(current,draft);
     draft.rev=current.rev+1;
     persist(draft,expected);
    }
@@ -614,9 +614,12 @@ async function weekMoment(){
 function syncRegion(){
  const flag=document.querySelector('.region-flag');if(!flag)return;
  const open=isOpen(state,'region');flag.hidden=!open;if(!open||!state.region||weekDue(state))return;
- const rank=ourRank(state);flag.querySelector('span').textContent='Hạng '+rank;flag.setAttribute('aria-label','Tám làng ven sông. Làng em đang hạng '+rank);
- if(lastRank&&rank!==lastRank&&!document.querySelector('dialog[open]')){const up=rank<lastRank;noteFromRiver({colour:'#c33d27',text:up?'Làng em vươn lên hạng '+rank+'!':'Làng em vừa bị vượt, giờ đứng hạng '+rank+'.'});teu.say(up?'teu-dau-1':'teu-dau-2',{mood:up?'vui':'ngac'});if(up)audio.feedback('coin');}
- if(!document.querySelector('dialog[open]')||!lastRank)lastRank=rank;
+ // Before the first points of a week there is no rank to feel bad about.
+ const rank=ourPoints(state)?ourRank(state):0;flag.querySelector('span').textContent=rank?'Hạng '+rank:'Tám làng';flag.setAttribute('aria-label','Tám làng ven sông. '+(rank?'Làng em đang hạng '+rank:'Các làng đang chờ em'));
+ if(document.querySelector('dialog[open]')&&lastRank)return;
+ // Only good news is announced. Being passed is there to see for whoever looks.
+ if(lastRank&&rank&&rank<lastRank){noteFromRiver({colour:'#c33d27',text:'Làng em vươn lên hạng '+rank+'!'});teu.say('teu-dau-1');audio.feedback('coin');}
+ lastRank=rank;
 }
 // A slip of paper with news from the other villages. A tap opens the region.
 function noteFromRiver({colour,text}){
@@ -628,8 +631,11 @@ function noteFromRiver({colour,text}){
 function riverTick(){
  if(mode!=='game'||document.hidden||!state)return;
  keepWeek();syncRegion();
- if(!state.region||!isOpen(state,'region')||telling||plan||picked||document.querySelector('dialog[open],.show-bar,.region-note,.teu-pop')||Date.now()-noteAt<150000)return;
- const duel=duelLine(state,new Date()),day=dayKey(new Date()),key='lang-thach-'+state.seed;
+ if(!state.region||!isOpen(state,'region')||weekDue(state)||telling||plan||picked||document.querySelector('dialog[open],.show-bar,.region-note,.teu-pop')||Date.now()-noteAt<150000)return;
+ const day=dayKey(new Date()),hello='lang-chao-'+state.seed,seen=preferences.getItem(hello);
+ // Back after a day or more: a welcome and one goal close by.
+ if(seen!==day){preferences.setItem(hello,day);if(seen){noteFromRiver({colour:'#5c8a3f',text:'Các làng chào em trở lại! '+chase(state)});audio.feedback('teu');teu.say('chao');return;}}
+ const duel=duelLine(state,new Date()),key='lang-thach-'+state.seed;
  if(duel&&preferences.getItem(key)!==day){preferences.setItem(key,day);noteFromRiver({colour:rivals[duel.i].colour,text:duel.text+' Chạm để xem.'});audio.feedback('tung2');teu.say('teu-dau-0');return;}
  const n=riverNews(state,new Date(),1)[0];if(n&&n.text!==toldNews){toldNews=n.text;noteFromRiver({colour:rivals[n.team].colour,text:n.text});audio.feedback('page');}
 }
@@ -637,8 +643,9 @@ setInterval(riverTick,20000);
 function openRegion(){if(!state.region)return void transact(s=>{turnWeek(s);},()=>{syncRegion();show('region');});show('region');}
 async function raceWith(i){
  const [{openRace}]=await Promise.all([import('./race.js')]);
- close();await openRace({team:i,seed:Math.floor(Math.random()*1e9),ease:state.region.ease,pays:racePays(state,i),audio,finish:won=>new Promise(ok=>transact(s=>finishRace(s,i,won),r=>ok(r)).then(()=>ok({points:0})))});
+ close();const result=await openRace({team:i,seed:Math.floor(Math.random()*1e9),ease:state.region.ease,pays:racePays(state,i),audio,finish:won=>new Promise(ok=>transact(s=>finishRace(s,i,won),r=>ok(r)).then(()=>ok({points:0})))});
  if(mode==='game')show('region');
+ if(result&&!result.won)teu.say('teu-dau-2',{mood:'vui'});
 }
 const calm=()=>document.documentElement.classList.contains('low-motion');
 async function tellStory(){
