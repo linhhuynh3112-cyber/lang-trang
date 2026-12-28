@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 98](docs/98/README.md) và [tiến độ](PROGRESS.md#lang-co-nghe-98). Dáng công trình ở `dist/heritage.js`. Giao diện bảng ở `dist/folk.css`, hình khắc ở `dist/folk-art.js`. Câu hỏi phụ việc ở `dist/helping.js`. Luật tiền ở `dist/stall-rules.js`, màn hình ở `dist/stall.js`. Sửa bất kỳ tệp nào trong dist, kể cả CSS, phải chạy lại `npm run index`, nếu không bản ngoại tuyến sẽ không sẵn sàng.
+
 Xem [phiếu Mục 97](docs/97/README.md) và [tiến độ](PROGRESS.md#lang-co-viec-97). Thêm hoạt động mới thì khai tên ở `dist/resident-life.js` và dáng 3D ở `dist/work-mesh.js`. Số người ngoài trời ở `dist/village-shifts.js`.
 
 Xem [phiếu Mục 96](docs/96/README.md) và [tiến độ](PROGRESS.md#hoc-ki-2-96). Chín trò mới dùng chung khung `dist/station.js`, luật chấm ở `dist/station-rules.js`, nội dung ở `dist/st-*.js`. Thêm câu cho ngân hàng luyện tập ở `dist/hk2-*.js`, luôn nối vào cuối để giữ bản lưu cũ. Kiểm tra bằng `node tools/station-smoke.mjs [dist|site] [mã trò]`.

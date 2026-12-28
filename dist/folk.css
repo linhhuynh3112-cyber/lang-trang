@@ -90,7 +90,7 @@
 .game .map-panel .planet-card:first-child .sphere{width:124px}
 .game .map-panel .planet-card h3{font-size:1.2rem;margin-top:8px;text-shadow:0 2px 0 #171d42,0 0 6px #171d42;color:#ffe09a}
 .game .map-panel .planet-card p{font-size:.88rem;max-width:22ch;background:#171d42d9;border-radius:6px;padding:2px 7px;color:#fff2d2}
-.game .map-panel .planet-card :is(.tag,.lock-label){white-space:nowrap}
+.game .map-panel .planet-card :is(.tag,.lock-label){white-space:nowrap;width:max-content;max-width:none}
 .game .map-panel .planet-card .lock-label{background:#171d42;color:#ffe09a;border:2px solid #d9a548;border-radius:6px;padding:4px 9px}
 .game .map-panel .meet-link,.game .map-panel .expansion{color:var(--k);background:var(--paper-grain),var(--do);border:2.5px solid var(--k);border-radius:4px 12px 5px 14px;box-shadow:0 0 0 2px #d9a548}
 @media(min-width:620px){.game .map-panel .planet-stage{grid-template-columns:repeat(3,1fr);align-items:center}.game .map-panel .planet-card:first-child{grid-column:auto}}

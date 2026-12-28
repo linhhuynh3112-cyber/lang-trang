@@ -84,7 +84,7 @@ try{
   await key('End');assert(await focused('.dock [data-act=world]'));
   await key('Home');assert(await focused('.dock [data-act=village]'));
   await key('End');await key('ArrowRight');await key('Enter');
-  await tabTo('.village-link[data-act=coordinates]');await key('Enter');
+  await tabTo('.village-spot[data-act=coordinates]');await key('Enter');
   await tabTo('#coord-x');await keyboard(true);
   await visible('#coord-x');await visible('[data-act=coordinate-confirm]');
   await p.locator('#coord-x').fill('1');await key('Enter');
@@ -143,9 +143,9 @@ try{
   assert.equal(final.counts.math,2);
   await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
   await context.setOffline(true);
-  await p.reload();await tap('.dock [data-act=village]');await tap('.village-link[data-act=commons]');
+  await p.reload();await tap('.dock [data-act=village]');await tap('.village-spot[data-act=commons]');
   await tap('.panel-heading [data-act=village]');
-  await p.waitForSelector('.village-link');await key('Escape');
+  await p.waitForSelector('.village-spot');await key('Escape');
   assert.deepEqual(await read(),final);
   assert.deepEqual(errors,[]);
   console.log(width+' × '+height+' OK',final.wallet);

@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 98 · [Làng có nghề, có nét](docs/98/README.md) · 1.3.0
+
+Công trình riêng theo thời kỳ, năm bảng chính theo tranh khắc gỗ, phụ việc và sạp hàng. Đợt sau nên quan sát trẻ dùng sạp hàng, rồi mới chỉnh giá và lãi.
+
 ## Mục 97 · [Làng có việc](docs/97/README.md) · 1.2.0
 
 Cư dân có động tác 3D, thay ca và gánh hàng. Đợt sau có thể cho trẻ bấm vào người đang làm để phụ một tay.

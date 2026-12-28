@@ -1,6 +1,6 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='d5d71e00d3e723e0';
-const release={"version":"1.2.0","date":"2026-12-28","title":"Làng có việc","changes":["Cư dân cuốc đất, tưới rau, câu cá, gõ búa, dệt vải, học bài, quét sân ngay trên bản đồ 3D.","Làng đông thoáng hơn: mọi người thay ca ra ngoài, có người gánh hàng qua lại giữa các nhà.","Trưa quây quần bên mâm cơm, tối vài người ngồi uống trà bên bếp lửa. Trời mưa thì đội nón làm việc hoặc vào nhà.","Bác đầu bếp, người đưa thư và nhạc công có góc riêng quanh làng. Tìm dấu chấm than để ghé chuyện."]};
+const version='d43e38e6aa88462c';
+const release={"version":"1.3.0","date":"2026-12-28","title":"Làng có nghề, có nét","changes":["Mỗi loại nhà có dáng riêng theo từng thời kỳ, từ nhà sàn, đình ngói đến vòm trên Mặt Trăng và tháp đất Sao Hỏa.","Làng em, Xây dựng, Luyện tập, Sổ thị trưởng và Bản đồ có giao diện mới theo nét tranh khắc gỗ.","Bấm vào cư dân, chọn Phụ một tay để làm ba câu ngắn, nhận quà và 6 xu tiền công.","Mở sạp hàng ở Làng em: nhập hàng, đặt giá, tính lãi lỗ rồi chia tiền vào hũ tiêu, để dành và sẻ chia."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
  "advanced-math.js": "sha256-Mk+dGhXPFQfT23FXuN+3QFMwCtmfMnjhnIzawng2LKc=",
@@ -487,7 +487,7 @@ const assets={
  "flume.css": "sha256-dtN98JgUezl2jh1w9sVBMFPBSsP2e9GzWUS4Ha6mWT8=",
  "flume.js": "sha256-mvRhpUEaNTz3GBtM/t5V4ULMTvYgD5zhi2xaI9IDZKY=",
  "folk-art.js": "sha256-AxVbTxezH4/9sBrYf9r+awtap4/zopAu61beVRzG3+I=",
- "folk.css": "sha256-mdpaqwxqEZZUQhqSCUWmnZuXLl9hqiD+srnwWOPvYkw=",
+ "folk.css": "sha256-m5CLfQ0d6G3IXmRRdpGXVtXRC5/ebHRrCboFQz4HVQg=",
  "frame-budget.js": "sha256-avoJtEluWBPDQ7phmstrGO4+xyWLFQpNg4EJmFFRzIE=",
  "fullscreen.js": "sha256-IaZnvmciQPaEmK1RFcq+Q244auyJ9GfxNyJPZBt1pxk=",
  "gach-art.js": "sha256-gfUhqM7JA2+K/TDrLY/w+spKFlPLtUkCAxJDOwjo9E0=",
@@ -630,7 +630,7 @@ const assets={
  "rail-grade4.js": "sha256-XrwKwAd+wGb/7HW+8SG3QkkamF8Flow5b4z151R3Tdc=",
  "rail.js": "sha256-4zlDmWqnLYr7dfPKNmMcd0sDfCHTaz5iXPCxqL6fBdA=",
  "reading-grade4.js": "sha256-SbsjqFOFlObE2eN+SgvFpcfKfxU51efghcbfXSxSaro=",
- "releases.js": "sha256-VFCAiQ/WL+XC//TyN+H5LLaUIUzfqpb7vP56SHIR2ko=",
+ "releases.js": "sha256-qjg1l+jk0Nbf/GUea1XXlWPEepv/3lmQinHgzVUWRSs=",
  "rescue-art.js": "sha256-lCouhjN5QoEuriBmKejeWbAOVPUG/eROCm5c610DPdg=",
  "rescue-game.js": "sha256-17E4Lrzivw5fiOSvFsL3CETUaNxVsnOQkAEnSFZQuy0=",
  "rescue-grade4.js": "sha256-HrTRzbBZYqDG6kUrYnOcq0rA66XB4nTGdXZUUsQUawA=",
