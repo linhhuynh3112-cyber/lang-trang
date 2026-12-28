@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="keo-co-108"></a>
+## 28/12 · Mục 108 · [Kéo co với Trạng Cóc](docs/108/README.md) · 2.3.0
+
+Nhánh `claude/keo-co-trang-coc`. Cơ chế mới cho bảy trạm: đặt cược trước mỗi câu, câu lỡ quay lại, năm bậc khăn. 18 câu thoại mới của Trạng Cóc. Chưa có trẻ chơi thử.
+
 <a id="net-muc-107"></a>
 ## 28/12 · Mục 107 · [Làng lên nét mực](docs/107/README.md) · 2.2.0
 
