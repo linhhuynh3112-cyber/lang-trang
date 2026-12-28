@@ -18,7 +18,7 @@ try{for(const [width,height] of sizes){
  await p.addInitScript(()=>{localStorage.setItem('lang-mo-het-tro-v1','1');localStorage.setItem('lang-sound-asked','1');});
  await p.goto(url);await p.waitForSelector('#chao',{state:'detached'});await p.locator('[data-act=fest]').first().tap();await p.waitForSelector('dialog.ft');
  await p.locator('dialog.ft button',{hasText:'Bếp bánh phân số'}).first().tap();await p.waitForSelector('dialog.st .kc-card');await shot('trang');
- await p.locator('.kc-card').tap();await p.waitForSelector('.kc-bets');await p.waitForTimeout(900);await shot('bat-dau');
+ await p.locator('dialog.st .kc-card').tap();await p.waitForSelector('.kc-bets');await p.waitForTimeout(900);await shot('bat-dau');
  const read=()=>p.evaluate(()=>document.querySelector('.kc-arena:not(.small)').getAttribute('aria-label'));
  assert.match(await read(),/chính giữa/);
  let n=0,debt=false;
@@ -43,6 +43,10 @@ try{for(const [width,height] of sizes){
   await p.locator('[data-st=check]').tap();await p.locator('[data-st=next]').tap();pull(d,q,'safe',['choice','input'].includes(s.type));
  }
  assert.equal(over(d),'won');await p.waitForSelector('.st-end');assert.match(await p.locator('.st-end h2').innerText(),/Khăn tre/);await p.waitForTimeout(1200);await shot('thang');
- assert.equal(await p.locator('.kc-belts i.on').count(),1);await p.locator('.st-end ~ footer [data-st=duel]').tap();await p.waitForSelector('.kc-bets');await p.locator('header [data-st=home]').tap();await p.waitForSelector('.kc-card');assert.equal(await p.locator('.kc-card .kc-belts i.on').count(),1);
+ assert.equal(await p.locator('dialog.st .kc-belts i.on').count(),1);await p.locator('.st-end ~ footer [data-st=duel]').tap();await p.waitForSelector('.kc-bets');await p.locator('header [data-st=home]').tap();await p.waitForSelector('dialog.st .kc-card');assert.equal(await p.locator('dialog.st .kc-card .kc-belts i.on').count(),1);
+ // From the hall: any game can be a court, and the way back leads to the list.
+ await p.locator('dialog.st [data-st=exit]').tap();await p.waitForSelector('dialog.st',{state:'detached'});await p.locator('[data-ft=courts]').tap();await p.waitForSelector('[data-ft=san-puppet]');await p.waitForTimeout(400);await shot('cac-san');
+ for(const id of ['puppet','market','lion']){await p.locator('[data-ft=san-'+id+']').tap();await p.waitForSelector('dialog.st .kc-bets');await p.locator('[data-st=bet-bold]').tap();await p.waitForSelector('[data-st=check]');await p.waitForTimeout(500);await shot('san-'+id);await p.locator('dialog.st header [data-st=home]').tap();await p.waitForSelector('dialog.st',{state:'detached'});assert.ok(await p.locator('[data-ft=san-'+id+']').isVisible());}
+ await p.locator('[data-ft=hub]').tap();await p.waitForSelector('[data-ft=courts]');
  assert.deepEqual(errors,[]);console.log(width,height,'OK',root,n,'lượt');await ctx.close();
 }}finally{await browser.close();server.close();}

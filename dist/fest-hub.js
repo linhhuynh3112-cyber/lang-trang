@@ -8,6 +8,10 @@ import {countStars,play} from './fest-games.js';
 import {openMarch} from './march.js';
 import {soundButton,toggleChimes,motes} from './festival-art.js';
 import {icon} from './icons.js';
+import {court,beltsOf,allBelts,mostBelts} from './fest-courts.js';
+import {beltInks,belts} from './station-duel.js';
+import {openStation} from './station.js';
+import {actor} from './cast-art.js';
 
 const currency={khoa:['giỏ thực phẩm'],cong:['kiện dụng cụ'],sudia:['bộ học liệu'],math:['Vàng','coin'],vi:['Năng lượng','bolt'],en:['Điểm ngoại giao','flag']};
 const btn=(k,label,extra='')=>`<button type="button" data-ft="${k}" ${extra}>${label}</button>`;
@@ -22,7 +26,9 @@ export function openFest({audio,scene,village,today}){
  const held=scene&&[scene.paused,scene.eventsPaused];
  const rest=()=>{if(scene){scene.paused=true;scene.eventsPaused=true;}};
  rest();
- let stars=countStars(),tab=lastTab,launched=false,gained=null;
+ let stars=countStars(),tab=lastTab,launched=false,gained=null,courts=false;
+ const row=n=>`<span class="kc-belts" role="img" aria-label="${n}/${belts.length} khăn">${belts.map((_,i)=>`<i class="${i<n?'on':''}" style="--c:${beltInks[i]}"></i>`).join('')}</span>`;
+ const court1=g=>btn('san-'+g.id,`<img src="./assets/fest/${g.id}.webp" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="ft-name">${g.name}</span><small>${g.skill}</small>${row(beltsOf(g.id))}`,`class="ft-card ${g.subject}"`);
  function card(g,big=false){
   const n=stars[g.id]||0,full=n>=g.max;
   return btn('play-'+g.id,`<img src="./assets/fest/${g.id}.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
@@ -43,7 +49,14 @@ export function openFest({audio,scene,village,today}){
   if(!need||!Object.values(need.lessons).some(Boolean))return '';
   return `<p><b>${lacking(s,{...need,care:0})} để ${inline(need.name)}.</b> Mỗi sao mới ở trò Toán, Tiếng Việt, Tiếng Anh tính là một bài.</p>`;
  }
+ function drawCourts(focus){
+  const everything=preferences.getItem(allKey)==='1',open=openGames(stars,everything,village?.size??8);
+  el.innerHTML=`${motes(10)}<header>${btn('hub','‹','class="fair-round" aria-label="Về Đại hội"')}<div><h2 tabindex="-1">Hội kéo co</h2><small>${allBelts()}/${mostBelts} khăn</small></div>${soundButton(audio)}</header>
+   <div class="ft-scroll"><p class="kc-intro">Mỗi trò là một sân. Thắng Trạng Cóc ở sân nào, em được khăn của sân đó.</p>${Object.entries(subjectNames).map(([k,n])=>{const list=open.filter(g=>g.subject===k);return list.length?`<section><h3>${n}</h3><div class="ft-grid">${list.map(court1).join('')}</div></section>`:'';}).join('')}</div>`;
+  const t=focus&&el.querySelector('[data-ft="'+focus+'"]')||el.querySelector('h2');t.focus({preventScroll:true});if(focus)t.scrollIntoView({block:'nearest'});
+ }
  function draw(focus){
+  if(courts)return drawCourts(focus);
   const total=totalStars(stars),count=visited(stars).length;
   const nights=village?.state().fest?.nights?.length||0;
   const everything=preferences.getItem(allKey)==='1',size=village?.size??8,open=openGames(stars,everything,size),picks=todayPicks(stars,today,open),coming=everything||size<8?[]:comingGames(stars);
@@ -54,6 +67,7 @@ export function openFest({audio,scene,village,today}){
    ${village&&!village.march?'':`<section class="ft-march"><div><h3>Đêm rước làng mình</h3><p>${village?'Xếp đoàn, tính giờ rồi xem cả đoàn đi quanh sân làng em.':'Tạo làng trước, rồi mời các đoàn về rước quanh sân.'}</p>
     ${village?btn('march',nights?'Mở đêm rước · ☾ '+nights+'/4':'Làm trưởng ban hội','class="ft-go"'):''}</div></section>`}
    <section><h3>Hôm nay chơi gì?</h3><div class="ft-today">${picks.map(g=>card(g,true)).join('')}</div></section>
+   <section>${btn('courts',`<span class="kc-mini">${actor('coc')}</span><span><strong>Hội kéo co với Trạng Cóc</strong><small>Đấu trí ở mọi trò. Em có ${allBelts()} khăn</small></span>`,'class="kc-card"')}</section>
    <section class="ft-all"><h3 id="ft-all">Trò đã mở</h3><div class="ft-tabs" role="tablist" aria-labelledby="ft-all">${Object.entries(subjectNames).filter(([k])=>size>7||open.some(g=>g.subject===k)).map(([k,n])=>btn('tab-'+k,n+' <i>'+open.filter(g=>g.subject===k).length+'</i>',`role="tab" aria-selected="${tab===k}"`)).join('')}</div>
    <div role="tabpanel">${[[2,'Học kì 2'],[1,'Ôn học kì 1']].map(([term,name])=>{const list=open.filter(g=>g.subject===tab&&(g.term||1)===term);return list.length?(tab==='math'||tab==='vi'?`<h4>${name}</h4>`:'')+`<div class="ft-grid">${(term===2?list.reverse():list).map(g=>card(g)).join('')}</div>`:'';}).join('')||'<p class="ft-soon">Môn này sẽ có trò khi em thêm sao.</p>'}</div>
    ${coming.length?`<div class="ft-coming"><div>${coming.slice(0,2).map(g=>`<span><img src="./assets/fest/${g.id}.webp" alt="" width="320" height="200" loading="lazy">${g.name}</span>`).join('')}</div><p>Thêm ${3-total%3} sao nữa là hai trò này mở. Còn ${coming.length} trò đang chờ em.</p>${btn('all','Bố mẹ, thầy cô: mở hết các trò')}</div>`:''}</section></div>`;
@@ -75,6 +89,8 @@ export function openFest({audio,scene,village,today}){
   if(!k)return;
   lastTop=el.querySelector('.ft-scroll').scrollTop;
   if(k==='exit'){el.close();return;}
+  if(k==='courts'||k==='hub'){courts=k==='courts';lastTop=0;draw(courts?'':'courts');return;}
+  if(k.startsWith('san-')){openStation(court(k.slice(4)),audio,()=>again(k)).classList.add('from-fest');return;}
   if(k.startsWith('tab-')){tab=lastTab=k.slice(4);draw(k);return;}
   if(k==='all'){preferences.setItem(allKey,'1');draw('tab-'+tab);return;}
   if(k==='claim'){b.disabled=true;village.claim(stars,r=>{gained=r.gifts;audio.feedback('festival');lastTop=0;draw();},()=>draw());return;}

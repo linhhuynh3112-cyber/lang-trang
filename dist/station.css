@@ -130,7 +130,7 @@
 .low-motion .st *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.st *{animation:none!important;transition:none!important}}
 /* Tug of war with Trạng Cóc. */
-.st .kc-card{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;width:100%;text-align:left;margin:12px 0 4px;padding:10px 14px 10px 8px;border:3px solid #2b211c;border-radius:20px;background:#f2b632;color:#2b211c;box-shadow:0 5px 0 #2b211c}
+:is(.st,.ft) .kc-card{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;width:100%;text-align:left;margin:12px 0 4px;padding:10px 14px 10px 8px;border:3px solid #2b211c;border-radius:20px;background:#f2b632;color:#2b211c;box-shadow:0 5px 0 #2b211c}
 .kc-card strong{display:block;font-size:1.2em;line-height:1.15}.kc-card small{display:block;font:600 14px/1.35 Inter,system-ui,sans-serif;margin:3px 0 7px}
 .kc-mini{height:86px;overflow:hidden}.kc-belts{display:flex;gap:6px;justify-content:center}.kc-card .kc-belts{justify-content:flex-start}
 .kc-belts i{width:34px;height:13px;border-radius:7px;border:2.5px solid #2b211c;background:#0002;position:relative}.kc-belts i.on{background:var(--c)}
@@ -150,3 +150,4 @@
 .st-dots[hidden]{display:none}
 @media(max-height:480px){.kc-arena.small{display:none}.kc-arena{height:36dvh}.kc-bets{grid-auto-flow:column;grid-auto-columns:1fr}.st .kc-bet{padding:8px 12px}.kc h2{margin:5px 0 0;font-size:1.15em}.kc>.st-note{margin:0 0 5px}.kc-frog,.kc-child{width:15%}}
 .low-motion :is(.kc-knot,.kc-arena *){animation:none!important;transition:none!important}
+.ft .kc-belts{padding:4px 10px 0;justify-content:flex-start;gap:4px}.ft-card .kc-belts i{width:22px;height:10px}.kc-intro{margin:4px 0 0;font:600 16px/1.45 Inter,system-ui,sans-serif;color:#fff}
