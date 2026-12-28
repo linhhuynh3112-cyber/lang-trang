@@ -5,6 +5,7 @@ import {hash} from './question-bank.js';
 import {payReward} from './reward-bonus.js';
 import {payWage} from './stall-rules.js';
 import {dayKey,freshDay} from './village-history.js';
+import {craftValue} from './hero.js';
 
 const num=(prompt,n,explain,hint,extra={})=>({type:'input',prompt,answers:[String(n)],numeric:true,explain,hint,retry:'Chưa khớp. Em tính lại từng bước nhé.',...extra});
 const words=(prompt,sentence,vi,explain)=>d=>{
@@ -57,7 +58,9 @@ export const jobs={
   vi:[d=>choice(d,'Dấu ngoặc đơn trong “Cối xay gió (bằng tre) quay đều.” dùng để làm gì?','Đánh dấu phần chú thích',['Đánh dấu lời nói','Liệt kê các ý','Kết thúc câu'],'“bằng tre” giải thích thêm cho cối xay gió.','Bỏ phần trong ngoặc, câu vẫn đủ ý.'),d=>adverb(d,'Bằng đôi tay khéo léo, Cót lắp xong bánh răng.','Phương tiện','“Bằng đôi tay khéo léo” trả lời câu hỏi Bằng gì?')],
   en:[d=>en(d,'The robot can ___ very fast.','run',['running','runs','ran'],'Sau can, động từ giữ nguyên.','Nhìn từ “can”.'),d=>en(d,'This machine is the ___ in the village.','newest',['newer','new','most new'],'Nhất trong làng: the newest.','Câu có “the … in the village”.')]}
 };
-export const helpLimit=3;
+// Three a day, and up to three more for a mayor who has learnt Lòng vì làng.
+export const helpLimit=s=>3+(s?craftValue(s,'nghia'):0);
+const helpMost=6;
 const today=()=>dayKey(new Date());
 // A clock moved back never opens a second set of rewards.
 export function helpsToday(s,day=today()){const h=s.helps;return !h||freshDay(h.day,day)?[]:h.done;}
@@ -70,7 +73,7 @@ export function finishHelp(s,spot,first,day=today()){
  if(!/^(earth|moon|mars):-?\d{1,3},-?\d{1,3}$/.test(spot)||!Array.isArray(first)||first.length!==3)return 'Chưa đọc được việc vừa làm.';
  const done=helpsToday(s,day);
  if(done.includes(spot))return 'Hôm nay em đã phụ chỗ này rồi. Mai ghé lại nhé.';
- if(done.length>=helpLimit)return 'Hôm nay em đã phụ đủ '+helpLimit+' việc. Mai làm tiếp nhé.';
+ if(done.length>=helpLimit(s))return 'Hôm nay em đã phụ đủ '+helpLimit(s)+' việc. Mai làm tiếp nhé.';
  s.helps={day:s.helps&&!freshDay(s.helps.day,day)?s.helps.day:day,done:[...done,spot],total:(s.helps?.total||0)+1};
  const prize={};
  ['math','vi','en'].forEach((k,i)=>{prize[k]=payReward(s,k,first[i]?3:1);});
@@ -79,7 +82,7 @@ export function finishHelp(s,spot,first,day=today()){
 }
 export function validHelps(h){
  return h===undefined||!!h&&typeof h==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(h.day)&&Number.isSafeInteger(h.total)&&h.total>=0&&
-  Array.isArray(h.done)&&h.done.length<=helpLimit&&new Set(h.done).size===h.done.length&&h.done.every(k=>typeof k==='string'&&/^(earth|moon|mars):-?\d{1,3},-?\d{1,3}$/.test(k));
+  Array.isArray(h.done)&&h.done.length<=helpMost&&new Set(h.done).size===h.done.length&&h.done.every(k=>typeof k==='string'&&/^(earth|moon|mars):-?\d{1,3},-?\d{1,3}$/.test(k));
 }
 
 // The work bench: three places, filled one by one.

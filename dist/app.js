@@ -118,6 +118,8 @@ import {icon} from './icons.js';
 import {cheerleader,lineText,teuOn,setTeu} from './cheer.js';
 import {burst as throwPaper,pop} from './juice.js';
 import {actor} from './cast-art.js';
+import {heroLevel,heroCalls,caseOpen,learnCraft,nameHero,settleCase,caseNow,quicken,heroName,crafts as heroCrafts,pointsLeft} from './hero.js';
+import {heroPanel,casePanel,medal} from './hero-view.js';
 
 const app=document.querySelector('#app'),announce=document.querySelector('#announce');
 const subjects=Object.keys(SUBJECTS);
@@ -279,6 +281,7 @@ async function transact(change,onDone=()=>{}){
     news=noteStory(draft);
     if(checkEra(draft)){const more=noteStory(draft);news.tasks.push(...more.tasks);news.chapters.push(...more.chapters);}
     news.doors=doorsBetween(current,draft);
+    const grown=heroLevel(draft);if(grown>heroLevel(current))news.level=grown;
     recordDay(current,draft);
     draft.rev=current.rev+1;
     persist(draft,expected);
@@ -422,7 +425,7 @@ function enterGame(){
   notice.innerHTML=event&&isOpen(state,'meet')?button('join-event',icon('spark')+'<span><strong>'+event.words[0]+'</strong><small>'+event.words[1]+'</small></span>','event-button'):'';
  };
  scene.onManualPan=()=>{releaseCamera(scene);if(scene.visit){stopWorkVisit();renderCallout();}};
- scene.openMayor=()=>show('journal');
+ scene.openMayor=()=>show('hero');
  scene.openCart=()=>isOpen(state,'cart')?approachMam(scene.canvas):notYet('cart');
  scene.openLetter=()=>{if(!dialog?.open)travel(objective());};
  const canvas=scene.canvas;
@@ -494,7 +497,7 @@ function syncGame(reset){
  scene.projectEra=state.active===state.origin?state.era:0;
  scene.mayorLook={gender:state.gender,items:closet(state).worn.filter(id=>id!==null).map(id=>itemAt(state.seed,id))};
  syncFullscreen();
- document.querySelector('.village-head').innerHTML=`<div class="title-tile"><button data-act="journal" class="mayor-open" aria-label="Nhật ký phiêu lưu" title="Nhật ký phiêu lưu">${mayorPortrait()}</button><div><h1>${villageName(v)}</h1><p>${v.planet==='earth'?'':PLANETS[v.planet].name+' <span>·</span> '}${stage.name}</p><small id="village-weather"></small></div></div>`;
+ document.querySelector('.village-head').innerHTML=`<div class="title-tile"><button data-act="hero" class="mayor-open${heroCalls(state)||caseOpen(state)?' waiting':''}" aria-label="Thị trưởng${heroName(state)?' '+heroName(state):''}, cấp ${heroLevel(state)}" title="Thị trưởng">${mayorPortrait()}<b class="mayor-level">${heroLevel(state)}</b></button><div><h1>${villageName(v)}</h1><p>${v.planet==='earth'?'':PLANETS[v.planet].name+' <span>·</span> '}${stage.name}</p><small id="village-weather"></small></div></div>`;
  document.querySelector('#wallet').innerHTML=balance(state.wallet);
  celebrateGain();
  const story=villageStory(state);
@@ -570,9 +573,10 @@ function storyGoal(){
 }
 // News of the story waits until the child is back on the map: first what was
 // earned, then the end of the chapter, the ring that lights up and the next page.
-let earned=[],lighting=[],telling=false;
+let earned=[],lighting=[],telling=false,risen=0;
 function hearNews(news){
- if(!news.tasks.length&&!news.chapters.length&&!news.doors?.length)return;
+ if(!news.tasks.length&&!news.chapters.length&&!news.doors?.length&&!news.level)return;
+ if(news.level){risen=news.level;setTimeout(()=>{if(dialog?.open){audio.feedback('cap');pop(innerWidth/2,innerHeight*.32,'Lên cấp '+news.level+'!','hot');}},900);}
  earned.push(...news.tasks.map(t=>({title:t.title,gift:t.gift})));
  lighting.push(...news.chapters.map(c=>({c,doors:[]})));
  if(news.doors?.length){if(news.chapters.length)lighting.at(-1).doors=news.doors;else earned.push({doors:news.doors});}
@@ -588,13 +592,20 @@ function storyBar(){
  const [big,small]=newsText();
  dialog.querySelector('.panel-inner')?.insertAdjacentHTML('beforeend','<section class="story-done" role="status"><strong>'+escape(big)+'</strong><small>'+escape(small)+'</small>'+button('story-next',lighting.length?'Xem truyện':'Việc tiếp theo','button primary')+'</section>');
 }
+// A new level waits for the map, then takes the whole screen once.
+async function levelMoment(){
+ const level=risen,name=heroName(state),free=pointsLeft(state);risen=0;scene.paused=true;audio.feedback('cap');
+ setTimeout(()=>document.querySelector('dialog.moment')&&teu.say('cap'),1500);
+ await moment({kicker:name?'Thị trưởng '+name:'Thị trưởng của làng',title:'Lên cấp '+level+'!',line:free>0?'Em có '+free+' điểm để học nghề. Mở ảnh em ở góc trên nhé.':'Cả làng nhìn em mà vui.',burst:'cap',art:'<div class="hero-pic">'+mayorPortrait()+medal(level)+'</div>'});
+}
 const calm=()=>document.documentElement.classList.contains('low-motion');
 async function tellStory(){
  if(telling||mode!=='game'||!state||busy||plan||document.querySelector('dialog[open],.show-bar'))return;
- if(!earned.length&&!lighting.length&&!sceneNow(state))return;
+ if(!earned.length&&!lighting.length&&!risen&&!sceneNow(state))return;
  telling=true;
  try{
-  if(earned.length){const [big,small]=newsText();const gave=earned.some(x=>x.title);earned=[];if(gave){buzz('good');teu.done();}else sound('good');toast(big+(small?'. '+small:'')+'.','success');}
+  if(earned.length){const [big,small]=newsText();const gave=earned.some(x=>x.title);earned=[];if(gave&&!risen){buzz('good');teu.done();}else if(!risen)sound('good');toast(big+(small?'. '+small:'')+'.','success');}
+  if(risen)await levelMoment();
   for(let x;(x=sceneNow(state))&&!document.querySelector('dialog[open]');){
    scene.paused=true;
    await playScene({chapter:x.chapter,part:x.part,first:x.id==='mo-lua',audio,calm:calm()});
@@ -708,6 +719,7 @@ function renderDialog(fromStep){
   space:()=>spacePanel(state,button,sphere,flight),
   seasons:seasonalView,
   kite:()=>kitePanel(state,button),
+  hero:()=>heroPanel(state,button,mayorPortrait(),renaming),case:()=>casePanel(state,button,verdict),
   seeds:()=>seedPanel(state,button,sphere),
   nature:()=>notebook(activeVillage(state),button),
   'bread-routes':()=>breadPanel(state,button),
@@ -863,8 +875,8 @@ function giveResident(token){
 function helpInvite(w,t){
  const today=helpsToday(state),spot=spotOf(state.active,w);
  if(today.includes(spot))return '<p class="stall-note ok">Hôm nay em đã phụ '+t.name+' xong rồi. '+jobs[t.prop].done+'</p>';
- if(today.length>=helpLimit)return '<p class="stall-note">Hôm nay em đã phụ đủ '+helpLimit+' việc. Mai lại sang nhé!</p>';
- return button('lend-hand',bench(t.prop,0)+'<span>Phụ một tay: '+jobs[t.prop].verb.toLowerCase()+'<small>3 câu ngắn · 6 xu tiền công · hôm nay còn '+(helpLimit-today.length)+' việc</small></span>','button help-hand',w.id);
+ if(today.length>=helpLimit(state))return '<p class="stall-note">Hôm nay em đã phụ đủ '+helpLimit(state)+' việc. Mai lại sang nhé!</p>';
+ return button('lend-hand',bench(t.prop,0)+'<span>Phụ một tay: '+jobs[t.prop].verb.toLowerCase()+'<small>3 câu ngắn · 6 xu tiền công · hôm nay còn '+(helpLimit(state)-today.length)+' việc</small></span>','button help-hand',w.id);
 }
 // The panel behind is ready first, so closing the picture leaves the child in place.
 function bigDay({cheer='viec',...day}){sound('festival');moment(day);setTimeout(()=>document.querySelector('dialog.moment')&&teu.say(cheer),1300);}
@@ -1559,12 +1571,13 @@ function visitPanel(){
  <div class="guide-story">${guidePic(i)}<div><small>${g.where}</small><h3>${g.title}</h3><p>“${r?.done?route[3]:ready?'Em về rồi! Lại đây kể ta nghe nào.':r?route[2]:g.line}”</p></div></div>
  <div class="route-choices">${foot}</div>${!r?.done?journalBack():''}`};
 }
+let renaming=false,verdict=null;
 function tailorPanel(){
  const c=closet(state),rack=[0,1,2].map(k=>3*c.batch+k),selected=previewItem!==null&&(rack.includes(previewItem)||c.owned.includes(previewItem))?itemAt(state.seed,previewItem):null;
  const outfit=[...c.worn];if(selected)outfit[selected.slot]=selected.id;
  const swatch=id=>{
   const it=itemAt(state.seed,id);
-  return `<button type="button" data-act="try-item" data-value="${id}" class="swatch${selected?.id===id?' current':''}" aria-pressed="${selected?.id===id}">${garment(it)}<strong>${it.name}</strong><small>${it.pattern}</small><span>${c.worn.includes(id)?'Đang mang':c.owned.includes(id)?'Trong tủ':Object.entries(it.cost).map(([k,n])=>n+' '+CURRENCIES[k]).join('')}</span></button>`;
+  return `<button type="button" data-act="try-item" data-value="${id}" class="swatch${selected?.id===id?' current':''}" aria-pressed="${selected?.id===id}">${garment(it)}<strong>${it.name}</strong><small>${it.pattern} · +${it.bonus[1]}% ${CURRENCIES[it.bonus[0]].toLowerCase()}</small><span>${c.worn.includes(id)?'Đang mang':c.owned.includes(id)?'Trong tủ':Object.entries(it.cost).map(([k,n])=>n+' '+CURRENCIES[k]).join('')}</span></button>`;
  };
  let action='';
  if(selected){
@@ -2090,6 +2103,12 @@ const menuActions={
  'begin-cup':v=>transact(s=>beginCup(s,Number(v)),()=>show('neighbours')),
  'cup-study':()=>{const turn=state.cup?.marks.length??0;ask(state.pending?.subject??subjects[turn%subjects.length]);},
  journal:()=>show('journal'),
+ hero:()=>{renaming=false;verdict=null;show('hero');},
+ 'hero-rename':()=>{renaming=true;renderDialog();dialog.querySelector('#hero-name')?.focus();},
+ 'hero-name':()=>{const typed=dialog.querySelector('#hero-name')?.value;transact(s=>nameHero(s,typed),()=>{renaming=false;renderDialog();sound('good');toast('Chào thị trưởng '+heroName(state)+'!','success');});},
+ 'hero-learn':id=>transact(s=>learnCraft(s,id),()=>{renderDialog();sound('coin');const c=heroCrafts.find(x=>x.id===id),r=dialog.querySelector('[data-act=hero-learn][data-value='+id+']')?.closest('article')?.getBoundingClientRect();audio.feedback('build');pop(r?r.left+r.width/2:innerWidth/2,r?r.top:innerHeight/2,c.name,'hot');toast('Em học thêm '+c.name+'.','success');}),
+ 'hero-case':()=>{verdict=null;if(!caseOpen(state))return show('hero');show('case');},
+ 'hero-settle':v=>{const [id,i]=v.split(':'),c=caseNow(state);transact(s=>settleCase(s,id,Number(i)),r=>{verdict={c,...r};if(layer!=='case')return;renderDialog();sound('good');dialog.querySelector('.case-page h3,h3')?.focus({preventScroll:true});});},
  tailor:()=>{previewItem=null;show('tailor');},
  'visit-guide':v=>{visiting=Number(v);if(!visiting)travel('cake');else show('visit');},
  'take-path':v=>{const [i,path]=v.split(',').map(Number);transact(s=>takePath(s,i,path),()=>show('visit'));},
@@ -2234,7 +2253,7 @@ const menuActions={
  'commit-build':()=>{
   if(!picked||!plan||busy)return;
   const draft={...plan},tile={...picked};
-  transact(s=>applyPlan(s,draft,tile),()=>{
+  transact(s=>{const r=applyPlan(s,draft,tile);if(!r&&!draft.source)quicken(s,activeVillage(s).buildings[key(tile.x,tile.y)]);return r;},()=>{
    plan=null;picked=tile;renderCallout();sound('build');
    if(!draft.source)scene.constructionFx={...tile,start:scene.clock||0};
    toast(draft.source?'Đã lưu cách bố trí mới.':'Đội thợ đã nhận việc xây '+getBuildName(draft.type,state.race).toLowerCase()+'.','success');
@@ -2245,7 +2264,7 @@ const menuActions={
   const {x,y}=picked;
   stopWorkVisit();
   const planet=state.active,level=activeVillage(state).buildings[key(x,y)]?.level;
-  transact(s=>s.active===planet&&activeVillage(s).buildings[key(x,y)]?.level===level?upgrade(s,x,y,track):'Công trình đã thay đổi.',()=>{renderCallout();scene.constructionFx={x,y,start:scene.clock||0};sound('build');toast(contribution(activeVillage(state).buildings[key(x,y)],state.race)+'.','success');});
+  transact(s=>s.active===planet&&activeVillage(s).buildings[key(x,y)]?.level===level?upgrade(s,x,y,track)||(quicken(s,activeVillage(s).buildings[key(x,y)]),''):'Công trình đã thay đổi.',()=>{renderCallout();scene.constructionFx={x,y,start:scene.clock||0};sound('build');toast(contribution(activeVillage(state).buildings[key(x,y)],state.race)+'.','success');});
  },
  'turn-world':()=>{scene.turn(1);if(plan)renderCallout();},
  'zoom-in':()=>scene.changeZoom(1),'zoom-out':()=>scene.changeZoom(-1),overview:()=>scene.overview(),centre:()=>{if(scene.watch)cancelPlan();scene.onManualPan();scene.recenter();},

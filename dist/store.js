@@ -20,6 +20,7 @@ import {validStall} from './stall-rules.js';
 import {validHelps} from './helping.js';
 import {validRoad} from './road-rules.js';
 import {validStory} from './story-rules.js';
+import {validHero} from './hero.js';
 import {guidedStep} from './guided-step.js';
 import {difficultyFor,finishPractice,noteSupport,rotatingSkill} from './skill-reviews.js';
 import {SKILLS,generate,fractionCalculation} from './questions.js';
@@ -76,7 +77,7 @@ function validate(s){
  if(Object.values(s.worlds).some(v=>v.planned!==undefined&&!Object.hasOwn(BUILDINGS,v.planned)))return false;
  if(Object.values(s.worlds).some(v=>v.crop!==undefined&&(!v.crop||!Number.isSafeInteger(v.crop.at)||v.crop.at<0)))return false;
  if(Object.values(s.worlds).some(v=>!validTrip(v.cartTrip)))return false;
- if(!validAdditions(s)||!validStall(s.stall)||!validHelps(s.helps)||!validRoad(s)||!validStory(s))return false;
+ if(!validAdditions(s)||!validStall(s.stall)||!validHelps(s.helps)||!validRoad(s)||!validStory(s)||!validHero(s))return false;
  if(!validHistory(s.history)||!validProjects(s))return false;
  if(!validDays(s.villageDays)||!validPracticeHistory(s))return false;
  if(!validEconomy(s)||!validField(s.fieldwork)||!validFest(s.fest)||!validFair(s)||!validCup(s.cup)||!validCloset(s)||!validJournal(s))return false;

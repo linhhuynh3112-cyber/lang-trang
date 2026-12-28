@@ -34,7 +34,8 @@ export function itemAt(seed,id){
  const roll=random(hash(seed+'-may-'+id)),slot=id%3,style=Math.floor(roll()*3),[colour,ink]=colours[Math.floor(roll()*colours.length)],motif=Math.floor(roll()*motifs.length);
  const trim=['#fbe3a1','#f5c4b1','#c4e8cc'][Math.floor(roll()*3)],currency=['math','vi','en'][Math.floor(roll()*3)];
  const cost={ [currency]:({math:12,vi:10,en:8})[currency]*(1+Math.floor(roll()*2)) };
- return {id,slot,style,ink,trim,motif,name:types[slot][style]+' '+colour,pattern:motifs[motif],cost};
+ const bonus=[currency,cost[currency]>({math:12,vi:10,en:8})[currency]?2:1];
+ return {id,slot,style,ink,trim,motif,bonus,name:types[slot][style]+' '+colour,pattern:motifs[motif],cost};
 }
 export function closet(s){return s.closet??{batch:0,owned:[],worn:[null,null,null]};}
 const natural=n=>Number.isSafeInteger(n)&&n>=0&&n<1e12;

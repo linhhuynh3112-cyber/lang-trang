@@ -50,7 +50,7 @@ function market(s,m,button){
  if(o?.step==='split')return split(m,button);
  if(o?.step==='done')return closing(m,button);
  if(!left){
-  const jobsLeft=helpLimit-helpsToday(s).length;
+  const jobsLeft=helpLimit(s)-helpsToday(s).length;
   return `<section class="scroll-note"><h3>Chợ đang nghỉ</h3><p>Làm đúng thêm <b>${nextTicket(s)} câu</b> luyện tập${jobsLeft?' hoặc phụ một việc trong làng':''} là mở được phiên mới.</p>
    <div class="actions">${button('learn','Vào luyện tập','button primary')}${jobsLeft?button('villagers','Tìm việc để phụ','button secondary'):''}</div></section>`;
  }
