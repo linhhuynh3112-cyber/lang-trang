@@ -53,7 +53,8 @@ export function cheerleader(audio){
  }
  // He stands over whatever is open, and never takes a tap from it.
  function say(id,{mood='vui',long=0,voice=true}={}){
-  if(!teuOn()||!id)return;
+  // In a race every eye is on the boats, so he stays below.
+  if(!teuOn()||!id||document.querySelector('dialog.race[open]'))return;
   hide();
   const el=document.createElement('div');el.className='teu-pop';el.setAttribute('aria-hidden','true');
   el.innerHTML='<div class="teu-body">'+actor('teu')+'</div><p></p>';el.lastChild.textContent=words[id];
