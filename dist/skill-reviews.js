@@ -1,3 +1,4 @@
+import {secondTerm} from './grade4-pages.js';
 import {SKILLS} from './questions.js';
 import {appliedSkill} from './town-projects.js';
 
@@ -57,7 +58,8 @@ export function reviewQueue(s,now=Date.now()){
 
 export function rotatingSkill(s,subject,level,now=Date.now()){
  const due=reviewQueue(s,now).due.filter(r=>r.subject===subject);
- const skills=SKILLS[subject].filter(k=>k.rank<=Math.min(2,level+1));
+ const open=SKILLS[subject].filter(k=>k.rank<=Math.min(2,level+1));
+ const main=open.filter(k=>secondTerm(k.id)),old=open.filter(k=>!secondTerm(k.id)),skills=[...main,...old];
  if(due.length){
   // A daily hint schedules the same skill for tomorrow. Leave one turn in
   // three for another skill without clearing or postponing any due review.
@@ -68,7 +70,9 @@ export function rotatingSkill(s,subject,level,now=Date.now()){
   }
   return due[0].id;
  }
+ // The second term leads. One turn in five goes back to the first term.
+ const pool=old.length&&s.counts[subject]%5===4?old:main;
  // Rotate within each subject so alternating subjects never skips a skill.
  const last=k=>s.practiceLog?.[k.id]?.serial??-1;
- return skills.reduce((best,k)=>last(k)<last(best)?k:best).id;
+ return pool.reduce((best,k)=>last(k)<last(best)?k:best).id;
 }

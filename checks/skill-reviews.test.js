@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {secondTerm} from '../dist/grade4-pages.js';
 import assert from 'node:assert/strict';
 import {newGame} from '../dist/world.js';
 import {SUBJECTS,SKILLS} from '../dist/questions.js';
@@ -137,13 +138,18 @@ test('due work is ranked by support then age, all rows accessible, with no early
 
 test('interleaved subjects rotate across eligible skills and honour pinned work',()=>{
  const s=start(),seen={math:new Set(),vi:new Set(),en:new Set()};
- for(let i=0;i<14;i++)for(const subject in SUBJECTS){
+ for(let i=0;i<60;i++)for(const subject in SUBJECTS){
   const q=open(s,subject,'');
   assert.ok(s.pending.auto);
   seen[subject].add(q.skill);
   answer(s,q);
  }
- for(const subject in SUBJECTS)assert.deepEqual([...seen[subject]],SKILLS[subject].filter(k=>k.rank<=1).map(k=>k.id));
+ for(const subject in SUBJECTS){
+  const early=SKILLS[subject].filter(k=>k.rank<=1).map(k=>k.id);
+  // Four turns in five belong to the second term, and it always opens.
+  assert.ok([...seen[subject]].slice(0,4).every(secondTerm));
+  assert.deepEqual([...seen[subject]].sort(),early.sort());
+ }
  s.reviews['m-add'].due=0;
  assert.equal(open(s,'math','m-area').skill,'m-area');
  assert.equal(s.pending.auto,false);

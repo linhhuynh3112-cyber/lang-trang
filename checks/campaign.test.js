@@ -233,19 +233,19 @@ test('a short session can introduce a new skill without losing a due review or o
   t.mock.timers.tick(day);
  }
  const queue=reviewQueue(s);
- assert.equal(queue.due[0].id,'m-add');
+ assert.equal(queue.due[0].id,'m-multiply');
  const legacy=reload(s);
  delete legacy.history;
  delete legacy.practiceExamples;
- assert.equal(rotatingSkill(legacy,'math',0),'m-subtract');
+ assert.equal(rotatingSkill(legacy,'math',0),'m-divide');
  assert.equal(startPractice(legacy,'math','m-add',true,'standard'),'');
  assert.equal(questionFrom(legacy).skill,'m-add');
  assert.equal(startPractice(s,'math'),'');
- assert.equal(questionFrom(s).skill,'m-subtract');
+ assert.equal(questionFrom(s).skill,'m-divide');
  assert.deepEqual(reviewQueue(s),queue);
  assert.deepEqual(questionFrom(reload(s)),questionFrom(s));
  lesson(s,'math','first');
- assert.equal(rotatingSkill(s,'math',0),'m-add');
+ assert.equal(rotatingSkill(s,'math',0),'m-multiply');
  assert.deepEqual(reviewQueue(s).due,queue.due);
 });
 

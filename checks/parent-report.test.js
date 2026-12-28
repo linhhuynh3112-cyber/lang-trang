@@ -105,9 +105,9 @@ test('report and question reconstruction cover every skill and both levels witho
   }
  }
  const before=encodeSave(s),html=view(s);
- assert.equal(practiceReport(s).breakdown.length,45);
- assert.equal(practiceReport(s).hints,90);
- assert.equal((html.match(/Đúng sau gợi ý/g)||[]).length,90);
+ assert.equal(practiceReport(s).breakdown.length,82);
+ assert.equal(practiceReport(s).hints,164);
+ assert.equal((html.match(/Đúng sau gợi ý/g)||[]).length,164);
  assert.ok(html.includes('Cùng con ôn bài'));
  assert.equal(encodeSave(s),before);
 });

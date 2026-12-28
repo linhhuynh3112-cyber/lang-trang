@@ -4,8 +4,15 @@ import {grade4Reading} from './reading-grade4.js';
 import {advancedMath} from './advanced-math.js';
 import {advancedVietnamese} from './advanced-vi.js';
 import {advancedEnglish} from './advanced-en.js';
+import {hk2Math} from './hk2-math.js';
+import {hk2Vi} from './hk2-vi.js';
+import {hk2En} from './hk2-en.js';
 
-const advancedGenerators={math:advancedMath,vi:advancedVietnamese,en:advancedEnglish};
+// Later packs hold one generator for both levels: hard picks the second one.
+const later={math:hk2Math,vi:hk2Vi,en:hk2En};
+const older={math:advancedMath,vi:advancedVietnamese,en:advancedEnglish};
+const advancedGenerators=Object.fromEntries(Object.keys(older).map(subject=>[subject,
+ (id,params)=>later[subject][id]?later[subject][id][3]({...params,hard:true}):older[subject](id,params)]));
 export const SUBJECTS = {
   math: {name:'Toán', level:'Lớp 4', currency:'Vàng', icon:'coin', colour:'#b97926', award:12},
   vi: {name:'Tiếng Việt', level:'Lớp 4', currency:'Năng lượng', icon:'energy', colour:'#347855', award:10},
@@ -234,6 +241,9 @@ en('need','Need to và động từ',2,({p})=>{
  const name=p(englishNames),[base,s,ing,past,object]=p([['buy','buys','buying','bought','a ticket'],['find','finds','finding','found','the library'],['open','opens','opening','opened','the gate'],['carry','carries','carrying','carried','a box'],['visit','visits','visiting','visited','the school']]);
  return question('Em hãy chọn dạng động từ đúng.',`to ${base}`,[s,ing,past],`Sau “needs” trong câu này dùng “to ${base}”.`,'Cấu trúc là “need to” rồi đến động từ nguyên thể.',`${name} needs ____ ${object}.`);
 });
+// Always appended: earlier saves count the first skills by position.
+for(const [subject,source] of [['math','M2'],['vi','V2'],['en','E1']])
+ for(const [id,[name,,rank,fn]] of Object.entries(later[subject]))add(subject,id,name,source,rank,fn);
 const grade4=createQuestionBank(tasks,advancedGenerators);
 export const SKILLS=grade4.skills;
 export const fractionCalculation=id=>id==='m-fraction-add'||id==='m-fraction-multiply';
