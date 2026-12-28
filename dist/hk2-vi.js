@@ -11,7 +11,14 @@ export const where=['Trên triền đê','Bên bờ suối','Ở đầu làng','
 export const why=['Vì mưa to','Nhờ chăm chỉ','Do đường trơn','Bởi trời trở rét','Tại gió mạnh'];
 export const goal=['Để kịp phiên chợ','Nhằm giữ sạch dòng suối','Để chuẩn bị hội làng','Vì sức khoẻ của mọi người','Để cây mau lớn'];
 export const means=['Bằng chiếc xe đạp cũ','Với đôi bàn tay khéo léo','Bằng những sợi tre mỏng','Với giọng hát ấm áp','Bằng chiếc thuyền thúng'];
-const actions=[['bác Tư','chở rau ra chợ'],['chị Mây','đan xong chiếc giỏ'],['các bạn','làm xong lồng đèn'],['cô giáo','kể chuyện cho cả lớp'],['ông nội','đưa em sang bờ bên kia']];
+// Whole sentences, so the adverbial always makes sense with the rest.
+export const full=[
+ ['time','Sáng sớm','bà em','nhóm bếp thổi xôi'],['time','Chiều hôm qua','chú thợ mộc','bào nhẵn tấm gỗ'],['time','Tối nay','cả làng','đi xem múa rối nước'],['time','Khi mặt trời lên','đàn cò trắng','bay ra đồng'],['time','Mùa thu','hương lúa chín','lan khắp cánh đồng'],
+ ['place','Trên triền đê','các bạn nhỏ','thả diều'],['place','Bên bờ suối','những khóm trúc','rì rào trong gió'],['place','Ở đầu làng','cây phượng già','toả bóng mát rượi'],['place','Dưới gốc đa','ông nội','kể chuyện ngày xưa'],['place','Ngoài sân đình','đội múa lân','tập những bước cuối cùng'],
+ ['reason','Vì mưa to','con đường làng','ngập nước'],['reason','Nhờ chăm chỉ','bạn Vừng','học tiến bộ hẳn'],['reason','Do đường trơn','chiếc xe chở lúa','đi rất chậm'],['reason','Bởi trời trở rét','mẹ em','lấy thêm chăn ấm'],['reason','Tại gió mạnh','cánh diều','bị đứt dây'],
+ ['goal','Để kịp phiên chợ','chị Mây','dậy từ lúc gà gáy'],['goal','Nhằm giữ sạch dòng suối','cả bản','cùng nhau nhặt rác'],['goal','Để chuẩn bị hội làng','các bạn','treo đèn khắp sân'],['goal','Vì sức khoẻ của mọi người','trạm xá','mở buổi khám bệnh'],['goal','Để cây mau lớn','bạn Mầm','tưới nước mỗi ngày'],
+ ['means','Bằng chiếc xe đạp cũ','bác Tư','chở rau ra chợ'],['means','Với đôi bàn tay khéo léo','chị Mây','đan xong chiếc giỏ'],['means','Bằng những sợi tre mỏng','ông nội','vót khung diều'],['means','Với giọng hát ấm áp','cô giáo','ru cả lớp ngủ trưa'],['means','Bằng chiếc thuyền thúng','chú Ba','đưa em ra xem cá']
+];
 export const orgs=[
  ['Trường Tiểu học Hoà Bình','Trường tiểu học hoà bình','Trường Tiểu Học Hoà Bình','trường Tiểu học Hoà bình'],
  ['Bệnh viện Nhi đồng Thành phố','Bệnh Viện nhi Đồng thành phố','bệnh viện Nhi đồng Thành phố','Bệnh viện nhi đồng thành phố'],
@@ -47,15 +54,15 @@ export const hk2Vi={
   return made('Dòng nào đã thành câu?',right,[cap(s)+'.',cap(v)+' và.',`${t}, ${other[0]}.`],`“${right}” nói rõ ai hoặc cái gì, và làm gì hoặc thế nào. Chữ đầu viết hoa, cuối câu có dấu chấm.`,'Một câu phải diễn đạt trọn một ý.',hard?`Bạn Mực chép bốn dòng vào sổ. Chỉ một dòng người đọc hiểu trọn ý.`:'');
  }],
  'vi-main-parts':['Hai thành phần chính của câu',9,1,({p,hard})=>{
-  const [s,v]=p(cores),t=hard?p(when)+', ':'',line=t?t+s+' '+v+'.':cap(s)+' '+v+'.',S=t?s:cap(s);
+  const [,a,x,y]=p(full),[s,v]=hard?[x,y]:p(cores),t=hard?a+', ':'',line=t?t+s+' '+v+'.':cap(s)+' '+v+'.',S=t?s:cap(s);
   return made('Cách tách chủ ngữ và vị ngữ nào đúng?',`${S} | ${v}`,[`${S.split(' ')[0]} | ${[...S.split(' ').slice(1),v].join(' ')}`,`${S} ${v.split(' ')[0]} | ${v.split(' ').slice(1).join(' ')}`,`${v} | ${S}`],`“${S}” trả lời câu hỏi Ai? hoặc Cái gì?. “${v}” cho biết làm gì, thế nào hoặc là gì.`,'Hỏi “Ai? Cái gì?” để tìm chủ ngữ trước.',line);
  }],
  'vi-adverbial':['Nhận biết trạng ngữ',11,1,({p})=>{
-  const key=p(Object.keys(kinds)),[list,name,ask]=kinds[key],a=p(list),[s,v]=p(actions);
+  const [key,a,s,v]=p(full),[,name,ask]=kinds[key];
   return made('Phần nào là trạng ngữ của câu?',a,[cap(s),v,`${s} ${v}`],`“${a}” bổ sung ý về ${name}, trả lời câu hỏi ${ask}`,'Trạng ngữ thường đứng đầu câu và ngăn với phần chính bằng dấu phẩy.',`${a}, ${s} ${v}.`);
  }],
  'vi-means':['Trạng ngữ chỉ phương tiện',17,1,({p,hard})=>{
-  const a=p(means),[s,v]=p(actions);
+  const [,a,s,v]=p(full.filter(f=>f[0]==='means'));
   if(hard)return made('Câu hỏi nào dùng để tìm trạng ngữ trong câu này?','Bằng gì? Với cái gì?',['Khi nào?','Ở đâu?','Vì sao?'],`“${a}” cho biết phương tiện, cách thức nên trả lời câu hỏi Bằng gì? Với cái gì?`,'Chú ý từ đứng đầu trạng ngữ: bằng, với.',`${a}, ${s} ${v}.`);
   return made('Trạng ngữ nào chỉ phương tiện?',a,[p(when),p(where),p(why)],`“${a}” trả lời câu hỏi Bằng gì? Với cái gì?`,'Tìm trạng ngữ mở đầu bằng “bằng” hoặc “với”.');
  }],

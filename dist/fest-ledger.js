@@ -1,5 +1,5 @@
 import {preferences} from './preferences.js';
-import {games,gameById,troupe} from './fest-list.js';
+import {games,gameById,supplyOf,troupe} from './fest-list.js';
 
 // Stars live with each game. This summary only lets the village draw its
 // festival pole before the games themselves have loaded.
@@ -19,13 +19,14 @@ export const totalStars=stars=>games.reduce((n,g)=>n+(stars[g.id]||0),0);
 export const visited=stars=>games.filter(g=>stars[g.id]);
 
 // 4 for the first star, 8 more for all of them. Each step is paid once per
-// village and recorded in the save, never in the browser summary.
-const steps=[0,4,12];
+// village and recorded in the save, never in the browser summary. Science,
+// technology, history and geography send crates to the shared storehouse.
+const steps=[0,4,12],crates=[0,2,5];
 export const tier=(g,stars)=>!stars?0:stars>=g.max?2:1;
 export function giftsDue(state,stars){
  return games.map(g=>{
   const now=tier(g,stars[g.id]),paid=state.fest?.gifts?.[g.id]||0;
-  return {id:g.id,subject:g.subject,to:now,amount:steps[now]-steps[paid]};
+  return {id:g.id,subject:g.subject,to:now,amount:supplyOf[g.subject]?crates[now]-crates[paid]:steps[now]-steps[paid]};
  }).filter(x=>x.amount>0);
 }
 export function claimGifts(state,stars){
@@ -35,7 +36,11 @@ export function claimGifts(state,stars){
  for(const {id,subject,to,amount} of due){
   gifts[id]=to;sum[subject]=(sum[subject]||0)+amount;
  }
- for(const k in sum)state.wallet[k]+=sum[k];
+ for(const k in sum){
+  const crate=supplyOf[k];
+  if(crate)(state.supplies??={food:0,books:0,craft:0})[crate]+=sum[k];
+  else state.wallet[k]+=sum[k];
+ }
  return {gifts:sum,count:due.length};
 }
 export const nightPrize=15;

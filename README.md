@@ -1,5 +1,9 @@
 # Làng Trạng
 
+## Học kì 2 và Trạm Movers · 1.1.0
+
+Chín trò mới trong **Đại hội**: 15 phần luyện A1 Movers, Cầu sang Flyers, Toán và Tiếng Việt học kì 2, Khoa học, Công nghệ, Lịch sử và Địa lí lớp 4. [Xem ảnh và phạm vi bài học](docs/96/README.md).
+
 ## Đại hội làng · 1.0.0
 
 Chạm **Đại hội** để chọn một trong 31 trò hoặc làm trưởng ban hội cho đêm rước quanh sân làng em. Trò có sao sẽ treo đèn lên cây nêu và tặng quà lần đầu. [Xem ảnh trong game](docs/95/README.md).
