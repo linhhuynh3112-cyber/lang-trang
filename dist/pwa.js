@@ -23,7 +23,7 @@ export function offlineStatus({supported,online,ready,waiting,loading,error,chec
  if(!ready){
   if(!online)return ['Chưa tải đủ trò chơi','Giữ trang này mở. Khi có mạng, game sẽ thử lại.'];
   if(error)return ['Chưa tải đủ trò chơi','Kiểm tra kết nối và dung lượng trống rồi thử lại. Đừng xóa dữ liệu trang vì làng được lưu tại đây.'];
-  return ['Đang chuẩn bị…','Giữ kết nối trong lúc tải trò chơi lần đầu (khoảng 15 MB).'];
+  return ['Đang chuẩn bị…','Giữ kết nối trong lúc tải trò chơi lần đầu (khoảng 19 MB).'];
  }
  const title=online?'Sẵn sàng chơi khi mất mạng':'Đang chơi không cần mạng';
  if(!online)return [title,'Em có thể đóng và mở lại game trên trình duyệt này. Khi có mạng, game sẽ kiểm tra bản mới.'];

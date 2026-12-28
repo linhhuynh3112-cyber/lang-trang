@@ -28,7 +28,7 @@ Vào **Đại hội → Hội đèn trăng**. Chọn **Đua thuyền** trước 
 
 Để chơi trên máy tính, mở cửa sổ dòng lệnh trong thư mục đã giải nén và chạy `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Truy cập [localhost](http://127.0.0.1:8000/) trong trình duyệt. Mở trực tiếp index.html bằng thao tác nhấp đúp có thể khiến trình duyệt chặn các mô-đun.
 
-Khi chuyển địa chỉ chơi, trong **Sổ lưu làng** ở bản cũ, chọn **Tải bản hiện tại**, sau đó ở bản mới chọn **Sổ lưu làng · Khôi phục** → **Mở tệp từ máy**. Đèn hội và kỷ lục đua được lưu riêng tại địa chỉ chơi trong trình duyệt, không đi theo tệp làng.
+Khi chuyển địa chỉ chơi, trong **Sổ lưu làng** ở bản cũ, chọn **Tải bản hiện tại**, sau đó ở bản mới chọn **Sổ lưu làng · Khôi phục** → **Mở tệp từ máy**. Từ bản 1.4.1, tệp làng mang theo sao, kỷ lục và lượt chơi dở của các trò. Sao đang có ở máy mới được giữ nguyên. Tệp tải từ bản cũ hơn chưa có phần này.
 
 Bản web chơi đơn. Người chơi chọn hành tinh, địa hình, chủng tộc và thị trưởng. Tiến trình gồm ba môn học, tài nguyên dùng chung, xây dựng, nâng cấp, 12 mốc phát triển qua bốn cấp kỹ thuật và định cư trên cả ba hành tinh.
 
@@ -57,7 +57,7 @@ Vào **Làng em → Phát triển làng** để xem tiến độ. Em cần hoàn
 
 Mở [Làng Trạng](https://linhhuynh3112-cyber.github.io/lang-trang/) khi có mạng. Tên cũ là Làng Qua Ba Hành Tinh. Nếu từng chơi ở đường dẫn cũ, hãy mở địa chỉ mới trên cùng trình duyệt và hồ sơ để dùng lại làng đã lưu. Cần tải bộ ngoại tuyến cho đường dẫn mới. Nếu biểu tượng cũ mở sai địa chỉ, hãy sao lưu làng trước khi thay biểu tượng.
 
-1. Trên màn hình bắt đầu hoặc trong **Cài đặt**, mở **Chơi ngoại tuyến**. Chờ dòng **Sẵn sàng chơi khi mất mạng**. Lần đầu cần tải khoảng 15 MB. Nếu chưa tải đủ, kiểm tra mạng và chỗ trống rồi chọn **Thử tải lại**.
+1. Trên màn hình bắt đầu hoặc trong **Cài đặt**, mở **Chơi ngoại tuyến**. Chờ dòng **Sẵn sàng chơi khi mất mạng**. Lần đầu cần tải khoảng 19 MB. Nếu chưa tải đủ, kiểm tra mạng và chỗ trống rồi chọn **Thử tải lại**.
 2. Có thể chơi ngay trong trình duyệt. Nếu muốn có biểu tượng riêng, chọn **Cài Làng Trạng** khi có nút này hoặc dùng trình đơn cài đặt của trình duyệt. Trên iPhone và iPad, mở Safari rồi chọn **Chia sẻ → Thêm vào Màn hình chính**. Trình duyệt và ứng dụng đã cài có thể lưu dữ liệu riêng. Tải bản sao từ **Sổ lưu làng** trước khi đổi và kiểm tra lại trạng thái ngoại tuyến trong ứng dụng.
 3. Từ bản **0.2.1**, game tự tìm bản mới khi mở, khi quay lại từ nền, khi có mạng trở lại và mỗi 30 phút trong lúc mở game. Muốn kiểm tra ngay, chọn **Cài đặt → Chơi ngoại tuyến → Kiểm tra cập nhật**.
 4. Khi tải đủ, game chờ em nghỉ tay ở sân rồi báo trước 15 giây. **Xem thay đổi** dừng đếm. **Để sau** hoãn nhắc 30 phút trong phiên này. Em có thể mở **Chơi ngoại tuyến → Xem bản mới → Cập nhật ngay** sau khi hoàn tất việc đang làm. Nếu còn cửa sổ Làng Trạng khác, lưu xong rồi đóng cửa sổ đó và chọn **Thử lại**. Khi mở lại, em sẽ thấy ghi chú của phiên bản mới. Nếu tải lỗi, tiếp tục dùng bản đã tải đủ.

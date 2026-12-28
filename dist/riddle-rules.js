@@ -189,7 +189,7 @@ const tones={
   return reply(st);
  },
  won:(c,st)=>st.at>=c.tasks.length,
- hints:['Đọc to chữ “'+'…'+'” với từng dấu, nghe xem tiếng nào có nghĩa giống lời nhờ.','Thử lần lượt sáu tấm dấu, đọc chữ trên biển rồi mới treo.'],
+ hints:['Đọc to chữ trên biển với từng dấu, nghe xem tiếng nào có nghĩa giống lời nhờ.','Thử lần lượt sáu tấm dấu, đọc chữ trên biển rồi mới treo.'],
  moral:c=>'Một chữ “'+c.base+'” đổi dấu thành '+c.tasks.map(([k])=>'“'+toned(c.base,k)+'”').join(', ')+'. Tiếng Việt chỉ nhầm một dấu là sang chuyện khác.'
 };
 export const riddles={hole,jugs,orders,boat,legs,ferry,tones};

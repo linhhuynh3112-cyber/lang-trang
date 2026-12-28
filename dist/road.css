@@ -41,3 +41,5 @@
 .game .road-card .print{width:38px;height:34px;flex:none}
 .planet-choice.later{opacity:.8;cursor:default}.planet-choice.later small{font-size:.74rem;line-height:1.2;text-align:center}
 .ft-coming{margin-top:14px;border:2px dashed #ffffff88;border-radius:18px;padding:12px;display:grid;gap:9px;justify-items:center;text-align:center}.ft-coming>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,420px)}.ft-coming span{font-size:.95em}.ft-coming img{display:block;width:100%;height:auto;border-radius:12px;filter:grayscale(1) brightness(.6)}.ft-coming p{margin:0;font:600 15px/1.4 Inter,system-ui,sans-serif}.ft-coming button{background:none;border:0;color:inherit;text-decoration:underline;min-height:44px;font:600 14px Inter,system-ui,sans-serif}
+/* Small screens: nothing on the map goes under 12 px. */
+.game .title-tile p,.game .title-tile #village-weather,.game .map-letter small{font-size:.75rem}

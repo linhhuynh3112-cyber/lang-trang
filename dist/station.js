@@ -19,7 +19,7 @@ export function openStation(game,audio,done=()=>{}){
  const el=document.createElement('dialog');
  el.className='st '+game.look;el.setAttribute('aria-label',game.title);
  document.body.append(el);
- let saved=game.direct?{won:[],turns:{},draft:null,best:{}}:readStation(game.id),view='home',run=null,held=null,mic=null,playing=-1;
+ let saved=game.direct?{won:[],turns:{},draft:game.draft||null,best:{}}:readStation(game.id),view='home',run=null,held=null,mic=null,playing=-1;
  const stageKey=()=>run.exam?'e'+run.exam.index:String(run.stage);
  const step=()=>run.steps[run.at];
  const english=game.look==='movers';
@@ -48,8 +48,16 @@ export function openStation(game,audio,done=()=>{}){
   view='play';store();draw('h2');autoplay();
  }
  function store(){
-  if(game.direct)return;
-  const draft=run&&view==='play'?{stage:stageKey(),turn:run.turn,at:run.at,first:run.first,value:run.value,tries:run.tries,helped:run.helped}:null;
+  let draft=null;
+  if(run&&view==='play'){
+   const base={stage:stageKey(),turn:run.turn},next=run.at+1;
+   // A step already answered must not come back as a fresh one. The last step
+   // keeps its answer and its slips, so checking it again gives the same mark.
+   draft=!run.right?{...base,at:run.at,first:run.first,value:run.value,tries:run.tries,helped:run.helped}:
+    next<run.steps.length?{...base,at:next,first:run.first,value:blank(run.steps[next]),tries:0,helped:false}:
+    {...base,at:run.at,first:run.first.slice(0,run.at),value:run.value,tries:run.tries,helped:run.helped};
+  }
+  if(game.direct){if(draft)game.keep?.(draft);return;}
   saved=change(game.id,s=>{s.draft=draft;});
  }
  function quiet(){hush();audio.duck?.(false);mic?.drop();mic=null;playing=-1;}
@@ -175,7 +183,7 @@ export function openStation(game,audio,done=()=>{}){
   if(r.ok){
    run.right=true;run.first.push(!run.tries&&!run.helped);
    run.note=`<strong>${praise[run.at%praise.length]}</strong> ${pretty(s.explain||'')}`;run.tone='ok';
-   quiet();audio.feedback('correct');draw('=next');return;
+   store();quiet();audio.feedback('correct');draw('=next');return;
   }
   if(JSON.stringify(run.value)!==JSON.stringify(blank(s)))run.tries++;
   run.note=pretty(r.why);run.tone='bad';audio.feedback('wrong');store();draw('footer p');
@@ -194,7 +202,7 @@ export function openStation(game,audio,done=()=>{}){
   const [act,arg]=[k.replace(/-.*$/,''),k.replace(/^[^-]*-?/,'')],i=+arg,s=view==='play'?step():null,v=run?.value;
   switch(act){
    case 'exit':el.close();return;
-   case 'home':if(game.direct){el.close();return;}quiet();if(view==='play')store();view='home';draw('h2');return;
+   case 'home':if(game.direct){store();el.close();return;}quiet();if(view==='play')store();view='home';draw('h2');return;
    case 'stage':start(arg);return;
    case 'exam':start('e'+arg);return;
    case 'again':start(stageKey());return;
