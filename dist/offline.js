@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='6f06578e0b55a457';
+const version='265a9fe8099b7acf';
 const release={"version":"1.1.0","date":"2026-12-28","title":"Học kì 2 và Trạm Movers","changes":["Vào Đại hội, thẻ Tiếng Anh, để luyện đủ 15 phần Nghe, Đọc và Viết, Nói theo cấu trúc A1 Movers, rồi bước tiếp trên Cầu sang Flyers.","Ba trò Toán và Đoàn tàu câu theo bài học kì 2: cắt bánh quy đồng, dựng biểu đồ cột, tính nhanh, gắn nhãn trạng ngữ.","Ba môn mới: Vườn khoa học, Xưởng khéo tay, Hành trình ba vùng. Quà của các trò này gửi thẳng vào kho làng.","Bài luyện hằng ngày có thêm 37 kỹ năng và ưu tiên kiến thức học kì 2."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -683,7 +683,7 @@ const assets={
  "station-art.js": "sha256-dp3TCxBAl8HFU8RfXYmOa3nu+ABZN/RBKfAtdsbRDdg=",
  "station-rules.js": "sha256-rfWk/vQPSR9RcKzfRPtu/OMzFIfCtoLN5Kx7sKOJ2WQ=",
  "station-store.js": "sha256-UsB0SzEqhqFaiOpm6Cj4BbWAETD5ThX9HFMuzUPFz8o=",
- "station.css": "sha256-ZZlAiL/uVBhBPvKaz12E+YsGHR8pWr4aJmDJwQ1xeR4=",
+ "station.css": "sha256-H+ViMqd6Nzhgpk2AkJbvX4Ka8uHmXOozCDbNwm3wWdI=",
  "station.js": "sha256-rXaJVPZs/kzB0RmgAf8NEW+qadC+WpY8q82UhkhI0YA=",
  "store.js": "sha256-nmvXAHgC5g7YzPHTUZ0f0xIPrTl9UPtvZXh8McT97yk=",
  "stories.js": "sha256-/eyt6PLO/+y7tH+4rzP753e7gF2ThnxMVzKtq7zW5fo=",

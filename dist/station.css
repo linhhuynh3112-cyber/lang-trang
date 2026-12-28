@@ -3,7 +3,7 @@
 .st.movers[open]{--top:#5b4aa8;--deep:#271d5c}.st.flyers[open]{--top:#1e7f96;--deep:#143a63}.st.math[open]{--top:#a85a24;--deep:#5b2416}.st.vi[open]{--top:#23815f;--deep:#0d3b3a}
 .st.khoa[open]{--top:#3f9150;--deep:#154531}.st.cong[open]{--top:#c0702c;--deep:#4c2a35}.st.sudia[open]{--top:#b04a3c;--deep:#4b1f3a}
 .st>*{position:relative}.st>.motes{position:absolute}
-.st button{font:inherit;cursor:pointer;min-width:46px;min-height:44px;justify-content:center;touch-action:manipulation;color:inherit}
+.st button{font:inherit;cursor:pointer;min-width:46px;min-height:44px;touch-action:manipulation;color:inherit}
 .st :focus-visible{outline:3px solid #fff;outline-offset:2px}.st h2:focus-visible{outline:0}
 .st header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left))}
 .st header>button:not(.fair-round){border-radius:14px;border:2px solid #ffffff66;background:#00000033;color:#fff;padding:4px 12px}
@@ -73,7 +73,7 @@
 .st-pic svg{display:block;width:112px;height:auto;border-radius:9px}
 .st-badge .st-pic svg{width:44px}
 .st-tray{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}.st-tray.cards{display:grid;grid-template-columns:1fr;margin:0}.st-tray.cards button{display:flex;align-items:center;gap:10px;text-align:left}
-.st-tray:not(.cards) button{display:flex;align-items:center;gap:7px}.st-tray:not(.cards) .st-emoji{font-size:30px}
+.st-tray.words button{justify-content:center}.st-tray:not(.cards) button{display:flex;align-items:center;gap:7px}.st-tray:not(.cards) .st-emoji{font-size:30px}
 .st-line.words{display:flex;flex-wrap:wrap}.st-line.words li{min-width:54px}.st-line.words .st-slot{min-width:54px}
 .st-tray.wagons{display:grid;gap:12px}.st-tray.wagons button{position:relative;display:flex;justify-content:space-between;gap:12px;border-radius:14px 14px 9px 9px;padding:12px 16px;margin-bottom:6px}
 .st-tray.wagons button::after{content:"";position:absolute;left:16px;right:16px;bottom:-12px;height:12px;background:radial-gradient(circle at 12px 5px,#2b2030 6px,#0000 7px),radial-gradient(circle at calc(100% - 12px) 5px,#2b2030 6px,#0000 7px)}
