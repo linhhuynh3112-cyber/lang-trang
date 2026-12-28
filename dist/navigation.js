@@ -28,6 +28,9 @@ export function villageMenu(state,name,button){
  const v=activeVillage(state),plots=Object.values(v.buildings);
  const beds=plots.filter(b=>b.type==='house').reduce((sum,b)=>sum+capacity(b,state.race),0);
  const links=[
+  ['road','road','Đường thành Trạng','Câu đố và ba khoa thi'],
+  ...(state.dino?[['dino','dino','Ba sừng','Chăm và chơi cùng bạn']]:[]),
+  ['guild',v.guild||'gom','Nghề của làng','Gốm, lụa, tranh hay nón'],
   ['stall-open','stall','Sạp hàng','Buôn bán, để dành, sẻ chia'],
   ['commons','commons','Sổ làng','Xem kho, mở ca, giao hàng'],
   ['villagers','people','Cư dân','Trò chuyện và phụ việc'],

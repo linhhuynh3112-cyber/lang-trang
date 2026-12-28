@@ -4,6 +4,7 @@ import {buildProgress} from './village-work.js';
 import {Mesh} from './world-geometry.js';
 import {camp,isCamp} from './camp.js';
 import {heritage,ornament} from './heritage.js';
+import {guildMesh} from './guild-mesh.js';
 import {key,terrainAt,PLANETS} from './world.js';
 
 const palettes={
@@ -19,10 +20,10 @@ const rotation=[[0,-1],[1,0],[0,1],[-1,0]];
 // The tabletop and the catalogue have no lighting shader. Bake one
 // directional light per face of the same mesh that the map uses.
 export function campModel(partMesh,b,v,angle,lite,flowers=[]){
- return bakeModel(partMesh,b,angle,part=>camp(part,b,v,lite,b.starter&&b.type==='garden'?flowers:[]));
+ return bakeModel(partMesh,b,angle,part=>{camp(part,b,v,lite,b.starter&&b.type==='garden'?flowers:[]);guildMesh(part,b,v.guild);});
 }
 export function heritageModel(partMesh,b,style,angle){
- return bakeModel(partMesh,b,angle,part=>{heritage(part,b,style);ornament(part,b);});
+ return bakeModel(partMesh,b,angle,part=>{heritage(part,b,style);ornament(part,b);guildMesh(part,b,style.guild);});
 }
 function bakeModel(partMesh,b,angle,draw){
  partMesh.reset();
@@ -30,7 +31,9 @@ function bakeModel(partMesh,b,angle,draw){
  const progress=buildProgress(b);
  if(progress<.65)construction(part.box,progress);
  else draw(part);
- const data=partMesh.vertices;
+ return shade(partMesh.vertices);
+}
+export function shade(data){
  for(let i=0;i<data.length;i+=21){
   const ax=data[i+7]-data[i],ay=data[i+8]-data[i+1],az=data[i+9]-data[i+2];
   const bx=data[i+14]-data[i],by=data[i+15]-data[i+1],bz=data[i+16]-data[i+2];
@@ -104,7 +107,7 @@ export function modelMesh(v,focus,period,race='human',flowers=[]){
     local??=new Mesh();
     const angle=(gate-1)*Math.PI/2;
     const data=isCamp(b.type,v.planet,race,period)?campModel(local,b,v,angle,true,flowers):
-     heritageModel(local,b,{period:Math.max(1,period),planet:v.planet,race},angle);
+     heritageModel(local,b,{period:Math.max(1,period),planet:v.planet,race,guild:v.guild},angle);
     for(let n=0;n<data.length;n+=7){
      tile.top=Math.max(tile.top,z+data[n+2]);
      vertices.push(i+data[n],j+data[n+1],z+data[n+2],data[n+3],data[n+4],data[n+5],tile.id);

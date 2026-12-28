@@ -1,4 +1,6 @@
-import {games,subjectNames,todayPicks,maxStars} from './fest-list.js';
+import {games,subjectNames,todayPicks,maxStars,openGames,comingGames} from './fest-list.js';
+import {preferences} from './preferences.js';
+import {guestsOf} from './fest-guests.js';
 import {totalStars,visited,giftsDue,nightPrize} from './fest-ledger.js';
 import {countStars,play} from './fest-games.js';
 import {openMarch} from './march.js';
@@ -8,6 +10,7 @@ import {icon} from './icons.js';
 const currency={khoa:['giỏ thực phẩm'],cong:['kiện dụng cụ'],sudia:['bộ học liệu'],math:['Vàng','coin'],vi:['Năng lượng','bolt'],en:['Điểm ngoại giao','flag']};
 const btn=(k,label,extra='')=>`<button type="button" data-ft="${k}" ${extra}>${label}</button>`;
 let lastTab='math',lastTop=0;
+const allKey='lang-mo-het-tro-v1';
 // village is null on the title screen: games open, gifts and the march wait
 // until there is a village to carry them.
 export function openFest({audio,scene,village,today}){
@@ -35,16 +38,17 @@ export function openFest({audio,scene,village,today}){
  function draw(focus){
   const total=totalStars(stars),count=visited(stars).length;
   const nights=village?.state().fest?.nights?.length||0;
-  const picks=todayPicks(stars,today);
+  const everything=preferences.getItem(allKey)==='1',open=openGames(stars,everything),picks=todayPicks(stars,today,open),coming=everything?[]:comingGames(stars);
   el.innerHTML=`${motes(10)}<header>${btn('exit',icon('close'),'class="fair-round" aria-label="Rời Đại hội"')}
-   <div><h2 tabindex="-1">Đại hội làng</h2><small>★ ${total}/${maxStars} · ${count}/${games.length} trò</small></div>${soundButton(audio)}</header>
+   <div><h2 tabindex="-1">Đại hội làng</h2><small>★ ${total}/${maxStars} · ${count}/${open.length} trò</small></div>${soundButton(audio)}</header>
    <div class="ft-scroll">
    ${gifts()}
    <section class="ft-march"><div><h3>Đêm rước làng mình</h3><p>${village?'Xếp đoàn, tính giờ rồi xem cả đoàn đi quanh sân làng em.':'Tạo làng trước, rồi mời các đoàn về rước quanh sân.'}</p>
     ${village?btn('march',nights?'Mở đêm rước · ☾ '+nights+'/4':'Làm trưởng ban hội','class="ft-go"'):''}</div></section>
    <section><h3>Hôm nay chơi gì?</h3><div class="ft-today">${picks.map(g=>card(g,true)).join('')}</div></section>
-   <section class="ft-all"><h3 id="ft-all">Tất cả trò chơi</h3><div class="ft-tabs" role="tablist" aria-labelledby="ft-all">${Object.entries(subjectNames).map(([k,n])=>btn('tab-'+k,n+' <i>'+games.filter(g=>g.subject===k).length+'</i>',`role="tab" aria-selected="${tab===k}"`)).join('')}</div>
-   <div role="tabpanel">${[[2,'Học kì 2'],[1,'Ôn học kì 1']].map(([term,name])=>{const list=games.filter(g=>g.subject===tab&&(g.term||1)===term);return list.length?(tab==='math'||tab==='vi'?`<h4>${name}</h4>`:'')+`<div class="ft-grid">${(term===2?list.reverse():list).map(g=>card(g)).join('')}</div>`:'';}).join('')}</div></section></div>`;
+   <section class="ft-all"><h3 id="ft-all">Trò đã mở</h3><div class="ft-tabs" role="tablist" aria-labelledby="ft-all">${Object.entries(subjectNames).map(([k,n])=>btn('tab-'+k,n+' <i>'+open.filter(g=>g.subject===k).length+'</i>',`role="tab" aria-selected="${tab===k}"`)).join('')}</div>
+   <div role="tabpanel">${[[2,'Học kì 2'],[1,'Ôn học kì 1']].map(([term,name])=>{const list=open.filter(g=>g.subject===tab&&(g.term||1)===term);return list.length?(tab==='math'||tab==='vi'?`<h4>${name}</h4>`:'')+`<div class="ft-grid">${(term===2?list.reverse():list).map(g=>card(g)).join('')}</div>`:'';}).join('')||'<p class="ft-soon">Môn này sẽ có trò khi em thêm sao.</p>'}</div>
+   ${coming.length?`<div class="ft-coming"><div>${coming.slice(0,2).map(g=>`<span><img src="./assets/fest/${g.id}.webp" alt="" width="320" height="200" loading="lazy">${g.name}</span>`).join('')}</div><p>Thêm ${3-total%3} sao nữa là hai trò này mở. Còn ${coming.length} trò đang chờ em.</p>${btn('all','Bố mẹ, thầy cô: mở hết các trò')}</div>`:''}</section></div>`;
   const scroll=el.querySelector('.ft-scroll');scroll.scrollTop=lastTop;
   const target=focus&&el.querySelector('[data-ft="'+focus+'"]')||(gained&&el.querySelector('.got'))||el.querySelector('h2');
   target.focus({preventScroll:true});
@@ -64,10 +68,11 @@ export function openFest({audio,scene,village,today}){
   lastTop=el.querySelector('.ft-scroll').scrollTop;
   if(k==='exit'){el.close();return;}
   if(k.startsWith('tab-')){tab=lastTab=k.slice(4);draw(k);return;}
+  if(k==='all'){preferences.setItem(allKey,'1');draw('tab-'+tab);return;}
   if(k==='claim'){b.disabled=true;village.claim(stars,r=>{gained=r.gifts;audio.feedback('festival');lastTop=0;draw();},()=>draw());return;}
   if(k==='march'){
    const s=village.state();
-   openMarch({audio,seed:s.seed,unlocked:Object.keys(stars),won:()=>village.state().fest?.nights||[],
+   openMarch({audio,seed:s.seed,unlocked:[...guestsOf(s),...Object.keys(stars)],won:()=>village.state().fest?.nights||[],
     start(...args){launched=true;el.close();village.show(...args);},back:()=>again('march')});
    return;
   }

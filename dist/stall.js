@@ -1,5 +1,5 @@
 // The stall panel: three clay jars, one market session and the money notebook.
-import {wares,kinds,tags,things,goals,works,lessons,borrowings,wage,repair,stallOf,tickets,nextTicket,room,weather,costOf,interestOn,worksDone,
+import {wares,kindsOf,most,tags,things,goals,works,lessons,borrowings,wage,repair,stallOf,tickets,nextTicket,weather,costOf,interestOn,worksDone,
  trade,settle,finish,closeSession,borrow,move,buyThing,buyGoal,give} from './stall-rules.js';
 import {helpLimit,helpsToday} from './helping.js';
 
@@ -13,7 +13,11 @@ const ware={
  greens:`<path d="M20 44q-14-14-8-30 10 4 10 20 0-22 10-28 8 10 0 28 6-14 16-16 2 16-14 26z" fill="#5c9a3f" ${ink}/><path d="M16 40h22v7H16z" fill="#c33d27" ${ink}/>`,
  cakes:`<path d="M28 8 50 44H6z" fill="#7fae4b" ${ink}/><path d="M28 8v36M17 27l22 0" fill="none" stroke="#c33d27" stroke-width="3"/>`,
  kites:`<path d="M28 4 46 24 28 40 10 24z" fill="#c33d27" ${ink}/><path d="M28 4v36M10 24h36" ${ink}/><path d="M28 40q-10 4-2 8t-4 8" fill="none" ${ink}/>`,
- hats:`<path d="M28 6 44 18 40 48H16L12 18z" fill="#c9a354" ${ink}/><path d="M22 20v26m6-28v28m6-26v26" fill="none" ${ink}/>`
+ hats:`<path d="M28 6 44 18 40 48H16L12 18z" fill="#c9a354" ${ink}/><path d="M22 20v26m6-28v28m6-26v26" fill="none" ${ink}/>`,
+ gom:`<path d="M8 18h40q-2 24-14 28H22Q10 42 8 18z" fill="#2f6fa8" ${ink}/><path d="M12 28q6-6 11 0t11 0 10 0" fill="none" stroke="#f7ecd2" stroke-width="3"/>`,
+ lua:`<path d="M10 8h36v32q-9 8-18 0t-18 0z" fill="#d8406a" ${ink}/><path d="M16 18h24M16 28h24" stroke="#f3c94f" stroke-width="3"/>`,
+ tranh:`<path d="M10 6h36v44H10z" fill="#f7ecd2" ${ink}/><path d="M20 36q-4-16 8-16 4-8 10-4l4 3-5 2q2 17-9 17z" fill="#c33d27" ${ink}/>`,
+ non:`<path d="M3 38 28 10l25 28q-25 11-50 0z" fill="#f3e2ad" ${ink}/><path d="M14 30q14 5 28 0" fill="none" ${ink}/>`
 };
 const pic=(art,cls='')=>`<svg class="ware ${cls}" viewBox="0 0 56 56" aria-hidden="true">${art}</svg>`;
 const xu=n=>`<b class="xu">${n} xu</b>`;
@@ -23,14 +27,15 @@ const jar=(id,name,n,colour,max)=>{
   <path d="M22 14q-18 14-16 36 2 26 16 28h36q14-2 16-28 2-22-16-36z" fill="#d8b48a"/><g clip-path="url(#jar-${id})"><rect y="${78-h}" width="80" height="${h+6}" fill="${colour}"/>${Array.from({length:Math.min(9,Math.ceil(n/max*9))},(_,i)=>`<circle cx="${16+i%5*12}" cy="${74-h+(i>4?9:0)}" r="6" fill="#f3c94f" stroke="#2b211c" stroke-width="2"/>`).join('')}</g>
   <path d="M22 14q-18 14-16 36 2 26 16 28h36q14-2 16-28 2-22-16-36zM18 6h44v9H18z" fill="none" ${ink}/><path d="M18 6h44v9H18z" fill="${colour}" ${ink}/></svg><strong>${name}</strong>${xu(n)}</div>`;
 };
-export function stallPicture(m,sky='sun'){
+export function stallPicture(s,sky='sun'){
+ const m=stallOf(s);
  const own=id=>m.owned.includes(id);
  return `<svg class="stall-pic" viewBox="0 0 390 150" role="img" aria-label="Sạp hàng của em"><rect width="390" height="150" fill="${sky==='rain'?'#9fb7b5':'#f3d58d'}"/>
   ${sky==='rain'?Array.from({length:22},(_,i)=>`<path d="M${i*19} ${(i*37)%60}l-6 16" stroke="#1f5a6b" stroke-width="3"/>`).join(''):`<circle cx="338" cy="34" r="17" fill="#c33d27" ${ink}/>${Array.from({length:8},(_,i)=>`<path d="M338 9v-7" transform="rotate(${i*45} 338 34)" ${ink}/>`).join('')}`}
   <path d="M0 124q100-12 200 0t190 0v26H0z" fill="#7d9a55" ${ink}/>
   <path d="M92 44v84M292 44v84" ${ink} stroke-width="7"/><path d="M76 92h232v32H76z" fill="#b9743a" ${ink}/><path d="M76 104h232" ${ink}/>
   ${Array.from({length:7},(_,i)=>`<path d="M${72+i*34.3} 22h34.3v24q-17 16-34.3 0z" fill="${own('awning')?['#1f5a6b','#f7ecd2'][i%2]:['#c33d27','#f7ecd2'][i%2]}" ${ink}/>`).join('')}
-  ${kinds.map((k,i)=>`<g transform="translate(${100+i*48} 48) scale(.86)">${ware[k]}</g>`).join('')}
+  ${kindsOf(s).slice(0,5).map((k,i,all)=>`<g transform="translate(${all.length>4?90+i*41:100+i*48} 48) scale(${all.length>4?.72:.86})">${ware[k]}</g>`).join('')}
   ${own('lantern')?`<path d="M58 46v12" ${ink}/><ellipse cx="58" cy="72" rx="14" ry="15" fill="#e9853c" ${ink}/><path d="M58 87v14" ${ink}/>`:''}
   ${own('cat')?`<path d="M322 124v-30q0-14 12-14l3-9 7 7 7-7 3 9q10 2 10 14v30z" fill="#f7ecd2" ${ink}/><path d="M360 84q12-8 8-24" fill="none" ${ink} stroke-width="7"/><path d="M336 92h1m12 0h1m-9 7q3 3 6 0" ${ink}/>`:''}
   ${m.goals.includes('bike')?`<g fill="none" ${ink}><circle cx="24" cy="120" r="13"/><circle cx="58" cy="120" r="13"/><path d="M24 120 34 100h16l8 20M34 100l8 20h16"/></g>`:''}</svg>`;
@@ -49,10 +54,10 @@ function market(s,m,button){
   return `<section class="scroll-note"><h3>Chợ đang nghỉ</h3><p>Làm đúng thêm <b>${nextTicket(s)} câu</b> luyện tập${jobsLeft?' hoặc phụ một việc trong làng':''} là mở được phiên mới.</p>
    <div class="actions">${button('learn','Vào luyện tập','button primary')}${jobsLeft?button('villagers','Tìm việc để phụ','button secondary'):''}</div></section>`;
  }
- const w=weather(s),cost=costOf(draft.buy),max=room(m),stocked=kinds.some(k=>(draft.buy[k]||0)+(m.stock[k]||0));
+ const w=weather(s),cost=costOf(draft.buy),stocked=kindsOf(s).some(k=>(draft.buy[k]||0)+(m.stock[k]||0));
  return `<section class="sky-odds"><h3>Trời phiên này</h3><div role="img" aria-label="${w.sunny} phần nắng, ${10-w.sunny} phần mưa trong 10 phần">${Array.from({length:10},(_,i)=>`<i class="${i<w.sunny?'sun':'rain'}"></i>`).join('')}</div><p>Trong 10 phiên giống thế này thì khoảng ${w.sunny} phiên nắng, ${10-w.sunny} phiên mưa. Em chưa biết chắc được đâu nhé.</p></section>
   <h3>Nhập hàng và đặt giá</h3>
-  ${kinds.map(k=>{const g=wares[k],n=draft.buy[k]||0,tag=draft.price[k]||'fair',old=m.stock[k]||0;
+  ${kindsOf(s).map(k=>{const max=most(s,k),g=wares[k],n=draft.buy[k]||0,tag=draft.price[k]||'fair',old=m.stock[k]||0;
    return `<article class="ware-row">${pic(ware[k])}<div><strong>${g.name}</strong><small>Nhập ${g.cost} xu · bán ${g.price+tags[tag].step} xu${old?' · còn '+old+' từ phiên trước':''}</small><p>${g.note}</p></div>${stepper(button,'buy|'+k,n,max,g.name)}
     ${n||old?`<div class="price-tags" role="group" aria-label="Giá ${g.name}">${Object.entries(tags).map(([id,t])=>act(button,'price|'+k+'|'+id,t.name+'<small>'+(g.price+t.step)+' xu</small>','price-tag',`aria-pressed="${tag===id}"`)).join('')}</div>`:''}</article>`;}).join('')}
   <div class="till ${cost>m.spend?'over':''}"><span>Vốn nhập hàng ${xu(cost)}</span><span>Hũ tiêu có ${xu(m.spend)}</span></div>
@@ -105,7 +110,7 @@ function notebookOf(m){
 export function stallPanel(s,button){
  const m=stallOf(s),tabs=[['market','Phiên chợ'],['jars','Ba cái hũ'],['shop','Sắm đồ'],['notes','Sổ tiền']];
  return {title:'Sạp hàng của em',caption:'Còn '+tickets(s)+' phiên chợ · Tiền công mỗi việc '+wage+' xu',glyph:'market',style:'folk-page stall-page',body:`
-  ${stallPicture(m,m.open?.sky)}
+  ${stallPicture(s,m.open?.sky)}
   <div class="jars">${jar('spend','Tiêu',m.spend,'#c33d27',40)}${jar('save','Để dành',m.save,'#1f5a6b',90)}${jar('share','Sẻ chia',m.share,'#5c9a3f',20)}</div>
   <div class="stall-tabs" role="group" aria-label="Phần của sạp">${tabs.map(([id,t])=>act(button,'tab|'+id,t,'stall-tab',`aria-pressed="${draft.tab===id}"`)).join('')}</div>
   <div class="stall-body">${draft.tab==='market'?market(s,m,button):draft.tab==='jars'?jars(s,m,button):draft.tab==='shop'?shop(m,button):notebookOf(m)}</div>`};
@@ -120,7 +125,7 @@ export function stallAct(value,{state,transact,redraw,sound,answer}){
  say('');
  switch(op){
   case 'tab':draft.tab=a;break;
-  case 'buy':draft.buy[a]=Math.max(0,Math.min(room(m),(draft.buy[a]||0)+Number(b)));break;
+  case 'buy':draft.buy[a]=Math.max(0,Math.min(most(state,a),(draft.buy[a]||0)+Number(b)));break;
   case 'price':draft.price[a]=b;break;
   case 'sign':draft.sign=Number(a);break;
   case 'cut':draft[a]=Math.max(0,draft[a]+Number(b));if(draft.save+draft.share>m.open.free)draft[a]--;break;

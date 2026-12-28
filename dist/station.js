@@ -127,7 +127,7 @@ export function openStation(game,audio,done=()=>{}){
    ${s.passage?`<div class="st-text" ${english?'lang="en"':''}>${s.passage.split('\n').map(p=>'<p>'+pretty(p).replace(/_{3,}/g,'<b class="st-gap">?</b>')+'</p>').join('')}</div>`:''}
    ${s.table?`<table class="st-table"><tbody>${s.table.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+esc(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')}</tbody></table>`:''}
    <div class="st-board">${board(s)}</div></div>
-   <footer><p role="status" tabindex="-1" class="${run.tone||''}">${run.note||''}</p><div>${run.right?btn('next',run.at+1<total?'Tiếp tục':game.direct?'Xong việc!':'Xem kết quả','class="st-go"'):
+   <footer><p role="status" tabindex="-1" class="${run.tone||''}">${run.note||''}</p><div>${run.right?btn('next',run.at+1<total?'Tiếp tục':game.direct?(game.end||'Xong việc!'):'Xem kết quả','class="st-go"'):
     exam?btn('check','Chốt câu này','class="st-go"'):`${btn('help',run.tries>2?'🔎 Xem cách làm':'💡 Gợi ý','class="soft"')}${s.type==='speak'?'':btn('check','Kiểm tra','class="st-go"')}`}</div></footer>`;
  }
  function result(){

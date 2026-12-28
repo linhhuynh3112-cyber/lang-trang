@@ -4,6 +4,7 @@ import {bridgeEnds} from './bridge.js';
 import {camp,isCamp,campLite} from './camp.js';
 import {building,construction} from './model.js';
 import {heritage,ornament} from './heritage.js';
+import {guildMesh,steles} from './guild-mesh.js';
 import {Mesh,rise,WATER,GRASS,LAMP,rgb} from './world-geometry.js';
 import {groundZ,meadow,grove,bamboo,lotus,trail,hearth,fireCentre} from './riverside.js';
 import {streamPaint} from './earth-light.js';
@@ -104,8 +105,11 @@ function landmark({box,round},motif){
  }
 }
 // Pots of flowers where the child lent a hand today, and what the share jar bought.
-function thanks({box,round},b,s){
+function thanks(part,b,s){
+ const {box,round}=part;
  if(s.guestView)return;
+ guildMesh(part,b,s.v.guild);
+ if(b.type==='plaza'&&b.starter&&s.steles)steles(part,s.steles);
  if(s.helped?.has(b.x+','+b.y))for(const k of [-1,1]){
   round(k*.43,.45,0,.05,.07,.10,0xc33d27,7);round(k*.43,.45,.10,.07,.07,.09,0x4f9a45,7);
   for(let i=0;i<3;i++)round(k*.43+.045*Math.cos(i*2.1),.45+.045*Math.sin(i*2.1),.18,.03,.012,.05,[0xffd75b,0xff8f73,0xffffff][i],6);
