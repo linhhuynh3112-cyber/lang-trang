@@ -1,11 +1,20 @@
+import {itemAt} from './adventure.js';
+import {crafts,craftValue} from './hero.js';
 // Integer hundredths carry between payouts to keep even a single paved path useful.
 export const buildingBonus={
  house:['vi',2],garden:['math',3],plaza:['en',3],school:['vi',4],path:['math',1],bridge:['en',2],
  library:['vi',5],market:['math',5],workshop:['math',4],dock:['en',4],pond:['math',3],
  hall:['en',5],centre:['vi',6],greenhouse:['math',6],station:['en',6]
 };
-export function bonusRates(s){
+// What the mayor wears and has learnt adds to what the village gives.
+export function heroRates(s){
  const rates={math:0,vi:0,en:0};
+ for(const id of s.closet?.worn||[])if(id!==null){const [k,n]=itemAt(s.seed,id).bonus;rates[k]+=n;}
+ for(const c of crafts)if(c.subject)rates[c.subject]+=craftValue(s,c.id);
+ return rates;
+}
+export function bonusRates(s){
+ const rates=heroRates(s);
  const levels={};
  for(const b of Object.values(s.worlds[s.active].buildings))(levels[b.type]??=[]).push(b.level);
  for(const [type,group] of Object.entries(levels)){

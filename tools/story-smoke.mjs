@@ -31,7 +31,7 @@ try{for(const [width,height] of [[390,844],[768,1024],[844,390],[320,568]]){
  await p.goto(url);await p.waitForSelector('.village-logo');await p.waitForSelector('#chao',{state:'detached'});
  await p.locator('[data-act=step]').first().tap();await p.locator('[data-act=step][data-value="2"]').tap();await p.locator('[data-act=start]').tap();
  await scene(book[0].open.length,'mo-dau');await p.waitForTimeout(400);
- assert.deepEqual(await seen(),['journal','learn','quest','settings']);assert.deepEqual((await save()).story.told,['mo-lua']);await shot('ban-do-dau');
+ assert.deepEqual(await seen(),['hero','learn','quest','settings']);assert.deepEqual((await save()).story.told,['mo-lua']);await shot('ban-do-dau');
  await p.locator('.dock [data-act=quest]').tap();assert.equal(await p.locator('dialog .task-list li').count(),4);assert.equal(await p.locator('dialog .task-list .button').count(),1);await shot('nhiem-vu');
  assert.ok(await p.locator('dialog.panel').evaluate(d=>d.scrollWidth<=d.clientWidth+1&&[...d.querySelectorAll('.task-list .button,.soon span')].every(b=>b.getBoundingClientRect().right<=innerWidth)));
  await p.locator('dialog.panel [data-act=close]').first().tap();await p.waitForTimeout(350);

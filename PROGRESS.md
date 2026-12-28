@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="thi-truong-112"></a>
+## 28/12 · Mục 112 · [Thị trưởng nhập vai](docs/112/README.md) · 2.7.0
+
+Nhánh `claude/thi-truong-nhap-vai`, chồng lên Mục 111. Cấp và kinh nghiệm tính từ bản lưu sẵn có, năm sức mạnh, năm nghề ba bậc, 24 việc làng phân xử, đồ mặc có tác dụng. 611/611. Chưa có trẻ chơi thử.
+
 <a id="be-teu-111"></a>
 ## 28/12 · Mục 111 · [Bé Tễu cổ vũ](docs/111/README.md) · 2.6.0
 
