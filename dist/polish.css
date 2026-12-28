@@ -1,0 +1,28 @@
+/* Loose ends found when every screen was looked at side by side. */
+/* Headings take focus so a screen reader starts there. They are not controls. */
+:is(h1,h2,h3,p,strong,div,section)[tabindex="-1"]:focus{outline:none!important}
+.game .panel-heading p{padding-top:.3rem;line-height:1.35}
+/* Village sign: one line each. */
+.game .title-tile p,.game .title-tile #village-weather{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+/* A phone has room for the name and the sky. The age is in Phát triển làng. */
+@media(max-width:480px){.game .title-tile p{display:none}.game .title-tile #village-weather{margin-top:3px}}
+/* Name of the game */
+.village-logo{display:flex;flex-direction:column;align-items:center}
+.village-logo svg:first-child{width:58%;margin-bottom:-7%}
+.village-logo svg+svg{width:100%;position:relative}
+.village-logo>span{font:800 clamp(14px,2.1vmin,22px)/1 var(--round);color:#fff3d6;background:#c33d27;border:3px solid #2b211c;border-radius:9px;padding:.5em 1em .4em;margin-top:.1em;box-shadow:0 4px 0 #2b211c;white-space:nowrap}
+.sky .village-logo{width:min(66%,58vh,520px);transform:none;filter:none}
+@media(max-aspect-ratio:1/1){.sky .village-logo{width:min(74vw,40dvh)}}
+@media(max-height:480px){.sky .village-logo{width:min(56vh,75%)}.village-logo svg:first-child{width:44%}}
+/* Save book in the same frame as every other panel */
+.save-frame{display:contents}
+.save-frame .panel-body{background:none}
+.save-frame .save-current{border:3px solid var(--k);background:var(--cham);box-shadow:3px 4px 0 var(--k)}
+.save-frame .save-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.save-frame .save-tools>button:last-child:nth-child(even){grid-column:1/-1}
+.save-frame .save-tools input[type=text]{grid-column:1/-1;min-height:46px;border:3px solid var(--k);border-radius:10px;background:#fffaf0;padding:.4rem .8rem;font:inherit}
+/* Work buttons stacked in a card line up */
+@media(max-width:480px){.village-book :is(section,article)>.button.secondary{width:100%}}
+.notice-panel{border:3px solid var(--k);border-radius:12px;background:#fff6dc;padding:.8rem .9rem;display:grid;gap:.55rem}
+.notice-panel h3{display:flex;align-items:center;gap:.45rem;margin:0}.notice-panel p,.notice-panel ol{margin:0}.notice-panel ol{padding-left:1.3rem}
+.notice-said:empty{display:none}.notice-said{font-weight:700}

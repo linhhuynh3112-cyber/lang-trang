@@ -579,7 +579,9 @@ export class Scene {
    }
   }
   const label=document.getElementById(this.guestView?'neighbour-weather':'village-weather');
-  if(label&&label.textContent!==this.weather.label)label.textContent=this.weather.label;
+  // The season is plain to see on a phone's map, so its narrow sign keeps the hour and the sky.
+  const sky=!this.guestView&&innerWidth<=480?this.weather.label.split(' · ').slice(1).join(' · ')||this.weather.label:this.weather.label;
+  if(label&&label.textContent!==sky)label.textContent=sky;
   if(visitor){
    // An explicit route preview follows the walker instead of their map pose.
    if(this.visit.walker.id!==120){

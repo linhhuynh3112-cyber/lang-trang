@@ -23,6 +23,7 @@ import {loadingHere,mountLoad} from './cart-load.js';
 import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
 import {releases} from './releases.js';
 import {offlinePanel,connectOffline} from './pwa.js';
+import {noticePanel,phoneNotices} from './notify.js';
 import {dock,sign,villageMenu,fitPanels,navigateDock,submitField} from './navigation.js';
 import {canReplay,report,replayCard} from './production.js';
 import {inspect,archive,exclusive,commit,replaceSave,message as storageMessage,stale} from './save-history.js';
@@ -473,7 +474,7 @@ function syncGame(reset){
  scene.projectEra=state.active===state.origin?state.era:0;
  scene.mayorLook={gender:state.gender,items:closet(state).worn.filter(id=>id!==null).map(id=>itemAt(state.seed,id))};
  syncFullscreen();
- document.querySelector('.village-head').innerHTML=`<div class="title-tile"><button data-act="journal" class="mayor-open" aria-label="Nhật ký phiêu lưu" title="Nhật ký phiêu lưu">${mayorPortrait()}</button><div><h1>${villageName(v)}</h1><p>${PLANETS[v.planet].name} <span>·</span> ${stage.name}</p><small id="village-weather"></small></div></div>`;
+ document.querySelector('.village-head').innerHTML=`<div class="title-tile"><button data-act="journal" class="mayor-open" aria-label="Nhật ký phiêu lưu" title="Nhật ký phiêu lưu">${mayorPortrait()}</button><div><h1>${villageName(v)}</h1><p>${v.planet==='earth'?'':PLANETS[v.planet].name+' <span>·</span> '}${stage.name}</p><small id="village-weather"></small></div></div>`;
  document.querySelector('#wallet').innerHTML=balance(state.wallet);
  celebrateGain();
  const story=villageStory(state);
@@ -1693,7 +1694,7 @@ function releaseHistory(){
  </details>`;
 }
 function settingsPanel(){
- return {title:'Cài đặt',glyph:'settings',body:`<div class="settings">${button('home-screen',icon('home')+' Màn hình chính','button secondary')}${offlinePanel()}${releaseHistory()}<details class="map-performance"><summary>Độ mượt bản đồ</summary>${frameReport()}</details>${button('parent','Góc phụ huynh · Báo cáo luyện tập','button secondary')}${audioPanel()}
+ return {title:'Cài đặt',glyph:'settings',body:`<div class="settings">${button('home-screen',icon('home')+' Màn hình chính','button secondary')}${noticePanel()}${offlinePanel()}${releaseHistory()}<details class="map-performance"><summary>Độ mượt bản đồ</summary>${frameReport()}</details>${button('parent','Góc phụ huynh · Báo cáo luyện tập','button secondary')}${audioPanel()}
   <label class="setting-row motion-option"><input type="checkbox" id="reduce-field" ${preferences.getItem('lang-motion')==='reduce'?'checked':''}> Giảm chuyển động</label>
   <label class="setting-row"><span><strong>Bầu trời trong làng</strong><br>Tự đổi theo ngày và mùa trong game.</span><select id="sky-preset"><option value="">Tự nhiên</option>${skies[state.active].map(([v,n])=>`<option value="${v}" ${scene.skyPreset===v?'selected':''}>${n}</option>`).join('')}</select></label>
   ${canSpaceVillage(activeVillage(state))?`<div class="setting-row"><div><strong>Làng mở đầu</strong><p>Giãn nhà, trường và vườn để chừa thêm lối đi.</p></div>${button('space-village','Giãn bố cục','button secondary')}</div>`:''}
@@ -2129,7 +2130,7 @@ const menuActions={
  'wild-view':()=>{close();const trail=scene.woodTrail;if(trail.length){[scene.cx,scene.cy]=trail[Math.floor(trail.length*.7)];scene.zoom=2;}},
  'see-service':()=>{close();scene.cx=-1;scene.cy=0;scene.zoom=Math.max(1.6,scene.zoom);picked={x:-1,y:0};plan=null;renderCallout();},
  'check-update':()=>offline.check(),'open-update':()=>offline.openUpdate(),'install-game':()=>offline.install(),
- village:()=>show('village'),quest:()=>show('quest'),world:()=>show('world'),settings:()=>show('settings'),about:()=>show('about'),reset:()=>show('reset'),
+ village:()=>show('village'),quest:()=>show('quest'),world:()=>show('world'),settings:()=>show('settings'),'notice-on':()=>notices.on(),'notice-off':()=>notices.off(),'notice-try':()=>notices.test(),about:()=>show('about'),reset:()=>show('reset'),
  coordinates:()=>show('coordinates'),close:()=>close(),filter:v=>{filter=v;renderDialog();},
  'build-see':seeBuilding,
  'build-pick':v=>{
@@ -2344,6 +2345,7 @@ app.addEventListener('keydown',e=>{
  if((plan||scene?.watch)&&!dialog?.open&&e.key==='Escape'){e.preventDefault();cancelPlan();}
 });
 app.addEventListener('change',async e=>{
+ if(e.target.dataset.bao)return notices.change(e.target);
  const {id,value}=e.target;
  if(layer==='parent'&&(id==='report-days'||id==='report-subject')){
   reportFilter={days:Number(dialog.querySelector('#report-days').value),subject:dialog.querySelector('#report-subject').value};
@@ -2414,8 +2416,19 @@ function canRestart(manual){
  catch{return false;}
 }
 const offline=connectOffline(toast,canRestart,!!state);
+const notices=phoneNotices(()=>state,text=>{
+ if(layer==='settings'&&dialog?.open)renderDialog();
+ const said=dialog?.querySelector('.notice-said');
+ if(said)said.textContent=text;else toast(text);
+});
+// A tapped notice leads to what it talked about, unless the child is busy.
+const openNotice=place=>{if(state&&mode==='game'&&['dino','road'].includes(place)&&!document.querySelector('dialog[open]'))show(place);};
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='notice-open')openNotice(e.data.open);});
+const called=location.hash.startsWith('#mo=')?location.hash.slice(4):'';
+if(called)history.replaceState(null,'',location.pathname+location.search);
 const home=location.hash==='#home';
 if(home)history.replaceState(null,'',location.pathname+location.search);
 if(state&&!home){enterGame();mirror(state,true);keepStorage();}else startScreen();
 offline.presentNotes();
 liftSplash(app);
+openNotice(called);
