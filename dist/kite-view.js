@@ -1,6 +1,6 @@
 import {activeVillage,starter,getBuildName,PLANETS} from './world.js';
 import {periodBuildingName,periodIndex} from './human-history.js';
-import {buildingSrc} from './era-buildings.js';
+import {modelSrc,villageStyle} from './camp-art.js';
 import {invitation,kiteDesign,kiteToken,places,ribbons} from './kite.js';
 import {paperKite,ribbonColours} from './kite-art.js';
 
@@ -35,7 +35,7 @@ export function kitePanel(s,button){
    <blockquote>“${letter(place,period)}”</blockquote>
    <div class="kite-places">${places.map(p=>{
     const b=starter(v,p);
-    return b?choose(`<img alt="" src="${buildingSrc(p,s.era,period)}">${name(p)}<small>(${b.x}, ${b.y})</small>`,p):'';
+    return b?choose(`<img alt="" src="${modelSrc(p,villageStyle(s))}">${name(p)}<small>(${b.x}, ${b.y})</small>`,p):'';
    }).join('')}</div>${help('Việc nào đã xong? Tìm việc Vy đang làm sau hai chữ “Giờ tớ”.')}`;
  }else if(step===1){
   task=`<h3>Làm đuôi diều cho Vy</h3>

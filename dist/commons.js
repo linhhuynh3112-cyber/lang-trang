@@ -1,4 +1,5 @@
 import {calendar,shareBread} from './seasonal-fairs.js';
+import {modelSrc,villageStyle} from './camp-art.js';
 import {startPlan,applyPlan} from './plot-plan.js';
 import {capacityFor,breadStock,routes} from './bread-routes.js';
 import {specialties,cargo} from './space-trade.js';
@@ -136,7 +137,7 @@ function localKitchen(s,button){
 export function villageBook(s,button){
  const v=activeVillage(s),stock=s.supplies||{},pantry=v.pantry||{};
  return {title:'Sổ làng',glyph:'home',style:'wide village-book',body:`
- <header class="dev-hero"><div><small>${PLANETS[s.active].name}</small><h3>Phiên chợ hôm nay</h3><strong>${forecast(s).people} người có thể nhận hàng</strong></div><img alt="" src="./assets/blocks/market.webp"></header>
+ <header class="dev-hero"><div><small>${PLANETS[s.active].name}</small><h3>Phiên chợ hôm nay</h3><strong>${forecast(s).people} người có thể nhận hàng</strong></div><img alt="" src="${modelSrc('market',villageStyle(s))}"></header>
  <section><h3>Bếp bánh bên sân</h3><p>Kho chung · ${stock.food||0} giỏ thực phẩm</p>
  <p>Bếp tại ${PLANETS[s.active].name} · ${pantry.flour||0}/${capacityFor(s,v)} túi bột · ${pantry.bread||0} bánh</p>
  ${action(s,button,'Xay '+recipes.flour.cost+' giỏ thành '+batchSize(s,'flour')+' túi bột','cook/flour')}

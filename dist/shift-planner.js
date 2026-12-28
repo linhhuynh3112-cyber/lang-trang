@@ -1,6 +1,7 @@
 import {availableTurns,goods,planShift,recipes,serve,turnNumber} from './village-economy.js';
 import {ledger,summary} from './production.js';
 import {activeVillage,BUILDINGS,PLANETS} from './world.js';
+import {modelSrc,villageStyle} from './camp-art.js';
 import {chapters,cargoNames} from './town-projects.js';
 
 export function openShift(s,token){
@@ -55,7 +56,7 @@ export function shiftPlanner(s,f,choice,name,button){
  const options=Object.entries(recipes).map(([k,r])=>pick('recipe',k,r.label,k===recipe)).join('');
  const orders=Object.entries(goods).map(([k,g])=>{
   const art={food:'garden',books:'school',craft:'workshop'}[k];
-  return pick('kind',k,`<img alt="" src="./assets/blocks/${art}.webp">${g.order}`,k===kind);
+  return pick('kind',k,`<img alt="" src="${modelSrc(art,villageStyle(s))}">${g.order}`,k===kind);
  }).join('');
  const limit=plan.limit||plan.chain?.site.level;
  const token=[s.active,s.rev,turnNumber(s),kind,recipe,batches,one?'one':'max'].join('/');
@@ -88,7 +89,7 @@ export function shiftPlanner(s,f,choice,name,button){
  const chosen=goods[kind];
  return `<section class="planner">
  <header><div><small>${PLANETS[s.active].name} · ${turns} lượt mở ca</small><h3>Ca làm việc thứ ${(v.service?.runs||0)+1}</h3>
- <p>${turnNumber(s)?'':'Có sẵn 1 lượt. '}Mỗi câu đúng thêm 1 lượt.</p></div><img alt="" src="./assets/blocks/market.webp"></header>
+ <p>${turnNumber(s)?'':'Có sẵn 1 lượt. '}Mỗi câu đúng thêm 1 lượt.</p></div><img alt="" src="${modelSrc('market',villageStyle(s))}"></header>
  <h4>1. Chọn cách sản xuất</h4>
  <div class="plan-options">${pick('recipe','plain','Ca thường',recipe==='plain')}${options}</div>
  ${rule?`<p>${rule.task}. Mỗi mẻ dùng ${summary(rule.cost)} để làm thêm <b>${rule.yield} ${goods[recipe].name.toLowerCase()}</b>.</p>

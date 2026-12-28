@@ -1,3 +1,4 @@
+import {modelSrc,villageStyle} from './camp-art.js';
 import {field,flowers,chef} from './field.js';
 
 export function fairOrder(s){
@@ -39,7 +40,7 @@ export function fairPanel(s,button){
   `<h3>Gian bánh hoa đã mở!</h3><p>${o.groups} đội và bác chèo ghe đã có phần. Khách theo biển tới luống ${flower[0]}. Một quầy bánh treo vòng hoa cùng màu đã xuất hiện ở sân chung.</p>`+button('trail-view','Ra sân xem gian bánh','button primary');
  }
  const bloom=stage>=2?flowers[f.beds[s.flowerFair.bed]]:null;
- const art=(name,css)=>`<img class="${css}" src="./assets/blocks/${name}.webp" alt="">`;
+ const art=(name,css)=>`<img class="${css}" src="${['market','dock'].includes(name)?modelSrc(name,villageStyle(s)):'./assets/blocks/'+name+'.webp'}" alt="">`;
  const steps=['Xếp bánh','Kết hoa','Đặt biển'].map((label,i)=>`<li ${stage===i?'aria-current="step"':''} class="${i<stage?'done':''}"><b aria-hidden="true">${i<stage?'✓':i+1}</b>${label}</li>`).join('');
  return {title:'Ghe bánh đi hội hoa',glyph:'boat',style:'fair-page',body:`<section class="flower-fair"><div class="harbour" aria-hidden="true" style="--flower:${bloom?.[2]||'#ffce70'}">${art('bamboo-1','shore-bamboo')}${art(stage===3?'market':'dock','shore-dock')}${art('sampan','shore-boat')}${bloom?'<span class="shore-flowers">'+bloom[4]+' '+bloom[4]+' '+bloom[4]+'</span>':''}</div><ol class="fair-steps" aria-label="Tiến độ ghe bánh · ${stage}/3">${steps}</ol><div class="fair-work">${body}</div></section>`};
 

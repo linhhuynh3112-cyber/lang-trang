@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tranh-muc-109"></a>
+## 28/12 · Mục 109 · [Tranh mực trọn bộ](docs/109/README.md) · 2.4.0
+
+Nhánh `claude/tranh-muc-tron-bo`. Thay 24 tranh bóng cuối cùng, hình nhà trong bảng lấy từ mô hình 3D của làng, bỏ 140 tệp ảnh không còn dùng.
+
 <a id="keo-co-108"></a>
 ## 28/12 · Mục 108 · [Kéo co với Trạng Cóc](docs/108/README.md) · 2.3.0
 

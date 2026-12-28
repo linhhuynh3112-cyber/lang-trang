@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {chromium} from 'playwright-core';
 import {appIcon,mark} from '../dist/logo.js';
 import {covers} from './cover-art.mjs';
-import {day,tall,night,items,post,props,planets} from './scene-art.mjs';
+import {day,tall,night,items,post,props,planets,requests,kitchen,garden,valley,pieces,lands} from './scene-art.mjs';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM}),page=await browser.newPage();
 const draw=async(svg,w,h,type,file,alpha)=>{
  const data=await page.evaluate(async([svg,w,h,type,alpha])=>{
@@ -30,4 +30,8 @@ for(const [n,svg] of Object.entries(planets))writeFileSync(a+'hanh-tinh-'+n+'.sv
 mkdirSync(a+'en',{recursive:true});
 for(const [i,f] of post.entries())await draw(f(),941,1400,'image/webp',a+'en/noi-'+i+'.webp');
 for(const [n,svg] of Object.entries(props))await draw(svg,320,320,'image/webp',a+'en/'+n+'.webp');
+for(const [i,row] of requests.entries())for(const [j,f] of row.entries())await draw(f(),1536,337,'image/webp',a+'story-'+i+'-'+j+'.webp');
+await draw(kitchen(),1440,810,'image/webp',a+'field-kitchen.webp');await draw(garden(),1440,810,'image/webp',a+'field-garden.webp');await draw(valley(),1254,1254,'image/webp',a+'voxel-valley.webp');
+for(const [n,[w,h,svg]] of Object.entries(pieces))await draw(svg,w,h,'image/webp',a+'blocks/'+n+'.webp');
+for(const [n,f] of Object.entries(lands))await draw(f(),438,438,'image/webp',a+n+'.webp');
 await browser.close();

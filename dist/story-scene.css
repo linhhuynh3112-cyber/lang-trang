@@ -33,3 +33,6 @@
 .actor[data-mood=buon] .near{transform:rotate(16deg)}
 @keyframes act-body{to{transform:scale(1.012,1.022)}}@keyframes act-head{from{transform:rotate(-1.3deg)}to{transform:rotate(1.5deg) translateY(1.5px)}}@keyframes nod{from{transform:rotate(-2deg)}to{transform:rotate(2.4deg) translateY(3px)}}
 @keyframes gesture{from{transform:rotate(-13deg)}to{transform:rotate(7deg)}}@keyframes blink{0%,94%,to{transform:scaleY(1)}96.5%,97.5%{transform:scaleY(.08)}}@keyframes lid{0%,95%,99%,to{visibility:hidden}96%,98%{visibility:visible}}
+/* The listener keeps still, and a slow phone keeps only the speaker moving. */
+.side:not(.on) .actor *{animation-play-state:paused}
+.lite .mv,.lite .glow{animation:none!important}.lite .lay{transition-duration:.01s}

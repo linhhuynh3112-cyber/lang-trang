@@ -1,6 +1,7 @@
 import {activeVillage,PLANETS} from './world.js';
 import {routes,breadStock} from './bread-routes.js';
 import {icon} from './icons.js';
+import {modelSrc,villageStyle} from './camp-art.js';
 
 export function breadPanel(s,button){
  const v=activeVillage(s),{stock,seats,options}=routes(s),{lot,last}=v.freight||{};
@@ -19,7 +20,7 @@ export function breadPanel(s,button){
    return (r.max>1?load(1):'')+load(r.max);
   };
   return `<section class="haul-route ${here?'haul-selected':''}">
-   <div><img alt="" src="./assets/blocks/${art[r.to]}.webp"><div>
+   <div><img alt="" src="${['moon','mars'].includes(r.to)?'./assets/blocks/'+art[r.to]+'.webp':modelSrc(art[r.to],villageStyle(s))}"><div>
     ${here?'<small>ĐIỂM ĐẾN</small>':''}<h3>${r.name}</h3>
     <strong>${r.price?(r.room?r.price+' vàng / bánh':'Tạm ngừng mua'):'Tiếp tế · không thu vàng'}</strong>
    </div></div><p>${r.note}</p>${action()}</section>`;

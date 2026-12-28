@@ -8,7 +8,7 @@ import {eraActivity} from './period-life.js';
 import {activityNames,paintActivity} from './resident-life.js';
 import {periodSheet,paintResident,residentHeight} from './art.js';
 import {landmark} from './epoch-art.js';
-import {buildingImage} from './era-buildings.js';
+import {structureArt} from './camp-art.js';
 import {icon} from './icons.js';
 
 const subjects = Object.keys(SUBJECTS);
@@ -106,19 +106,18 @@ export function paintStages(root,state){
  for(const mark of root.querySelectorAll('[data-mark]'))landmark(mark.getContext('2d'),92,94,146,rows[mark.dataset.mark].motif);
  for(const canvas of root.querySelectorAll('[data-scene]')){
   const {period,era,motif}=rows[canvas.dataset.scene];
-  const img=buildingImage('plaza',era,period),c=canvas.getContext('2d');
+  const img=structureArt('plaza',{period:era>0?4+era:period,planet:'earth',race:state.race}),c=canvas.getContext('2d');
   function draw(){
-   if(!canvas.isConnected||!img.naturalWidth)return;
+   if(!canvas.isConnected)return;
    c.clearRect(0,0,212,140);c.imageSmoothingEnabled=false;
-   const h=136*img.naturalHeight/img.naturalWidth;
-   c.drawImage(img,3,132-h,136,h);
+   c.drawImage(img,-4,-38,150,187);
    landmark(c,71,101,136,motif);
    const pose={id:0,role:'farmer',dx:1,dy:0,time:0,beat:.22,activity:eraActivity(period,'farmer',motif),period,motif};
    paintResident(c,pose,149,131,230,null,strides);
    if(strides.naturalWidth)paintActivity(c,pose,149,131,residentHeight('farmer',230));
   }
   draw();
-  for(const image of [img,strides])if(!image.complete)image.addEventListener('load',draw,{once:true});
+  if(!strides.complete)strides.addEventListener('load',draw,{once:true});
  }
 }
 
