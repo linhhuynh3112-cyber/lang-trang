@@ -6,6 +6,7 @@
 .region-ripples{animation:region-drift 4s ease-in-out infinite alternate}@keyframes region-sail{from{offset-distance:0}to{offset-distance:100%}}@keyframes region-drift{to{transform:translateX(16px)}}
 .region-duel{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 14px;border:3px solid #2b211c;border-left:14px solid var(--c);border-radius:14px;background:#ffe9b4}.region-duel strong{flex:1;font:800 1.08rem/1.25 var(--round)}
 .region-two{display:grid;gap:14px;margin:12px 0}@media(min-width:700px){.region-two{grid-template-columns:1.15fr 1fr}}.region-two h3{margin:0 0 4px}.region-two h3 small{font-weight:600;font-size:.8rem;margin-left:6px}.region-chase{margin:0 0 8px;font-weight:700;color:#a92f1f}
+.region-wind{padding:2px 10px;border-radius:12px;background:#d7ead2;color:#2b5a2b;white-space:nowrap}
 .region-table{list-style:none;margin:0;padding:0;display:grid;gap:5px}.region-table li{display:flex;align-items:center;gap:9px;padding:5px 9px;border:2px solid #d9c79c;border-radius:11px;background:#fffdf5}.region-table li.ours{border-color:#2b211c;background:#ffe9b4;font-weight:800}
 .region-table b{flex:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid #2b211c;border-radius:50%}.region-table span{flex:1;min-width:0}.region-table i{display:block;height:7px;margin-top:3px;border-radius:4px}
 .week-flags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.week-flag{display:inline-flex;align-items:center;gap:3px}.week-flag svg{width:26px;height:26px}

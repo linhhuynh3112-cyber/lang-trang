@@ -37,8 +37,8 @@ try{for(const [width,height] of sizes){
  await p.locator('dialog.panel [data-act=close]').first().tap();await p.waitForTimeout(400);
  // Last week closes with a flag, once.
  const t=await save();const old=new Date(Date.now()-7*86400000);old.setDate(old.getDate()-(old.getDay()+6)%7);t.region.week=[old.getFullYear(),String(old.getMonth()+1).padStart(2,'0'),String(old.getDate()).padStart(2,'0')].join('-');t.region.base=0;t.region.extra=900;
-await load(t);await p.waitForSelector('dialog.moment',{timeout:40000});assert.match(await p.locator('#moment-title').textContent(),/đứng đầu|về hạng/);await p.waitForTimeout(900);await shot('het-tuan');
+await p.evaluate(k=>localStorage.setItem(k,'2020-01-01'),'lang-chao-'+t.seed);await load(t);await p.waitForSelector('dialog.moment',{timeout:40000});assert.match(await p.locator('#moment-title').textContent(),/đứng đầu|về hạng/);await p.waitForTimeout(900);await shot('het-tuan');
  await p.locator('dialog.moment button').tap();await p.waitForTimeout(600);assert.equal((await save()).region.flags.vang,1);await p.waitForTimeout(1200);assert.equal(await p.locator('dialog.moment').count(),0);
- await p.waitForSelector('.region-note',{timeout:45000});await p.waitForTimeout(600);assert.doesNotMatch(await p.locator('.region-note').textContent(),/bị vượt/);await shot('thach');await p.locator('.region-note').tap();await p.waitForSelector('.region-table');
+ await p.waitForSelector('.region-note',{timeout:45000});await p.waitForTimeout(600);assert.match(await p.locator('.region-note').textContent(),/chào em trở lại! Các làng đang chờ em/);assert.equal(await p.locator('.region-flag span').textContent(),'Tám làng');await shot('thach');await p.locator('.region-note').tap();await p.waitForSelector('.region-table');
  assert.deepEqual(errors,[]);await ctx.close();console.log(width+'×'+height+' ok');
 }}finally{await browser.close();server.close();}

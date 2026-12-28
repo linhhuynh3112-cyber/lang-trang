@@ -1,7 +1,8 @@
-// Eight villages along one river. Seven run themselves by the clock: they earn points hour
-// by hour, build, hold fairs, overtake each other and send boats to race. Nothing about
-// them is stored; the same hour always tells the same story. The save keeps only the
-// child's week, the races already paid and the flags already won.
+// Eight villages along one river. Seven run themselves: they build, hold fairs, overtake
+// each other and send boats to race at every hour. The contest itself keeps the child's
+// time. On a day the child plays the others work a full day; on a day off they only tick
+// over, so coming back never means facing a wall. The save keeps the child's week, the
+// races already paid and the flags already won; the rest is worked out from the seed.
 import {hash,random,SKILLS,generate} from './questions.js';
 import {xp} from './hero.js';
 import {dayKey,freshDay} from './village-history.js';
@@ -25,18 +26,37 @@ export const weekKey=now=>dayKey(weekStart(now));
 const dateOf=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);};
 export const hourOfWeek=(now,week)=>Math.max(0,Math.min(WEEK,Math.floor((now-dateOf(week))/HOUR)));
 
-// How one village spreads its week: quiet at night, busy on market days.
+// Luck of one village: for the week, for each day, and whether it starts early or late.
 const plans=new Map();
-function plan(seed,week,i){
+function luckOf(seed,week,i){
  const id=[seed,week,i].join('|');if(plans.has(id))return plans.get(id);
- const rng=random(hash(id+'|vung')),luck=.78+rng()*.44,busy=[Math.floor(rng()*7),Math.floor(rng()*7)],w=[];
- for(let h=0;h<WEEK;h++){const hour=h%24,day=Math.floor(h/24);w.push(hour<6||hour>21?0:(.15+rng())*(busy.includes(day)?1.7:1)*(day>4?1.2:1));}
- const all=w.reduce((a,b)=>a+b,0);let run=0;const share=w.map(n=>(run+=n)/all),out={luck,share};
+ const rng=random(hash(id+'|vung')),out={luck:.78+rng()*.44,days:Array.from({length:7},()=>({good:.75+rng()*.5,early:.6+rng()*.9}))};
  if(plans.size>120)plans.clear();plans.set(id,out);return out;
 }
-export const fullWeek=(s,i,week=s.region.week,pace=s.region.pace)=>Math.round(pace*rivals[i].power*plan(s.seed,week,i).luck);
-export const rivalPoints=(s,i,hour)=>hour<=0?0:Math.floor(fullWeek(s,i)*plan(s.seed,s.region.week,i).share[Math.min(WEEK,hour)-1]);
-export const ourPoints=s=>s.region?Math.max(0,xp(s)-s.region.base)+s.region.extra:0;
+export const idleShare=.05;
+const part=(n,a,b)=>Math.max(0,Math.min(1,(n-a)/(b-a)));
+// A usual week has region.often/10 playing days. The others have work for just as many:
+// play fewer days and they work fewer, play more and the extra day is all your own.
+export function rivalPoints(s,i,hour){
+ const {week,pace,often,on}=s.region,{luck,days}=luckOf(s.seed,week,i),day=pace*rivals[i].power*luck/(often/10);let sum=0,played=0;
+ for(let d=0;d<7&&d*24<hour;d++){
+  const h=Math.min(24,hour-d*24),from=on[d];let share=idleShare*part(from<0?h:Math.min(h,from),6,22);
+  if(from>=0){share+=Math.max(0,Math.min(1,often/10-played))*part(h,from,Math.max(22,from+1))**days[d].early;played++;}
+  sum+=day*days[d].good*share;
+ }
+ return Math.floor(sum);
+}
+export const ourPoints=s=>s.region?Math.max(0,xp(s)-s.region.base)+s.region.extra+s.region.wind:0;
+// Called with the save before and after anything the child does. The first points of a day
+// wake the other villages. From the lower half a tail wind adds half again, up to the middle.
+export function notePlay(before,after,now=new Date()){
+ const r=after.region;if(!r||!before.region||weekDue(after,now)||r.week!==before.region.week)return;
+ const won=xp(after)-xp(before);if(won<=0&&r.extra<=before.region.extra)return;
+ const d=Math.floor(hourOfWeek(now,r.week)/24);if(d<7&&r.on[d]<0)r.on[d]=now.getHours();
+ if(won<=0)return;
+ const others=table(after,now).filter(x=>x.team>=0),middle=others[3].points,mine=ourPoints(after)-won;
+ if(mine<middle)r.wind+=Math.min(Math.ceil(won/2),Math.max(0,middle-mine-won));
+}
 export function table(s,now=new Date(),hour=hourOfWeek(now,s.region.week)){
  const rows=rivals.map((r,i)=>({team:i,name:r.name,points:rivalPoints(s,i,hour)}));rows.push({team:-1,name:'Làng của em',points:ourPoints(s)});
  // On equal points the child's village stands first.
@@ -52,14 +72,17 @@ export const weekDue=(s,now=new Date())=>!s.region||freshDay(s.region.week,weekK
 export function turnWeek(s,now=new Date()){
  if(!weekDue(s,now))return null;
  const week=weekKey(now),old=s.region;
- if(!old){s.region={week,since:dayKey(now),base:xp(s),extra:0,pace:150,ease:0,wins:0,flags:{vang:0,bac:0,dong:0},race:{day:'',done:[]}};return null;}
+ if(!old){s.region={week,since:dayKey(now),base:xp(s),extra:0,wind:0,on:Array(7).fill(-1),often:40,pace:150,ease:0,wins:0,flags:{vang:0,bac:0,dong:0},race:{day:'',done:[]}};return null;}
  const points=ourPoints(s),rank=table(s,now,WEEK).find(r=>r.team===-1).rank;let result=null;
  if(points>0){
   const gift=flagPrize(rank);for(const k of ['math','vi','en'])s.wallet[k]+=gift;
   if(flags[rank])old.flags[flags[rank]]++;
   result={rank,points,gift,flag:flags[rank]||'',week:old.week};
  }
- Object.assign(old,{week,base:xp(s),extra:0,pace:Math.max(90,Math.min(900,Math.round(old.pace*.5+points*.5)))});
+ // Every week away halves what the others expect of the child, not only the first one.
+ const away=Math.max(0,Math.round((dateOf(week)-dateOf(old.week))/86400000/7)-1),days=old.on.filter(h=>h>=0).length,own=points-old.wind;
+ const pace=(old.pace+own)/2*.5**away,often=days?Math.round((old.often+days*10)/2):old.often;
+ Object.assign(old,{week,base:xp(s),extra:0,wind:0,on:Array(7).fill(-1),often:Math.max(10,Math.min(70,often)),pace:Math.max(90,Math.min(900,Math.round(pace)))});
  return result;
 }
 // Villages grow with the days since the child first saw them.
@@ -95,8 +118,9 @@ export function news(s,now=new Date(),most=8){
 export function ago(at,now=new Date()){const n=Math.max(0,Math.round((now-at)/60000));return n<2?'vừa xong':n<60?n+' phút trước':n<1440?Math.floor(n/60)+' giờ trước':'hôm qua';}
 // Who is just ahead, and by how much: the one line that makes a child want another go.
 export function chase(s,now=new Date()){
- const rows=table(s,now),i=rows.findIndex(r=>r.team===-1),up=rows[i-1],down=rows[i+1];
- return up?`Còn ${up.points-rows[i].points+1} điểm nữa là vượt ${up.name}.`:down&&rows[i].points>0?`Đang dẫn đầu, hơn ${down.name} ${rows[i].points-down.points} điểm.`:'Phiên hội mới mở. Làm một việc để ghi điểm đầu tiên.';
+ const rows=table(s,now),i=rows.findIndex(r=>r.team===-1),mine=rows[i].points,up=rows[i-1],down=rows[i+1];
+ if(!mine)return 'Các làng đang chờ em. Làm một bài là có điểm đầu tiên.';
+ return up?`Còn ${up.points-mine+1} điểm nữa là vượt ${up.name}.`:`Đang dẫn đầu, hơn ${down.name} ${mine-down.points} điểm.`;
 }
 
 // ---- Boat races -----------------------------------------------------------------
@@ -135,6 +159,6 @@ export function finishRace(s,i,won,day=dayKey(new Date())){
 export function validRegion(s){
  const r=s.region;if(r===undefined)return true;
  const n=(v,a=0,b=1e9)=>Number.isSafeInteger(v)&&v>=a&&v<=b,day=/^\d{4}-\d{2}-\d{2}$/;
- return !!r&&typeof r==='object'&&!Array.isArray(r)&&day.test(r.week)&&day.test(r.since)&&n(r.base)&&n(r.extra)&&n(r.pace,1,2000)&&n(r.ease,-4,5)&&n(r.wins)&&
+ return !!r&&typeof r==='object'&&!Array.isArray(r)&&day.test(r.week)&&day.test(r.since)&&n(r.base)&&n(r.extra)&&n(r.wind)&&n(r.often,10,70)&&Array.isArray(r.on)&&r.on.length===7&&r.on.every(h=>n(h,-1,23))&&n(r.pace,1,2000)&&n(r.ease,-4,5)&&n(r.wins)&&
   !!r.flags&&['vang','bac','dong'].every(k=>n(r.flags[k]))&&!!r.race&&(r.race.day===''||day.test(r.race.day))&&Array.isArray(r.race.done)&&r.race.done.length<=paidRaces&&new Set(r.race.done).size===r.race.done.length&&r.race.done.every(i=>n(i,0,rivals.length-1));
 }

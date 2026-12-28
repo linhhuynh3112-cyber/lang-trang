@@ -4,12 +4,12 @@
 <a id="chuyen-que-114"></a>
 ## 28/12 · Mục 114 · [Chuyện quê](docs/114/README.md) · 2.9.0
 
-Nhánh `claude/dam-chat-viet`, chồng lên Mục 113. Lịch âm tự tính (đối chiếu 11 mốc đã công bố), chín lễ hội, 40 câu tục ngữ, 36 tranh Sổ quê, dàn nhạc sáu nhạc cụ, sáu vật làng quê trên bản đồ 3D, hai bản nhạc. 626/626. Chưa có người nghe nhạc bằng tai.
+Nhánh `claude/dam-chat-viet`, chồng lên Mục 113. Lịch âm tự tính (đối chiếu 11 mốc đã công bố), chín lễ hội, 40 câu tục ngữ, 36 tranh Sổ quê, dàn nhạc sáu nhạc cụ, sáu vật làng quê trên bản đồ 3D, hai bản nhạc. 631/631. Chưa có người nghe nhạc bằng tai.
 
 <a id="tam-lang-113"></a>
 ## 28/12 · Mục 113 · [Tám làng ven sông](docs/113/README.md) · 2.8.0
 
-Nhánh `claude/cac-lang-ganh-dua`, chồng lên Mục 112. Bảy làng máy tự vận hành theo giờ, phiên hội tuần, bảng xếp hạng, tin tức, đua thuyền có hai nhịp độ. Sức các làng theo nhịp học của bé, đã mô phỏng 120 thế giới. 618/618. Chưa có trẻ chơi thử.
+Nhánh `claude/cac-lang-ganh-dua`, chồng lên Mục 112. Bảy làng máy tự vận hành theo giờ, phiên hội tuần, bảng xếp hạng, tin tức, đua thuyền có hai nhịp độ. Cuộc đua theo nhịp chơi của bé, ngày nghỉ các làng gần như đứng yên, có gió xuôi cho nửa dưới bảng. 623/623. Chưa có trẻ chơi thử.
 
 <a id="thi-truong-112"></a>
 ## 28/12 · Mục 112 · [Thị trưởng nhập vai](docs/112/README.md) · 2.7.0

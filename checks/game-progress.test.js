@@ -12,7 +12,7 @@ import {judge,dice,solution} from '../dist/station-rules.js';
 import {nature} from '../dist/st-khoa.js';
 
 const memory=(rows={})=>{const m=new Map(Object.entries(rows));return {getItem:k=>m.get(k)??null,setItem(k,v){if(!this.full)m.set(k,String(v));},key:i=>[...m.keys()][i],get length(){return m.size;}};};
-const settings=['lang-motion','lang-map-mode','lang-lantern-','lang-sound-asked','lang-rung','lang-teu','lang-thach-','lang-dua-thong-tha','lang-bao','lang-trang-bao','lang-quiet','lang-village-audio','lang-audio-','lang-audio-env','lang-audio-music','lang-audio-feedback','lang-volume-','lang-ba-hanh-tinh-save-v1','lang-bai-do-v1'];
+const settings=['lang-motion','lang-map-mode','lang-lantern-','lang-sound-asked','lang-rung','lang-teu','lang-thach-','lang-chao-','lang-dua-thong-tha','lang-bao','lang-trang-bao','lang-quiet','lang-village-audio','lang-audio-','lang-audio-env','lang-audio-music','lang-audio-feedback','lang-volume-','lang-ba-hanh-tinh-save-v1','lang-bai-do-v1'];
 
 test('mọi khóa của trò chơi trong mã đều đi theo tệp, cài đặt máy và bài thi dở thì không',()=>{
  const dir=new URL('../dist/',import.meta.url);let seen=0;

@@ -25,6 +25,6 @@ Lịch âm đối chiếu với các mốc đã công bố: Tết 2024, 2025, 20
 | 2. Giao diện và thao tác | Cảm ứng và vuốt phím ở 390×844, 768×1024, 844×390, 320×568 | Điện thoại thật |
 | 3. Cơ chế | Ba câu mỗi ngày, hết 40 câu mới lặp | Quan sát trẻ chơi |
 | 4. Nội dung | Lời ghi chú viết từ kiến thức phổ thông | Giáo viên hoặc bố mẹ đọc lại `dist/que-cards.js` |
-| 5. Kiểm thử | 626/626, `tools/que-smoke.mjs`, chạy lại truyện, trạm, Kéo co, một con đường, khay xây | |
+| 5. Kiểm thử | 631/631, `tools/que-smoke.mjs`, chạy lại truyện, trạm, Kéo co, một con đường, khay xây | |
 
 `touch-smoke`, `hud-smoke` và `audio-smoke` đã hỏng sẵn trên `main` từ trước, chưa sửa ở đây.
