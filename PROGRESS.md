@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="mot-con-duong-100"></a>
+## 28/12 · Mục 100 · [Một con đường](docs/100/README.md) · 1.5.0
+
+Nhánh `claude/mot-con-duong` nối tiếp `claude/giu-tien-trinh`. Bản đồ, Sổ thị trưởng, Luyện tập cùng chỉ một chặng. Sao mới ở ba môn tính vào điều kiện thi. Một bộ danh hiệu. 569/569, `one-road-smoke` ở bốn khổ. Trường lưu mới `starred` cần duyệt riêng. Bản làm gọn, chưa đạt mức đồ họa của chuẩn Hội đèn trăng. Chưa thử máy thật hoặc quan sát trẻ.
+
 <a id="giu-tien-trinh"></a>
 ## 28/12 · Bảo trì · [Giữ chắc tiến trình](docs/giu-tien-trinh/README.md) · 1.4.1
 

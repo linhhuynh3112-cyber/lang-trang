@@ -1,3 +1,5 @@
+import {nextExam} from './road-rules.js';
+import {lacking,inline} from './road.js';
 import {games,subjectNames,todayPicks,maxStars,openGames,comingGames} from './fest-list.js';
 import {preferences} from './preferences.js';
 import {guestsOf} from './fest-guests.js';
@@ -35,14 +37,20 @@ export function openFest({audio,scene,village,today}){
   const sum=due.reduce((a,x)=>(a[x.subject]=(a[x.subject]||0)+x.amount,a),{});
   return `<div class="ft-gift"><span>🎁 <strong>${due.length} phần quà</strong> từ các trò em đã có sao<small>${Object.entries(sum).map(([k,n])=>'+'+n+' '+currency[k][0]).join(' · ')}</small></span>${btn('claim','Nhận quà')}</div>`;
  }
+ // Which stars bring the next exam closer.
+ function road(){
+  const s=village?.state(),need=s&&nextExam(s);
+  if(!need||!Object.values(need.lessons).some(Boolean))return '';
+  return `<p><b>${lacking(s,{...need,care:0})} để ${inline(need.name)}.</b> Mỗi sao mới ở trò Toán, Tiếng Việt, Tiếng Anh tính là một bài.</p>`;
+ }
  function draw(focus){
   const total=totalStars(stars),count=visited(stars).length;
   const nights=village?.state().fest?.nights?.length||0;
   const everything=preferences.getItem(allKey)==='1',open=openGames(stars,everything),picks=todayPicks(stars,today,open),coming=everything?[]:comingGames(stars);
   el.innerHTML=`${motes(10)}<header>${btn('exit',icon('close'),'class="fair-round" aria-label="Rời Đại hội"')}
-   <div><h2 tabindex="-1">Đại hội làng</h2><small>★ ${total}/${maxStars} · ${count}/${open.length} trò</small></div>${soundButton(audio)}</header>
+   <div><h2 tabindex="-1">Đại hội làng</h2><small>${coming.length?`★ ${total} · còn ${3-total%3} sao mở trò mới`:`★ ${total}/${maxStars}`} · ${count}/${open.length} trò</small></div>${soundButton(audio)}</header>
    <div class="ft-scroll">
-   ${gifts()}
+   ${gifts()}<div class="ft-road">${road()}</div>
    <section class="ft-march"><div><h3>Đêm rước làng mình</h3><p>${village?'Xếp đoàn, tính giờ rồi xem cả đoàn đi quanh sân làng em.':'Tạo làng trước, rồi mời các đoàn về rước quanh sân.'}</p>
     ${village?btn('march',nights?'Mở đêm rước · ☾ '+nights+'/4':'Làm trưởng ban hội','class="ft-go"'):''}</div></section>
    <section><h3>Hôm nay chơi gì?</h3><div class="ft-today">${picks.map(g=>card(g,true)).join('')}</div></section>
@@ -58,7 +66,7 @@ export function openFest({audio,scene,village,today}){
  function again(focus){
   rest();stars=countStars();gained=null;
   if(el.open)draw(focus);
-  village?.refresh();
+  Promise.resolve(village?.refresh()).then(()=>{const box=el.querySelector('.ft-road');if(box)box.innerHTML=road();});
  }
  el.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;

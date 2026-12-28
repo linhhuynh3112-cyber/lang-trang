@@ -1,6 +1,7 @@
 import {PLANETS} from './world.js';
 import {previousSave,encodeSave,decodeSave} from './store.js';
 import {cleanGames,collectGames,mergeGames,starsIn,storageKept} from './game-progress.js';
+import {noteStars} from './road-rules.js';
 import {archive,listHistory,removeSnapshot,exclusive,assertCurrent,replaceSave,message,noSpace,limits} from './save-history.js';
 
 const names={manual:'Mốc của em',safety:'Trước khi thay làng',auto:'Tự động',previous:'Lượt trước'};
@@ -95,7 +96,9 @@ export function openSaves(state,expected,warning){
    const {countStars}=await import('./fest-games.js');
    const total=()=>Object.values(countStars()).reduce((n,x)=>n+x,0);
    if(mergeGames(games,total))throw Error(noSpace);
-   countStars();
+   const stars=countStars();
+   // Stars joined from two devices are not new ones for this village.
+   if(s.starred)noteStars(s,stars,false);
   }
   await exclusive(()=>replaceSave(s,expected));
   location.reload();

@@ -3,6 +3,7 @@
 // once, so nothing on this road can be collected twice.
 import {riddles} from './riddle-rules.js';
 import {payReward} from './reward-bonus.js';
+import {gameById} from './fest-list.js';
 import {dayKey,freshDay} from './village-history.js';
 
 export const exams=[
@@ -23,11 +24,30 @@ const make=s=>s.road??={solved:[],passed:0,tries:0,home:false};
 export const stopDone=(s,x)=>{const r=roadOf(s);return x.kind==='riddle'?r.solved.includes(x.id):x.kind==='exam'?r.passed>x.n:r.home;};
 export const nextStop=s=>stops.find(x=>!stopDone(s,x))||null;
 export const rank=s=>{const r=roadOf(s);return r.passed?exams[r.passed-1].title:'Học trò';};
+// A star won for the first time in a maths, Vietnamese or English game counts as
+// one lesson for the exams, and only there. seen remembers the best of each game,
+// so playing an old star again adds nothing. The first look only sets the mark.
+const counted=['math','vi','en'];
+export function newStars(s,stars){
+ const seen=s.starred?.seen,out={math:0,vi:0,en:0};
+ if(!seen)return null;
+ for(const [id,n] of Object.entries(stars)){const k=gameById[id]?.subject;if(counted.includes(k))out[k]+=Math.max(0,n-(seen[id]||0));}
+ return out;
+}
+export const starsPending=(s,stars)=>!s.starred||Object.entries(stars).some(([id,n])=>gameById[id]&&n>(s.starred.seen[id]||0));
+export function noteStars(s,stars,credit=true){
+ const add=credit&&newStars(s,stars)||{math:0,vi:0,en:0},old=s.starred||{seen:{},math:0,vi:0,en:0},seen={...old.seen};
+ for(const [id,n] of Object.entries(stars))if(gameById[id])seen[id]=Math.max(seen[id]||0,n);
+ s.starred={seen,...Object.fromEntries(counted.map(k=>[k,old[k]+add[k]]))};
+ return {add};
+}
+const studied=(s,k)=>(s.counts?.[k]||0)+(s.starred?.[k]||0);
 // What is still missing before an exam opens. Lessons count from the whole save.
 export function examNeeds(s,n){
- const e=exams[n],short=Object.fromEntries(['math','vi','en'].map(k=>[k,Math.max(0,e.lessons-(s.counts?.[k]||0))]));
+ const e=exams[n],short=Object.fromEntries(['math','vi','en'].map(k=>[k,Math.max(0,e.lessons-studied(s,k))]));
  return {lessons:short,care:Math.max(0,e.care-(s.dino?.care||0)),ready:!Object.values(short).some(Boolean)&&(s.dino?.care||0)>=e.care};
 }
+export const nextExam=s=>{const n=roadOf(s).passed;return n<exams.length?{...examNeeds(s,n),n,name:exams[n].name}:null;};
 export function solveRiddle(s,id){
  if(nextStop(s)?.id!==id||!Object.hasOwn(riddles,id))return 'Chặng này đã xong hoặc chưa tới lượt.';
  make(s).solved.push(id);
@@ -89,7 +109,8 @@ export const guildOf=s=>s.worlds?.[s.origin]?.guild;
 
 const plain=o=>!!o&&typeof o==='object'&&!Array.isArray(o),whole=n=>Number.isSafeInteger(n)&&n>=0;
 export function validRoad(s){
- const r=s.road,d=s.dino;
+ const r=s.road,d=s.dino,w=s.starred;
+ if(w!==undefined&&(!plain(w)||!plain(w.seen)||!counted.every(k=>whole(w[k]))||!Object.entries(w.seen).every(([id,n])=>/^\w{1,24}$/.test(id)&&whole(n))))return false;
  if(r!==undefined){
   if(!plain(r)||!Array.isArray(r.solved)||!whole(r.passed)||r.passed>3||!whole(r.tries)||typeof r.home!=='boolean')return false;
   // Stops are only ever completed in order.

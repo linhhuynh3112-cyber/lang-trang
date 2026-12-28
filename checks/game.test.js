@@ -389,7 +389,7 @@ test('village climates cycle across four seasons and keep precipitation on Earth
  }
 });
 test('every encounter branch ties a new subject answer to one keepsake, and survives export',async()=>{
- const {guides,rank,takePath,finishVisit,readyToReturn}=await import('../dist/adventure.js');
+ const {guides,takePath,finishVisit,readyToReturn}=await import('../dist/adventure.js');
  for(let path=0;path<2;path++){
   const s=initial(),initialWallet={...s.wallet};
   for(const [i,guide] of guides.entries()){
@@ -402,7 +402,7 @@ test('every encounter branch ties a new subject answer to one keepsake, and surv
    assert.equal(finishVisit(s,i),undefined);assert.ok(finishVisit(s,i));assert.deepEqual(s.wallet,initialWallet);
    assert.ok(usable(JSON.parse(JSON.stringify(s))));
   }
-  assert.equal(rank(s),'Tri kỷ của làng');
+  assert.equal(Object.values(s.journal).filter(r=>r.done).length,3);
  }
 });
 test('tailor prices and artwork persist, old offers and duplicate purchases cannot charge twice',async()=>{

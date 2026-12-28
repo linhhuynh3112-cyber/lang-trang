@@ -45,7 +45,7 @@ try{for(const size of [{width:390,height:844},{width:768,height:1024}]){
  await a.waitForSelector('.rd');await a.reload();await ready(a);await enter(a);await a.waitForSelector('.rd');assert.equal(await a.locator('.st').count(),0,'bài đã xong vào thẳng câu đố cuối');
  await a.click('.rd [data-rd=exit]');await a.keyboard.press('Escape');
  // Open the fair once so its summary counts the stars, then export.
- const fair=async p=>{await p.click('.fest-invite');await p.waitForSelector('.ft');const t=await p.locator('.ft').innerText();await p.locator('.ft header button').first().click();return /★ (\d+)\/\d+ · \d+\/(\d+) trò/.exec(t.replace(/\s+/g,' ')).slice(1).map(Number);};
+ const fair=async p=>{await p.click('.fest-invite');await p.waitForSelector('.ft');const t=await p.locator('.ft').innerText();await p.locator('.ft header button').first().click();return /★ (\d+).*? · \d+\/(\d+) trò/.exec(t.replace(/\s+/g,' ')).slice(1).map(Number);};
  assert.deepEqual(await fair(a),[11,14]);
  await a.click('[data-act=settings]');await a.click('dialog [data-act=saves]');const wait=a.waitForEvent('download');await a.click('.save-panel [data-op=export]');
  const file=await (await wait).path(),data=decodeSave(readFileSync(file,'utf8'));assert.ok(Object.keys(data.games).length>=3);assert.equal(data.games['lang-bai-do-v1'],undefined);

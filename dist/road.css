@@ -43,3 +43,11 @@
 .ft-coming{margin-top:14px;border:2px dashed #ffffff88;border-radius:18px;padding:12px;display:grid;gap:9px;justify-items:center;text-align:center}.ft-coming>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,420px)}.ft-coming span{font-size:.95em}.ft-coming img{display:block;width:100%;height:auto;border-radius:12px;filter:grayscale(1) brightness(.6)}.ft-coming p{margin:0;font:600 15px/1.4 Inter,system-ui,sans-serif}.ft-coming button{background:none;border:0;color:inherit;text-decoration:underline;min-height:44px;font:600 14px Inter,system-ui,sans-serif}
 /* Small screens: nothing on the map goes under 12 px. */
 .game .title-tile p,.game .title-tile #village-weather,.game .map-letter small{font-size:.75rem}
+/* One next step: the same card in the mayor's book and on the study page. */
+.road-lead{margin-bottom:14px}.road-lead h3{overflow-wrap:anywhere}
+.panel .quest-feature.side{padding:.8rem 31% .8rem 1rem}.panel .quest-feature.side h3{font-size:1.2rem;margin:.4rem 0 .3rem}
+.study-route b{display:block;width:fit-content;margin:5px auto 0;padding:2px 8px;border-radius:10px;background:#8a2a1a;color:#fff;font:750 .75rem/1.4 Inter,system-ui,sans-serif}.study-route b.done{background:#1f5a3c}
+html:not(.expanded-map) .game #goal{flex-wrap:wrap}
+.game .map-side{min-height:44px;padding:4px 14px;border-radius:22px;border:2px solid #995329;background:#fff8d9;color:#4c2818;font:750 .82rem/1.2 var(--round);cursor:pointer;box-shadow:0 2px #794224}
+.map-side small{font-size:.75rem;color:#793f21}
+.ft-road p{margin:0 0 12px;padding:9px 13px;border-radius:14px;background:#fff3d2;color:#3b2430;font:600 15px/1.4 Inter,system-ui,sans-serif}.ft-road:empty{display:none}
