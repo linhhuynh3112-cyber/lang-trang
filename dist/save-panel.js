@@ -3,6 +3,7 @@ import {previousSave,encodeSave,decodeSave} from './store.js';
 import {cleanGames,collectGames,mergeGames,starsIn,storageKept} from './game-progress.js';
 import {noteStars} from './road-rules.js';
 import {ask} from './ask.js';
+import {icon} from './icons.js';
 import {archive,listHistory,removeSnapshot,exclusive,assertCurrent,replaceSave,message,noSpace,limits} from './save-history.js';
 
 const names={manual:'Mốc của em',safety:'Trước khi thay làng',auto:'Tự động',previous:'Lượt trước'};
@@ -22,7 +23,7 @@ export function openSaves(state,expected,warning){
  const dialog=document.createElement('dialog');
  dialog.className='panel save-panel';dialog.setAttribute('aria-labelledby','save-title');
  dialog.innerHTML=`<div class="panel-inner">
-  <header class="panel-heading"><div><h2 id="save-title">Sổ lưu làng</h2></div><button type="button" class="button secondary" data-op="close">Đóng</button></header>
+  <header class="panel-heading"><span class="panel-icon">${icon('book')}</span><div><h2 id="save-title">Sổ lưu làng</h2></div><button type="button" class="round-button" data-op="close" aria-label="Đóng">${icon('close')}</button></header>
   <div class="panel-toast" role="status"></div>
   <div class="panel-body">
    <div class="save-current"></div>
@@ -32,7 +33,8 @@ export function openSaves(state,expected,warning){
    <p data-kept></p>
    <section class="save-list"></section>
   </div></div>`;
- document.body.appendChild(dialog);
+ // The folk frame is written for panels inside the game, so carry that name here too.
+ const frame=document.createElement('div');frame.className='game save-frame';frame.append(dialog);document.body.append(frame);
  const notice=dialog.querySelector('[role=status]'),list=dialog.querySelector('.save-list');
  const file=dialog.querySelector('input');
  const tools=dialog.querySelector('.save-tools');
@@ -111,9 +113,9 @@ export function openSaves(state,expected,warning){
   finally{busy=false;}
  }
  dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.addEventListener('close',()=>frame.remove(),{once:true});
  dialog.addEventListener('click',e=>{
-  const op=e.target.dataset.op;
+  const op=e.target.closest('[data-op]')?.dataset.op;
   if(!op)return;
   if(op==='close'&&!busy){dialog.close();return;}
   if(busy)return;

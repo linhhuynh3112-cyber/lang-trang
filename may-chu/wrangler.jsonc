@@ -1,0 +1,14 @@
+{
+ "name": "lang-trang-bao",
+ "main": "src/index.js",
+ "compatibility_date": "2026-09-01",
+ // Runs every minute to see whose time has come.
+ "triggers": {"crons": ["* * * * *"]},
+ "d1_databases": [{"binding": "DB", "database_name": "lang-trang-bao"}],
+ "vars": {
+  // Only the game's own address may register a phone.
+  "GAME": "https://linhhuynh3112-cyber.github.io",
+  // Push services write here if something misbehaves.
+  "CONTACT": "https://github.com/linhhuynh3112-cyber/lang-trang"
+ }
+}

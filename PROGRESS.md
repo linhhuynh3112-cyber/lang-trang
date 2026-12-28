@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="logo-thong-bao-103"></a>
+## 28/12 · Mục 103 · [Ba sừng đội mũ Trạng](docs/103/README.md) · 1.8.0
+
+Nhánh `claude/logo-va-thong-bao`. Biểu tượng và tên game mới, chín tranh bìa mới, sửa lỗi hình thấy khi rà 38 màn và 40 trò. Thông báo điện thoại cho bản đã cài, máy chủ gửi ở `may-chu/`. Mục thông báo còn ẩn cho tới khi máy chủ được bật và ghi địa chỉ vào `dist/notify-config.js`. 575/575. Bản lưu và phần thưởng không đổi. Chưa thử máy thật.
+
 <a id="ngay-vui-102"></a>
 ## 28/12 · Mục 102 · [Ngày vui của làng](docs/102/README.md) · 1.7.0
 

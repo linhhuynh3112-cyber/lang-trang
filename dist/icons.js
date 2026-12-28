@@ -28,6 +28,7 @@ const paths={
  check:'<path d="m5 13 5 5 9-11"/>',
  settings:'<path d="M4 6h16m-16 6h16m-16 6h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',
  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
+ bell:'<path d="M5 17h14l-2-3v-4a5 5 0 0 0-10 0v4zM10 20h4M12 3v2"/>',
  page:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6m-6 4h6"/>',
  turtle:'<path d="M4 15a7 6.5 0 0 1 13.5 0zM17.5 14.5c.5-3 4-3.5 4-1 0 1.5-1.5 1.7-3.5 1.700M6.5 15v3m8.5-3v3M8 14l2.5-4.500L13.5 14"/>',
  bulb:'<path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8zm.5 3.500h5"/>',

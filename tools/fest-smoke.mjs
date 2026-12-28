@@ -64,7 +64,7 @@ try{
   const n=width===390?3:1;
   await p.locator('[data-mg=night'+n+']').click();
   const draft=()=>p.evaluate(n=>JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('lang-dem-ruoc-v1-')&&k.endsWith('-'+n)))),n);
-  let d=await draft();
+  await p.waitForFunction(n=>Object.keys(localStorage).some(k=>k.startsWith('lang-dem-ruoc-v1-')&&k.endsWith('-'+n)),n);let d=await draft();
   const {slots,gap}=nights[n],right=choices(d.pool,slots,gap,d.target)[0];
   await p.locator('[data-mg="t-'+right[0]+'"]').click();await p.locator('[data-mg=go]').click();
   assert.match(await p.locator('.mg [role=status]').innerText(),/chỗ trống/);
