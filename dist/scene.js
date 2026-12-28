@@ -21,6 +21,7 @@ import {groundScroll} from './ground-scroll.js';
 import {visibleTiles,indexTerrain,tileUnderPointer} from './map-view.js';
 import {frontage,seedFlowers,festival,overhead,plotDetails} from './village-details.js';
 import {activityNames,meetNeighbours,paintActivity} from './resident-life.js';
+import {gather} from './village-shifts.js';
 import {bindMapGestures} from './map-gestures.js';
 import {campArt} from './camp-art.js';
 import {isCamp} from './camp.js';
@@ -569,6 +570,7 @@ export class Scene {
    else gardener.mamIdentity=true;
   }
   meetNeighbours(actors);
+  gather(actors,time/1000);
   if(cart)actors.push(cart);
   this.residentPoses=actors;
   let visitor=null,following=this.mamFocus?cart:null;

@@ -29,22 +29,27 @@ test('LT-018 · separate hearth workers and keep distinct work stops across shif
    const first=frame(0,morning);
    // The sixth house blocks the exit of another home in the stress fixture.
    assert.equal(first.length,extra?31:6);
-   const stops=workers.slice(0,-1).map(w=>w.daily.points.at(-1).join(','));
+   const stops=workers.slice(0,-1).filter(w=>!w.daily.plan.inside).map(w=>w.daily.points.at(-1).join(','));
    assert.equal(new Set(stops).size,stops.length);
    const restored=makeResidents(structuredClone(v),s.race);
    addMayor(restored);
    const reload=dayFrame(restored,4,v,new Map(),guides,{...morning,reduce:true});
-   assert.deepEqual(reload.slice(0,-1).map(p=>[p.x,p.y]),first.map(p=>[p.x,p.y]));
+   // Couriers may be nudged aside at a shared door. Everyone else is exact.
+   reload.slice(0,-1).forEach((p,i)=>assert.ok(gap(p,first[i])<=(p.errand?.1:0)));
    let last=first;
    for(let i=1;i<=1200;i++){
     const t=i/10,day={...morning,hour:t<60?morning.hour:1,second:Math.floor(t%60)};
     const now=frame(t,day);
-    if(!extra&&t<60)assert.ok(gap(now.find(p=>p.id===2),now.find(p=>p.id===6))>.75);
+    const [hearth,other]=[2,6].map(id=>now.find(p=>p.id===id));
+    if(!extra&&t<60&&hearth.working&&other.working)assert.ok(gap(hearth,other)>.75);
     for(let j=0;j<now.length;j++){
      const p=now[j],x=Math.round(p.x),y=Math.round(p.y),tile=v.buildings[key(x,y)];
-     assert.ok(gap(p,last[j])<=.079);
+     // Stepping through a door is not a visible jump.
+     if(p.opacity!==0&&last[j].opacity!==0)assert.ok(gap(p,last[j])<=.079);
      assert.ok(tile?['plaza','path'].includes(tile.type):!terrainAt(v,x,y).wet);
+     if(p.opacity===0)continue;
      for(let k=0;k<j;k++){
+      if(now[k].opacity===0)continue;
       const distance=gap(p,now[k]);
       if(p.working&&now[k].working)assert.ok(distance>.3);
       if(!extra)assert.ok(distance>.2);

@@ -237,15 +237,16 @@ function stoppingPlace(v,w,steps,goal,occupied){
 
 // One trip from the current feet to an assigned door or the nearest reachable
 // square. Use the same graph as ordinary walks, including bridge directions.
-export function dailyTrip(v,w,from,goal,squares,occupied=[]){
+export function dailyTrip(v,w,from,goal,squares,occupied=[],site){
  const cell=from.map(Math.round);
  if(!passable(v,...cell))return null;
  const door=goal==='home'?w.steps[0]:w.steps.at(-1);
- const targets=goal==='plaza'?squares:new Map([[key(...door),0]]);
+ const targets=goal==='plaza'?squares:goal==='site'?new Map(doors(v,site).map((p,i)=>[key(...p),i*.18])):new Map([[key(...door),0]]);
  if(!targets.size)return null;
  const steps=walkTo(v,[cell],targets);
  if(!steps.length)return null;
- const dest=stoppingPlace(v,w,steps,goal,occupied);
+ // Nobody needs elbow room behind a closed door.
+ const dest=occupied?stoppingPlace(v,w,steps,goal,occupied):w.points[0];
  const via=steps.length===1?[]:steps;
  const points=roundedRoute([from,...via,dest]),lengths=[0];
  for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
@@ -300,6 +301,13 @@ export function poseAt(w,seconds){
  const x=a[0]+(b[0]-a[0])*ratio,y=a[1]+(b[1]-a[1])*ratio;
  let dx=(b[0]-a[0])*(returning?-1:1),dy=(b[1]-a[1])*(returning?-1:1);
  const magnitude=Math.hypot(dx,dy)||1;dx/=magnitude;dy/=magnitude;
+ if(w.plan?.inside&&working)return {x,y,dx,dy,walking:false,working:false,returning:false,phase:0,time:seconds,
+  role:w.role,id:w.id,job:w.job.type,plan:w.plan,activity:w.plan.need,beat:0,opacity:0};
+ if(w.plan?.need==='errand'&&working){
+  const at=w.plan.site;
+  return {x,y,dx:at.x-x||dx,dy:at.y-y||dy,walking:false,working:false,returning:false,phase:0,time:seconds,
+   role:w.role,id:w.id,job:w.job.type,plan:w.plan,errand:true,activity:'pack',beat:((clock-arrived)/4)%1};
+ }
  if(w.plan&&working&&w.plan.need!=='work'){
   return {x,y,dx:w.id%2?-1:1,dy:.4,walking:false,working:false,returning:false,
    phase:0,time:seconds,role:w.role,id:w.id,job:w.job.type,plan:w.plan,
@@ -308,7 +316,7 @@ export function poseAt(w,seconds){
  if(working&&w.job.type!=='plaza'){dx=w.job.x-x;dy=w.job.y-y;}
  if(working&&w.job.type==='plaza'){dx=w.id%2?-1:1;dy=-dx*.4;}
  const life=paused?{activity:'look',beat:(t-stopAt)/w.pause}:!walking&&w.id>=0?chooseActivity(w.job.type,working,w.id,working?clock-arrived:clock,Math.floor((seconds+w.offset)/w.period)):{};
- return {...life,plan:w.plan,x,y,dx,dy,walking,working,returning,phase:(returning?w.total-distance:distance)*(12+w.id%4*.6)+w.id,time:seconds,role:w.role,id:w.id,job:w.job.type};
+ return {...life,plan:w.plan,errand:w.plan?.need==='errand',x,y,dx,dy,walking,working,returning,phase:(returning?w.total-distance:distance)*(12+w.id%4*.6)+w.id,time:seconds,role:w.role,id:w.id,job:w.job.type};
 }
 
 // Economic activity uses the same bridge directions, slopes and entrances as pedestrians.
