@@ -5,7 +5,7 @@ import {decodeSave,encodeSave,usable} from '../dist/store.js';
 import * as D from '../dist/road-rules.js';
 import {paper,careSteps} from '../dist/exam.js';
 import {judge,solution,blank} from '../dist/station-rules.js';
-import {roadPanel,dinoPanel,guildPanel,roadCall} from '../dist/road.js';
+import {roadPanel,dinoPanel,guildPanel,roadCall,roadLead,lacking} from '../dist/road.js';
 import {games,featured,openGames,comingGames,todayPicks,guests,troupe,maxStars} from '../dist/fest-list.js';
 import {guestsOf} from '../dist/fest-guests.js';
 import * as R from '../dist/stall-rules.js';
@@ -91,4 +91,30 @@ test('Ba sừng và đồ làng nghề nằm gọn trên đất, chỗ dạo tr�
   const v=makeVillage('earth',['valley','plateau','coast','plain'][seed%4],seed),scene={v,dino:'adult',routeSig:'a',weather:{hour:0}},p=dinoSpot(scene,seed*3);
   if(p)for(let t=0;t<30;t++){const q=dinoSpot(scene,t);assert.ok(!v.buildings[Math.round(q.x)+','+q.y]);assert.ok(Number.isFinite(q.angle));}
  }
+});
+
+test('một việc tiếp theo: thẻ bản đồ, sổ và trang luyện tập cùng một chặng',()=>{
+ const s=start(),card=()=>[roadLead(s,button),roadLead(s,button,true)];
+ for(const html of card()){assert.match(html,/Quả trứng dưới hố sâu/);assert.match(html,/data-act="road-lead" data-value="hole"/);assert.match(html,/Học trò/);}
+ D.solveRiddle(s,'hole');D.solveRiddle(s,'jugs');
+ assert.equal(roadCall(s).ask,'Còn 6 bài');s.counts.vi=2;s.counts.en=2;assert.equal(roadCall(s).ask,'Còn 2 bài Toán');
+ for(const html of card()){assert.match(html,/Còn 2 bài Toán để thi Hương/);assert.doesNotMatch(html,/undefined|NaN/);}
+ s.counts.math=2;assert.equal(roadCall(s).ask,'');for(const html of card())assert.match(html,/data-value="huong"/);
+ D.passExam(s,0,6,6);D.solveRiddle(s,'orders');D.solveRiddle(s,'boat');D.nameDino(s,'Bông');
+ assert.equal(roadCall(s).ask,'Còn 9 bài, chăm Bông 2 lần');assert.equal(D.nextExam(s).name,'Thi Hội');
+ s.road={solved:['hole','jugs','orders','boat','tones','ferry','legs'],passed:3,tries:3,home:true};assert.equal(roadLead(s,button),'');assert.equal(D.nextExam(s),null);
+});
+test('sao mới tính một bài cho kỳ thi, sao cũ và chơi lại không tính, bài học của làng không đổi',()=>{
+ const s=start(),before=structuredClone(s.counts),wallet={...s.wallet};
+ assert.ok(D.starsPending(s,{}));assert.deepEqual(D.noteStars(s,{lion:3,puppet:1}).add,{math:0,vi:0,en:0});
+ assert.equal(D.starsPending(s,{lion:3,puppet:1}),false);assert.equal(D.nextExam(s).lessons.math,2);
+ assert.ok(D.starsPending(s,{lion:4}));assert.deepEqual(D.noteStars(s,{lion:4,puppet:1,movers:5,nature:2}).add,{math:1,vi:0,en:5});
+ assert.deepEqual(D.nextExam(s).lessons,{math:1,vi:2,en:0});
+ assert.deepEqual(D.noteStars(s,{lion:4,movers:5}).add,{math:0,vi:0,en:0});
+ // A cleared browser shows fewer stars. Winning them again is not new.
+ D.noteStars(s,{});assert.deepEqual(D.noteStars(s,{lion:4}).add,{math:0,vi:0,en:0});
+ // Joining two devices only moves the mark.
+ D.noteStars(s,{puppet:8},false);assert.equal(s.starred.vi,0);assert.equal(D.starsPending(s,{puppet:8}),false);
+ assert.deepEqual(s.counts,before);assert.deepEqual(s.wallet,wallet);roundTrip(s);
+ for(const edit of [s=>s.starred.math=-1,s=>s.starred.seen=[],s=>delete s.starred.en,s=>s.starred.seen={'<b>':1},s=>s.starred=1]){const c=structuredClone(s);edit(c);assert.equal(usable(c),false,String(edit));}
 });

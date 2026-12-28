@@ -13,7 +13,6 @@ export const guides=[
 ];
 const names={human:['Bác Bột','Miên','Ông Tơ'],fairy:['Bà Mật Hoa','Cánh Hồng','Ông Chuông Gió'],demon:['Bác Than Hồng','Tia Lửa','Ông Nhịp Lửa'],woodland:['Bà Hạt Dẻ','Lá Non','Ông Dây Leo'],beast:['Bác Mướp','Chân Êm','Ông Râu Bạc'],tiny:['Bác Nồi Đồng','Tí Tách','Ông Dây Thiếc']};
 export const guideName=(race,i)=>names[race][i];
-export const rank=s=>['Người mới đến','Bạn của xóm','Người giữ chuyện','Tri kỷ của làng'][Object.values(s.journal||{}).filter(r=>r.done).length];
 export function takePath(s,i,path){
  const route=guides[i]?.paths[path];if(!route||s.journal?.[i])return 'Chặng này đã được nhận hoặc đã kết thúc.';
  s.journal??={};s.journal[i]={path,start:s.counts[route[1]],done:false};
