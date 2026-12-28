@@ -1,0 +1,12 @@
+// CHROMIUM=… node thu.mjs. Steps the scene by hand and takes stills.
+import http from 'node:http';import {readFileSync,existsSync} from 'node:fs';import {createRequire} from 'node:module';
+const {chromium}=createRequire(import.meta.url)('../../node_modules/playwright-core');
+const types={js:'text/javascript',html:'text/html'},server=http.createServer((q,r)=>{const p='.'+(q.url==='/'?'/index.html':q.url.split('?')[0]);if(!existsSync(p))return r.writeHead(404).end();r.writeHead(200,{'content-type':types[p.split('.').pop()]||'text/plain'}).end(readFileSync(p));});await new Promise(k=>server.listen(0,k));
+const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),[W,H]=(process.env.SIZE||'1180x820').split('x').map(Number),p=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:1});
+p.on('console',m=>['error','warning'].includes(m.type())&&console.log(m.type(),m.text().slice(0,700)));p.on('pageerror',e=>console.log('ERR',e.stack));
+await p.route('https://cdn.jsdelivr.net/npm/three@0.180.0/**',r=>r.fulfill({contentType:'text/javascript',body:readFileSync('node_modules/three/'+r.request().url().split('three@0.180.0/')[1])}));await p.route('https://fonts.g*/**',r=>r.abort());
+const t0=Date.now();await p.goto('http://127.0.0.1:'+server.address().port+'/#thu');await p.waitForFunction(()=>self.lang||/chưa mở được/.test(document.querySelector('#cho p')?.textContent),null,{timeout:150000});console.log('mở',Date.now()-t0,'ms');
+const shots={dao:{at:[2.2,7.5],yaw:.35,tilt:.22,zoom:6.6,turn:3.3},dinh:{at:[2.6,-4],yaw:.15,tilt:.16,zoom:8,turn:3.1},song:{at:[-9.4,4.2],yaw:.75,tilt:.3,zoom:9,turn:-1.4},toan:{at:[1,1],yaw:.4,tilt:.8,zoom:30,wide:true},gan:{at:[-3.1,6.2],yaw:2.6,tilt:.1,zoom:3.6,turn:.1,wide:false},chieu:{at:[4,9],yaw:.9,tilt:.18,zoom:7,turn:4,day:'chieu'},dem:{at:[2.4,1],yaw:.2,tilt:.2,zoom:8.5,turn:3.1,day:'dem'}};
+for(const n of (process.argv[2]||Object.keys(shots).join()).split(',')){const t=Date.now();await p.evaluate(o=>{const L=self.lang;L.set(o);for(let i=0;i<2;i++)L.frame(performance.now(),i?.016:.6);},{day:'sang',wide:false,...shots[n]});await p.waitForTimeout(100);await p.screenshot({path:'/tmp/r/3d-'+n+'.png'});console.log(n,Date.now()-t);}
+console.log(await p.evaluate(()=>{const i=self.lang.r.info;return JSON.stringify([i.render,i.memory,i.programs.length]);}));
+await b.close();server.close();

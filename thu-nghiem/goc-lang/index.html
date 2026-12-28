@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Góc làng 3D · Làng Trạng</title>
+<meta name="claude:search" content="Bản thử đồ họa 3D của game Làng Trạng: một góc làng Việt Nam ấm áp với đình, cây đa, giếng nước, cầu và thác. Người chơi điều khiển thị trưởng đi dạo, nói chuyện với dân làng, đổi sáng, chiều, đêm và xem độ mượt trên máy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#8cc4c2;color:#2b211c;font:600 17px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}#canh{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+button{font:inherit;color:inherit;border:3px solid #2b211c;border-radius:16px;background:#fff3d6;min-height:46px;padding:4px 15px;cursor:pointer;box-shadow:0 3px 0 #2b211c}button:active{transform:translateY(2px);box-shadow:0 1px 0 #2b211c}button:focus-visible{outline:4px solid #fff;outline-offset:2px}[aria-pressed=true]{background:#f2b632}
+.tren{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}.tren>*{pointer-events:auto}.tren h1{font-size:19px;line-height:1;padding:12px 15px;border-radius:16px;background:#1f5a6bee;color:#fff3d6;border:3px solid #2b211c}.gio{display:flex;gap:6px}.tren #do{margin-left:auto}
+#can{position:fixed;left:calc(20px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;background:#2b211c40;border:3px solid #fff3d6b0;touch-action:none}#can i{position:absolute;inset:34px;border-radius:50%;background:#fff3d6;border:3px solid #2b211c;box-shadow:0 4px 0 #2b211c88}
+#rong{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom))}#gap{position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));background:#c33d27;color:#fff}
+#noi{position:fixed;left:50%;bottom:calc(166px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 28px));padding:13px 18px;border:4px solid #2b211c;border-radius:18px;background:#fff3d6;box-shadow:0 5px 0 #2b211c;text-align:left}#noi b{color:#a92f1f;font-weight:800;font-size:19px}
+.nhac{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 16px;border-radius:14px;background:#2b211cb0;color:#fff3d6;font-size:15px;text-align:center;pointer-events:none;animation:mo 9s forwards}@keyframes mo{0%,80%{opacity:1}to{opacity:0}}
+#cho{position:fixed;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;background:#1f5a6b;color:#fff3d6;transition:opacity .6s;z-index:3;text-align:center;padding:20px}#cho.xong{opacity:0;pointer-events:none}#cho h2{font-size:34px;line-height:1.1}#cho div{width:min(300px,70vw);height:16px;border:3px solid #fff3d6;border-radius:9px;overflow:hidden}#cho i{display:block;height:100%;width:4%;background:#f2b632;transition:width .3s}
+#bang{margin:auto;width:min(430px,calc(100% - 28px));padding:20px;border:4px solid #2b211c;border-radius:20px;background:#fff3d6;color:inherit}#bang::backdrop{background:#1b140f99}#bang dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:12px 0}#bang dd{overflow-wrap:anywhere;font-weight:800}
+@media(max-width:560px){.tren h1{display:none}.nhac{bottom:auto;top:128px;width:calc(100% - 28px)}#can{width:112px;height:112px}#can i{inset:29px}button{padding:4px 12px;font-size:16px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script></head>
+<body>
+<div id="cho"><h2>Góc làng 3D</h2><p>Đang tải bộ dựng hình…</p><div><i></i></div></div>
+<canvas id="canh" tabindex="0" aria-label="Góc làng 3D. Dùng phím mũi tên để đi"></canvas>
+<div class="tren"><h1>Góc làng 3D</h1><div class="gio" role="group" aria-label="Thời gian trong ngày"><button data-day="sang" aria-pressed="true">Sáng</button><button data-day="chieu" aria-pressed="false">Chiều</button><button data-day="dem" aria-pressed="false">Đêm</button></div><button id="do" aria-label="Xem độ mượt trên máy này"><b>Đo độ mượt</b></button></div>
+<div id="can" aria-hidden="true"><i></i></div><button id="gap" hidden></button><button id="rong" aria-pressed="false">Toàn cảnh</button>
+<button id="noi" hidden aria-live="polite"><b></b><p></p></button><p class="nhac">Kéo nút tròn để đi, vuốt màn hình để nhìn quanh</p>
+<dialog id="bang"><h2></h2><dl></dl><button>Đóng</button></dialog>
+<script type="module">
+import('./js/canh.js').then(m=>m.start()).catch(e=>{const p=document.querySelector('#cho p');if(p)p.textContent='Máy này chưa mở được cảnh 3D: '+e.message;console.error(e);});
+</script>
+</body></html>

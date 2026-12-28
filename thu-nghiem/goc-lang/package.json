@@ -1,0 +1,12 @@
+{
+ "name": "goc-lang-thu",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "thu": "node thu.mjs"
+ },
+ "dependencies": {
+  "three": "^0.180.0"
+ },
+ "devDependencies": {}
+}
