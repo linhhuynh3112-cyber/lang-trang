@@ -1,3 +1,4 @@
+import {pictureImage} from './pictures.js';
 import {starter} from './world.js';
 const tau=Math.PI*2;
 function dot(c,x,y,r,color){
@@ -43,7 +44,7 @@ export function paintPlazaLights(scene,c,px,py,time){
   c.save();c.translate(px+u*.28,py+u*.12);
   c.fillStyle='#875234';c.beginPath();c.moveTo(-u*.25,-u*.04);c.lineTo(u*.25,-u*.04);c.lineTo(u*.17,u*.05);c.lineTo(-u*.15,u*.05);c.fill();
   c.font=Math.max(9,u*.095)+'px sans-serif';c.textAlign='center';
-  scene.duoLights.forEach((lamp,i)=>{c.fillStyle=['#ffacd4','#ffd68a','#fff194'][lamp];c.fillText(['🪷','🐟','⭐'][lamp],(i-1)*u*.13,-u*.045);});
+  scene.duoLights.forEach((lamp,i)=>{c.fillStyle=['#ffacd4','#ffd68a','#fff194'][lamp];const img=pictureImage(['🪷','🐟','⭐'][lamp]),z=u*.12;if(img)c.drawImage(img,(i-1)*u*.13-z/2,-u*.045-z*.8,z,z);});
   c.restore();
  }
  if(scene.fairColour){

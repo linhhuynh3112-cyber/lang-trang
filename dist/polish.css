@@ -1,6 +1,6 @@
 /* Loose ends found when every screen was looked at side by side. */
 /* Headings take focus so a screen reader starts there. They are not controls. */
-:is(h1,h2,h3,p,strong,div,section)[tabindex="-1"]:focus{outline:none!important}
+:is(h1,h2,h3,p,strong,div,section)[tabindex="-1"]:focus{outline:none!important;box-shadow:none!important}
 .game .panel-heading p{padding-top:.3rem;line-height:1.35}
 /* Village sign: one line each. */
 .game .title-tile p,.game .title-tile #village-weather{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
@@ -8,12 +8,11 @@
 @media(max-width:480px){.game .title-tile p{display:none}.game .title-tile #village-weather{margin-top:3px}}
 /* Name of the game */
 .village-logo{display:flex;flex-direction:column;align-items:center}
-.village-logo svg:first-child{width:58%;margin-bottom:-7%}
-.village-logo svg+svg{width:100%;position:relative}
+.village-logo svg{width:100%}
 .village-logo>span{font:800 clamp(14px,2.1vmin,22px)/1 var(--round);color:#fff3d6;background:#c33d27;border:3px solid #2b211c;border-radius:9px;padding:.5em 1em .4em;margin-top:.1em;box-shadow:0 4px 0 #2b211c;white-space:nowrap}
-.sky .village-logo{width:min(66%,58vh,520px);transform:none;filter:none}
-@media(max-aspect-ratio:1/1){.sky .village-logo{width:min(74vw,40dvh)}}
-@media(max-height:480px){.sky .village-logo{width:min(56vh,75%)}.village-logo svg:first-child{width:44%}}
+.sky .village-logo{width:min(80%,78vh,600px);transform:none;filter:none}
+@media(max-aspect-ratio:1/1){.sky .village-logo{width:min(60vw,46dvh)}}
+@media(max-height:480px){.sky .village-logo{width:min(74vh,75%)}}
 /* Save book in the same frame as every other panel */
 .save-frame{display:contents}
 .save-frame .panel-body{background:none}
@@ -26,3 +25,22 @@
 .notice-panel{border:3px solid var(--k);border-radius:12px;background:#fff6dc;padding:.8rem .9rem;display:grid;gap:.55rem}
 .notice-panel h3{display:flex;align-items:center;gap:.45rem;margin:0}.notice-panel p,.notice-panel ol{margin:0}.notice-panel ol{padding-left:1.3rem}
 .notice-said:empty{display:none}.notice-said{font-weight:700}
+/* Lesson pictures */
+.hinh{width:1.18em;height:1.18em;display:inline-block;vertical-align:-.22em;overflow:visible}
+.st-emoji .hinh{display:block;margin:auto}
+/* Inked planets */
+.sphere{background:url(assets/hanh-tinh-earth.svg) center/100% 100% no-repeat!important;box-shadow:none!important;border:0}
+.sphere.moon{background-image:url(assets/hanh-tinh-moon.svg)!important}.sphere.mars{background-image:url(assets/hanh-tinh-mars.svg)!important}
+.sphere::before,.sphere::after,.sphere i{display:none!important}
+.game .map-panel .planet-card .sphere{width:104px;filter:drop-shadow(0 0 0 #e9b13c) drop-shadow(0 5px 0 #0d1030)}
+.game .map-panel .planet-card:first-child .sphere{width:140px}
+/* Swallow post in the same ink */
+.post[open]{background:linear-gradient(#10354ecc,#10354e22 24%,#10354e22 70%,#10354e99),var(--view) center/cover #155568}
+.post-rock{background:#8db65a;border:3px solid #2b211c;box-shadow:0 7px 0 #7a4a2b,0 10px 0 #2b211c}
+.post-isle img{filter:none}.post-isle.trail .post-rock{box-shadow:0 7px 0 #7a4a2b,0 0 0 5px #fffebb,0 0 22px 10px #ffbe29}
+/* Pictures that fill a held phone: see tall-scene.js */
+@media(max-aspect-ratio:3/4) and (min-height:620px){
+ :is(.cm,.bp,.duo):has(.tall-scene) :is(main,.duo-body){flex:1;display:flex;flex-direction:column;align-items:stretch;margin:0 auto;min-height:0}
+ :is(.cm,.bp,.duo):has(.tall-scene) :is(main,.duo-body)>:first-child{flex:1;display:flex;flex-direction:column;min-height:0}
+ :is(.cm,.bp,.duo) svg.tall-scene{flex:1 1 0;width:100%;height:auto;min-height:min(56vw,340px);max-height:calc((100vw - 18px)*var(--tall));margin-inline:auto}
+}

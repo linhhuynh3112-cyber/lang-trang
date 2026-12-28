@@ -2,7 +2,7 @@
   "name": "lang-trang",
   "type": "module",
   "private": true,
-  "version": "1.8.0",
+  "version": "1.9.0",
   "scripts": {
     "test": "node --test checks/*.test.js",
     "index": "node checks/offline.mjs",

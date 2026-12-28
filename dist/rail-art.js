@@ -1,3 +1,4 @@
+import {stretch,puff,waves,koi} from './tall-scene.js';
 import {side} from './rail-game.js';
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const palettes=[
@@ -48,7 +49,7 @@ export function railway(q,s,moving){
  const route='M38 144H69'+repeat(3,i=>arc(side(s.path,i)))+'H440';
  const track=(d,active)=>`<path d="${d}" stroke="#382b45" stroke-width="14"/><path d="${d}" stroke="${active?'#ffbc32':'#8f8ba1'}" stroke-width="9"/>
  <path d="${d}" stroke="${active?'#fff6b4':'#d4cac2'}" stroke-width="6" stroke-dasharray="3 7"/>`;
- return `<svg viewBox="0 0 480 274" aria-hidden="true">${valley(q.station)}
+ const [top,,leaf]=palettes[q.station],svg=`<svg viewBox="0 0 480 274" aria-hidden="true">${valley(q.station)}
  <g fill="none" stroke-linejoin="round">
  ${repeat(3,i=>track('M'+(69+114*i)+' 144'+arc(!side(s.path,i)),false))}
  ${track(route,true)}</g>
@@ -62,4 +63,7 @@ export function railway(q,s,moving){
  <g>${moving?`<animateMotion dur="2.6s" fill="freeze" path="${route}"/>`:
    ''}
  <g transform="translate(${moving?'0 0':arrived?'440 144':'38 144'})">${engine}</g></g></svg>`;
+ return stretch(svg,480,274,190,
+  `<rect y="-192" width="480" height="194" fill="${top}"/>${q.station>1?repeat(26,n=>`<circle cx="${n*83%480}" cy="${-8-n*37%176}" r="${1+n%2}" fill="white"/>`):puff(110,-70,.8,'#fff9d5cc')+puff(370,-104,.7,'#fff9d5cc')}`,
+  `<rect y="272" width="480" height="194" fill="#144165"/>${waves(440,310,144,'#4fa9b5')}${koi(120,350,.8,'#f08a3c')}${koi(330,388,.65,'#fff3d6')}${[60,250,410].map((x,i)=>`<g transform="translate(${x} ${396-i%2*52})" stroke="#1a384a" stroke-width="3"><ellipse rx="34" ry="13" fill="#387855"/><path d="M0 4Q-26 0-24-18-8-14 0 0 8-14 24-18 26 0 0 4zM0 4Q-14-12 0-30 14-12 0 4z" fill="${leaf}"/></g>`).join('')}`);
 }

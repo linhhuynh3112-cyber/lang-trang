@@ -1,6 +1,7 @@
 import {choice,dice,blank,fits,judge,solution,marked,passed,shields} from './station-rules.js';
 import {readStation,change} from './station-store.js';
 import {say,hush,canVoice,englishVoices,recorder} from './voice.js';
+import {withPictures} from './pictures.js';
 import {soundButton,toggleChimes,motes} from './festival-art.js';
 import {hash} from './question-bank.js';
 import {icon} from './icons.js';
@@ -8,7 +9,7 @@ import {icon} from './icons.js';
 export {choice};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const btn=(k,label,extra='')=>`<button type="button" data-st="${k}" ${extra}>${label}</button>`;
-const art=a=>!a?'':a.startsWith('<')?`<span class="st-pic">${a}</span>`:`<span class="st-emoji" aria-hidden="true">${a}</span>`;
+const art=a=>!a?'':a.startsWith('<')?`<span class="st-pic">${a}</span>`:`<span class="st-emoji" aria-hidden="true">${withPictures(a)}</span>`;
 const face=o=>art(o.art)+(o.text?`<span>${esc(o.text)}</span>`:'');
 const praise=['Đúng rồi!','Chính xác!','Giỏi lắm!','Hay quá!'];
 // Fractions in a sentence become stacked ones, read aloud as "a phần b".
@@ -151,8 +152,8 @@ export function openStation(game,audio,done=()=>{}){
  }
  function draw(focus){
   const keep=el.querySelector('.st-body')?.scrollTop||0;
-  el.innerHTML=`${motes(8)}<header>${btn(view==='home'?'exit':'home',view==='home'?icon('close'):game.direct?'‹ Để sau':'‹ Các phần',view==='home'?'class="fair-round" aria-label="Đóng"':'')}
-   <span class="st-title">${view==='home'?'':esc(run.exam?.name||game.stages[run.stage].name)}</span>${soundButton(audio)}</header>${view==='home'?home():view==='play'?play():result()}`;
+  el.innerHTML=withPictures(`${motes(8)}<header>${btn(view==='home'?'exit':'home',view==='home'?icon('close'):game.direct?'‹ Để sau':'‹ Các phần',view==='home'?'class="fair-round" aria-label="Đóng"':'')}
+   <span class="st-title">${view==='home'?'':esc(run.exam?.name||game.stages[run.stage].name)}</span>${soundButton(audio)}</header>${view==='home'?home():view==='play'?play():result()}`);
   const target=focus&&el.querySelector(typeof focus==='string'&&focus[0]==='='?`[data-st="${focus.slice(1)}"]`:focus);
   if(target){target.focus({preventScroll:true});}
   const body=el.querySelector('.st-body');

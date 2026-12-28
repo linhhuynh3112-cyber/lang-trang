@@ -40,7 +40,7 @@ export function openPost(audio,scene){
  }
  function frame(i,body,back='atlas'){
   stop?.();stop=null;
-  modal.style.setProperty('--view','url(./assets/'+letters.stops[i].sky+'.webp)');
+  modal.style.setProperty('--view','url(./assets/en/'+letters.stops[i].sky+'.webp)');
   modal.innerHTML=`${motes(16)}<header>${action('leave','×','aria-label="Rời bưu trạm"')}
    ${action(back,back==='atlas'?'Bản đồ thư':'Trở lại')}<span>${total()}/4 tem</span>${soundButton(audio)}</header>
    ${body}${memory.size?'<small class="post-warn">Máy không lưu được. Giữ thẻ này mở.</small>':''}`;

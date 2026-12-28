@@ -24,7 +24,8 @@ try{for(const [width,height] of [[390,844],[768,1024],[320,568],[844,390]]){
  await p.goto(url);await p.waitForSelector('#scene');await p.waitForTimeout(1200);const note=p.locator('dialog.game-update[open] button').last();if(await note.count())await note.click();
  const shot=async n=>{if(process.env.SHOTS){await p.waitForTimeout(400);await p.screenshot({path:`${process.env.SHOTS}/${width}-${n}.png`});}};
  const save=async()=>decodeSave(await p.evaluate(k=>localStorage.getItem(k),STORAGE_KEY));
- const fits=async()=>assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#goal button,.road-lead button,.study-route')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&(r.height<43.5||r.right>innerWidth+1||b.scrollWidth>b.clientWidth+3);}).map(b=>b.textContent)),[]);
+ // Panels grow into place for a fifth of a second, so measure after that.
+ const fits=async()=>(await p.waitForTimeout(280),assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#goal button,.road-lead button,.study-route')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&(r.height<43.5||r.right>innerWidth+1||b.scrollWidth>b.clientWidth+3);}).map(b=>b.textContent)),[]));
  const agree=async (text,n)=>{
   assert.ok((await p.locator('#goal .road-card strong').innerText()).includes(text),'bản đồ');await fits();await shot(n+'-ban-do');
   for(const [act,name] of [['quest','so'],['learn','luyen-tap']]){

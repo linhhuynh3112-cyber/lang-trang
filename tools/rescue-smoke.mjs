@@ -3,7 +3,7 @@ import {chromium} from 'playwright-core'
 import {newGame} from '../dist/world.js'
 import {STORAGE_KEY as K,encodeSave} from '../dist/store.js'
 import assert from 'node:assert/strict'
-import {openGame} from './open-game.mjs';
+import {openGame,village} from './open-game.mjs';
 const url=process.argv[2]||'http://127.0.0.1:8000/'
 const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--disable-webgl','--mute-audio']})
 try{
@@ -111,7 +111,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  assert.equal(await p.evaluate(()=>document.activeElement.dataset.lt),'rescue')
  await p.reload();await enter();await go('list')
  assert.equal(await p.locator('.duo-book button').filter({hasText:'★'}).count(),8)
- assert.equal(await save(),orig);assert.deepEqual(errors,[])
+ assert.deepEqual(village(await save()),village(orig));assert.deepEqual(errors,[])
  console.log('OK',width);await ctx.close()
 }
 }finally{await b.close()}

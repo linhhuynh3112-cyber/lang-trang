@@ -45,7 +45,7 @@ export function openKites(audio,scene){
  }
  function frame(content){
   el.dataset.sky=i;
-  el.style.setProperty('--land','url(./assets/'+['thung-lung','field-garden','voxel-valley','hoi/night'][i]+'.webp)');
+  el.style.setProperty('--land','url(./assets/'+['en/noi-0','en/noi-1','en/noi-2','en/noi-3'][i]+'.webp)');
   el.innerHTML=`<div class="kd-decor">${sky}<div class="kd-orb"></div><i class="kd-cloud"></i><i class="kd-cloud far"></i>${motes(15)}</div>
    <header><button data-kd="leave" aria-label="Rời hội diều">×</button>
    ${atlas?btn('back','Bay tiếp'):btn('map','Bốn miền')}
