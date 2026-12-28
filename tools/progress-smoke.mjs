@@ -18,7 +18,7 @@ function village(){const s=newGame('earth','valley','human','female',82);for(con
 async function device(size,rows={}){
  const ctx=await browser.newContext({viewport:size,hasTouch:true,serviceWorkers:'block',acceptDownloads:true});ctx.setDefaultTimeout(25000);
  const p=await ctx.newPage();p.said=[];p.errors=[];
- p.on('pageerror',e=>p.errors.push(e.stack));p.on('dialog',d=>{p.said.push(d.message());d.accept();});
+ p.on('pageerror',e=>p.errors.push(e.stack));p.on('dialog',d=>{p.errors.push('hộp trình duyệt '+d.message());d.dismiss();});
  await p.addInitScript(([k,v,rows])=>{if(!localStorage.getItem('thu')){localStorage.setItem('thu','1');localStorage.setItem(k,v);localStorage.setItem('lang-sound-asked','1');for(const i in rows)localStorage.setItem(i,rows[i]);}},[STORAGE_KEY,encodeSave(village()),rows]);
  await p.goto(url);await ready(p);return p;
 }
@@ -51,7 +51,7 @@ try{for(const size of [{width:390,height:844},{width:768,height:1024}]){
  const file=await (await wait).path(),data=decodeSave(readFileSync(file,'utf8'));assert.ok(Object.keys(data.games).length>=3);assert.equal(data.games['lang-bai-do-v1'],undefined);
  if(process.env.SHOTS)await a.screenshot({path:`${process.env.SHOTS}/${size.width}-so-luu.png`});
  const b=await device(size,{'lang-tram-bakery-v1':won([0]),'lang-tram-nature-v1':won([0,1])});
- const load=async (p,f)=>{await p.click('[data-act=settings]');await p.click('dialog [data-act=saves]');await p.locator('.save-list h3').first().waitFor();await p.waitForTimeout(300);await Promise.all([p.waitForEvent('load'),p.setInputFiles('.save-panel input[type=file]',f)]);await ready(p);};
+ const load=async (p,f)=>{await p.click('[data-act=settings]');await p.click('dialog [data-act=saves]');await p.locator('.save-list h3').first().waitFor();await p.waitForTimeout(300);await Promise.all([p.waitForEvent('load'),p.setInputFiles('.save-panel input[type=file]',f).then(async()=>{await p.waitForSelector('dialog.ask');p.said.push(await p.locator('dialog.ask').innerText());await p.click('dialog.ask [data-ask=yes]');})]);await ready(p);};
  await load(b,file);assert.match(b.said.at(-1),/Kèm 11 sao/);assert.deepEqual(await fair(b),[13,16]);
  assert.equal(await b.evaluate(k=>'games' in JSON.parse(localStorage.getItem(k)),STORAGE_KEY),false);
  const old={name:'cu.json',mimeType:'application/json',buffer:Buffer.from(encodeSave(village()))};

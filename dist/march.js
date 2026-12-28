@@ -1,3 +1,4 @@
+import {icon} from './icons.js';
 import {preferences} from './preferences.js';
 import {troupe} from './fest-list.js';
 import {nights,evening,rounds,toggle,advance,hint,restore,minutes,clock,shares,closing} from './march-game.js';
@@ -66,7 +67,7 @@ export function openMarch({audio,seed,unlocked,won,start,back}){
    ${memory.size?'<small class="mg-warn">Máy chưa lưu được. Giữ thẻ này mở nhé.</small>':''}
    <div class="mg-body">${body()}</div>
    ${s?`<footer>${playing?`<p role="status" tabindex="-1" class="${bad?'bad':''}">${note}</p><div>${btn('hint','Gợi ý','class="soft"')}${s.step?btn('del','Xóa','class="soft"'):''}${btn('go',s.step===2?'Xong!':'Kiểm tra','class="go"')}</div>`
-    :`<div>${btn('again','Đề mới','class="soft"')}${btn('show','🏮 Khai hội!','class="go"')}</div>`}</footer>`:''}`;
+    :`<div>${btn('again','Đề mới','class="soft"')}${btn('show',icon('lantern')+' Khai hội!','class="go"')}</div>`}</footer>`:''}`;
   (focus&&el.querySelector('[data-mg="'+focus+'"]')||(note&&el.querySelector('[role=status]'))||el.querySelector('h2')).focus({preventScroll:true});
  }
  function act(k){

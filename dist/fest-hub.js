@@ -27,7 +27,7 @@ export function openFest({audio,scene,village,today}){
   const n=stars[g.id]||0,full=n>=g.max;
   return btn('play-'+g.id,`<img src="./assets/fest/${g.id}.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
    <span class="ft-name">${g.name}</span><small>${big?subjectNames[g.subject]+' · ':''}${g.skill}</small>
-   <span class="ft-stars${full?' full':''}">${full?'🏅':'★'} ${n}/${g.max}</span>`,`class="ft-card ${g.subject}${big?' big':''}"`);
+   <span class="ft-stars${full?' full':''}">${full?icon('medal'):'★'} ${n}/${g.max}</span>`,`class="ft-card ${g.subject}${big?' big':''}"`);
  }
  function gifts(){
   if(!village)return '';
@@ -35,7 +35,7 @@ export function openFest({audio,scene,village,today}){
   const due=giftsDue(village.state(),stars);
   if(!due.length)return '';
   const sum=due.reduce((a,x)=>(a[x.subject]=(a[x.subject]||0)+x.amount,a),{});
-  return `<div class="ft-gift"><span>🎁 <strong>${due.length} phần quà</strong> từ các trò em đã có sao<small>${Object.entries(sum).map(([k,n])=>'+'+n+' '+currency[k][0]).join(' · ')}</small></span>${btn('claim','Nhận quà')}</div>`;
+  return `<div class="ft-gift"><span>${icon('gift')} <strong>${due.length} phần quà</strong> từ các trò em đã có sao<small>${Object.entries(sum).map(([k,n])=>'+'+n+' '+currency[k][0]).join(' · ')}</small></span>${btn('claim','Nhận quà')}</div>`;
  }
  // Which stars bring the next exam closer.
  function road(){

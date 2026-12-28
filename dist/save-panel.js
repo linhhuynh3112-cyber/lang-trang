@@ -2,6 +2,7 @@ import {PLANETS} from './world.js';
 import {previousSave,encodeSave,decodeSave} from './store.js';
 import {cleanGames,collectGames,mergeGames,starsIn,storageKept} from './game-progress.js';
 import {noteStars} from './road-rules.js';
+import {ask} from './ask.js';
 import {archive,listHistory,removeSnapshot,exclusive,assertCurrent,replaceSave,message,noSpace,limits} from './save-history.js';
 
 const names={manual:'Mốc của em',safety:'Trước khi thay làng',auto:'Tự động',previous:'Lượt trước'};
@@ -90,7 +91,7 @@ export function openSaves(state,expected,warning){
  async function apply(s,label,fromFile=false){
   const games=cleanGames(s.games);delete s.games;
   const extra=!fromFile?'':Object.keys(games).length?'Kèm '+starsIn(games)+' sao của các trò. Sao đang có trên máy này được giữ.\n':'Tệp này chưa có sao của các trò. Sao đang có trên máy này được giữ.\n';
-  if(!confirm(label+'\n'+summary(s)+'\n'+funds(s)+'\n'+extra+(state?'Làng hiện tại sẽ được sao lưu trước khi thay. ':'')+'Khôi phục bản này?'))return;
+  if(!await ask({title:'Khôi phục bản này?',text:label+'\n'+summary(s)+'\n'+funds(s)+'\n'+extra+(state?'Làng hiện tại sẽ được sao lưu trước khi thay.':''),yes:'Khôi phục'}))return;
   // Stars go first: they only ever add, so a failure here leaves the village alone.
   if(Object.keys(games).length){
    const {countStars}=await import('./fest-games.js');
@@ -129,7 +130,7 @@ export function openSaves(state,expected,warning){
    if(op==='damaged')download(expected,'du-lieu-goc');
    if(op==='restore')await apply(choice.s,[choice.row.label,date(choice.row.at)].filter(Boolean).join(' · '));
    if(op==='download')download(choice.s?fileOf(choice.row.raw):choice.row.raw);
-   if(op==='remove'&&confirm('Xóa mốc '+date(choice.row.at)+'? Làng đang chơi không thay đổi.')){
+   if(op==='remove'&&await ask({title:'Xóa mốc này?',text:date(choice.row.at)+'\nLàng đang chơi không thay đổi.',yes:'Xóa mốc',no:'Giữ lại',danger:true})){
     await removeSnapshot(choice.row.id);await refresh();notice.textContent='Đã xóa mốc.';
    }
   });

@@ -1,3 +1,4 @@
+import {icon} from './icons.js';
 import {choice,inOrder,dice} from './station-rules.js';
 import {crowd,yard,panel,corners,palette} from './station-art.js';
 import {words,replies,stories,facts,tales,forms,outings,outingLines,ticks,oddSets,questions} from './st-movers-data.js';
@@ -141,7 +142,7 @@ const odd=d=>d.some(oddSets,4).flatMap(([a,b,c,x,why,wrong],i)=>[choice(d,'Which
 const personal=d=>d.some(questions,4).map(([q,cues,model])=>({type:'speak',prompt:q,vi:'Trả lời bằng hai, ba câu.',say:[['Teacher',q]],cues,model,hint:'Trả lời thật về em. Quên từ thì nói cách khác, đừng dừng lại lâu.',explain:'Nói thêm một chi tiết nữa thì càng hay.'}));
 
 const part=(name,note,art,build)=>({name,note,art,build});
-export const movers={id:'movers',title:'Trạm Movers 15 khiên',kicker:'Luyện đủ Nghe, Đọc và Viết, Nói theo cấu trúc bài thi A1 Movers.',look:'movers',token:'🛡️',tokenName:'khiên',
+export const movers={id:'movers',title:'Trạm Movers 15 khiên',kicker:'Luyện đủ Nghe, Đọc và Viết, Nói theo cấu trúc bài thi A1 Movers.',look:'movers',token:icon('shield'),tokenName:'khiên',
  groups:[{name:'Nghe',from:0,to:5},{name:'Đọc và Viết',from:5,to:11},{name:'Nói',from:11,to:15}],
  exams:[{name:'Thi thử Nghe',parts:[0,1,2,3,4],take:3},{name:'Thi thử Đọc và Viết',parts:[5,6,7,8,9,10],take:3},null].filter(Boolean),
  foot:'Khiên trong trò chơi là huy hiệu luyện tập, không phải kết quả của Cambridge. Đề do Làng Trạng tự soạn.',

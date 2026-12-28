@@ -1,3 +1,4 @@
+import {icon} from './icons.js';
 import {choice,inOrder} from './station-rules.js';
 // First steps past Movers. Grammar names are for the grown-up; children meet
 // the pattern in a scene, rebuild it, then use it about themselves.
@@ -74,7 +75,7 @@ function vocabulary(d){
   ...six.slice(3).map(w=>({type:'input',prompt:w[2],vi:`Từ này bắt đầu bằng “${w[0][0]}” và có ${w[0].length} chữ cái.`,answers:[w[0]],explain:`Từ cần viết là “${w[0]}”.`,hint:`Hai chữ cái đầu là “${w[0].slice(0,2)}”.`}))];
 }
 const st=(name,note,art,build)=>({name,note,art,build});
-export const flyers={id:'flyers',title:'Cầu sang Flyers',kicker:'Bảy nhịp cầu đưa em từ A1 Movers sang mẫu câu của A2 Flyers.',look:'movers flyers',token:'🎖️',tokenName:'huy hiệu',
+export const flyers={id:'flyers',title:'Cầu sang Flyers',kicker:'Bảy nhịp cầu đưa em từ A1 Movers sang mẫu câu của A2 Flyers.',look:'movers flyers',token:icon('medal'),tokenName:'huy hiệu',
  foot:'Nên đi cầu này khi em đã quen phần lớn Trạm Movers.',
  stages:[st('Kế hoạch ngày mai','going to, will','🗓️',pack(packs.plan)),st('Lúc ấy đang làm gì?','was và were + V-ing','⏰',pack(packs.while)),st('Em đã từng chưa?','have, has + dạng thứ ba','🌍',pack(packs.ever)),
   st('Lời khuyên cho bạn','should, might, could','💡',pack(packs.advice)),st('Nối hai ý','if, when, before, after, where','🔗',pack(packs.links)),st('Năm giác quan','look like, made of','👃',pack(packs.senses)),st('Từ mới Flyers','Nơi chốn, nghề, con vật, đồ dùng','🎒',vocabulary)]};
