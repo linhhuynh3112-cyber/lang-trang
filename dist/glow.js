@@ -81,7 +81,7 @@ export function guideSwarm(id,q,race,audio,valid,back){
    if(t<result.stop){frame=requestAnimationFrame(tick);return}
    running=false;
    if(!sync())return;
-   if(!result.ok){
+   if(!result.ok){audio.feedback('wrong');
     el.querySelectorAll('.mt-panel button,input').forEach(n=>n.disabled=false);
     const status=el.querySelector('p');status.textContent=result.note;status.focus();
     return;

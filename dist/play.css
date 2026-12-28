@@ -52,7 +52,6 @@
 .moment-pic{width:78%;animation:born .6s cubic-bezier(.2,1.6,.4,1) both}.moment-pic>*{display:block;width:100%;height:auto;max-height:36dvh;object-fit:contain;filter:drop-shadow(0 9px 10px #0008)}
 .moment-kicker{color:#ffd98a}.moment h2{font:800 clamp(2rem,9vw,3.4rem)/1.05 var(--round);color:#ffe45c;text-shadow:0 4px 0 #6d1f12;outline:0;overflow-wrap:anywhere;animation:born .5s .12s cubic-bezier(.2,1.5,.4,1) both}.moment p{max-width:34ch}
 .moment button{min-height:54px;margin-top:8px;padding:8px 34px;border:0;border-radius:27px;background:linear-gradient(#ffe27a,#ffb62e);color:#5b2410;font:800 1.2rem var(--round);box-shadow:0 5px 0 #a45313;cursor:pointer}
-.scrap{position:fixed;z-index:50;width:9px;height:13px;pointer-events:none}
 @keyframes rays{to{rotate:360deg}}@keyframes paper{to{transform:translateY(112dvh) rotate(calc(var(--r)*620deg))}}@keyframes born{from{transform:scale(.3);opacity:0}}
 @media(max-height:480px){.moment{gap:3px}.moment-art{width:42dvh}.moment h2{font-size:1.9rem}.moment button{min-height:46px;margin-top:2px}}
 .low-motion .moment *{animation:none}.low-motion .moment-paper{display:none}

@@ -66,7 +66,7 @@ export function openPrints(audio,refresh,start){
    load(id);note='Thẻ khác vừa đổi tranh. Đã mở bản mới nhất.';draw();return;
   }
   if(k==='next'){load((id+1)%stories.length);draw();return;}
-  const before=s.stage;
+  const before=s.stage;let missed=false;
   note='';
   if(k==='again'){s=draft(q);slot=0;}
   else if(k[0]==='s'){
@@ -75,6 +75,7 @@ export function openPrints(audio,refresh,start){
   else{
    const wrong=checkPrint(q,s,k[0]==='c'?+k[1]:undefined);
    if(wrong!==undefined){
+    missed=true;
     const r=roles[wrong];
     note=before===1?'Chi tiết này trả lời “'+r.ask+'” Hãy tìm “'+roles[q.proof].ask+'”':
      before===2?(wrong===q.change?'Đọc tin mới. Kiểm tra lại “'+r.ask+'”':
@@ -84,7 +85,7 @@ export function openPrints(audio,refresh,start){
   }
   raw=JSON.stringify(s);write(id,raw);write('last',String(id));
   draw(before===s.stage?k:null);
-  audio.feedback(s.stage===3?'festival':before===s.stage?'wood':'cheer');
+  audio.feedback(s.stage===3?'festival':before===s.stage?missed?'wrong':'wood':'cheer');
  }
  box.onclick=e=>{const k=e.target.closest('button')?.dataset.bp;if(k)act(k);};
  box.onclose=()=>{box.remove();refresh();};

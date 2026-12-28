@@ -111,12 +111,12 @@ export function openChart(port,audio,refresh){
   }else if(k==='sail'){
    const result=sail(q,s);
    if(result.row!==undefined){
-    blocked=result.row;
+    blocked=result.row;audio.feedback('wrong');
     const corner=blocked?'B':'A';
     note=result.problem===-2?'Chọn thêm một cửa '+corner+'.':
      corner+(result.problem?' · Vướng cầu!':' · Mắc cạn!')+(s.leg?' Nước lên thì sâu hơn nhưng ít chỗ dưới cầu. Nước rút thì ngược lại.':' So lại số '+(result.problem?'Trống.':'Sâu.'));
    }else if(result.gauge!==undefined){
-    const depth=result.gauge===0;
+    const depth=result.gauge===0;audio.feedback('wrong');
     note='B · '+(depth?'Sâu':'Trống')+' cần '+(depth===(q.change>0)?'cộng ':'trừ ')+Math.abs(q.change)+' dm so với lúc đi.';
    }else{
     arrived=true;

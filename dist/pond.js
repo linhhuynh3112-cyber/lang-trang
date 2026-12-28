@@ -91,7 +91,7 @@ export function openPond(port,audio,refresh,source='Chợ nổi'){
   if(k==='again'){s=begin((s.round+1)%12);q=puzzle(id,s.round);}
   else if(k==='undo'){flight=s.moves.pop().slice().reverse();from=null;note='Đã trả lại một con. Chọn lá gửi.';}
   else if(k.startsWith('n')){
-   note=predict(q,s,+k.slice(1));audio.feedback(note?'wood':'cheer');
+   note=predict(q,s,+k.slice(1));audio.feedback(note?'wrong':'cheer');
   }else if(k.startsWith('pad')){
    const i=+k.slice(3);
    if(from===null||from===i){

@@ -154,7 +154,7 @@ export function conduct(audio,back,initial=null){
   }
   raw=JSON.stringify(s);preferences.setItem(prefix+id,raw);
   if(preferences.getItem(prefix+id)===raw)memory.delete(id);else memory.set(id,raw);
-  audio.feedback(k==='test'&&!note?'cheer':'wood');draw(focus);
+  audio.feedback(k==='test'?note?'wrong':'cheer':'wood');draw(focus);
   if(s.step===3)play();
  }
  el.oninput=e=>{clearInterval(timer);seek(Number(e.target.value));};

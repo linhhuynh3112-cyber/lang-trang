@@ -132,7 +132,7 @@ export function flock(audio,back,initial=null){
   finish=()=>{
    cancelAnimationFrame(frame);air=false;
    if(!sync())return;
-   if(!check.ok){draw(check.msg);return}
+   if(!check.ok){audio.feedback('wrong');draw(check.msg);return}
    if(s.step<3){next(s);save()}
    audio.feedback(s.step===3?'festival':'cheer');draw();
   };

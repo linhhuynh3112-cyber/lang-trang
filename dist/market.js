@@ -132,7 +132,7 @@ export function openMarket(audio,scene){
    const result=check(job,phase,slots);
    if(result.missing)info='Còn giỏ trống. Mỗi món chỉ có một phần.';
    else if(!result.ok){
-    wrong=result.bad;
+    wrong=result.bad;audio.feedback('wrong');
     const extra=slots.find(x=>!(phase?job.delivery:job.order).includes(x));
     info=extra!==undefined?'Xem lại '+goods[extra]+'. '+(phase?'Khách đổi món. Đọc lại lời nhờ mới.':'Món này không có trong thư.'):
      'Đủ món, sai thứ tự. Chọn giỏ có dấu ? rồi chọn món để đổi chỗ.';
@@ -145,7 +145,7 @@ export function openMarket(audio,scene){
    }else{
     miss=n;
     info=job.boats[n][0]===job.boats[job.target][0]?'Đúng màu cờ. Đếm lại đèn trên thuyền nhé.':'Đúng số đèn. Đọc lại màu cờ nhé.';
-    audio.feedback('wood');
+    audio.feedback('wrong');
    }
   }
   draw();

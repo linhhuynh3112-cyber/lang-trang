@@ -85,7 +85,7 @@ export function openCloud(audio,refresh){
   if(stage!==3&&s.stage===3)write('flag'+id,'1');
   raw=JSON.stringify(s);write('trip'+id,raw);write('last',String(id));
   draw(stage===s.stage?k:null,stage===2&&s.stage===3);
-  audio.feedback(s.stage===3?'festival':stage===s.stage?'wood':'cheer');
+  audio.feedback(s.stage===3?'festival':stage===s.stage?k==='check'?'wrong':'wood':'cheer');
  }
  box.onclick=e=>{const k=e.target.closest('button')?.dataset.cm;if(k)act(k);};
  box.onkeydown=e=>{

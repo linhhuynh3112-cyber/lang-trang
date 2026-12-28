@@ -97,7 +97,7 @@ export function openPost(audio,scene){
   result=interpret(t,id);
   t.won=!!result.hit;t.chosen=id;
   if(t.won)save('seal'+t.n,'1');
-  persist();render();sound(t.won?'festival':'wood');
+  persist();render();sound(t.won?'festival':'wrong');
  }
  modal.addEventListener('close',()=>{
   stop?.();modal.remove();

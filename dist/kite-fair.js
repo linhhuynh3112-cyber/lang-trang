@@ -173,7 +173,7 @@ export function openKites(audio,scene){
     if(t.previous!==null)put('prize'+i,'1');
     persist();
    }
-   audio.feedback(t.won?'festival':'wood');render(null,true);
+   audio.feedback(t.won?'festival':'wrong');render(null,true);
   }
  };
  el.onclose=()=>{

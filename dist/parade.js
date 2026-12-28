@@ -95,7 +95,7 @@ export function openParade(port,audio,refresh,source="Hoa tiêu"){
    s=initial((s.round+1)%10000);q=request(id,s.round);
   }else if(k==='check'){
    note=feedback(q,s);
-   if(note)audio.feedback('wood');
+   if(note)audio.feedback('wrong');
    else if(s.step===0){
     s.step=1;audio.feedback('cheer');
    }else{

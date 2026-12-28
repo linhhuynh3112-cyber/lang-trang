@@ -98,7 +98,7 @@ export function showPuppets(port,audio){
   }
   if(key==='test'){
    note=rehearsalHint(id,pair);
-   if(!note){view='proof';note=results[pair[1]]+'. Đúng cảnh rồi!';audio.feedback('cheer');}
+   if(!note){view='proof';note=results[pair[1]]+'. Đúng cảnh rồi!';audio.feedback('cheer');}else audio.feedback('wrong');
   }
   if(key.startsWith('why')){
    const q=question(id);
