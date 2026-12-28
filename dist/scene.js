@@ -1,3 +1,4 @@
+import {paintFest,directShow} from './march-mesh.js';
 import {festivalCanvas} from './river-lights.js';
 import {advanceFocus,releaseCamera} from './mam-focus.js';
 import {identity} from './villagers.js';
@@ -124,6 +125,8 @@ export class Scene {
   canvas.addEventListener('pointerleave',()=>{this.hover=null;});
   canvas.addEventListener('wheel',e=>{e.preventDefault();this.changeZoom(e.deltaY<0?1:-1);},{passive:false});
   const budget=this.budget=new FrameBudget(mode);
+  this.wake=()=>budget.touch(performance.now());
+  for(const event of ['pointerdown','pointermove','keydown','wheel'])addEventListener(event,this.wake,{passive:true,capture:true});
   this.renderScale=budget.scale;
   this.yaw=0;
   this.setGraphics(mode);
@@ -132,6 +135,8 @@ export class Scene {
    this.frameId=null;
    if(!this.canvas.isConnected){this.dispose();return;}
    if(this.paused)return;
+   if(this.march?.show||this.visit||this.mamFocus)budget.touch(time);
+   budget.rest(time);
    if(document.hidden||this.guestView&&!this.canvas.closest('dialog')?.open)budget.suspend();
    else if(this.v&&this.width&&this.height&&budget.due(time)){
     if(budget.last!==null){
@@ -162,7 +167,9 @@ export class Scene {
   this.onGraphics?.(!!this.world);
  }
  dispose(){
-  this.paused=true;this.resize.disconnect();this.world?.dispose();this.world=null;
+  this.paused=true;this.resize.disconnect();
+  for(const event of ['pointerdown','pointermove','keydown','wheel'])removeEventListener(event,this.wake,{capture:true});
+  this.world?.dispose();this.world=null;
  }
  turn(step){
   releaseCamera(this);
@@ -524,6 +531,7 @@ export class Scene {
  }
  draw(time){
   if(this.mamFocus)advanceFocus(this,performance.now());
+  directShow(this,this.reduce?0:time/1000);
   const c=this.ctx,u=this.unit(),d=this.dpr;
   const percent=Math.round(this.zoom*100);
   if(this.scaleLabel&&this.lastPercent!==percent){this.scaleLabel.textContent=percent+'%';this.lastPercent=percent;}
@@ -637,7 +645,7 @@ export class Scene {
   if(this.world){
    if(this.world.draw(people,following,time,light)){
     c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,this.width,this.height);
-    this.worldHints(c,time,following,light);
+    this.worldHints(c,time,following,light);paintFest(this,c,time);
     return;
    }
    // Recover on the same map and simulation frame, including an active draft.
@@ -757,7 +765,7 @@ export class Scene {
   }
   drawPeopleBefore(Infinity);c.restore();
   this.clock=time/1000;
-  paintVillageEffects(this,c,time,light);
+  paintVillageEffects(this,c,time,light);paintFest(this,c,time);
   this.atmosphere(c,time,shiftX,shiftY);
   paintSky(this,c,time/1000,this.weather);
   lanterns(this,c,sites,time,shiftX,shiftY,light.lamps);
@@ -795,6 +803,7 @@ export class Scene {
   this.mapHints(c,time,cartBadge);
  }
  mapHints(c,time,cartBadge){
+  if(this.march?.show){festivalCanvas(this,c,time);return;}
   festivalCanvas(this,c,time);
   if(this.mamFocus){if(!this.world&&cartBadge)cartLabel(c,...cartBadge);return;}
   const u=this.unit();

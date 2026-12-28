@@ -1,8 +1,14 @@
 # Làng Trạng
 
+## Đại hội làng · 1.0.0
+
+Chạm **Đại hội** để chọn một trong 31 trò hoặc làm trưởng ban hội cho đêm rước quanh sân làng em. Trò có sao sẽ treo đèn lên cây nêu và tặng quà lần đầu. [Xem ảnh trong game](docs/95/README.md).
+
+Mã nguồn chạy trực tiếp từ `dist`. Bản phát hành trong `site` do `npm ci && npm run build` tạo ra.
+
 ## Hội đèn trăng · 0.9.0
 
-Chọn **Chơi Hội đèn** để bắt đầu ngay. Nếu đã có làng, chạm đèn đỏ ở mép phải màn hình. Chọn **Đua thuyền** trước khi hái sen, hoặc hoàn thành ba thử thách ở từng bến để treo đèn ở sân. [Xem ảnh trong game](docs/63/README.md).
+Vào **Đại hội → Hội đèn trăng**. Chọn **Đua thuyền** trước khi hái sen, hoặc hoàn thành ba thử thách ở từng bến để treo đèn ở sân. [Xem ảnh trong game](docs/63/README.md).
 
 Để chơi trên máy tính, mở cửa sổ dòng lệnh trong thư mục đã giải nén và chạy `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`. Truy cập [localhost](http://127.0.0.1:8000/) trong trình duyệt. Mở trực tiếp index.html bằng thao tác nhấp đúp có thể khiến trình duyệt chặn các mô-đun.
 

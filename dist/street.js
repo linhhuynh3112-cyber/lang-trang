@@ -116,3 +116,4 @@ export function openStreet(audio,refresh){
  const last=get('last');
  box.showModal();load(/^[0-3]$/.test(last)?Number(last):0);
 }
+export {total as streetCount};

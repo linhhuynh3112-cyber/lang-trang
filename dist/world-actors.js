@@ -1,4 +1,6 @@
 import {festivalMesh} from './river-lights.js';
+import {festMesh,festSpots} from './march-mesh.js';
+import {stepAside} from './march-route.js';
 import {RACES,key} from './world.js';
 import {walkingHeight} from './bridge.js';
 import {mayorId} from './mayor-map.js';
@@ -235,7 +237,8 @@ export function actorMesh(mesh,s,p,z,time,tracked){
   for(const k of [-1,1])box(k*.19,-.315,.01,.072,.209,.204,ink);
  }
  if(s.weather.sky==='rain'){
-  box(.2,.17,.31,.025,.024,.78,wood);round(.04,0,1,.36,.05,.15,coat);
+  // Held high and small enough to leave faces and neighbours in view.
+  box(.17,.1,.31,.022,.022,.76,wood);round(.06,-.04,1.02,.25,.04,.13,coat);
  }
 }
 
@@ -332,7 +335,10 @@ export function movingMesh(mesh,s,people,following,time){
   architecture(mesh.part({b:plot,t:{x,y}},x,y,groundZ(s.tile(x,y)),facing(plot)),plot,s);
  }
  festivalMesh(mesh,s,time);
+ festMesh(mesh,s,time,(p,z)=>actorMesh(mesh,s,p,z,time,false));
  kite(mesh,s);production(mesh,s,time);comedy(mesh,s);
+ const parade=festSpots(s,time);
+ if(parade)people=stepAside(people,parade.r,parade.d,parade.m.show);
  for(const p of people){
   if(p.opacity===0)continue;
   const x=Math.round(p.x),y=Math.round(p.y),b=s.v.buildings[key(x,y)];

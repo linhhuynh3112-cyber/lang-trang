@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 95 · [Đại hội làng](docs/95/README.md) · 1.0.0
+
+Một nơi cho mọi trò, thành quả hiện trong làng, trẻ tự tổ chức đêm rước. Đợt tiếp theo nên ưu tiên quan sát học sinh, máy thật và trò tiếng Anh trước khi thêm trò Toán.
+
 ## Mục 94 · [Rước rồng đêm hội](docs/94/README.md) · 0.40.0
 
 [LT-012](AUDIT_BACKLOG.md#lt-012) sau Sân gạch hoa. Dẫn rồng qua hai đèn theo số nhịp, đọc hai dây và tính độ dài đường mình tạo. Bốn sân, mỗi sân hai thế, một ấn. Thử thay đường và sửa riêng từng số.

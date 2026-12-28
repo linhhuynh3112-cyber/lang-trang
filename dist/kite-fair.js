@@ -190,3 +190,4 @@ export function openKites(audio,scene){
  if(Number.isInteger(start)&&start>=0&&start<8)load(start%4,start>=4);
  else load(0);
 }
+export {count as kiteCount};

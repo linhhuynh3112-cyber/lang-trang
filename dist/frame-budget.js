@@ -5,6 +5,8 @@ const modes={
  eco:{scale:.8,fps:30},
  detail:{scale:1,fps:40}
 };
+// Nobody has touched the map for a while. Walking still reads well at this pace.
+const idleAfter=12000,idleInterval=1000/24-1;
 export const mapMode=value=>Object.hasOwn(modes,value)?value:'auto';
 const quantile=(sorted,p)=>sorted[Math.ceil(sorted.length*p)-1];
 
@@ -19,6 +21,7 @@ export class FrameBudget{
  setMode(mode){
   this.mode=mapMode(mode);
   this.scale=modes[this.mode].scale;
+  this.idle=false;
   this.minInterval=1000/modes[this.mode].fps-1;
   this.reset();
  }
@@ -28,8 +31,18 @@ export class FrameBudget{
  suspend(){
   this.last=null;this.window=[];this.fastWindows=0;
  }
+ // Any touch, key or camera move brings the full pace back on the next frame.
+ touch(time){
+  if(this.idle)this.window=[];
+  this.idle=false;this.active=time;
+ }
+ rest(time){
+  this.active??=time;
+  if(!this.idle&&time-this.active>idleAfter){this.idle=true;this.window=[];this.fastWindows=0;}
+  return this.idle;
+ }
  due(time){
-  return this.last===null||time-this.last>=this.minInterval;
+  return this.last===null||time-this.last>=(this.idle?Math.max(idleInterval,this.minInterval):this.minInterval);
  }
  record(time,cost){
   const dt=this.last===null?0:time-this.last;
@@ -39,7 +52,8 @@ export class FrameBudget{
   const index=this.count++%this.intervals.length;
   this.intervals[index]=dt;this.costs[index]=cost;
   if(dt>50)this.slow++;
-  if(this.mode!=='auto')return;
+  // A chosen slower pace says nothing about how fast the device is.
+  if(this.mode!=='auto'||this.idle)return;
   this.window.push(dt);
   if(this.window.length<24)return;
   const next=renderScaleFor(this.window,this.scale);

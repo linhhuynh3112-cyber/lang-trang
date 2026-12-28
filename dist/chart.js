@@ -138,3 +138,4 @@ export function openChart(port,audio,refresh){
  box.onclose=()=>{box.remove();refresh();};
  box.showModal();draw();
 }
+export {total as chartCount};

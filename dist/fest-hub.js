@@ -1,0 +1,91 @@
+import {games,subjectNames,todayPicks,maxStars} from './fest-list.js';
+import {totalStars,visited,giftsDue,nightPrize} from './fest-ledger.js';
+import {countStars,play} from './fest-games.js';
+import {openMarch} from './march.js';
+import {soundButton,toggleChimes,motes} from './festival-art.js';
+import {icon} from './icons.js';
+
+const currency={math:['Vàng','coin'],vi:['Năng lượng','bolt'],en:['Điểm ngoại giao','flag']};
+const btn=(k,label,extra='')=>`<button type="button" data-ft="${k}" ${extra}>${label}</button>`;
+let lastTab='math',lastTop=0;
+// village is null on the title screen: games open, gifts and the march wait
+// until there is a village to carry them.
+export function openFest({audio,scene,village,today}){
+ const el=document.createElement('dialog');
+ el.className='ft';el.setAttribute('aria-label','Đại hội làng');
+ document.body.append(el);
+ const held=scene&&[scene.paused,scene.eventsPaused];
+ const rest=()=>{if(scene){scene.paused=true;scene.eventsPaused=true;}};
+ rest();
+ let stars=countStars(),tab=lastTab,launched=false,gained=null;
+ function card(g,big=false){
+  const n=stars[g.id]||0,full=n>=g.max;
+  return btn('play-'+g.id,`<img src="./assets/fest/${g.id}.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+   <span class="ft-name">${g.name}</span><small>${big?subjectNames[g.subject]+' · ':''}${g.skill}</small>
+   <span class="ft-stars${full?' full':''}">${full?'🏅':'★'} ${n}/${g.max}</span>`,`class="ft-card ${g.subject}${big?' big':''}"`);
+ }
+ function gifts(){
+  if(!village)return '';
+  if(gained)return `<div class="ft-gift got" role="status" tabindex="-1">Đã nhận ${Object.entries(gained).map(([k,n])=>'<b>+'+n+' '+currency[k][0]+'</b>').join(' · ')}. Em mang về xây làng nhé!</div>`;
+  const due=giftsDue(village.state(),stars);
+  if(!due.length)return '';
+  const sum=due.reduce((a,x)=>(a[x.subject]=(a[x.subject]||0)+x.amount,a),{});
+  return `<div class="ft-gift"><span>🎁 <strong>${due.length} phần quà</strong> từ các trò em đã có sao<small>${Object.entries(sum).map(([k,n])=>'+'+n+' '+currency[k][0]).join(' · ')}</small></span>${btn('claim','Nhận quà')}</div>`;
+ }
+ function draw(focus){
+  const total=totalStars(stars),count=visited(stars).length;
+  const nights=village?.state().fest?.nights?.length||0;
+  const picks=todayPicks(stars,today);
+  el.innerHTML=`${motes(10)}<header>${btn('exit',icon('close'),'class="fair-round" aria-label="Rời Đại hội"')}
+   <div><h2 tabindex="-1">Đại hội làng</h2><small>★ ${total}/${maxStars} · ${count}/${games.length} trò</small></div>${soundButton(audio)}</header>
+   <div class="ft-scroll">
+   ${gifts()}
+   <section class="ft-march"><div><h3>Đêm rước làng mình</h3><p>${village?'Xếp đoàn, tính giờ rồi xem cả đoàn đi quanh sân làng em.':'Tạo làng trước, rồi mời các đoàn về rước quanh sân.'}</p>
+    ${village?btn('march',nights?'Mở đêm rước · ☾ '+nights+'/4':'Làm trưởng ban hội','class="ft-go"'):''}</div></section>
+   <section><h3>Hôm nay chơi gì?</h3><div class="ft-today">${picks.map(g=>card(g,true)).join('')}</div></section>
+   <section class="ft-all"><h3 id="ft-all">Tất cả trò chơi</h3><div class="ft-tabs" role="tablist" aria-labelledby="ft-all">${Object.entries(subjectNames).map(([k,n])=>btn('tab-'+k,n+' <i>'+games.filter(g=>g.subject===k).length+'</i>',`role="tab" aria-selected="${tab===k}"`)).join('')}</div>
+   <div class="ft-grid" role="tabpanel">${games.filter(g=>g.subject===tab).map(g=>card(g)).join('')}</div></section></div>`;
+  const scroll=el.querySelector('.ft-scroll');scroll.scrollTop=lastTop;
+  const target=focus&&el.querySelector('[data-ft="'+focus+'"]')||(gained&&el.querySelector('.got'))||el.querySelector('h2');
+  target.focus({preventScroll:true});
+  // Bring the card back into view after a game, not to the top of the list.
+  if(focus)target.scrollIntoView({block:'nearest'});
+ }
+ function again(focus){
+  rest();stars=countStars();gained=null;
+  if(el.open)draw(focus);
+  village?.refresh();
+ }
+ el.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='chimes'){toggleChimes(audio);b.outerHTML=soundButton(audio);el.querySelector('[data-act=chimes]').focus();return;}
+  const k=b.dataset.ft;
+  if(!k)return;
+  lastTop=el.querySelector('.ft-scroll').scrollTop;
+  if(k==='exit'){el.close();return;}
+  if(k.startsWith('tab-')){tab=lastTab=k.slice(4);draw(k);return;}
+  if(k==='claim'){b.disabled=true;village.claim(stars,r=>{gained=r.gifts;audio.feedback('festival');lastTop=0;draw();},()=>draw());return;}
+  if(k==='march'){
+   const s=village.state();
+   openMarch({audio,seed:s.seed,unlocked:Object.keys(stars),won:()=>village.state().fest?.nights||[],
+    start(...args){launched=true;el.close();village.show(...args);},back:()=>again('march')});
+   return;
+  }
+  if(k.startsWith('play-'))play(k.slice(5),audio,scene,()=>again(k));
+ };
+ el.onkeydown=e=>{
+  if(!e.target.matches('[role=tab]')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  const tabs=Object.keys(subjectNames),i=tabs.indexOf(tab);
+  tab=lastTab=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];draw('tab-'+tab);
+ };
+ el.onclose=()=>{
+  el.remove();
+  if(scene)[scene.paused,scene.eventsPaused]=held;
+  audio.sync();
+  if(!launched)document.querySelector('[data-act=fest]')?.focus({preventScroll:true});
+ };
+ el.showModal();draw();
+ return el;
+}
+export {nightPrize};

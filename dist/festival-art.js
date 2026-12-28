@@ -30,7 +30,7 @@ export function logo(){
  <path d="M92 252Q250 237 408 252L405 301Q250 288 95 301Z" fill="#e94429"/>
  <path d="M97 256Q250 241 403 256M99 296Q250 284 401 296" stroke="#ffb539" stroke-width="3"/>
  </g>
- <text x="250" y="281" font-size="26" font-weight="800" letter-spacing="2" fill="#fff8cf" text-anchor="middle">HỘI ĐÈN TRĂNG</text>
+ <text x="250" y="281" font-size="26" font-weight="800" letter-spacing="2" fill="#fff8cf" text-anchor="middle">ĐẠI HỘI LÀNG</text>
  </svg></h1>`;
 }
 export function speaker(on){

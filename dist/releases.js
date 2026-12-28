@@ -1,5 +1,6 @@
 // Newest first. Keep past notes with the version that shipped them.
 export const releases = [
+ {version:"1.0.0",date:"2026-12-28",title:"Đại hội làng",changes:["Chạm Đại hội để thấy đủ 31 trò trên một trang, chia theo môn, kèm ba trò gợi ý mỗi ngày.","Làm trưởng ban hội: xếp đoàn, tính giờ kết hội, chia đèn rồi xem rồng, lân, trống đi quanh sân làng em và ngắm pháo hoa.","Trò nào có sao sẽ treo thêm đèn lên cây nêu, cho em mời đoàn mới và tặng quà lần đầu. Sao em có từ trước vẫn được tính.","Vàng bay vào túi khi trả lời đúng. Game mở nhanh hơn và đỡ tốn pin khi em ngắm làng."]},
  {version:"0.40.0",date:"2026-12-21",title:"Rước rồng đêm hội",changes:["Từ Sân hội hoặc sân vừa lát, dẫn rồng qua hai đèn, tránh ao và giữ nhịp.","Đo lụa theo đường em chọn. Gióng trống, đổi thế sân và sưu tầm bốn ấn rồng."]},
  {version:"0.39.0",date:"2026-12-21",title:"Sân gạch hoa",changes:["Từ Cầu tre, đo sân và trừ phần hồ để nhận gạch.","Xoay và ghép gạch quanh hồ cá, mở hội ở bốn nơi."]},
  {version:"0.38.0",date:"2026-12-21",title:"Cầu tre chở quà",changes:["Vào Sân hội, chia tre bắc ba nhịp để Trâu chở quà.","Nước lên làm trụ dời chỗ. Chỉ hai mốc, sửa cầu và mang quà tới bốn nơi."]},
