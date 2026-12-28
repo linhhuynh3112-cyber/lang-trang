@@ -2,6 +2,10 @@
 import {turnNumber} from './village-economy.js';
 const fields=['lessons','builds','shifts','visits','duos'];
 export const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+// Daily jobs open again on a later day. A stored day more than two weeks ahead means
+// the clock was wrong back then, so it must not lock a child out until that day.
+const noon=k=>Date.parse(k+'T12:00:00Z');
+export const freshDay=(last,today)=>!last||today>last||noon(last)-noon(today)>14*86400000;
 function buildingTotal(s){return Object.values(s.worlds).reduce((n,v)=>n+Object.values(v.buildings).reduce((m,b)=>m+(b.starter?b.level-1:b.level),0),0);}
 function totals(s){return [Object.values(s.counts).reduce((a,b)=>a+b,0),buildingTotal(s),turnNumber(s),s.fieldwork?.visits||0,s.duoWins||0];}
 export function recordDay(before,after,date=new Date()){

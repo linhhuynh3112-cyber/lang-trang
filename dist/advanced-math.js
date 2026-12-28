@@ -1,3 +1,4 @@
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 // Advanced variants reuse the original skill IDs and grade-four subject matter.
 function number(prompt,answer,errors,explain,hint,extra={}){
  const alternatives=[...new Set([...errors,answer+1,answer-1,answer+2,answer+3])].filter(v=>v!==answer&&Number.isSafeInteger(v)&&v>=0);
@@ -35,11 +36,11 @@ export function advancedMath(skill,{n,p}){
  }
  case 'm-place':{
   const d=n(2,8),tail=n(110,988),k=p([100000,10000]),v=(k===100000?d*100000+10000+d*1000:100000+d*10000+d*1000)+tail;
-  return number(`Trong số ${String(v).replace(/(\d{3})$/, ' $1')}, chữ số ${d} ở hàng ${k===100000?'trăm nghìn':'chục nghìn'} có giá trị lớn hơn chữ số ${d} ở hàng nghìn bao nhiêu đơn vị?`,d*(k-1000),[d*k,d*1000,k-1000],`Hai giá trị là ${d*k} và ${d*1000}. Hiệu của chúng là ${d*(k-1000)}.`,'Xác định giá trị của từng chữ số theo hàng, sau đó lấy hiệu.');
+  return number(`Trong số ${String(v).replace(/(\d{3})$/, ' $1')}, chữ số ${d} ở hàng ${k===100000?'trăm nghìn':'chục nghìn'} có giá trị lớn hơn chữ số ${d} ở hàng nghìn bao nhiêu đơn vị?`,d*(k-1000),[d*k,d*1000,k-1000],`Hai giá trị là ${fmt(d*k)} và ${fmt(d*1000)}. Hiệu của chúng là ${fmt(d*(k-1000))}.`,'Xác định giá trị của từng chữ số theo hàng, sau đó lấy hiệu.');
  }
  case 'm-round':{
   const base=n(15,70)*100;
-  return number(`Sau khi làm tròn đến hàng trăm, số cây giống được ghi là ${base}. Số cây ít nhất có thể có trước khi làm tròn là bao nhiêu?`,base-50,[base-49,base,base-51],`${base-50} có chữ số hàng chục là 5 nên được làm tròn lên ${base}. Số liền trước là ${base-51} lại làm tròn xuống ${base-100}.`,'Tìm số nhỏ nhất nằm đúng ở mốc bắt đầu làm tròn lên.');
+  return number(`Sau khi làm tròn đến hàng trăm, số cây giống được ghi là ${fmt(base)}. Số cây ít nhất có thể có trước khi làm tròn là bao nhiêu?`,base-50,[base-49,base,base-51],`${fmt(base-50)} có chữ số hàng chục là 5 nên được làm tròn lên ${fmt(base)}. Số liền trước là ${fmt(base-51)} lại làm tròn xuống ${fmt(base-100)}.`,'Tìm số nhỏ nhất nằm đúng ở mốc bắt đầu làm tròn lên.');
  }
  case 'm-sum-diff':{
   const small=n(16,40),move=n(3,9),big=small+2*move,total=small+big;

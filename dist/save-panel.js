@@ -1,11 +1,14 @@
 import {PLANETS} from './world.js';
 import {previousSave,encodeSave,decodeSave} from './store.js';
-import {archive,listHistory,removeSnapshot,exclusive,assertCurrent,replaceSave,message,limits} from './save-history.js';
+import {cleanGames,collectGames,mergeGames,starsIn,storageKept} from './game-progress.js';
+import {archive,listHistory,removeSnapshot,exclusive,assertCurrent,replaceSave,message,noSpace,limits} from './save-history.js';
 
 const names={manual:'Mốc của em',safety:'Trước khi thay làng',auto:'Tự động',previous:'Lượt trước'};
 const date=at=>at?new Date(at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'medium'}):'Chưa ghi ngày';
 const summary=s=>PLANETS[s.active].name+' · '+(s.counts.math+s.counts.en+s.counts.vi)+' bài · '+Object.keys(s.worlds[s.active].buildings).length+' công trình';
 const funds=s=>s.wallet.math+' vàng · '+s.wallet.vi+' năng lượng · '+s.wallet.en+' ngoại giao';
+// One file holds the village and the stars of every game on this device.
+const fileOf=raw=>encodeSave({...decodeSave(raw),games:collectGames()});
 export function download(raw,label='lang'){
  const href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
  const a=document.createElement('a');
@@ -23,7 +26,8 @@ export function openSaves(state,expected,warning){
    <div class="save-current"></div>
    <div class="save-tools"><button class="button secondary" data-op="import">Mở tệp từ máy</button>
    <input type="file" accept="application/json,.json" hidden></div>
-   <p>Game lưu trên trình duyệt này. Hãy tải tệp về trước khi đổi máy hoặc xóa dữ liệu trình duyệt.</p>
+   <p>Game lưu trên trình duyệt này. Tệp tải về có cả làng và sao của các trò. Hãy tải trước khi đổi máy hoặc xóa dữ liệu trình duyệt.</p>
+   <p data-kept></p>
    <section class="save-list"></section>
   </div></div>`;
  document.body.appendChild(dialog);
@@ -82,8 +86,17 @@ export function openSaves(state,expected,warning){
   }
   if(!rows.length)add(list,'p','Chưa có bản dự phòng.');
  }
- async function apply(s,label){
-  if(!confirm(label+'\n'+summary(s)+'\n'+funds(s)+'\n'+(state?'Làng hiện tại sẽ được sao lưu trước khi thay. ':'')+'Khôi phục bản này?'))return;
+ async function apply(s,label,fromFile=false){
+  const games=cleanGames(s.games);delete s.games;
+  const extra=!fromFile?'':Object.keys(games).length?'Kèm '+starsIn(games)+' sao của các trò. Sao đang có trên máy này được giữ.\n':'Tệp này chưa có sao của các trò. Sao đang có trên máy này được giữ.\n';
+  if(!confirm(label+'\n'+summary(s)+'\n'+funds(s)+'\n'+extra+(state?'Làng hiện tại sẽ được sao lưu trước khi thay. ':'')+'Khôi phục bản này?'))return;
+  // Stars go first: they only ever add, so a failure here leaves the village alone.
+  if(Object.keys(games).length){
+   const {countStars}=await import('./fest-games.js');
+   const total=()=>Object.values(countStars()).reduce((n,x)=>n+x,0);
+   if(mergeGames(games,total))throw Error(noSpace);
+   countStars();
+  }
   await exclusive(()=>replaceSave(s,expected));
   location.reload();
  }
@@ -109,10 +122,10 @@ export function openSaves(state,expected,warning){
     label.value='';
     await refresh();notice.textContent='Đã lưu mốc mới.';
    }
-   if(op==='export')download(encodeSave(state));
+   if(op==='export')download(fileOf(encodeSave(state)));
    if(op==='damaged')download(expected,'du-lieu-goc');
    if(op==='restore')await apply(choice.s,[choice.row.label,date(choice.row.at)].filter(Boolean).join(' · '));
-   if(op==='download')download(choice.row.raw);
+   if(op==='download')download(choice.s?fileOf(choice.row.raw):choice.row.raw);
    if(op==='remove'&&confirm('Xóa mốc '+date(choice.row.at)+'? Làng đang chơi không thay đổi.')){
     await removeSnapshot(choice.row.id);await refresh();notice.textContent='Đã xóa mốc.';
    }
@@ -123,8 +136,9 @@ export function openSaves(state,expected,warning){
   if(selected)run(async()=>{
    if(selected.size>12000000)throw Error('Tệp lớn hơn 12 MB. Hãy chọn tệp lưu làng.');
    const draft=decodeSave(await selected.text());
-   await apply(draft,'Tệp đã chọn · '+date(draft.savedAt));
+   await apply(draft,'Tệp đã chọn · '+date(draft.savedAt),true);
   });
  });
  dialog.showModal();run(refresh);
+ storageKept().then(kept=>{dialog.querySelector('[data-kept]').textContent=kept?'Trình duyệt đã nhận giữ dữ liệu lâu dài.':'Trình duyệt chưa hứa giữ dữ liệu lâu dài. Nên cài Làng Trạng ra màn hình chính và thỉnh thoảng tải tệp về.';});
 }

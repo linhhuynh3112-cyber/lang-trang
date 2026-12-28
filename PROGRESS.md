@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="giu-tien-trinh"></a>
+## 28/12 · Bảo trì · [Giữ chắc tiến trình](docs/giu-tien-trinh/README.md) · 1.4.1
+
+Nhánh `claude/giu-tien-trinh` từ ef9a483. Tệp làng mang theo sao các trò và gộp không mất sao ở máy nhận, bài thi và việc chăm dở được giữ, xin trình duyệt lưu lâu dài, đồng hồ sai không khóa việc ngày. 567/567, `progress-smoke` ở hai khổ. Bản lưu làng không thêm trường. Không tính là bản nâng cấp. Chưa thử máy thật.
+
 <a id="duong-trang-99"></a>
 ## 28/12 · Mục 99 · [Đường thành Trạng](docs/99/README.md) · 1.4.0
 

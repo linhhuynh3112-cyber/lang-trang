@@ -3,7 +3,7 @@
 // once, so nothing on this road can be collected twice.
 import {riddles} from './riddle-rules.js';
 import {payReward} from './reward-bonus.js';
-import {dayKey} from './village-history.js';
+import {dayKey,freshDay} from './village-history.js';
 
 export const exams=[
  {id:'huong',name:'Thi Hương',place:'trường thi của tỉnh',title:'Ông Cống',lessons:2,care:0,prize:10,final:'jugs',real:'Thi Hương là kỳ thi mở ở các địa phương. Đỗ rồi mới được đi thi tiếp ở kinh đô.'},
@@ -57,13 +57,13 @@ export function dinoStage(s){
  return ['baby','young','adult'][growth.filter(g=>s.dino.care>=g.at).length-1];
 }
 export const cares={feed:['math','Chia khẩu phần'],read:['vi','Đọc sổ chăm sóc'],train:['en','Tập lệnh tiếng Anh']};
-export const caresToday=(s,day=dayKey(new Date()))=>!s.dino||day>s.dino.day?[]:s.dino.done;
+export const caresToday=(s,day=dayKey(new Date()))=>!s.dino||freshDay(s.dino.day,day)?[]:s.dino.done;
 export function careFor(s,kind,first,day=dayKey(new Date())){
  if(!Object.hasOwn(cares,kind)||!['baby','young','adult'].includes(dinoStage(s)))return 'Ba sừng chưa sẵn sàng.';
  const done=caresToday(s,day);
  if(done.includes(kind))return 'Hôm nay em đã làm việc này rồi. Mai ghé lại nhé.';
  const before=dinoStage(s),k=cares[kind][0];
- s.dino={...s.dino,day:s.dino.day>day?s.dino.day:day,done:[...done,kind],care:s.dino.care+1};
+ s.dino={...s.dino,day:freshDay(s.dino.day,day)?day:s.dino.day,done:[...done,kind],care:s.dino.care+1};
  return {prize:{[k]:payReward(s,k,first?3:1)},grew:dinoStage(s)!==before?dinoStage(s):null};
 }
 export function nameDino(s,name){

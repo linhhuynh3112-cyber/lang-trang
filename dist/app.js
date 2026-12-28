@@ -23,6 +23,8 @@ import {dock,sign,villageMenu,fitPanels,navigateDock,submitField} from './naviga
 import {canReplay,report,replayCard} from './production.js';
 import {inspect,archive,exclusive,commit,replaceSave,message as storageMessage,stale} from './save-history.js';
 import {openSaves,download} from './save-panel.js';
+import {keepStorage} from './game-progress.js';
+import {keptTurn,keepTurn,dropTurn} from './exam-draft.js';
 import {preferences} from './preferences.js';
 import {periodIndex,periodBuildingName,celebratePeriod} from './human-history.js';
 import {trip,cartMove,cartMemory,dishes,loads,tilt} from './cart-journey.js';
@@ -332,7 +334,7 @@ function enterGame(){
   <header class="hud"><div class="village-head"></div><div class="hud-right"><div id="wallet"></div>${round('settings','settings','Cài đặt')}</div><section id="goal" aria-label="Việc cần làm"></section></header>
   <aside id="life-notice" aria-live="polite"></aside>
   <div class="map-actions" role="group" aria-label="Điều khiển bản đồ">
-   <button type="button" class="map-compass" aria-label="Góc nhìn bản đồ" aria-describedby="map-percent" title="Góc nhìn bản đồ" aria-expanded="false" aria-controls="camera-options">${sign('compass')}<span class="map-scale" id="map-percent"></span></button>
+   <button type="button" class="map-compass" title="Góc nhìn bản đồ" aria-expanded="false" aria-controls="camera-options"><span class="sr-only">Góc nhìn bản đồ</span>${sign('compass')}<span class="map-scale" id="map-percent"></span></button>
    <div id="camera-options">
    ${round('zoom-in','plus','Phóng to')}${round('zoom-out','minus','Thu nhỏ')}${round('overview','expand','Đổi góc nhìn làng')}${round('centre','center','Về xóm đầu tiên')}${round('fullscreen','fullscreen','Toàn màn hình')}
    </div>
@@ -783,8 +785,7 @@ async function playRiddle(id,first,options={}){
   });
  },...options});
 }
-// A finished paper waits here while the child is on the last riddle.
-let papers={};
+// A paper, half done or finished, waits on this device until it is handed in.
 async function goRoad(id){
  const x=nextStop(state);
  if(!x||x.id!==id)return renderDialog();
@@ -794,23 +795,25 @@ async function goRoad(id){
  const e=exams[x.n],key=[state.seed,x.n,roadOf(state).tries].join('|');
  const last=()=>playRiddle(e.final,false,{hard:true,seed:state.seed+x.n*101+roadOf(state).tries,kicker:e.name+' · Câu cuối',after:'Nộp bài',done:won=>{
   if(!won){if(layer==='road'){renderDialog();toast('Bài thi còn giữ đó. Vào lại để giải nốt câu cuối.');}return;}
-  const [right,total]=papers[key];
+  const [right,total]=keptTurn(key)?.result||[];
   transact(s=>passExam(s,x.n,right,total),r=>{
-   papers={};sound(r.passed?'festival':'wood');show('road');
+   dropTurn(key);sound(r.passed?'festival':'wood');show('road');
    toast(r.passed?'Đỗ rồi! '+right+'/'+total+' câu đúng ngay. Em được gọi là '+e.title+', thưởng '+e.prize+' mỗi loại tài nguyên.':'Đúng ngay '+right+'/'+total+' câu, cần từ 6 phần 10. Đề mới đã sẵn, em vào thi lại lúc nào cũng được.',r.passed?'success':'');
   });
  }});
- if(papers[key])return last();
+ const kept=keptTurn(key);
+ if(kept?.result)return last();
  try{
-  const [{openStation},{paper}]=await Promise.all([import('./station.js'),import('./exam.js')]),steps=paper(state,x.n);
-  openStation({id:'thi',title:e.name,look:'help',direct:true,end:'Nhận câu đố cuối',stages:[{name:e.name,note:'',art:'',build:()=>steps}],finish(first){papers={[key]:[first.filter(Boolean).length,first.length]};last();}},audio);
+  const [{openStation},{paper}]=await Promise.all([import('./station.js'),import('./exam.js')]),steps=kept?.steps||paper(state,x.n);
+  openStation({id:'thi',title:e.name,look:'help',direct:true,end:'Nhận câu đố cuối',stages:[{name:e.name,note:'',art:'',build:()=>steps}],draft:kept?.draft,keep:draft=>keepTurn(key,{steps,draft}),finish(first){keepTurn(key,{result:[first.filter(Boolean).length,first.length]});last();}},audio);
  }catch{toast('Chưa mở được trường thi. Kiểm tra mạng rồi thử lại nhé.','error');}
 }
 async function careDino(kind){
  try{
-  const [{openStation},{careSteps}]=await Promise.all([import('./station.js'),import('./exam.js')]),steps=careSteps(state,kind,dinoName(state));
-  openStation({id:'cham',title:dinoName(state),look:'help',direct:true,stages:[{name:'Chăm '+dinoName(state),note:'',art:'',build:()=>steps}],finish(first){
+  const [{openStation},{careSteps}]=await Promise.all([import('./station.js'),import('./exam.js')]),key=['cham',state.seed,kind,state.dino.care].join('|'),kept=keptTurn(key),steps=kept?.steps||careSteps(state,kind,dinoName(state));
+  openStation({id:'cham',title:dinoName(state),look:'help',direct:true,stages:[{name:'Chăm '+dinoName(state),note:'',art:'',build:()=>steps}],draft:kept?.draft,keep:draft=>keepTurn(key,{steps,draft}),finish(first){
    transact(s=>careFor(s,kind,first.every(Boolean)),r=>{
+    dropTurn(key);
     sound(r.grew?'festival':'good');
     const k=Object.keys(r.prize)[0];
     dinoSaid=(r.grew?escape(dinoName(state))+' lớn phổng lên rồi! ':'Cảm ơn em! ')+'+'+r.prize[k]+' '+CURRENCIES[k]+'.';
@@ -1333,7 +1336,7 @@ function learningPanel(){
  let response;
  if(kind==='choice')response=` <div class="answers" role="group" aria-label="Phương án trả lời">${q.options.map((o,i)=>{
   const retry=!done&&(q.skill==='vi-reading'||fractionCalculation(q.skill))&&pending?.wrongChoice===i&&learn.chosen===o;
-  return `<button type="button" class="answer${learn.chosen===o?' active':''}${done&&o===q.answer?' correct':''}" aria-pressed="${learn.chosen===o}" ${retry?'aria-invalid="true" ':''}data-act="pick-answer" data-value="${i}"${done?' disabled':''}><span>${String.fromCharCode(65+i)}</span><strong>${escape(o)}</strong>${retry?'<small>Thử lại</small>':''}</button>`;
+  return `<button type="button" class="answer${learn.chosen===o?' active':''}${done&&o===q.answer?' correct':''}" aria-pressed="${learn.chosen===o}" ${retry?'aria-invalid="true" ':''}data-act="pick-answer" data-value="${i}"${done?' disabled':''}><span>${String.fromCharCode(65+i)}</span><strong>${escape(/^\d{4,}$/.test(o)?number(Number(o)).replaceAll('.',' '):o)}</strong>${retry?'<small>Thử lại</small>':''}</button>`;
  }).join('')}</div>`;
  else{
   const lock=done?' disabled':'';
@@ -1642,7 +1645,7 @@ function aboutPanel(){
  ${details}
  <h3>Sổ khám phá · Lớp 4</h3>
  <p>42 câu Toán, 20 câu Tiếng Việt, 16 câu A1 Movers và 6 câu thử sức <a target="_blank" rel="noopener noreferrer" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/format/">A2 Flyers</a>. Bài tiếng Anh luyện đọc và dùng từ, chưa đánh giá nghe và nói.</p>
- <p>16 câu đố phụ về Lịch sử, Địa lí, Khoa học và Công nghệ. Phần Công nghệ là tài liệu bổ sung, chưa đối chiếu sách gốc. Dấu và câu đang làm lưu riêng trên trình duyệt này, không đi kèm tệp xuất làng.</p>
+ <p>16 câu đố phụ về Lịch sử, Địa lí, Khoa học và Công nghệ. Phần Công nghệ là tài liệu bổ sung, chưa đối chiếu sách gốc. Dấu và câu đang làm lưu trên trình duyệt này và đi theo tệp tải từ Sổ lưu làng.</p>
  <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
@@ -1954,7 +1957,7 @@ const menuActions={
   const seed=crypto.getRandomValues(new Uint32Array(1))[0];
   try{const draft=newGame(setup.planet,setup.terrain,setup.race,setup.gender,seed);
    await exclusive(()=>persist(draft,expected));
-   state=draft;enterGame();
+   state=draft;enterGame();keepStorage();
   }catch(e){toast(storageMessage(e),'error');}finally{busy=false;}
  },
  build:()=>{filter='all';show('build');},learn:()=>{const pend=state.pending;if(pend){resumeLesson(pend);}else learn.subject='';show('learn');},
@@ -2330,7 +2333,7 @@ window.addEventListener('storage',e=>{
 // A transaction persists synchronously before its UI result. Never save a stale tab
 // over another one, or discard a form/placement that exists only on this page.
 function canRestart(manual){
- if(busy||warning||plan||document.querySelector('.save-panel[open],.river[open],.post[open],.kd[open],.fm[open],.ft[open],.mg[open],.from-fest[open],.show-bar'))return false;
+ if(busy||warning||plan||document.querySelector('.save-panel[open],.river[open],.post[open],.kd[open],.fm[open],.ft[open],.mg[open],.from-fest[open],.rd[open],.st[open],.show-bar'))return false;
  if(mode==='setup'&&setup.phase!==0)return false;
  if(layer&&!(manual&&layer==='settings'))return false;
  if(!manual&&(state?.pending||picked||scene?.watch||scene?.visit||scene?.production||scene?.mamFocus))return false;
@@ -2340,5 +2343,5 @@ function canRestart(manual){
 const offline=connectOffline(toast,canRestart,!!state);
 const home=location.hash==='#home';
 if(home)history.replaceState(null,'',location.pathname+location.search);
-if(state&&!home){enterGame();mirror(state,true);}else startScreen();
+if(state&&!home){enterGame();mirror(state,true);keepStorage();}else startScreen();
 offline.presentNotes();

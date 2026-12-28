@@ -4,7 +4,7 @@ import {choice,dice} from './station-rules.js';
 import {hash} from './question-bank.js';
 import {payReward} from './reward-bonus.js';
 import {payWage} from './stall-rules.js';
-import {dayKey} from './village-history.js';
+import {dayKey,freshDay} from './village-history.js';
 
 const num=(prompt,n,explain,hint,extra={})=>({type:'input',prompt,answers:[String(n)],numeric:true,explain,hint,retry:'Chưa khớp. Em tính lại từng bước nhé.',...extra});
 const words=(prompt,sentence,vi,explain)=>d=>{
@@ -60,7 +60,7 @@ export const jobs={
 export const helpLimit=3;
 const today=()=>dayKey(new Date());
 // A clock moved back never opens a second set of rewards.
-export function helpsToday(s,day=today()){const h=s.helps;return !h||day>h.day?[]:h.done;}
+export function helpsToday(s,day=today()){const h=s.helps;return !h||freshDay(h.day,day)?[]:h.done;}
 export const spotOf=(planet,w)=>planet+':'+w.job.x+','+w.job.y;
 export function helpSteps(s,prop,spot){
  const d=dice(hash(['giup',s.seed,s.helps?.total||0,spot].join('|'))),j=jobs[prop];
@@ -71,7 +71,7 @@ export function finishHelp(s,spot,first,day=today()){
  const done=helpsToday(s,day);
  if(done.includes(spot))return 'Hôm nay em đã phụ chỗ này rồi. Mai ghé lại nhé.';
  if(done.length>=helpLimit)return 'Hôm nay em đã phụ đủ '+helpLimit+' việc. Mai làm tiếp nhé.';
- s.helps={day:s.helps&&s.helps.day>day?s.helps.day:day,done:[...done,spot],total:(s.helps?.total||0)+1};
+ s.helps={day:s.helps&&!freshDay(s.helps.day,day)?s.helps.day:day,done:[...done,spot],total:(s.helps?.total||0)+1};
  const prize={};
  ['math','vi','en'].forEach((k,i)=>{prize[k]=payReward(s,k,first[i]?3:1);});
  payWage(s);
