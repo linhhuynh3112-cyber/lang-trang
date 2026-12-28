@@ -5,6 +5,7 @@ import {camp,isCamp,campLite} from './camp.js';
 import {building,construction} from './model.js';
 import {heritage,ornament} from './heritage.js';
 import {guildMesh,steles} from './guild-mesh.js';
+import {queSpots,queProp,feastDoor,feastDoors} from './que-mesh.js';
 import {Mesh,rise,WATER,GRASS,LAMP,rgb} from './world-geometry.js';
 import {groundZ,meadow,grove,bamboo,lotus,trail,hearth,fireCentre} from './riverside.js';
 import {streamPaint} from './earth-light.js';
@@ -110,6 +111,7 @@ function thanks(part,b,s){
  if(s.guestView)return;
  guildMesh(part,b,s.v.guild);
  if(b.type==='plaza'&&b.starter&&s.steles)steles(part,s.steles);
+ if(s.feast&&feastDoors.has(b.type))feastDoor(part,b,s.feast);
  if(s.helped?.has(b.x+','+b.y))for(const k of [-1,1]){
   round(k*.43,.45,0,.05,.07,.10,0xc33d27,7);round(k*.43,.45,.10,.07,.07,.09,0x4f9a45,7);
   for(let i=0;i<3;i++)round(k*.43+.045*Math.cos(i*2.1),.45+.045*Math.sin(i*2.1),.18,.03,.012,.05,[0xffd75b,0xff8f73,0xffffff][i],6);
@@ -189,7 +191,7 @@ export function landMesh(s,tiles,lite,previous){
  }
  for(const b of Object.values(s.v.buildings))markBridge(b);
  markBridge(s.preview?.plot);
- const snow=s.weather.sky==='snow',indexes=new Map(),lights=[];
+ const home=queSpots(s),snow=s.weather.sky==='snow',indexes=new Map(),lights=[];
  for(const t of tiles){
   const {x,y,detail:d}=t,k=key(x,y),b=s.v.buildings[k],z=groundZ(t);
   const item={t,b},part=mesh.part(item,x,y,z);
@@ -235,10 +237,11 @@ export function landMesh(s,tiles,lite,previous){
   if(s.preview?.plot?.x===x&&s.preview.plot.y===y||s.preview?.fade.has(k))continue;
   const street=s.streets.get(k);
   const wild=t.vegetation&&(outside||Math.abs(x)+Math.abs(y)>5);
-  const kind=!street&&!wild&&planet==='earth'&&s.decoration(t);
+  const que=!street&&!wild&&home.get(k),kind=!street&&!wild&&planet==='earth'&&(que&&(que.kind!=='hoi'||s.feast)?que.kind:s.decoration(t));
   const range={start,foliage:t.vegetation||kind==='bamboo'};
   ranges.set(k,range);
-  if(wet&&planet==='earth'&&!lite&&!snow&&d>.72&&!approaches.has(k)&&
+  if(que&&kind===que.kind)queProp(part,que.kind,s.feast);
+  else if(wet&&planet==='earth'&&!lite&&!snow&&d>.72&&!approaches.has(k)&&
    !street&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>!s.tile(x+a,y+b).wet)){
    if(season!==3)lotus(part,t);
    range.foliage=true;

@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="chuyen-que-114"></a>
+## 28/12 · Mục 114 · [Chuyện quê](docs/114/README.md) · 2.9.0
+
+Nhánh `claude/dam-chat-viet`, chồng lên Mục 113. Lịch âm tự tính (đối chiếu 11 mốc đã công bố), chín lễ hội, 40 câu tục ngữ, 36 tranh Sổ quê, dàn nhạc sáu nhạc cụ, sáu vật làng quê trên bản đồ 3D, hai bản nhạc. 626/626. Chưa có người nghe nhạc bằng tai.
+
 <a id="tam-lang-113"></a>
 ## 28/12 · Mục 113 · [Tám làng ven sông](docs/113/README.md) · 2.8.0
 

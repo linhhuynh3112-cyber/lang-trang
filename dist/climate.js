@@ -20,14 +20,16 @@ function conditions(v,seconds,preset){
  let season=natural,hour=(Math.floor(seconds/300)%4+4)%4;
  const slot=((cycle+hour+v.seed%7)%4+4)%4;
  let sky=v.planet==='moon'?'sun':v.planet==='mars'?(slot===1?'dust':'sun'):
-   season===3&&(v.terrain==='plateau'||slot===1)?'snow':slot===(season===1?2:0)?'rain':slot===3?'wind':'sun';
+   season===3&&v.terrain==='plateau'&&slot!==3?'snow':slot===(season===1?2:0)?'rain':slot===3?'wind':'sun';
  if(skies[v.planet].some(([id])=>id===preset)){
   sky=preset==='noon'||preset==='sunset'?'sun':preset;
   season=({sun:0,rain:1,wind:2,snow:3,night:1,dust:2})[sky];
   hour=({noon:1,sunset:2,sun:0,rain:2,wind:2,snow:0,night:3,dust:2})[preset];
  }
  if(hour===3&&sky==='sun')sky='night';
- const label=[...(v.planet==='earth'?[seasons[season]]:[]),hours[hour],names[sky]].join(' · ');
+ // Low country has no snow. Its winter brings fine rain instead.
+ const drizzle=v.planet==='earth'&&season===3&&sky==='rain';
+ const label=[...(v.planet==='earth'?[seasons[season]]:[]),hours[hour],drizzle?'Mưa phùn':names[sky]].join(' · ');
  return {season,hour,sky,label};
 }
 

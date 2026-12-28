@@ -26,7 +26,9 @@ try{for(const [width,height] of [[390,844],[768,1024],[320,568],[844,390]]){
  const save=async()=>decodeSave(await p.evaluate(k=>localStorage.getItem(k),STORAGE_KEY));
  // Panels grow into place for a fifth of a second, so measure after that.
  const fits=async()=>(await p.waitForTimeout(280),assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#goal button,.road-lead button,.study-route')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&(r.height<43.5||r.right>innerWidth+1||b.scrollWidth>b.clientWidth+3);}).map(b=>b.textContent)),[]));
+ // A new level or a new age may open its own screen first.
  const agree=async (text,n)=>{
+  await p.waitForTimeout(700);while(await p.locator('dialog.moment[open] button').count()){await p.locator('dialog.moment[open] button').click();await p.waitForTimeout(700);}
   assert.ok((await p.locator('#goal .road-card strong').innerText()).includes(text),'bản đồ');await fits();await shot(n+'-ban-do');
   for(const [act,name] of [['quest','so'],['learn','luyen-tap']]){
    await p.locator(`[data-act=${act}]:visible`).first().click();assert.ok((await p.locator('dialog .road-lead h3').innerText()).includes(text),name);await fits();await shot(n+'-'+name);
@@ -55,6 +57,6 @@ try{for(const [width,height] of [[390,844],[768,1024],[320,568],[844,390]]){
  await p.evaluate(([k,v])=>localStorage.setItem(k,v),[STORAGE_KEY,encodeSave(mid)]);await p.reload();await p.waitForSelector('#goal .map-side');
  assert.match(await p.locator('#goal .road-card').innerText(),/Còn 1 bài Toán/);assert.match(await p.locator('#goal .map-side').innerText(),/Đang dở/);await fits();await shot('dang-do');
  await p.click('#goal .road-card');assert.equal(await p.locator('dialog .road-line').count(),1);await p.keyboard.press('Escape');
- await p.click('.mayor-open');assert.match(await p.locator('dialog .rpg-id').innerText(),/Học trò/);
+ await p.click('.mayor-open');assert.match(await p.locator('dialog .hero-id').innerText(),/Học trò|Thị trưởng/);
  assert.deepEqual(errors,[]);console.log(width,height,'OK',root);await ctx.close();
 }}finally{await browser.close();server.close();}

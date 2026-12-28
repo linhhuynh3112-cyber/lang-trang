@@ -12,8 +12,9 @@ const samples={tap:'cham',good:'dung',correct:'dung',oops:'sai',wrong:'sai',wood
  noi1:'noi1',noi2:'noi2',noi3:'noi3',noi4:'noi4',noi5:'noi5',truot:'truot',vit:'vit',dau:'dau',phao:'phao',cap:'cap',teu:'teu'};
 // Seconds from one start to the next. The file rings on a little longer, so the end
 // of one round fades under the beginning of the following one.
-export const tunes={que:62.609,dem:58.182,trang:66.667,hoa:57.6,hoi:60.952,diu:50.526,bi:46.452,khai:36.923};
-export const tuneFor=(planet,hour)=>planet==='moon'?'trang':planet==='mars'?'hoa':hour===3?'dem':'que';
+export const tunes={que:62.609,dem:58.182,trang:66.667,hoa:57.6,hoi:60.952,diu:50.526,bi:46.452,khai:36.923,tet:51.429,dongdao:58.776};
+// Two day tunes take turns, and a feast brings its own.
+export const tuneFor=(planet,hour,feast)=>planet==='moon'?'trang':planet==='mars'?'hoa':feast==='tet'?'tet':hour===3?feast==='den'?'trang':'dem':hour===2?'dongdao':'que';
 export const channels={music:'Nhạc nền',env:'Môi trường',feedback:'Phản hồi',voice:'Lời nói'};
 const key=k=>'lang-audio-'+k;
 export function audioSettings(store=preferences){
@@ -51,8 +52,8 @@ function channel(ctx){
   src.start(at);src.stop(end);
  }
  return {
-  sample(buffer,at,peak=1,pan=0){
-   const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buffer;gain.gain.setValueAtTime(peak,at);src.connect(gain);
+  sample(buffer,at,peak=1,pan=0,rate=1){
+   const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buffer;src.playbackRate.value=rate;gain.gain.setValueAtTime(peak,at);src.connect(gain);
    const stereo=pan&&ctx.createStereoPanner?.();
    if(stereo){stereo.pan.value=pan;gain.connect(stereo);stereo.connect(bus);}else gain.connect(bus);
    active.add(src);src.onended=()=>{active.delete(src);src.disconnect();gain.disconnect();if(stereo)stereo.disconnect();};
@@ -151,7 +152,7 @@ export function villageSound(current,changed){
   lastScene=s;sceneKey=id;
   let playing=false;
   // Real music goes on under panels and stories. Tones only fill in when it cannot load.
-  const name=theme||(s?tuneFor(s.v.planet,w.hour):soft&&tune?.name)||null;
+  const name=theme||(s?tuneFor(s.v.planet,w.hour,s.feast):soft&&tune?.name)||null;
   let real=false;
   if(ctx?.state==='running'&&ctx.decodeAudioData){
    if(name&&enabled('music')){real=playTune(name);if(real)playing=true;}
@@ -227,6 +228,15 @@ export function villageSound(current,changed){
    tone(f,oops?f*(i===2?1.22:.79):f,i*.065,.2,oops ? .042 : .09,oops?'triangle':'sine');
   });
  }
+ // One string or drum of the village band, any number of semitones from its own pitch.
+ function note(name,semis=0){
+  if(!enabled('feedback')||!visible())return false;
+  unlocked=true;if(!wake())return false;
+  const job=fetchSound('./assets/am/nhaccu/'+name+'.mp3');if(!job)return false;
+  const play=()=>{if(job.buffer)buses.feedback.sample(job.buffer,ctx.currentTime,.85,0,2**(semis/12));};
+  if(job.buffer)play();else job.ready.then(play);
+  return true;
+ }
  function update(k,field,value){
   if(k==='muted')mix.muted=value;
   else mix[k][field]=value;
@@ -264,7 +274,7 @@ export function villageSound(current,changed){
   mix=audioSettings();levels();sync();changed();
  });
  return {
-  tell,hush:stopVoice,ready(ids){if(enabled('voice')&&unlocked&&ctx)for(const id of ids)fetchSound('./assets/giong/'+id+'.mp3');},
+  tell,note,hush:stopVoice,ready(ids){if(enabled('voice')&&unlocked&&ctx)for(const id of ids)fetchSound('./assets/giong/'+id+'.mp3');},
   // A story or the fair names its own tune. null gives the village tune back.
   theme(name,quiet=false){if(theme===name&&soft===quiet)return;theme=name;soft=quiet;levels();if(name)wake();tick();},
   get mix(){return mix;},get supported(){return supported;},sync,update,feedback,stopVoice,
