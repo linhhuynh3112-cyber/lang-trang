@@ -141,17 +141,17 @@ export function shortOf(s,t){
 // Which parts of the game are open: [chapter, after this task].
 export const doors={
  road:[0,'hoc1'],build:[0,'hole'],village:[1],dino:[1,'jugs'],cart:[1,'cham1'],fest:[1,'xe'],
- work:[2],people:[2],region:[2],stall:[3],wild:[3],guild:[4],march:[4],grow:[5],meet:[5],
+ work:[2],people:[2],que:[1],region:[2],stall:[3],wild:[3],guild:[4],march:[4],grow:[5],meet:[5],
  world:[6],tales:[6],wonder:[8],space:[11]
 };
 export const doorNames={
- road:'Đường thành Trạng',build:'Xây dựng',village:'Làng em',dino:'Ba sừng',cart:'Chuyến xe của Mầm',fest:'Đại hội trò chơi',work:'Sổ ca và trợ lý Mây',region:'Tám làng ven sông',people:'Phụ việc cư dân',
+ road:'Đường thành Trạng',build:'Xây dựng',village:'Làng em',dino:'Ba sừng',cart:'Chuyến xe của Mầm',fest:'Đại hội trò chơi',work:'Sổ ca và trợ lý Mây',region:'Tám làng ven sông',que:'Chuyện quê',people:'Phụ việc cư dân',
  stall:'Sạp hàng',wild:'Sổ thiên nhiên và đố vui',guild:'Nghề của làng',march:'Đêm rước',grow:'Phát triển làng',meet:'Hội làng láng giềng',world:'Bản đồ và mở đất',tales:'Bếp, vườn và chuyện làng',wonder:'Diều, hạt giống, sa bàn',space:'Bến tàu vũ trụ'
 };
 const acts={
  road:'road road-go road-again road-parade',build:'build build-see build-pick',village:'village',dino:'dino dino-care dino-find',
  cart:'cart-open mam-start bread-routes',fest:'fest play-fest fest-from-study',
- region:'region region-visit region-race region-home',
+ que:'que que-music',region:'region region-visit region-race region-home',
  work:'economy commons adviser serve-town shift-report air see-service',people:'villagers lend-hand',
  stall:'stall-open',wild:'nature explore explore-quests',guild:'guild',grow:'development',meet:'neighbours duo begin-cup cup-study square-show',
  world:'world expand-land',tales:'field-go trail flowerFair archive tailor seasons story-start claim grove trail-view',

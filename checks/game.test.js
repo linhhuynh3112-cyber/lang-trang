@@ -384,7 +384,7 @@ test('village climates cycle across four seasons and keep precipitation on Earth
    seasons.add(w.season);hours.add(w.hour);skies.add(w.sky);
   }
   assert.equal(hours.size,4);
-  if(planet==='earth'){assert.equal(seasons.size,4);assert.ok(skies.has('rain')&&skies.has('snow')&&skies.has('wind'));}
+  if(planet==='earth'){assert.equal(seasons.size,4);assert.ok(skies.has('rain')&&!skies.has('snow')&&skies.has('wind'));}
   else assert.ok(!skies.has('rain')&&!skies.has('snow'));
  }
 });

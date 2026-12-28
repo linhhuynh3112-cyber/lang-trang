@@ -63,6 +63,7 @@ import {rings} from './story-book.js';
 import {nextStop,solveRiddle,passExam,comeHome,careFor,nameDino,dinoStage,dinoName,caresToday,chooseGuild,roadOf,exams,guilds,examNeeds,rank,starsPending,noteStars} from './road-rules.js';
 import {dinoArt} from './dino-art.js';
 import {guestsOf} from './fest-guests.js';
+import {cardArt,cardById} from './que-cards.js';
 import {print,drum} from './folk-art.js';
 import {stallPanel,stallAct,openStall} from './stall.js';
 import {worksDone} from './stall-rules.js';
@@ -121,6 +122,9 @@ import {actor} from './cast-art.js';
 import {heroLevel,heroCalls,caseOpen,learnCraft,nameHero,settleCase,caseNow,quicken,heroName,crafts as heroCrafts,pointsLeft} from './hero.js';
 import {heroPanel,casePanel,medal} from './hero-view.js';
 import {rivals,turnWeek,weekDue,ourRank,ourPoints,notePlay,chase,news as riverNews,villageLevel,racePays,finishRace} from './region.js';
+import {quePanel,bandPanel,steps as bandSteps} from './que-view.js';
+import {queOf,sayingNow,answerSaying,visitFeast} from './que.js';
+import {feastNow} from './lich-am.js';
 import {regionPanel,rivalIntro,duelLine} from './region-view.js';
 
 const app=document.querySelector('#app'),announce=document.querySelector('#announce');
@@ -531,7 +535,7 @@ function syncGame(reset){
  }
  storyGoal();
  document.querySelector('#goal').insertAdjacentHTML('beforeend',button('adviser',icon('people')+' Trợ lý Mây','map-adviser'));
- syncFest();syncRegion();
+ syncFest();syncRegion();syncFeast();
  // Parts of the village the story has not reached yet stay out of sight.
  scene.hushCart=!isOpen(state,'cart');scene.hushGuides=!isOpen(state,'tales');scene.hushWild=!isOpen(state,'wild');
  hideLocked(app.querySelector('main.game'));
@@ -639,13 +643,42 @@ function riverTick(){
  if(duel&&preferences.getItem(key)!==day){preferences.setItem(key,day);noteFromRiver({colour:rivals[duel.i].colour,text:duel.text+' Chạm để xem.'});audio.feedback('tung2');teu.say('teu-dau-0');return;}
  const n=riverNews(state,new Date(),1)[0];if(n&&n.text!==toldNews){toldNews=n.text;noteFromRiver({colour:rivals[n.team].colour,text:n.text});audio.feedback('page');}
 }
-setInterval(riverTick,20000);
+setInterval(riverTick,20000);setTimeout(riverTick,4500);
 function openRegion(){if(!state.region)return void transact(s=>{turnWeek(s);},()=>{syncRegion();show('region');});show('region');}
 async function raceWith(i){
  const [{openRace}]=await Promise.all([import('./race.js')]);
  close();const result=await openRace({team:i,seed:Math.floor(Math.random()*1e9),ease:state.region.ease,pays:racePays(state,i),audio,finish:won=>new Promise(ok=>transact(s=>finishRace(s,i,won),r=>ok(r)).then(()=>ok({points:0})))});
  if(mode==='game')show('region');
  if(result&&!result.won)teu.say('teu-dau-2',{mood:'vui'});
+}
+// ---- Chuyện quê --------------------------------------------------------------------
+let queUi={reply:null,open:'',look:''},music={inst:'tranh',seq:null,say:''},lastPad=-1;
+function syncFeast(){const f=feastNow();scene.feast=queUi.look||(state.active===state.origin&&f?f.look:'');}
+const feastArt=id=>id?cardArt(cardById[id]):print('lua');
+function hitPad(i,own=true){
+ const b=dialog.querySelector('[data-note="'+i+'"]');if(!b)return;
+ if(!audio.note(music.inst,bandSteps[i])&&own&&!music.quiet){music.quiet=true;toast('Bật Phản hồi trong Cài đặt, mục Âm thanh, để nghe tiếng đàn.');}
+ b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),170);
+ if(own)echoCheck(i);
+}
+app.addEventListener('pointerdown',e=>{const b=e.target.closest?.('[data-note]');if(!b)return;e.preventDefault();b.releasePointerCapture?.(e.pointerId);lastPad=+b.dataset.note;hitPad(lastPad);});
+app.addEventListener('pointermove',e=>{if(lastPad<0||!e.buttons)return;const b=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-note]');if(b&&+b.dataset.note!==lastPad){lastPad=+b.dataset.note;hitPad(lastPad);}});
+addEventListener('pointerup',()=>{lastPad=-1;});
+app.addEventListener('click',e=>{const b=e.target.closest?.('[data-note]');if(b&&!e.detail)hitPad(+b.dataset.note);});
+const bandSay=t=>{music.say=t;const p=dialog.querySelector('.band-say');if(p)p.textContent=t;};
+// Tễu plays a short phrase that walks by small steps. Each round adds one note.
+function echoPlay(more=false){
+ const mine=music;if(!music.seq){music.seq=[2];more=false;for(let i=0;i<2;i++)growSeq();}else if(more)growSeq();
+ music.at=0;music.play=true;bandSay('Nghe Tễu gảy '+music.seq.length+' nốt…');
+ music.seq.forEach((n,i)=>setTimeout(()=>{if(music===mine&&layer==='que-music')hitPad(n,false);},350+i*430));
+ setTimeout(()=>{if(music===mine&&layer==='que-music'){music.play=false;bandSay('Tới lượt em. Nhắc lại '+music.seq.length+' nốt.');}},350+music.seq.length*430);
+}
+function growSeq(){const last=music.seq.at(-1),go=[-2,-1,1,2][Math.floor(Math.random()*4)];music.seq.push(Math.max(0,Math.min(7,last+go===last?last+1:last+go)));}
+function echoCheck(i){
+ if(!music.seq||music.play)return;
+ if(i!==music.seq[music.at]){music.at=0;bandSay('Lệch một nốt. Bấm Nghe lại rồi thử tiếp nhé.');return;}
+ if(++music.at<music.seq.length)return;
+ const mine=music;music.play=true;setTimeout(()=>{if(music!==mine||layer!=='que-music')return;audio.feedback('good');bandSay('Khớp cả '+music.seq.length+' nốt!');if(music.seq.length>=8){music.seq=null;bandSay('Tám nốt liền! Em làm nhạc trưởng được rồi.');audio.feedback('festival');renderDialog();return;}setTimeout(()=>{if(music===mine&&layer==='que-music')echoPlay(true);},1100);},350);
 }
 const calm=()=>document.documentElement.classList.contains('low-motion');
 async function tellStory(){
@@ -769,7 +802,7 @@ function renderDialog(fromStep){
   space:()=>spacePanel(state,button,sphere,flight),
   seasons:seasonalView,
   kite:()=>kitePanel(state,button),
-  region:()=>regionPanel(state,button),
+  region:()=>regionPanel(state,button),que:()=>quePanel(state,button,queUi),'que-music':()=>bandPanel(button,music),
   hero:()=>heroPanel(state,button,mayorPortrait(),renaming),case:()=>casePanel(state,button,verdict),
   seeds:()=>seedPanel(state,button,sphere),
   nature:()=>notebook(activeVillage(state),button),
@@ -2154,6 +2187,17 @@ const menuActions={
  'begin-cup':v=>transact(s=>beginCup(s,Number(v)),()=>show('neighbours')),
  'cup-study':()=>{const turn=state.cup?.marks.length??0;ask(state.pending?.subject??subjects[turn%subjects.length]);},
  journal:()=>show('journal'),
+ que:()=>{queUi={...queUi,reply:null};music.seq=null;show('que');},
+ 'que-word':v=>{
+  const [n,i]=v.split(':').map(Number),x=sayingNow(state),missed=queUi.reply?.missed||[];
+  if(x.n!==n)return;
+  if(i!==x.right){queUi.reply={x,missed:[...missed,i]};renderDialog();sound('oops');return;}
+  transact(s=>answerSaying(s,n,i),r=>{queUi.reply={x,correct:true,card:r.card};renderDialog();sound('correct');});
+ },
+ 'que-next':()=>{queUi.reply=null;renderDialog();},'que-card':id=>{queUi.open=queUi.open===id?'':id;renderDialog();sound('page');dialog.querySelector('.que-new')?.scrollIntoView({block:'nearest'});},
+ 'que-look':k=>{queUi.look=k;syncFeast();renderDialog();if(k){close();scene.recenter();toast('Đây là sân làng ngày hội. Mở lại Chuyện quê để trở về hôm nay.');sound('festival');}},
+ 'que-feast':key=>transact(s=>visitFeast(s,key),r=>{const f=feastNow();renderDialog();bigDay({kicker:'Làng mình vào hội',title:f.name,line:f.story,burst:f.mix,art:feastArt(r.card)});}),
+ 'que-music':()=>{music={inst:'tranh',seq:null,say:''};show('que-music');},'que-inst':id=>{music={inst:id,seq:null,say:''};renderDialog();audio.note(id,0);},'que-echo':()=>echoPlay(),
  region:openRegion,'region-home':()=>{close();scene.recenter();},'region-visit':v=>{neighbourIndex=Number(v);show('neighbour');},'region-race':v=>raceWith(Number(v)),
  hero:()=>{renaming=false;verdict=null;show('hero');},
  'hero-rename':()=>{renaming=true;renderDialog();dialog.querySelector('#hero-name')?.focus();},

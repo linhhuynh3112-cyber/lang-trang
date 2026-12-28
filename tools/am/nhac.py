@@ -106,10 +106,30 @@ def khai():
     for t in (0, 32): day(B, t, g, hop, .36, .6); rai(B, t, 8, g, hop, [0, 2, 3, 4, 5, 4, 3, 2], tranh if t else trung, .42, .28); go(B, t, 8, 'X..xX.xx', '..xx..xx', 'x.x.x.x.', '.x.x.x.x' if t else '', .5)
     for t in (0, 16, 32, 48): B.dat(chieng(.7, 131, 4), t, 0, .55)
     return B, .26
-BAI = dict(que=que, dem=dem, trang=trang, hoa=hoa, hoi=hoi, diu=diu, bi=bi, khai=khai)
+def tet():
+    B = Ban(112, 96); g = 293.66; hop = [I, IV, V, I, vi, IV, V, I]
+    A = '4 5. 7. 7- 8 7. 5. 4- 5. 4. 2. 4. 5- 7 5 4-'; C = '9 9. 8. 7 9 10- 9- 8. 7. 5 7. 8. 9- 7_'
+    for t, n, am in ((0, tranh, .6), (16, tranh, .6), (48, tranh, .55), (80, sao, .48)): ve(B, n, A, t, g, BAC, -.12, am)
+    for t, n, am in ((32, sao, .5), (64, sao, .5)): ve(B, n, C, t, g, BAC, .15, am)
+    ve(B, chuong, '9- r- 7- r- 10- r- 9- r-', 32, g * 2, BAC, .45, .16); ve(B, tranh, C, 64, g, BAC, -.2, .34); vuot(B, 0, g, BAC, 0, 9, -.2, .3); vuot(B, 48, g, BAC, 2, 10, -.2, .3)
+    for t in (0, 32, 64): day(B, t, g, hop, .22, .55); rai(B, t, 8, g, hop, [0, 2, 3, 2, 4, 3, 2, 3], trung, .42, .28)
+    go(B, 0, 24, 'X..x..X.', '..xx.xx.', 'x.x.xxx.', '.x.x.x.x', .5)
+    for t in (0, 32, 64): B.dat(chieng(.45, 147, 3), t, 0, .5)
+    return B, .22
+def dongdao():
+    B = Ban(98, 96); g = 329.63; hop = [I, I, vi, V, IV, I, V, I]
+    A = '4 4. 5. 4 2 3- 2- 4 4. 5. 7 5 4_'; C = '7 7. 5. 4 5 7- 8- 7. 5. 4. 2. 3 2 0_'
+    for t, n, am in ((0, trung, .62), (16, trung, .62), (48, trung, .5), (80, trung, .6)): ve(B, n, A, t, g, BAC, -.1, am)
+    for t, n, am in ((32, sao, .46), (64, sao, .46)): ve(B, n, C, t, g, BAC, .2, am, True)
+    ve(B, tranh, A, 48, g, BAC, .25, .4); ve(B, bau, '4_ 5_ 7_ 4_', 80, g, BAC, .2, .28, True)
+    for t in (0, 32, 64): day(B, t, g / 2, hop, .24, .5); rai(B, t, 8, g / 2, hop, [0, None, 2, 3, None, 2, 1, None], tranh, -.42, .28)
+    go(B, 0, 8, '', '..x...x.', 'x...x...', '', .42); go(B, 32, 16, 'x...o.x.', '..x..xx.', 'x.o.x.o.', '.x...x..', .42)
+    return B, .2
+BAI = dict(tet=tet, dongdao=dongdao, que=que, dem=dem, trang=trang, hoa=hoa, hoi=hoi, diu=diu, bi=bi, khai=khai)
 if __name__ == '__main__':
     ra = sys.argv[1]; os.makedirs(ra, exist_ok=True); dai = {}
     for ten, f in BAI.items():
+        if sys.argv[2:] and ten not in sys.argv[2:]: continue
         dan.rng = globals()['rng'] = np.random.default_rng(len(ten) * 31 + ord(ten[0])); B, uot = f(); x = vang(B.x, uot, 1.9)
         x = np.array([hp(k, 45) for k in x]); rms = np.sqrt(np.mean(x[:, :int(B.dai * SR)] ** 2)); x = np.tanh(x * (.115 / rms) * 1.05); n = int(.6 * SR); x[:, -n:] *= np.linspace(1, 0, n)
         sf.write('/tmp/am/t.wav', x.T, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/am/t.wav', '-c:a', 'libmp3lame', '-b:a', '80k', '-ar', '32000', '-map_metadata', '-1', f'{ra}/{ten}.mp3'], check=True)

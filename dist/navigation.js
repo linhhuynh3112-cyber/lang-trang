@@ -34,6 +34,7 @@ export function villageMenu(state,name,button){
   ['stall-open','stall','Sạp hàng','Buôn bán, để dành, sẻ chia'],
   ['commons','commons','Sổ làng','Xem kho, mở ca, giao hàng'],
   ['villagers','people','Cư dân','Trò chuyện và phụ việc'],
+  ['que','lua','Chuyện quê','Lễ hội, tục ngữ, dàn nhạc'],
   ['explore-quests','quiz','Đố vui quanh làng','4 nhiệm vụ phụ'],
   ['development','flag','Phát triển làng','Mở thời kỳ mới'],
   ['coordinates','stone','Chọn tọa độ','Tìm một ô trên bản đồ'],

@@ -47,7 +47,7 @@ export function cheerleader(audio){
  const hide=()=>{if(!shown)return;const s=shown;shown=null;clearTimeout(s.timer);s.el.classList.add('down');setTimeout(()=>s.el.remove(),260);};
  // The game's own note says what to fix, so he stands on top of it, never in front.
  function stand(el){
-  const room=[...document.querySelectorAll('dialog[open]')].at(-1);if(!room||room.classList.contains('panel'))return;
+  const room=[...document.querySelectorAll('dialog[open]')].at(-1);if(!room)return;if(room.classList.contains('panel')){el.style.bottom='4px';return;}
   const h=el.offsetHeight,note=[...room.querySelectorAll('[role=status],.feedback,footer p,.st-note')].filter(n=>n.textContent.trim()).map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.top<innerHeight&&r.bottom>innerHeight*.4).sort((a,b)=>a.top-b.top)[0];
   if(note&&note.top-h>40)el.style.bottom=innerHeight-note.top+2+'px';
  }
@@ -77,7 +77,7 @@ export function cheerleader(audio){
   const p=spot(),game=inGame();
   if(kind==='correct'||kind==='cheer'||kind==='good'&&game){
    chain++;right(p.x,p.y);
-   const line=chainLine(chain)||(performance.now()-spokeAt>6500?pick('dung'):null);if(line)say(line);return;
+   const line=chainLine(chain)||(performance.now()-spokeAt>6500?pick('dung'):null);if(line)say(line);else hide();return;
   }
   if(kind==='wrong'||kind==='oops'){
    miss();knock(document.querySelector('dialog[open]:not(.panel)')||null,true);
