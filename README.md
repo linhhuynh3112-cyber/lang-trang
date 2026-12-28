@@ -1,5 +1,9 @@
 # Làng Trạng
 
+## Làng có nghề, có nét · 1.3.0
+
+Mỗi thời kỳ và hành tinh có kiến trúc riêng. Bấm vào cư dân để phụ một tay. Lập sạp hàng, tính lãi lỗ và chia tiền vào ba hũ. [Xem ảnh](docs/98/README.md).
+
 ## Làng có việc · 1.2.0
 
 Cư dân có việc làm nhìn thấy được, thay ca ra ngoài và gánh hàng giữa các nhà. [Xem ảnh trước, sau](docs/97/README.md).

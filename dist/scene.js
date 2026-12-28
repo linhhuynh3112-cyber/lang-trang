@@ -19,13 +19,12 @@ import {paintTool} from './trade-art.js';
 import {buildProgress,carrier,cropStage,workLabels} from './village-work.js';
 import {groundScroll} from './ground-scroll.js';
 import {visibleTiles,indexTerrain,tileUnderPointer} from './map-view.js';
-import {frontage,seedFlowers,festival,overhead,plotDetails} from './village-details.js';
+import {seedFlowers,festival,overhead,plotDetails} from './village-details.js';
 import {activityNames,meetNeighbours,paintActivity} from './resident-life.js';
 import {gather} from './village-shifts.js';
 import {bindMapGestures} from './map-gestures.js';
-import {campArt} from './camp-art.js';
-import {isCamp} from './camp.js';
-import {buildingImage,buildingRevision} from './era-buildings.js';
+import {structureArt} from './camp-art.js';
+import {buildingRevision} from './era-buildings.js';
 import {paintService,paintCargo} from './service-scene.js';
 import {stepEvent,paintEvent} from './life-events.js';
 import {addMayor,mayorId,mayorSheet,paintMayor} from './mayor-map.js';
@@ -57,29 +56,12 @@ function drawBuilding(c,x,y,u,b,race,era,questGarden=false,period=4,motif,planet
   return;
  }
  if(b.type==='bridge'){paintBridge(c,x,y,u,b,[0,0],false,era);paintBridge(c,x,y,u,b,[0,0],true,era);return;}
- if(isCamp(b.type,planet,race,period)){
-  const width=u*(1+.087*(b.level-1));
-  c.drawImage(campArt(b.type,b.gate??(b.flipped?0:1)),x-width/2,y-width,width,width*1.25);
-  plotDetails(c,x,y,u,b);
-  return;
- }
- const name=questGarden?'garden-beds':b.type==='house'&&['fairy','woodland'].includes(race)?'wood-house':b.type;
- const img=buildingImage(name,era,period);
- if(!img?.naturalWidth)return;
- const width=({school:1.17,hall:1.06,centre:1.06,garden:.90,'garden-beds':.90,pond:.90,plaza:.90,house:.92,'wood-house':.92}[name]??.94)*u*(1+.087*(b.level-1));
- const height=width*img.naturalHeight/img.naturalWidth;
- c.save();
- if(b.flipped){c.translate(2*x,0);c.scale(-1,1);}
- c.drawImage(img,x-width*.5,y-height+width*.23,width,height);c.restore();
+ // Drawn from the same solid model as the 3D map, one drawing per style.
+ const width=u,height=width*1.25;
+ c.drawImage(structureArt(b.type,{period,planet,race,level:b.level,gate:b.gate??(b.flipped?0:1)}),x-width/2,y-width,width,height);
  // Replace the usual awning so that it cannot cover the new landmark.
  if(motif&&b.type==='school')landmark(c,x-width*.14,y-width*.045,width*.78,motif);
  else if(motif&&b.type==='plaza')landmark(c,x,y,width,motif);
- else if(period>=4)frontage(c,x,y,width,b,race,era);
- if(period>=4&&race!=='human'&&['school','hall','market','workshop','house'].includes(b.type)){
-  const xx=x+width*.31,yy=y+width*.075;
-  line(c,[[xx,yy],[xx,yy-width*.29]],'#58413d',Math.max(1,width*.014));
-  polygon(c,[[xx,yy-width*.29],[xx+width*.11,yy-width*.25],[xx+width*.11,yy-width*.16],[xx,yy-width*.20]],RACES[race].colour);
- }
  plotDetails(c,x,y,u,b);
 }
 function paintFlowerBeds(c,x,y,u,field,colours,time){
@@ -396,6 +378,7 @@ export class Scene {
     return;
    }
    drawBuilding(c,sx,sy,u,b,this.race,this.era,questGarden,this.period,this.motif,this.v.planet);
+   if(!this.guestView&&this.helped?.has(b.x+','+b.y))for(const k of [-1,1]){c.fillStyle='#b93420';c.fillRect(sx+u*(k*.3-.035),sy+u*.02,u*.07,u*.07);c.fillStyle='#5c9a3f';c.fillRect(sx+u*(k*.3-.05),sy-u*.05,u*.1,u*.07);c.fillStyle='#ffd75b';c.fillRect(sx+u*(k*.3-.02),sy-u*.08,u*.04,u*.04);}
    if(b.type==='school'&&b.level>=2){
     const colors=['#6b9981','#4185ab','#8665ad'];
     c.fillStyle='#8a603c';c.fillRect(sx-u*.32,sy,u*.30,u*.05);

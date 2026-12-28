@@ -1,21 +1,27 @@
 // Cache a small orthographic view for the construction menu and 2D map.
 // These canvases never replace the depth-tested meshes in the 3D views.
 import {Mesh} from './world-geometry.js';
-import {campModel} from './model.js';
+import {campModel,heritageModel} from './model.js';
 import {canvasModel} from './model-render.js';
+import {isCamp} from './camp.js';
 
 const cache=new Map();
-export function campArt(type,gate=1){
- const key=type+gate;
- if(!cache.has(key)){
-  const canvas=document.createElement('canvas');
-  const width=canvas.width=192,height=canvas.height=240;
-  const view={width,height,right:[96,-96,0,96],down:[48,48,-96*Math.sqrt(1.5),192],near:[1,1,Math.sqrt(2/3)]};
-  const data=campModel(new Mesh(),{type,level:1},{},(gate-1)*Math.PI/2,false);
-  const renderer=canvasModel(canvas);
-  renderer.draw(data,view,-1);
-  renderer.dispose();
-  cache.set(key,canvas);
- }
- return cache.get(key);
+// style: {period,planet,race}. The menu, the light map and the tabletop all
+// show the same building the child will find in the village.
+export function structureArt(type,{period=0,planet='earth',race='human',level=1,gate=1}={}){
+ const key=[type,period,planet,race,level,gate].join();
+ if(cache.has(key))return cache.get(key);
+ // A child can visit several villages in one sitting. Keep recent ones only.
+ if(cache.size>90)cache.delete(cache.keys().next().value);
+ const canvas=document.createElement('canvas');
+ const width=canvas.width=192,height=canvas.height=240;
+ const view={width,height,right:[96,-96,0,96],down:[48,48,-96*Math.sqrt(1.5),192],near:[1,1,Math.sqrt(2/3)]};
+ const angle=(gate-1)*Math.PI/2,b={type,level},mesh=new Mesh();
+ const data=isCamp(type,planet,race,period)?campModel(mesh,b,{},angle,false):
+  heritageModel(mesh,b,{period:Math.max(1,period),planet,race},angle);
+ const renderer=canvasModel(canvas);
+ renderer.draw(data,view,-1);
+ renderer.dispose();
+ cache.set(key,canvas);
+ return canvas;
 }

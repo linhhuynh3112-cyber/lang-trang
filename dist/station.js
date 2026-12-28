@@ -19,7 +19,7 @@ export function openStation(game,audio,done=()=>{}){
  const el=document.createElement('dialog');
  el.className='st '+game.look;el.setAttribute('aria-label',game.title);
  document.body.append(el);
- let saved=readStation(game.id),view='home',run=null,held=null,mic=null,playing=-1;
+ let saved=game.direct?{won:[],turns:{},draft:null,best:{}}:readStation(game.id),view='home',run=null,held=null,mic=null,playing=-1;
  const stageKey=()=>run.exam?'e'+run.exam.index:String(run.stage);
  const step=()=>run.steps[run.at];
  const english=game.look==='movers';
@@ -48,6 +48,7 @@ export function openStation(game,audio,done=()=>{}){
   view='play';store();draw('h2');autoplay();
  }
  function store(){
+  if(game.direct)return;
   const draft=run&&view==='play'?{stage:stageKey(),turn:run.turn,at:run.at,first:run.first,value:run.value,tries:run.tries,helped:run.helped}:null;
   saved=change(game.id,s=>{s.draft=draft;});
  }
@@ -126,7 +127,7 @@ export function openStation(game,audio,done=()=>{}){
    ${s.passage?`<div class="st-text" ${english?'lang="en"':''}>${s.passage.split('\n').map(p=>'<p>'+pretty(p).replace(/_{3,}/g,'<b class="st-gap">?</b>')+'</p>').join('')}</div>`:''}
    ${s.table?`<table class="st-table"><tbody>${s.table.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+esc(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')}</tbody></table>`:''}
    <div class="st-board">${board(s)}</div></div>
-   <footer><p role="status" tabindex="-1" class="${run.tone||''}">${run.note||''}</p><div>${run.right?btn('next',run.at+1<total?'Tiếp tục':'Xem kết quả','class="st-go"'):
+   <footer><p role="status" tabindex="-1" class="${run.tone||''}">${run.note||''}</p><div>${run.right?btn('next',run.at+1<total?'Tiếp tục':game.direct?'Xong việc!':'Xem kết quả','class="st-go"'):
     exam?btn('check','Chốt câu này','class="st-go"'):`${btn('help',run.tries>2?'🔎 Xem cách làm':'💡 Gợi ý','class="soft"')}${s.type==='speak'?'':btn('check','Kiểm tra','class="st-go"')}`}</div></footer>`;
  }
  function result(){
@@ -142,7 +143,7 @@ export function openStation(game,audio,done=()=>{}){
  }
  function draw(focus){
   const keep=el.querySelector('.st-body')?.scrollTop||0;
-  el.innerHTML=`${motes(8)}<header>${btn(view==='home'?'exit':'home',view==='home'?icon('close'):'‹ Các phần',view==='home'?'class="fair-round" aria-label="Đóng"':'')}
+  el.innerHTML=`${motes(8)}<header>${btn(view==='home'?'exit':'home',view==='home'?icon('close'):game.direct?'‹ Để sau':'‹ Các phần',view==='home'?'class="fair-round" aria-label="Đóng"':'')}
    <span class="st-title">${view==='home'?'':esc(run.exam?.name||game.stages[run.stage].name)}</span>${soundButton(audio)}</header>${view==='home'?home():view==='play'?play():result()}`;
   const target=focus&&el.querySelector(typeof focus==='string'&&focus[0]==='='?`[data-st="${focus.slice(1)}"]`:focus);
   if(target){target.focus({preventScroll:true});}
@@ -152,6 +153,7 @@ export function openStation(game,audio,done=()=>{}){
  }
  function again(focus){run.bad=null;run.note='';run.tone='';store();draw(focus);}
  function finish(){
+  if(game.direct){quiet();const first=run.first.slice();done=()=>game.finish(first);el.close();return;}
   const kind=stageKey();
   view='end';quiet();
   if(!run.exam&&passed(run.steps,run.first))run.isNew=!saved.won.includes(run.stage);
@@ -192,7 +194,7 @@ export function openStation(game,audio,done=()=>{}){
   const [act,arg]=[k.replace(/-.*$/,''),k.replace(/^[^-]*-?/,'')],i=+arg,s=view==='play'?step():null,v=run?.value;
   switch(act){
    case 'exit':el.close();return;
-   case 'home':quiet();if(view==='play')store();view='home';draw('h2');return;
+   case 'home':if(game.direct){el.close();return;}quiet();if(view==='play')store();view='home';draw('h2');return;
    case 'stage':start(arg);return;
    case 'exam':start('e'+arg);return;
    case 'again':start(stageKey());return;
@@ -248,7 +250,7 @@ export function openStation(game,audio,done=()=>{}){
  el.oninput=e=>{if(e.target.matches('[data-st-input]')){run.value=e.target.value;run.sure=false;store();}};
  el.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input[data-st-input]')){e.preventDefault();check();}};
  el.onclose=()=>{quiet();el.remove();audio.sync();done();};
- el.showModal();draw('h2');
+ el.showModal();if(game.direct)start('0');else draw('h2');
  return el;
 }
 function answerText(s){

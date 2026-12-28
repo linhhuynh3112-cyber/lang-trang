@@ -33,7 +33,8 @@ test('Only three Human plots in the first Earth period use the camp shapes',()=>
  assert.equal(isCamp('plaza','earth','human',0),false);
  const human=modelMesh(v,{x:0,y:0},0),fairy=modelMesh(v,{x:0,y:0},0,'fairy');
  assert.notEqual(human.vertices.length,fairy.vertices.length);
- assert.deepEqual(modelMesh(v,{x:0,y:0},1),modelMesh(v,{x:0,y:0},1,'fairy'));
+ // From the farming period on, every people also signs its own houses.
+ assert.notEqual(modelMesh(v,{x:0,y:0},1).vertices.length,modelMesh(v,{x:0,y:0},1,'fairy').vertices.length);
 });
 
 test('Both detail levels retain three distinct heights, keep feet grounded and stay on the assigned plot',()=>{

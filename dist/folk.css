@@ -1,0 +1,140 @@
+/* Woodcut look for every panel, then one real object per main destination. */
+.game{--k:#2b211c;--son:#b93420;--hoe:#e9b13c;--cham:#1f5a6b;--la:#4d7a36;--do:#f7ecd2;
+ --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='15'%3E%3Cg fill='%23f7ecd2' stroke='%232b211c' stroke-width='2.4'%3E%3Ccircle cx='0' cy='15' r='12'/%3E%3Ccircle cx='44' cy='15' r='12'/%3E%3Ccircle cx='22' cy='15' r='12'/%3E%3C/g%3E%3Cg fill='none' stroke='%232b211c' stroke-width='2'%3E%3Ccircle cx='0' cy='15' r='6'/%3E%3Ccircle cx='44' cy='15' r='6'/%3E%3Ccircle cx='22' cy='15' r='6'/%3E%3C/g%3E%3C/svg%3E");
+ --paper-grain:radial-gradient(#fffdf4 0 1px,transparent 1.6px) 0 0/23px 19px,radial-gradient(#d9b87a66 0 1px,transparent 1.8px) 9px 11px/31px 27px}
+.game .panel{border:3px solid var(--k);border-radius:10px 22px 12px 20px;box-shadow:0 0 0 4px var(--do),7px 9px 0 3px var(--band,var(--cham));background:var(--do)}
+.game .panel-heading{background:var(--wave) 0 100%/44px 15px repeat-x,var(--band,var(--cham));border-bottom:3px solid var(--k);padding-bottom:22px;color:#fff6de}
+.game .panel-heading p{color:#fff3d3}
+.game .panel-heading h2{font-size:1.55rem;text-shadow:0 2px 0 var(--k)}
+.game .panel-heading .panel-icon{background:var(--son);color:#fff0cf;border:2.5px solid #fff0cf;outline:2.5px solid var(--son);border-radius:6px 9px 5px 8px;transform:rotate(-4deg);width:38px;height:38px;margin:3px}
+.game .panel-heading .round-button{width:46px;height:46px;border-radius:50%;background:var(--hoe);color:var(--k);border:3px solid var(--k);box-shadow:2px 3px 0 var(--k)}
+.game .panel-body{background:var(--paper-grain),var(--do)}
+.game .panel .button{border-radius:9px 13px 10px 14px;border:2.5px solid var(--k);box-shadow:3px 3px 0 var(--k)}
+.game .panel .button.primary{background:var(--son);color:#fff8e6}
+.game .panel .button.primary:hover:not(:disabled){background:#982817}
+.game .panel .button.secondary{background:#fffaea;color:var(--k)}
+.game .panel .button.secondary:hover:not(:disabled){background:#fbe5ae}
+.game .panel .button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--k)}
+.game .panel .button:disabled{background:#e2d8c1;color:#5d5344;border-color:#8c806b;box-shadow:none}
+
+/* Làng em: the village itself is the menu. */
+.game .village-menu{--band:#b93420}
+.game .village-menu .panel-body{display:block;padding:0;background:#e6cf8e}
+.game .village-menu .village-summary{border-radius:0;border:0;border-bottom:3px solid var(--k);margin:0}
+.village-lane{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 14px 26px;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 620' preserveAspectRatio='none'%3E%3Cpath fill='%2390ab5a' d='M0 0h400v620H0z'/%3E%3Cpath fill='%237b9a49' d='M0 120q110-60 210 0t190-10v150q-100 60-200 0T0 280zM0 430q120-60 220 0t180-10v200H0z'/%3E%3Cpath fill='none' stroke='%232b211c' stroke-width='52' stroke-linecap='round' d='M200-20c0 90-110 70-110 160s220 70 220 170-220 80-220 170 110 80 110 170'/%3E%3Cpath fill='none' stroke='%23efd391' stroke-width='46' stroke-linecap='round' d='M200-20c0 90-110 70-110 160s220 70 220 170-220 80-220 170 110 80 110 170'/%3E%3C/svg%3E") center/100% 100%}
+.village-lane .village-spot{display:grid;justify-items:center;align-content:end;gap:0;border:0;background:none;padding:4px 2px 8px;min-height:128px;color:var(--k);text-align:center}
+.village-lane .village-spot:nth-child(even){transform:translateY(24px)}
+.village-spot .print{width:104px;height:92px;filter:drop-shadow(3px 4px 0 #2b211c55);transition:transform .16s}
+.village-spot:hover .print,.village-spot:focus-visible .print{transform:translateY(-5px) rotate(-2deg)}
+.village-spot strong{font-family:var(--round);font-size:1.06rem;line-height:1.1;background:var(--do);border:2.5px solid var(--k);border-radius:5px 9px 6px 10px;padding:5px 11px;margin-top:-5px;position:relative;box-shadow:2px 3px 0 var(--k)}
+.village-spot small{font-size:.8rem;font-weight:700;line-height:1.25;margin-top:7px;max-width:17ch;background:#f7ecd2e8;border-radius:5px;padding:2px 6px}
+@media(min-width:560px){.village-lane{grid-template-columns:repeat(4,1fr)}}
+
+/* Xây dựng: chalk lines on indigo cloth, paper plans held by pegs. */
+.game .carpenter{--band:#9a5a32}
+.game .carpenter .panel-body{background:linear-gradient(#ffffff17 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,#ffffff17 1px,transparent 1px) 0 0/22px 100%,#1c4b5c}
+.game .carpenter .filters{gap:8px 6px}
+.game .carpenter .filter{position:relative;border:2.5px solid var(--k);border-radius:4px 16px 16px 4px;background:#dca45f;color:var(--k);padding:.5rem 1.35rem .5rem .8rem;font-family:var(--round);box-shadow:2px 3px 0 #0008}
+.game .carpenter .filter::after{content:"";position:absolute;right:8px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--k)}
+.game .carpenter .filter.active{background:var(--hoe);box-shadow:0 0 0 3px #fff3cf;color:var(--k)}
+.game .carpenter .build-grid{gap:20px 12px;padding-top:12px}
+.game .carpenter .build-card{overflow:visible;position:relative;border:2.5px solid var(--k);border-radius:3px;background:var(--paper-grain),var(--do);box-shadow:4px 5px 0 #0c2a35}
+.game .carpenter .build-card:nth-child(4n+1){transform:rotate(-.7deg)}.game .carpenter .build-card:nth-child(4n+2){transform:rotate(.6deg)}.game .carpenter .build-card:nth-child(4n+3){transform:rotate(.4deg)}
+.game .carpenter .build-card::before{content:"";position:absolute;z-index:2;top:-13px;left:calc(50% - 7px);width:14px;height:25px;border:2.5px solid var(--k);border-radius:4px 4px 7px 7px;background:linear-gradient(90deg,#e9b13c 42%,#2b211c 42% 58%,#e9b13c 58%)}
+.game .carpenter .building-art{border-radius:0;border-bottom:2px dashed #b9743a;background:linear-gradient(#1f5a6b1f 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,#1f5a6b1f 1px,transparent 1px) 0 0/14px 100%,#fffaea}
+.game .carpenter .build-card strong{font-family:var(--round);font-size:1.1rem}
+.game .carpenter .build-card.locked{background:#d8cdb3}
+.game .carpenter .shift-status{border:2.5px solid var(--k);border-radius:3px;background:var(--do)}
+
+/* Luyện tập: a squared school notebook with a red margin. */
+.game .study-home{--band:#4d7a36}
+.game .study-home .panel-body{padding:14px 12px 16px 30px;background:linear-gradient(90deg,transparent 19px,#c33d27 19px 21px,transparent 21px),linear-gradient(#5b8fb52b 1px,transparent 1px) 0 0/100% 12px,linear-gradient(90deg,#5b8fb52b 1px,transparent 1px) 0 0/12px 100%,#fffdf3}
+.game .study-home .journal-subhead{font:800 1.22rem var(--round);color:#1d3f77}
+.game .study-home .study-routes{gap:10px}
+.game .study-home .study-route{display:grid;justify-items:center;gap:2px;padding:10px 5px;color:var(--k);border:0;border-radius:0;box-shadow:none;background:var(--ink-block);
+ --teeth:radial-gradient(circle at 50% 50%,transparent 3.4px,#000 3.8px) -6px -6px/12px 12px;-webkit-mask:var(--teeth),linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat;mask:var(--teeth),linear-gradient(#000 0 0) center/calc(100% - 11px) calc(100% - 11px) no-repeat}
+.game .study-home .study-route.math{--ink-block:#f3c65c}.game .study-home .study-route.vi{--ink-block:#a9cb82}.game .study-home .study-route.en{--ink-block:#9cc9d3}
+.study-route .print{width:min(100%,92px);height:auto}
+.game .study-home .study-route:hover{box-shadow:none;filter:brightness(1.05)}
+.game .study-home .fest-picks>button{border:2.5px solid var(--k);border-radius:3px;background:#fffaea;box-shadow:3px 3px 0 var(--k)}
+.game .study-home .fest-picks>button:nth-of-type(odd){transform:rotate(-.5deg)}.game .study-home .fest-picks>button:nth-of-type(even){transform:rotate(.45deg)}
+.game .study-home .hl-entry{border:2.5px solid var(--k);border-radius:3px;box-shadow:3px 3px 0 var(--k)}
+.game .study-home .fest-picks>.hl-entry{background:linear-gradient(105deg,#175061 35%,#10243c55),url(assets/hoi/night.webp) right 38%/cover}
+
+/* Sổ thị trưởng: notes pinned to a woven bamboo board. */
+.game .quest-board{--band:#8a4a26}
+.game .quest-board .panel-body{gap:20px;padding:18px 14px;background:repeating-linear-gradient(0deg,#7a4a1f3d 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,#fff0bd45 0 14px,#7a4a1f2e 14px 28px),#cf9d56}
+.game .quest-board .panel-body>*{position:relative;border:2.5px solid var(--k);border-radius:2px;box-shadow:4px 5px 0 #4d2c1299}
+.game .quest-board .panel-body>:not(.quest-feature){background:var(--paper-grain),var(--do)}
+.game .quest-board .panel-body>:nth-child(even){transform:rotate(.5deg)}.game .quest-board .panel-body>:nth-child(3n){transform:rotate(-.5deg)}
+.game .quest-board .panel-body>:not(.quest-feature)::before{content:"";position:absolute;z-index:3;top:-10px;left:50%;width:18px;height:18px;border-radius:50%;border:2.5px solid var(--k);background:radial-gradient(circle at 35% 30%,#ffb39c 0 3px,#b93420 4px)}
+.game .quest-board .panel-body>*{overflow:visible}
+.game .quest-board .panel-body>.quest-feature{overflow:hidden}
+.game .quest-board .quest-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:9px}
+.game .quest-board .quest-link{border:2.5px solid var(--k);border-radius:14px 4px 4px 14px;background:#e3b06c;color:var(--k);font-family:var(--round);box-shadow:2px 3px 0 #2b211c99;padding-left:26px;position:relative}
+.game .quest-board .quest-link::before{content:"";position:absolute;left:9px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#fff0c4;border:2.5px solid var(--k)}
+.game .quest-board .quest-link:hover{background:#f0c883}
+.game .quest-board .quest-link .icon{color:var(--k);background:none}
+
+/* Bản đồ: three worlds on the rings of a bronze drum. */
+.game .map-panel{--band:#232c5c}
+.game .map-panel .panel-body{background:radial-gradient(#fff 0 1px,transparent 1.5px) 0 0/37px 41px,radial-gradient(#f5d58a 0 1.2px,transparent 1.8px) 17px 23px/61px 53px,#171d42;color:#fff2d2}
+.drum-stage{position:relative;overflow:hidden;margin:0 -4px 16px;display:grid;gap:10px}
+.drum-stage .drum{position:absolute;width:min(720px,170%);left:50%;top:50%;transform:translate(-50%,-50%);opacity:.72}
+.game .map-panel .planet-stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none;border:0;padding:8px 0;margin:0;box-shadow:none}
+.game .map-panel .planet-card>*{grid-area:auto;margin-inline:auto;justify-self:center}
+.game .map-panel .planet-card{display:grid;grid-template:none;grid-auto-flow:row;justify-items:center;align-content:start;gap:3px;text-align:center;background:none;border:0;padding:6px;color:#fff2d2}
+.game .map-panel .planet-card:first-child{grid-column:1/-1}
+.game .map-panel .planet-card .sphere{width:92px;box-shadow:0 0 0 3px var(--k),0 0 0 6px #e9b13c,inset -14px -14px 22px #1a1c3a88}
+.game .map-panel .planet-card:first-child .sphere{width:124px}
+.game .map-panel .planet-card h3{font-size:1.2rem;margin-top:8px;text-shadow:0 2px 0 #171d42,0 0 6px #171d42;color:#ffe09a}
+.game .map-panel .planet-card p{font-size:.88rem;max-width:22ch;background:#171d42d9;border-radius:6px;padding:2px 7px;color:#fff2d2}
+.game .map-panel .planet-card :is(.tag,.lock-label){white-space:nowrap;width:max-content;max-width:none}
+.game .map-panel .planet-card .lock-label{background:#171d42;color:#ffe09a;border:2px solid #d9a548;border-radius:6px;padding:4px 9px}
+.game .map-panel .meet-link,.game .map-panel .expansion{color:var(--k);background:var(--paper-grain),var(--do);border:2.5px solid var(--k);border-radius:4px 12px 5px 14px;box-shadow:0 0 0 2px #d9a548}
+@media(min-width:620px){.game .map-panel .planet-stage{grid-template-columns:repeat(3,1fr);align-items:center}.game .map-panel .planet-card:first-child{grid-column:auto}}
+
+/* Sạp hàng */
+.game .stall-page{--band:#1f5a6b}
+.game .stall-page .panel-body{padding:0 0 16px}
+.stall-pic{display:block;width:100%;height:auto;border-bottom:3px solid var(--k);background:#7d9a55}
+.jars{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:-18px 10px 6px;position:relative}
+.jar{display:grid;justify-items:center;line-height:1.15}.jar svg{width:78px;height:80px;filter:drop-shadow(2px 3px 0 #2b211c55)}
+.jar strong{font-family:var(--round);font-size:1.02rem}.xu{white-space:nowrap;color:#7c3a0c;font-variant-numeric:tabular-nums}
+.stall-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:3px solid var(--k);padding:6px 8px 0}
+.stall-tab{border:2.5px solid var(--k);border-bottom:0;border-radius:10px 10px 0 0;background:#e6cf9b;color:var(--k);min-height:46px;padding:4px 2px;font:800 .9rem/1.1 var(--round)}
+.stall-tab+.stall-tab{margin-left:-2.5px}.stall-tab[aria-pressed=true]{background:var(--son);color:#fff8e6}
+.stall-body{display:grid;gap:12px;padding:14px 12px 0}.stall-body h3{font:800 1.14rem/1.2 var(--round)}.stall-body p{font-size:.95rem;line-height:1.45}
+.stall-body .actions{justify-content:flex-start;margin-top:.6rem}
+.sky-odds>div{display:flex;gap:4px;margin:8px 0}.sky-odds i{flex:1;max-width:34px;aspect-ratio:1;border:2.5px solid var(--k);border-radius:50%;background:var(--hoe)}.sky-odds .rain{border-radius:0 60% 60% 60%;transform:rotate(45deg) scale(.86);background:#5aa0b8}
+.ware-row{display:grid;grid-template-columns:52px 1fr auto;gap:6px 10px;align-items:center;border-top:2px dashed #b9743a;padding-top:10px}
+.ware{width:52px;height:52px}.ware.small{width:28px;height:28px;vertical-align:middle;margin-right:5px}
+.ware-row strong,.goal-row strong{font:800 1.05rem/1.15 var(--round)}.ware-row small,.goal-row small{display:block;font-size:.86rem;font-weight:700;color:#6d3b17;line-height:1.3}
+.ware-row p{font-size:.86rem;line-height:1.35}
+.step-count{display:flex;align-items:center;gap:3px}.step-count output{min-width:28px;text-align:center;font:800 1.25rem var(--round)}
+.round-step{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--k);background:var(--hoe);font:800 1.4rem/1 var(--round);color:var(--k);padding:0}.round-step:disabled{background:#e2d8c1;color:#8c806b;border-color:#8c806b}
+.price-tags{grid-column:1/-1;display:flex;gap:7px}.price-tag{flex:1;min-height:46px;border:2.5px solid var(--k);border-radius:5px 14px 14px 5px;background:#fffaea;color:var(--k);font:800 1rem/1.1 var(--round);padding:4px 10px}
+.price-tag small{display:block;font:700 .78rem/1.1 system-ui,sans-serif;color:inherit}.price-tag[aria-pressed=true]{background:var(--cham);color:#fff8e6}.price-tag:disabled{color:#6d6352;border-color:#8c806b;background:#e2d8c1}
+.till{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;border:2.5px solid var(--k);background:#fffaea;padding:9px 12px;font-weight:700}.till.over{background:#f6c9b4}
+.game .panel .wide-button{width:100%;min-height:52px;font-size:1.1rem}
+.stall-note{color:var(--k);border-left:5px solid var(--hoe);background:#fff6d9;padding:7px 10px;font-weight:650}.stall-note.bad{border-color:var(--son);background:#fbe0d3}.stall-note.ok{border-color:var(--la);background:#e7efcf}
+.loan summary{min-height:44px;align-content:center;font-weight:750;cursor:pointer}
+.scroll-note{border:2.5px solid var(--k);background:#fbe5ae;padding:12px 14px;border-radius:3px 12px 4px 12px;box-shadow:3px 3px 0 var(--k)}
+.ledger{display:grid;gap:11px}.ledger table{width:100%;border-collapse:collapse;font-weight:650;font-size:.93rem}.ledger th,.ledger td{text-align:left;padding:5px 3px;border-bottom:1.5px solid #c9a56b}.ledger tbody tr{animation:ledger .35s calc(var(--i)*.28s) both}
+@keyframes ledger{from{opacity:0;transform:translateX(-14px)}}
+.ledger .stall-sum{font-weight:750;font-size:1.05rem}.ledger .stall-sum input{width:92px;min-height:48px;font:800 1.3rem var(--round);text-align:center;border:2.5px solid var(--k);border-radius:4px;background:#fff}
+.split-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:750;border-bottom:2px dashed #b9743a;padding-bottom:8px}
+.gain-bars{display:flex;align-items:flex-end;gap:6px;border-bottom:2.5px solid var(--k);min-height:78px}.gain-bars>div{flex:1;max-width:46px;display:grid;justify-items:center;font-size:.84rem}.gain-bars i{width:100%;background:var(--la);border:2px solid var(--k);border-bottom:0}.gain-bars .down{background:var(--son)}
+.goal-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:2.5px solid var(--k);background:#fffaea;padding:10px 12px;border-radius:3px 12px 4px 12px}.goal-row>div:first-child{flex:1;min-width:0}.goal-row.got{background:#e7efcf}.goal-row{flex-wrap:wrap}.goal-row>div:first-child{flex:1 1 150px}.goal-row .price-tags{flex:none}.goal-row .price-tag{min-width:74px;white-space:nowrap}.goal-row .button{flex:none}
+.saving-bar{height:14px;border:2.5px solid var(--k);background:#fff;margin:6px 0}.saving-bar i{display:block;height:100%;background:var(--cham)}
+.money-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:9px}.money-notes article{border:2.5px dashed #a08a66;padding:9px;color:#665a48}.money-notes .got{border:2.5px solid var(--k);background:#fffaea;color:var(--k);position:relative}.money-notes .got strong{color:#9c2a18}.money-notes strong{font-family:var(--round)}
+@media(min-width:380px){.money-notes{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}}
+
+/* Phụ một tay */
+.game .panel .help-hand{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left;width:100%;background:var(--hoe);color:var(--k)}
+.help-hand .bench{width:120px;flex:none;border:2px solid var(--k)}.help-hand small{display:block;font:650 .86rem/1.3 system-ui,sans-serif}
+.help-prize{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:750;margin:.4rem 0}
+.bench .pop{animation:bench-pop .5s both}@keyframes bench-pop{40%{transform:scale(1.18)}}
+.st.help[open]{--top:#a5502b;--deep:#3d2a1f;--card:#fbf1d8;--line:#2b211c}
+@media(prefers-reduced-motion:reduce){.ledger tbody tr,.bench .pop{animation:none}.village-spot .print{transition:none}}

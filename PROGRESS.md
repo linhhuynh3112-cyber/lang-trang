@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="lang-co-nghe-98"></a>
+## 28/12 · Mục 98 · [Làng có nghề, có nét](docs/98/README.md) · 1.3.0
+
+Nhánh `claude/kien-truc` từ ae9ba45. Mô hình riêng cho từng loại công trình, thời kỳ và hành tinh. Giao diện tranh khắc gỗ. Phụ việc với cư dân. Sạp hàng tập quản lí tiền. 550/550. Hai trường lưu mới `helps`, `stall` và phần thưởng phụ việc cần duyệt riêng, xem phiếu. Chưa thử máy thật hoặc quan sát trẻ.
+
 <a id="lang-co-viec-97"></a>
 ## 28/12 · Mục 97 · [Làng có việc](docs/97/README.md) · 1.2.0
 
