@@ -9,7 +9,7 @@ export const edge=4,longest=12;
 // Later belts start with the rope a little on the frog's side.
 export const newDuel=(level,turn)=>({level,turn,pos:-Math.min(2,Math.floor(level/2)),round:0,debts:[],used:[],log:[]});
 const weight={choice:1,cut:2,multi:2,balance:2,input:3,colour:3,chart:3,sort:4,order:4};
-export const hardness=s=>(weight[s.type]||1)+((s.items||s.options||[]).length>4?1:0);
+export const hardness=s=>(weight[s.type]||1)+(s.hard?2:0)+((s.items||s.options||[]).length>4?1:0);
 export const debtDue=d=>d.debts.find(x=>x.at<=d.round)||null;
 // Two seeds never meet: the round and the bet are part of the number.
 export function question(game,won,d,bold){

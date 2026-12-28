@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hoi-keo-co-110"></a>
+## 28/12 · Mục 110 · [Hội kéo co](docs/110/README.md) · 2.5.0
+
+Nhánh `claude/hoi-keo-co`. Kéo co cho cả 40 trò, 200 khăn, câu hỏi đúng kỹ năng từng trò. Sửa lỗi mất khăn khi ghép tệp lưu. 597/597. Chưa có trẻ chơi thử.
+
 <a id="tranh-muc-109"></a>
 ## 28/12 · Mục 109 · [Tranh mực trọn bộ](docs/109/README.md) · 2.4.0
 

@@ -7,6 +7,10 @@ import {blank,judge,solution} from '../dist/station-rules.js';
 import {bakery,stall,census} from '../dist/st-math.js';
 import {train4} from '../dist/st-vi.js';
 import {nature} from '../dist/st-khoa.js';
+import {court,lessons,beltsOf} from '../dist/fest-courts.js';
+import {joinStation} from '../dist/game-progress.js';
+import {games} from '../dist/fest-list.js';
+import {SKILLS} from '../dist/questions.js';
 import {craft} from '../dist/st-cong.js';
 import {journey} from '../dist/st-sudia.js';
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};};
@@ -47,4 +51,17 @@ test('bảy trạm đủ câu khác nhau cho trọn ván, câu nào cũng chấm
   for(let k=0;k<longest;k++){const q=question(g,turn%2?[0,1]:[],d,k%2===0);assert.ok(q,g.id+' hết câu ở lượt '+k);assert.ok(!ids.has(q.id));ids.add(q.id);d.used.push(q.id);d.round++;
    assert.ok(judge(q.s,solution(q.s)).ok,g.id);assert.ok(!judge(q.s,blank(q.s)).ok||q.s.type==='cut',g.id);}
  }
+});
+test('cả bốn mươi trò đều có sân kéo co, đúng môn, đủ câu cho trọn ván',()=>{
+ for(const g of games){
+  const c=court(g.id);assert.ok(c.only&&c.title===g.name,g.id);
+  for(const k of lessons[g.id]||[])assert.ok(SKILLS[g.subject].some(s=>s.id===k),g.id+' '+k);
+  for(let turn=0;turn<5;turn++){const d=newDuel(turn,turn);
+   for(let k=0;k<longest;k++){const bold=k%2===1,q=question(c,c.known||[],d,bold);assert.ok(q,g.id+' hết câu');assert.ok(judge(q.s,solution(q.s)).ok,g.id);
+    if(c.known)assert.equal(bold,q.stage>1,g.id);d.used.push(q.id);d.round++;}}
+ }
+});
+test('ghép tệp lưu từ máy khác giữ khăn cao hơn',()=>{
+ const a=JSON.stringify({won:[0],duel:{belt:1,turn:9}}),b=JSON.stringify({won:[1],duel:{belt:3,turn:2}});
+ assert.deepEqual(JSON.parse(joinStation(a,b)).duel,{belt:3,turn:9});assert.equal(JSON.parse(joinStation('{"won":[0]}','{"won":[1]}')).duel,undefined);
 });

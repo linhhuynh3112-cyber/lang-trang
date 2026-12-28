@@ -87,7 +87,7 @@ export function openStation(game,audio,done=()=>{}){
   audio.feedback('tung2');draw('h2');
  }
  function bet(kind){
-  const d=run.duel,debt=kind==='debt'?debtDue(d):null,q=debt?.q||question(game,saved.won,d,kind==='bold');
+  const d=run.duel,debt=kind==='debt'?debtDue(d):null,q=debt?.q||question(game,known(),d,kind==='bold');
   if(!q){view='bet';draw('h2');return;}
   Object.assign(run,{q,bet:kind,steps:[q.s],at:0,first:[],tries:0,hints:0,helped:false,right:false,bad:null,note:'',tone:'',script:false,model:false,value:blank(q.s)});held=null;
   view='play';if(debt)frog('co-no-0');else frogSays='';draw('h2');autoplay();
@@ -116,10 +116,10 @@ export function openStation(game,audio,done=()=>{}){
    ${frogSays&&!small?`<p class="kc-say">${esc(frogSays)}</p>`:''}</div>`;
  }
  function betView(){
-  const d=run.duel,debt=debtDue(d),fresh=game.stages.length-saved.won.length;
+  const d=run.duel,debt=debtDue(d),fresh=game.stages.length-known().length;
   return `<div class="st-body kc">${arena()}<h2 tabindex="-1">${d.round?mood==='up'?'Dây nhích về phía em '+run.step+' bước!':'Trạng Cóc kéo '+-run.step+' bước.':'Kéo đủ '+edge+' bước là thắng'}</h2><p class="st-note">Lượt ${d.round+1}. Em chọn câu nào?</p>
    <div class="kc-bets">${debt?btn('bet-debt',`<strong>Trả nợ</strong><span>Câu em vừa lỡ. Đúng thì được 2 bước</span>`,'class="kc-bet debt"'):''}
-   ${btn('bet-safe',`<strong>Chắc tay</strong><span>${saved.won.length?'Phần em đã có sao':'Câu ngắn'}. Đúng được 1 bước</span>`,'class="kc-bet"')}
+   ${btn('bet-safe',`<strong>Chắc tay</strong><span>${game.known?'Phần quen thuộc':saved.won.length?'Phần em đã có sao':'Câu ngắn'}. Đúng được 1 bước</span>`,'class="kc-bet"')}
    ${btn('bet-bold',`<strong>Liều một phen</strong><span>${fresh?'Phần mới, câu khó hơn':'Câu khó hơn'}. Đúng được 2 bước${d.level>2?', sai mất 2 bước':''}</span>`,'class="kc-bet bold"')}</div></div>`;
  }
  function duelEnd(){
@@ -127,10 +127,11 @@ export function openStation(game,audio,done=()=>{}){
   return `<div class="st-body kc st-end">${arena()}<h2 tabindex="-1">${won?run.rise?'Em được '+name+'!':'Em lại thắng Trạng Cóc!':'Trạng Cóc thắng lượt này'}</h2>
    <p>Đúng ngay ${d.log.filter(Boolean).length}/${d.log.length} câu.${won&&saved.duel.belt<belts.length?' Lần sau Trạng Cóc kéo khỏe hơn, khăn tiếp theo là '+belts[saved.duel.belt]+'.':won?'':' Khăn em có vẫn giữ nguyên.'}</p>${beltRow()}
    ${run.missed.length?`<details><summary>Xem lại ${run.missed.length} câu</summary>${run.missed.map(s=>`<div class="st-review"><strong>${pretty(s.prompt)}</strong><p>${pretty(answerText(s))}</p><small>${pretty(s.explain||'')}</small></div>`).join('')}</details>`:''}</div>
-   <footer><div>${btn('home','Chọn phần khác','class="soft"')}${btn('duel','Đấu lượt mới','class="st-go"')}</div></footer>`;
+   <footer><div>${btn('home',game.only?'Chọn sân khác':'Chọn phần khác','class="soft"')}${btn('duel','Đấu lượt mới','class="st-go"')}</div></footer>`;
  }
  const beltRow=()=>`<div class="kc-belts" role="img" aria-label="Em có ${saved.duel.belt}/${belts.length} khăn">${belts.map((_,i)=>`<i class="${i<saved.duel.belt?'on':''}" style="--c:${beltInks[i]}"></i>`).join('')}</div>`;
- const canDuel=!game.direct&&!english;
+ const canDuel=!game.direct&&(!english||game.only);
+ const known=()=>game.known||saved.won;
  function quiet(){frogTalk++;audio.hush?.();hush();audio.duck?.(false);mic?.drop();mic=null;playing=-1;}
  // Heard before touching anything: only right after the child's own tap.
  function autoplay(){const mine=step();if(mine.say)setTimeout(()=>{if(el.open&&view==='play'&&step()===mine&&!run.right)speak(mine.say);},380);}
@@ -223,8 +224,8 @@ export function openStation(game,audio,done=()=>{}){
  }
  function draw(focus){
   const keep=el.querySelector('.st-body')?.scrollTop||0;
-  el.innerHTML=withPictures(`${motes(8)}<header>${btn(view==='home'?'exit':'home',view==='home'?icon('close'):game.direct?'‹ Để sau':'‹ Các phần',view==='home'?'class="fair-round" aria-label="Đóng"':'')}
-   <span class="st-title">${view==='home'?'':esc(run.duel?'Kéo co':run.exam?.name||game.stages[run.stage].name)}</span>${soundButton(audio)}</header>${view==='home'?home():view==='play'?play():view==='bet'?betView():view==='duel-end'?duelEnd():result()}`);
+  el.innerHTML=withPictures(`${motes(8)}<header>${btn(view==='home'?'exit':'home',view==='home'?icon('close'):game.direct?'‹ Để sau':game.only?'‹ Các sân':'‹ Các phần',view==='home'?'class="fair-round" aria-label="Đóng"':'')}
+   <span class="st-title">${view==='home'?'':esc(run.duel?(game.only?game.title:'Kéo co'):run.exam?.name||game.stages[run.stage].name)}</span>${soundButton(audio)}</header>${view==='home'?home():view==='play'?play():view==='bet'?betView():view==='duel-end'?duelEnd():result()}`);
   const target=focus&&el.querySelector(typeof focus==='string'&&focus[0]==='='?`[data-st="${focus.slice(1)}"]`:focus);
   if(target){target.focus({preventScroll:true});}
   const body=el.querySelector('.st-body');
@@ -275,7 +276,7 @@ export function openStation(game,audio,done=()=>{}){
   if(run?.duel&&view!=='play'&&act==='again')return;
   switch(act){
    case 'exit':el.close();return;
-   case 'home':if(game.direct){store();el.close();return;}quiet();if(view==='play')store();view='home';draw('h2');return;
+   case 'home':if(game.only){el.close();return;}if(game.direct){store();el.close();return;}quiet();if(view==='play')store();view='home';draw('h2');return;
    case 'stage':start(arg);return;
    case 'exam':start('e'+arg);return;
    case 'again':start(stageKey());return;
@@ -333,7 +334,7 @@ export function openStation(game,audio,done=()=>{}){
  el.oninput=e=>{if(e.target.matches('[data-st-input]')){run.value=e.target.value;run.sure=false;store();}};
  el.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input[data-st-input]')){e.preventDefault();check();}};
  el.onclose=()=>{quiet();el.remove();audio.sync();done();};
- el.showModal();if(game.direct)start('0');else draw('h2');
+ el.showModal();if(game.only)startDuel();else if(game.direct)start('0');else draw('h2');
  return el;
 }
 function answerText(s){

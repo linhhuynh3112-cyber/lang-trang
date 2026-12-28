@@ -32,7 +32,7 @@ export function joinStation(mine,theirs){
  if(!a||!b)return a||!b?mine:theirs;
  const most=(x,y)=>{const out={...plain(x)?x:{}};for(const [k,n] of Object.entries(plain(y)?y:{}))out[k]=Math.max(Number(out[k])||0,Number(n)||0);return out;};
  const list=x=>Array.isArray(x)?x:[];
- return JSON.stringify({...a,won:[...new Set([...list(a.won),...list(b.won)])],turns:most(a.turns,b.turns),best:most(a.best,b.best)});
+ return JSON.stringify({...a,won:[...new Set([...list(a.won),...list(b.won)])],turns:most(a.turns,b.turns),best:most(a.best,b.best),...(a.duel||b.duel?{duel:most(a.duel,b.duel)}:{})});
 }
 // The notebook keeps the page open here and a stamp earned on either device.
 function joinPage(mine,theirs){
