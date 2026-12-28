@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="ngay-vui-102"></a>
+## 28/12 · Mục 102 · [Ngày vui của làng](docs/102/README.md) · 1.7.0
+
+Nhánh `claude/man-hinh-game` nối tiếp `claude/cam-giac-cham` (#194). Khay xây dựng dưới bản đồ, màn ăn mừng cho trứng nở, Ba sừng lớn, đỗ thi, thời kỳ mới, pháo giấy khi xây xong. Bảng hỏi, danh sách, công tắc và hình nút của game thay cho của trình duyệt. 569/569, `play-smoke` ở năm khổ. Bản lưu và phần thưởng không đổi. Chưa thử máy thật.
+
 <a id="cam-giac-cham-101"></a>
 ## 28/12 · Mục 101 · [Chạm là có đáp lại](docs/101/README.md) · 1.6.0
 

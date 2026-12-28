@@ -17,7 +17,8 @@ const key='lang-ba-hanh-tinh-save-v1',act=a=>p.locator('[data-act="'+a+'"]:visib
 const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
 const open=async()=>{await act('settings').tap();await act('saves').tap();await p.locator('.save-list h3').first().waitFor()};
 const close=async()=>{await op('close').click();await p.keyboard.press('Escape');};
-p.on('dialog',d=>d.accept());
+p.on('dialog',d=>{throw Error('hộp trình duyệt '+d.message());});
+await p.addLocatorHandler(p.locator('dialog.ask'),()=>p.locator('dialog.ask [data-ask=yes]').click());
 try{
  if(scenario==='restore'){
  await act('step').first().tap();await p.locator('button[data-act=step][data-value="2"]').tap();await act('start').tap();

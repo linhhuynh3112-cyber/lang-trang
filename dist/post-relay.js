@@ -12,7 +12,7 @@ export function startRelay(root,sound){
  function intro(){
   root.innerHTML=`<div class="post-title">${swallow}<h2 tabindex="-1">Bay tiếp sức</h2>
   <p>Đọc tám lời nhắn. Đưa Én sang làn đúng rồi bấm Giao thư. Thử lại nếu lỡ đường.</p>
-  <label><input type="checkbox"> Gió đưa đi sau 10 giây</label>
+  <label class="relay"><input type="checkbox"> Gió đưa đi sau 10 giây</label>
   ${btn('go','Cất cánh')}</div>`;focus('h2');
  }
  function steer(j){

@@ -80,7 +80,7 @@ export function openStation(game,audio,done=()=>{}){
    ${english&&!canVoice()?'<p class="st-note">Máy này không có giọng đọc tiếng Anh. Phần nghe sẽ hiện lời để người lớn đọc cho em.</p>':''}
    ${groups.map((g,k)=>`<section>${g.name?`<h3>${esc(g.name)} <span>${game.token||'★'} ${game.stages.filter((_,i)=>i>=g.from&&i<g.to&&won.has(i)).length}/${g.to-g.from}</span></h3>`:''}
     <div class="st-stages">${game.stages.slice(g.from,g.to).map((s,i)=>card(s,i+g.from)).join('')}</div>
-    ${game.exams?.[k]?btn('exam-'+k,`<span>⏱️ ${esc(game.exams[k].name)}<small>Làm liền mạch, xem kết quả ở cuối</small></span>${saved.best['e'+k]?'<b>'+'🛡️'.repeat(saved.best['e'+k])+'</b>':''}`,'class="st-exam"'):''}</section>`).join('')}
+    ${game.exams?.[k]?btn('exam-'+k,`<span>${icon('clock')} ${esc(game.exams[k].name)}<small>Làm liền mạch, xem kết quả ở cuối</small></span>${saved.best['e'+k]?'<b>'+icon('shield').repeat(saved.best['e'+k])+'</b>':''}`,'class="st-exam"'):''}</section>`).join('')}
    ${game.foot?`<p class="st-foot">${game.foot}</p>`:''}</div>`;
  }
  function sceneView(sc,mode){
@@ -113,12 +113,12 @@ export function openStation(game,audio,done=()=>{}){
     const h=v.map(n=>Math.round(n/s.max*100));
     return `<div class="st-chart">${v.map((n,i)=>`<div class="${bad.includes(i)?'bad':''}">${btn('up-'+i,'＋',`aria-label="Tăng cột ${esc(s.labels[i])}" ${off}`)}<div class="st-col"><i style="height:${h[i]}%"></i><b>${n}</b></div>${btn('down-'+i,'－',`aria-label="Giảm cột ${esc(s.labels[i])}" ${off}`)}<span>${esc(s.labels[i])}</span></div>`).join('')}</div>`;
    }
-   case 'cut':return `<div class="st-bars">${s.bars.map(([a,b],i)=>{const k=v[i]/b;return `<div><strong>${pretty(a*k+'/'+v[i])}</strong><div class="st-bar b${i}" role="img" aria-label="${a*k} trên ${v[i]} phần">${Array.from({length:v[i]},(_,j)=>`<i class="${j<a*k?'on':''}"></i>`).join('')}</div>${btn('less-'+i,'－',`aria-label="Chia thanh ${i+1} thành ít phần hơn" ${off}`)}${btn('more-'+i,'✂️',`aria-label="Cắt nhỏ thanh ${i+1}" ${off}`)}</div>`;}).join('')}</div>`;
+   case 'cut':return `<div class="st-bars">${s.bars.map(([a,b],i)=>{const k=v[i]/b;return `<div><strong>${pretty(a*k+'/'+v[i])}</strong><div class="st-bar b${i}" role="img" aria-label="${a*k} trên ${v[i]} phần">${Array.from({length:v[i]},(_,j)=>`<i class="${j<a*k?'on':''}"></i>`).join('')}</div>${btn('less-'+i,'－',`aria-label="Chia thanh ${i+1} thành ít phần hơn" ${off}`)}${btn('more-'+i,icon('scissors'),`aria-label="Cắt nhỏ thanh ${i+1}" ${off}`)}</div>`;}).join('')}</div>`;
    case 'balance':return `<div class="st-fly">${s.draw(v)}</div><div class="st-pads">${btn('wind-3','◀ Bớt đất nặn cánh phải',off)}${btn('wind-1','Bớt đất nặn cánh trái ▶',off)}${btn('wind-0','▲ Uốn cánh ra trước',off)}${btn('wind-2','▼ Uốn cánh về sau',off)}</div>`;
    case 'speak':{
     const can=!!recorder();
     return `<div class="st-talk">${s.cues?`<ul>${s.cues.map(c=>'<li>'+esc(c)+'</li>').join('')}</ul>`:''}
-     <div class="st-pads">${can?btn('rec',mic?.live?'⏹️ Dừng':'🎙️ Thu giọng em',off):''}${run.clip?btn('replay','▶️ Nghe lại giọng em'):''}${btn('model','💬 Câu mẫu')}</div>
+     <div class="st-pads">${can?btn('rec',mic?.live?icon('stop')+' Dừng':icon('mic')+' Thu giọng em',off):''}${run.clip?btn('replay',icon('play')+' Nghe lại giọng em'):''}${btn('model',icon('chat')+' Câu mẫu')}</div>
      ${run.model?`<div class="st-model" lang="en">${s.model.map(m=>'<p>'+esc(m)+'</p>').join('')}</div>`:''}${run.micNote?`<p class="st-note">${run.micNote}</p>`:''}
      ${run.right?'':btn('said','Em nói xong rồi','class="st-go"')}</div>`;
    }
@@ -127,7 +127,7 @@ export function openStation(game,audio,done=()=>{}){
  function play(){
   const s=step(),total=run.steps.length,exam=!!run.exam;
   const showScript=s.say&&(run.script||run.right&&!exam||exam&&!englishVoices().length);
-  const listen=s.say?`<div class="st-listen"><div>${btn('listen','🔊 Nghe')}${btn('slow','🐢 Nghe chậm')}${exam||showScript?'':btn('script','📄 Xem lời')}</div>
+  const listen=s.say?`<div class="st-listen"><div>${btn('listen',icon('sound')+' Nghe')}${btn('slow',icon('turtle')+' Nghe chậm')}${exam||showScript?'':btn('script',icon('page')+' Xem lời')}</div>
    ${showScript?`<div class="st-script" lang="en">${s.say.map(([w,t])=>`<p><b>${esc(w)}</b> ${esc(t)}</p>`).join('')}</div>`:''}</div>`:'';
   return `<div class="st-body"><div class="st-dots" role="img" aria-label="Bước ${run.at+1} trên ${total}">${run.steps.map((_,i)=>`<i class="${i<run.at?(exam?'gone':run.first[i]?'ok':'again'):i===run.at?'now':''}"></i>`).join('')}</div>
    <div class="st-ask">${s.part?`<small>${esc(s.part)}</small>`:''}<h2 tabindex="-1">${pretty(s.prompt)}</h2>${s.vi?`<p>${esc(s.vi)}</p>`:''}</div>
@@ -136,13 +136,13 @@ export function openStation(game,audio,done=()=>{}){
    ${s.table?`<table class="st-table"><tbody>${s.table.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+esc(c)+'</td>':'<th scope="row">'+esc(c)+'</th>').join('')+'</tr>').join('')}</tbody></table>`:''}
    <div class="st-board">${board(s)}</div></div>
    <footer><p role="status" tabindex="-1" class="${run.tone||''}">${run.note||''}</p><div>${run.right?btn('next',run.at+1<total?'Tiếp tục':game.direct?(game.end||'Xong việc!'):'Xem kết quả','class="st-go"'):
-    exam?btn('check','Chốt câu này','class="st-go"'):`${btn('help',run.tries>2?'🔎 Xem cách làm':'💡 Gợi ý','class="soft"')}${s.type==='speak'?'':btn('check','Kiểm tra','class="st-go"')}`}</div></footer>`;
+    exam?btn('check','Chốt câu này','class="st-go"'):`${btn('help',run.tries>2?icon('search')+' Xem cách làm':icon('bulb')+' Gợi ý','class="soft"')}${s.type==='speak'?'':btn('check','Kiểm tra','class="st-go"')}`}</div></footer>`;
  }
  function result(){
   const exam=run.exam,all=run.steps.map((s,i)=>marked(s)?run.first[i]:null).filter(x=>x!==null),right=all.filter(Boolean).length;
   const n=shields(run.steps,run.first),won=!exam&&passed(run.steps,run.first);
   const missed=run.steps.map((s,i)=>[s,i]).filter(([s,i])=>marked(s)&&!run.first[i]);
-  return `<div class="st-body st-end"><div class="st-medal${won||exam?'':' dim'}" aria-hidden="true">${exam?'🛡️'.repeat(n):won?(game.token||'⭐'):'🌱'}</div>
+  return `<div class="st-body st-end"><div class="st-medal${won||exam?'':' dim'}" aria-hidden="true">${exam?icon('shield').repeat(n):won?(game.token||icon('star')):icon('sprout')}</div>
    <h2 tabindex="-1">${exam?`${n}/5 khiên luyện tập`:won?(run.isNew?'Em có thêm một '+(game.tokenName||'sao')+'!':'Vẫn vững vàng!'):'Sắp được rồi!'}</h2>
    <p>${all.length?`Đúng ngay lần đầu ${right}/${all.length} câu.`:'Em đã luyện nói đủ các phần.'} ${!won&&!exam?'Đúng ngay 7 trên 10 câu là nhận '+(game.tokenName||'sao')+'.':''}</p>
    ${exam?'<p class="st-note">Đây là khiên luyện tập trong trò chơi. Kết quả thi thật do Cambridge chấm.</p>':''}
