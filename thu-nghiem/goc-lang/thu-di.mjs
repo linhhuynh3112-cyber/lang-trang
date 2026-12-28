@@ -14,9 +14,15 @@ for(const [w,h] of [[390,844],[768,1024]]){const p=await b.newPage({viewport:{wi
   // Cross the bridge, climb into the communal house, pass the gate.
   const walk=(from,yaw,n)=>{L.set({at:from,yaw});dispatchEvent(new KeyboardEvent('keydown',{key:'w'}));run(n);dispatchEvent(new KeyboardEvent('keyup',{key:'w'}));return [...pos(),L.hero.position.y].map(x=>+x.toFixed(1));};
   o.bridge=walk([-6,4],Math.PI/2,110);o.house=walk([3,-6],0,55);o.gate=walk([2.6,18],Math.PI,50);
-  L.set({at:[-3.2,6.6]});run(3);o.talk=!document.querySelector('#gap').hidden;document.querySelector('#gap').click();o.said=document.querySelector('#noi p').textContent;L.r.render=real;L.frame(performance.now(),.03);return o;});
+  L.set({at:[-1.4,-.6]});run(3);o.talk=!document.querySelector('#gap').hidden;document.querySelector('#gap').click();o.said=document.querySelector('#noi p').textContent;
+  // One full turn of the game, by touch only.
+  const tapAt=(x,y)=>{ev('pointerdown',x,y,v);ev('pointerup',x,y,v);run(2);},see=m=>{L.cam.updateMatrixWorld();const p=m.getWorldPosition(m.position.clone()).project(L.cam);return [(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight];},$=s=>document.querySelector(s),blocks=()=>{const l=[];L.scene.traverse(m=>{if(m.userData.i!==undefined&&m.userData.pop!==undefined)l.push(m);});return l;};
+  o.off=[];const learn=(name,right)=>{const f=L.folk.find(f=>f.name===name);L.set({at:[f.g.position.x+.9,f.g.position.z+.9]});run(3);$('#gap').click();for(const r of right){run(70);const b=blocks(),top=$('#hoc').getBoundingClientRect().top,bar=$('#vi').getBoundingClientRect().bottom;for(const m of b){const [x,y]=see(m);if(x<30||x>innerWidth-30||y<bar||y>top-15)o.off.push([name,Math.round(x),Math.round(y)]);}
+   if(Array.isArray(r)){for(const i of r)tapAt(...see(b[i]));$('#xong').click();}else{tapAt(...see(b[(r+1)%3]));o.hint=$('#hoc output').className;tapAt(...see(b[r]));}if($('#tiep').hidden)throw Error(name+' chưa nhận câu đúng: '+$('#hoc output').textContent);$('#tiep').click();}};
+  learn('Mầm',[[0,1,2,3,4],1]);learn('Bà Thu',[0,0]);learn('Anna',[1,1]);o.own=[...L.game.own];o.quest=$('#viec').textContent;$('#xay').click();$('[data-id=school]').click();run(40);$('#datxuong').click();run(200);o.after=[...L.game.own];o.built=L.game.built.length;o.end=$('#viec').textContent;o.mode=L.game.mode;
+  $('#tinhnang').click();o.tour=0;for(let i=0;i<9;i++){run(3);const c=$('#tham').getBoundingClientRect();if(c.height<innerHeight*.5)o.tour++;$('#toi').click();}$('#tham [data-dong]').click();L.set({at:[4.4,.6],yaw:-.3});run(30);L.r.render=real;L.frame(performance.now(),.03);return o;});
  console.log(w,JSON.stringify(out));await p.screenshot({path:`/tmp/r/3d-may-${w}.png`});
  const over=await p.evaluate(()=>[...document.querySelectorAll('button,#can')].filter(e=>e.offsetParent!==null||getComputedStyle(e).position==='fixed').filter(e=>!e.closest('dialog:not([open])')&&!e.hidden).map(e=>{const r=e.getBoundingClientRect();return [e.id||e.dataset.day,r.left,r.right,r.height];}).filter(([,l,r,h])=>l<0||r>innerWidth||h<44));assert.deepEqual(over,[]);
- await p.click('#noi');await p.click('#do');await p.screenshot({path:`/tmp/r/3d-do-${w}.png`});
- assert(out.joy>3&&out.rest<.6&&out.tap>.8&&out.key>.8&&out.talk);await p.close();}
+ await p.click('#nut');await p.click('#do');await p.screenshot({path:`/tmp/r/3d-do-${w}.png`});
+ assert(out.joy>3&&out.rest<.6&&out.tap>.8&&out.key>.8&&out.talk&&out.said);assert.deepEqual([out.own,out.after,out.built,out.mode,out.tour,out.off,out.hint],[[28,20,6],[0,0,0],1,'',9,[],'sai']);await p.close();}
 assert.deepEqual(errs,[]);await b.close();server.close();console.log('đạt');

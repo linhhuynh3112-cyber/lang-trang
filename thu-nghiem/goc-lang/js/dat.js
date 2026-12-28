@@ -5,10 +5,13 @@ export const riverX=z=>-14.5+2.6*Math.sin(z*.13+.6)+1.1*Math.sin(z*.31),riverHal
 const paths=[[[2,2],[2.4,-4],[3,-9]],[[2,2],[8,3.4],[15,3]],[[9,3],[11,-2],[13,-5]],[[2,2],[3,10],[2.6,24]],[[3,11],[7,12.6],[10,13]],[[2,2],[-5,4.4],[-9.5,4]],[[-19,4],[-24,5],[-29,8]],[[2,2],[-3,-.4]]];
 const seg=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz));return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t);};
 export function pathAt(x,z){let d=Math.min(Math.hypot(x-2,(z-2)*1.12)-6.4,Math.max(Math.abs(x-3)-6,Math.abs(z+9.2)-1.7));for(const p of paths)for(let i=1;i<p.length;i++)d=Math.min(d,seg(x,z,p[i-1],p[i])-1.45);return d+.25*Math.sin(x*1.7+z*.9)+.2*Math.sin(z*2.3-x);}
+// Ground kept clear for what the mayor builds.
+export const plots=[{x:7,z:-4.9,r:-.35},{x:14.2,z:8.9,r:-1.9},{x:-10,z:-5,r:.9}];
+export const plotAt=(x,z)=>Math.min(...plots.map(p=>Math.max(Math.abs(x-p.x),Math.abs(z-p.z))-2.5));
 const bump=(x,z)=>.34*Math.sin(x*.16+1)*Math.cos(z*.14)+.12*Math.sin(x*.43+z*.31);
 export const shore=(x,z)=>Math.abs(x-riverX(z))-riverHalf(z);
 export function height(x,z){
- const s=shore(x,z),far=smooth(24,36,Math.hypot(x,z*.96)),flat=smooth(2.4,-1,pathAt(x,z));
+ const s=shore(x,z),far=smooth(24,36,Math.hypot(x,z*.96)),flat=Math.max(smooth(2.4,-1,pathAt(x,z)),smooth(2.2,.2,plotAt(x,z)));
  let h=lerp(bump(x,z),.02,flat)+far*far*3.4;
  h=lerp(-1.35,h,smooth(-1.7,1.15,s));
  // The cliff behind the waterfall.
@@ -29,9 +32,9 @@ export function ground(){
 varying vec3 vWP;uniform sampler2D uMask,uStone,uStoneH;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}`)
-  .replace('#include <map_fragment>',`vec4 k=texture2D(uMask,vWP.xz/${span}.+.5);vec2 q=vWP.xz;
-float big=n2(q*.22),mid=n2(q*1.3+4.),fine=n2(q*9.)*.6+n2(q*23.)*.4;
-vec3 grass=mix(vec3(.135,.30,.04),vec3(.29,.45,.055),big*.65+mid*.35);grass=mix(grass,vec3(.42,.50,.085),smoothstep(.62,.95,mid)*.45);grass*=.84+.3*fine;
+  .replace('#include <map_fragment>',`vec2 q=vWP.xz,cell=(floor(q*2.)+.5)/2.;vec4 k=texture2D(uMask,cell/${span}.+.5);
+float big=n2(cell*.22),mid=n2(cell*1.3+4.),fine=h21(cell*7.3);
+vec3 grass=mix(vec3(.105,.37,.055),vec3(.20,.52,.075),big*.65+mid*.35);grass=mix(grass,vec3(.33,.58,.09),smoothstep(.62,.95,mid)*.45);grass*=.93+.12*fine;
 vec3 dirt=mix(vec3(.40,.23,.09),vec3(.53,.33,.145),mid)*(.88+.24*fine);
 vec3 stone=texture2D(uStone,q/5.2).rgb*vec3(.96,.88,.77)*(.86+.2*big);float sh=texture2D(uStoneH,q/5.2).r;
 float road=k.r+(mid-.5)*.16;
@@ -88,8 +91,9 @@ export function cliffs(){
 }
 // Limestone hills around the valley, paler with distance.
 export function hills(){
- const b=new Bo(),rnd=chance(31);
- for(let i=0;i<46;i++){const a=i/46*Math.PI*2+rnd()*.1,far=48+rnd()*40,h=9+rnd()*17*(far/60),w=4+rnd()*6,g=new THREE.SphereGeometry(1,16,12),p=g.attributes.position;for(let k=0;k<p.count;k++){const y=p.getY(k),n=1+.16*Math.sin(p.getX(k)*5+i)*Math.cos(p.getZ(k)*6+y*4);p.setXYZ(k,p.getX(k)*n*(1-.18*y),y,p.getZ(k)*n*(1-.18*y));}g.computeVertexNormals();b.add(g,new THREE.Color(0x6f9a4e).lerp(new THREE.Color(0x9db9a0),(far-48)/40).getHex(),{p:[Math.cos(a)*far,h*.18,Math.sin(a)*far],s:[w,h,w],r:[0,rnd()*3,0],low:.8,top:1.18});}
+ const b=new Bo(),rnd=chance(31),near=new THREE.Color(0x5fae45),pale=new THREE.Color(0x9cc6a6);
+ for(let i=0;i<44;i++){const a=i/44*Math.PI*2+rnd()*.1,far=48+rnd()*38,h=8+rnd()*15*(far/60),w=8+rnd()*9,c=near.clone().lerp(pale,(far-48)/38).getHex(),turn=rnd()*3,n=4+Math.floor(rnd()*2);let x=Math.cos(a)*far,z=Math.sin(a)*far;
+  for(let k=0;k<n;k++){const q=1-k/n*.72,hh=h/n;b.brick(w*q,hh*1.06,w*q*(.8+rnd()*.3),c,{p:[x,-1+hh*(k+.5),z],r:[0,turn+rnd()*.25,0],low:.86,top:1.1});x+=(rnd()-.5)*w*.16;z+=(rnd()-.5)*w*.16;}}
  const m=b.mesh(painted({roughness:1}),false);m.receiveShadow=false;return m;
 }
 export const sky=()=>{

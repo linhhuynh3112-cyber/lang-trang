@@ -1,27 +1,19 @@
 // The communal house, homes, stalls, the well, the gate, the bridge and small belongings.
-import {THREE,Bo,C,chance,lerp,tiles,thatch,lampMaterial,solid} from './bo.js';
+import {THREE,Bo,C,chance,lerp,lampMaterial,solid} from './bo.js';
 import {height,riverX} from './dat.js';
-const sets={};
-const roofSet=k=>sets[k]??=(k==='rom'?thatch():k==='ngoc'?tiles('#3f8f86','#24615f','#8fd0bd'):k==='hong'?tiles('#c9605a','#8f3440','#f0a08c'):tiles('#c4532f','#7d2a1c','#f0925a'));
-const roofMats={};
-const roofMat=k=>roofMats[k]??=(({map,bump})=>new THREE.MeshStandardMaterial({map,bumpMap:bump,bumpScale:k==='rom'?1.6:2.4,roughness:k==='rom'?1:.62,side:THREE.DoubleSide}))(roofSet(k));
-// A hipped roof whose slopes sag like cloth and whose corners lift like the bow of a boat.
-export function roof(b,{w,d,h,ridge,y,lift=.5,out=.35,kind='ngoi',trim=C.kem,cap=.12,thick=.16}){
- const P=[],U=[],I=[],n=16,m=12,edge=[];
- const surf=(side,u,t)=>{ // side 0 front, 1 right, 2 back, 3 left
-  const s=side%2?0:1,k=Math.abs(u)**3*out,ex=s?u*(w+k):w+Math.abs(u)**6*k,ez=s?d+Math.abs(u)**6*k:u*(d+k),rx=s?u*ridge:ridge,x=lerp(ex,rx,t),z=lerp(ez,0,t),yy=h*(.46*t+.54*t*t)+lift*Math.abs(u)**5*(1-t)**2.6;
-  const flip=side>1?-1:1;return [x*flip,y+yy,z*flip,(s?x:z)];};
- for(let side=0;side<4;side++){const base=P.length/3,len=Math.hypot(side%2?w-ridge:d,h);for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const u=(i/n*2-1),t=j/m,p=surf(side,u,t);P.push(p[0],p[1],p[2]);U.push(p[3]/2.9,t*len*1.06/2.9);if(j<m&&i<n){const a=base+j*(n+1)+i;side%2?I.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2):I.push(a,a+1,a+n+1,a+1,a+n+2,a+n+1);}if(!j)edge.push(p.slice(0,3));}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
- const top=new THREE.Mesh(g,roofMat(kind));top.castShadow=top.receiveShadow=true;
- // Boards underneath and a rounded lip along the eaves.
- const under=g.clone().scale(.985,1,.985).translate(0,-thick,0);under.setIndex(I.slice().reverse());under.computeVertexNormals();b.add(under,C.goSam,{low:.8,top:.95});
- for(let side=0;side<4;side++)b.rope(Array.from({length:17},(_,i)=>surf(side,i/8-1,0).slice(0,3).map((v,k)=>k===1?v-thick*.4:v)),thick*.62,kind==='rom'?0xc79340:C.goSam,{n:7,steps:32});
- if(kind!=='rom'){
-  for(const [side,u] of [[0,-1],[0,1],[2,-1],[2,1]]){const pts=[1,.8,.6,.4,.2,.06].map(t=>surf(side,u,t).slice(0,3).map((v,k)=>k===1?v+cap*.5:v)),e=pts.at(-1),p=pts.at(-2),dx=e[0]-p[0],dz=e[2]-p[2],l=Math.hypot(dx,dz);pts.push([e[0]+dx/l*.34,e[1]+.2,e[2]+dz/l*.34],[e[0]+dx/l*.5,e[1]+.56,e[2]+dz/l*.5],[e[0]+dx/l*.3,e[1]+.74,e[2]+dz/l*.3]);b.rope(pts,cap,trim,{steps:34,low:.86});}
-  b.rope([[-ridge-.18,y+h+.34,0],[-ridge*.8,y+h+.1,0],[0,y+h+.06,0],[ridge*.8,y+h+.1,0],[ridge+.18,y+h+.34,0]],cap*1.35,trim,{steps:26,low:.86});
- }else b.rope([[-ridge-.15,y+h+.02,0],[0,y+h+.08,0],[ridge+.15,y+h+.02,0]],.24,0xd3a04a,{steps:14});
- return top;
+const coats={ngoi:[0xdd5530,0xc3421f],ngoc:[0x2fb0a0,0x1f8d80],hong:[0xe5687c,0xc94b62],rom:[0xf2c04c,0xdba334]};
+// A hipped roof laid in steps like toy bricks. Its corners climb outward, course by course.
+export function roof(b,{w,d,h,ridge,y,lift=.5,kind='ngoi',trim=C.kem,ox=0}){
+ const [c1,c2]=coats[kind],n=Math.max(4,Math.round(h/.27)),hh=h/n,at=j=>{const t=(j/n)**.86;return [lerp(w,ridge,t),lerp(d,.16,t)];};
+ b.box(w*2+.12,.16,d*2+.12,C.goSam,{p:[ox,y-.02,0]});
+ for(let j=0;j<n;j++){const [ex,ez]=at(j),yy=y+.06+hh*(j+.5);b.brick(ex*2,hh*1.02,ez*2,j%2?c2:c1,{p:[ox,yy,0],low:.92});
+  // Tiles along each course, staggered like real ones.
+  const step=.46,tile=(len,put)=>{const m=Math.max(1,Math.floor(len*2/step));for(let i=0;i<m;i++)if((i+j)%2)put(-len+(i+.5)*len*2/m,len*2/m*.92);};
+  tile(ex,(u,q)=>{for(const s of [-1,1])b.brick(q,hh*.72,.1,c1,{p:[ox+u,yy-hh*.12,s*(ez+.05)],low:.9});});tile(ez,(u,q)=>{for(const s of [-1,1])b.brick(.1,hh*.72,q,c1,{p:[ox+s*(ex+.05),yy-hh*.12,u],low:.9});});}
+ const k=Math.min(.34,.16+w*.03);
+ if(kind!=='rom')for(const sx of [-1,1])for(const sz of [-1,1])for(let i=0;i<4;i++)b.box(k*(1-i*.12),k*(.8+i*.12),k*(1-i*.12),trim,{p:[ox+sx*(w-.05+i*k*.62),y+.12+lift*(i/3)**1.5*.95,sz*(d-.05+i*k*.62)]});
+ b.box(ridge*2+.5,k*.8,k*.95,kind==='rom'?c2:trim,{p:[ox,y+h+.12,0]});if(kind!=='rom')for(const s of [-1,1]){b.box(k,k,k,trim,{p:[ox+s*(ridge+.28),y+h+.32,0]});b.box(k*.75,k*.75,k*.75,trim,{p:[ox+s*(ridge+.42),y+h+.32+k*.8,0]});}
+ return new THREE.Group();
 }
 const lantern=(b,l,x,y,z,s=1,c=0xe8472f)=>{b.tube(.012*s,.012*s,.25*s,C.goSam,{p:[x,y+.36*s,z],n:5});l.turn([[.07,-.2],[.17,-.13],[.21,0],[.17,.13],[.07,.2]].map(p=>[p[0]*s,p[1]*s]),c,{p:[x,y,z],n:14,low:1,top:1.1});b.tube(.085*s,.085*s,.045*s,C.vang,{p:[x,y+.21*s,z],n:10}).tube(.085*s,.085*s,.045*s,C.vang,{p:[x,y-.21*s,z],n:10}).tube(.02*s,.035*s,.17*s,C.vang,{p:[x,y-.31*s,z],n:7});};
 const pot=(b,x,y,z,s,c=0x9a4f30)=>b.turn([[0,0],[.13,0],[.2,.12],[.21,.24],[.15,.34],[.18,.38],[.15,.38],[.12,.3],[0,.3]].map(p=>[p[0]*s,p[1]*s]),c,{p:[x,y,z],n:14});
@@ -73,8 +65,8 @@ function house(px,pz,r,{kind='ngoi',wall=C.vach,shutter=C.cham,w=2.3,d=1.9,seed=
 function stall(px,pz,r,c1,c2,goods){
  const b=new Bo(),l=new Bo();b.box(2.7,.16,1.2,C.goSang,{p:[0,.95,0],soft:.3});b.box(2.5,.8,1,C.go,{p:[0,.48,0],soft:.12});for(let i=0;i<7;i++)b.box(.3,.74,.06,i%2?C.goSang:C.go,{p:[-1.05+i*.35,.48,.52],soft:.3});
  for(const s of [-1,1])for(const q of [-1,1])b.tube(.06,.07,q>0?2.2:2.6,C.tre,{p:[s*1.32,q>0?1.1:1.3,q*.66],n:8});
- // An awning that bellies out over the counter, with a scalloped edge.
- for(let i=0;i<8;i++){const x=-1.52+i*.435,g=new THREE.CylinderGeometry(1.32,1.32,.44,12,1,true,.5,1.75),c=i%2?c1:c2;b.add(g,c,{p:[x,1.12,-.12],r:[0,0,Math.PI/2],s:[1,1,1],low:.95});const u=new THREE.CylinderGeometry(1.29,1.29,.44,12,1,true,.5,1.75);u.setIndex([...u.index.array].reverse());u.computeVertexNormals();b.add(u,c,{p:[x,1.12,-.12],r:[0,0,Math.PI/2],low:.66,top:.72});b.ball(.22,c,{p:[x,1.74,1.04],s:[1,.8,.22],n:10,low:.95});}
+ // An awning of striped boards that slope toward the buyer.
+ for(let i=0;i<8;i++){const x=-1.52+i*.435,c=i%2?c1:c2;b.box(.43,.1,1.9,c,{p:[x,2.42,.12],r:[.3,0,0]});b.box(.43,.3,.09,c,{p:[x,2.02,1.05]});}
  goods.forEach((c,i)=>{const x=-.92+i*.62;b.turn([[0,0],[.2,0],[.27,.16],[.25,.17],[0,.13]],0xd9a45c,{p:[x,1.03,.12],n:14});for(let k=0;k<9;k++){const a=k*2.4,q=.03+.018*k;b.ball(.085,c,{p:[x+Math.cos(a)*q,1.24+.07*(k<3),.12+Math.sin(a)*q],n:8});}});
  lantern(b,l,-1.32,1.75,.92,.8);lantern(b,l,1.32,1.75,.92,.8,0xf0a030);
  return assemble(b,l,[],px,pz,r);
@@ -86,7 +78,7 @@ function well(px,pz){
 }
 function gate(px,pz){
  const b=new Bo(),l=new Bo(),x=[];
- for(const s of [-1,1]){b.box(1.05,3.3,1.05,C.vach,{p:[s*2.05,1.6,0],soft:.12,low:.75});b.box(1.3,.3,1.3,C.da,{p:[s*2.05,.12,0],soft:.4});b.box(1.25,.2,1.25,C.kem,{p:[s*2.05,3.2,0],soft:.4});b.box(.5,1.85,.07,C.son,{p:[s*2.05,1.7,.55],soft:.4});for(let i=0;i<4;i++)b.box(.2,.2,.04,C.vang,{p:[s*2.05,1.08+i*.41,.6],soft:.3});x.push(roof(b,{w:.95,d:.95,h:.75,ridge:.25,y:3.28,lift:.3,out:.2,cap:.07,thick:.1}).translateX(s*2.05));lantern(b,l,s*1.25,2.35,.45,1);}
+ for(const s of [-1,1]){b.box(1.05,3.3,1.05,C.vach,{p:[s*2.05,1.6,0],soft:.12,low:.75});b.box(1.3,.3,1.3,C.da,{p:[s*2.05,.12,0],soft:.4});b.box(1.25,.2,1.25,C.kem,{p:[s*2.05,3.2,0],soft:.4});b.box(.5,1.85,.07,C.son,{p:[s*2.05,1.7,.55],soft:.4});for(let i=0;i<4;i++)b.box(.2,.2,.04,C.vang,{p:[s*2.05,1.08+i*.41,.6],soft:.3});x.push(roof(b,{w:.95,d:.95,h:.75,ridge:.25,y:3.28,lift:.3,out:.2,cap:.07,ox:s*2.05}));lantern(b,l,s*1.25,2.35,.45,1);}
  b.box(3.4,.75,.9,C.vach,{p:[0,3.35,0],soft:.15});b.box(1.9,.5,.08,C.son,{p:[0,3.35,.47],soft:.4}).box(1.66,.32,.05,C.vang,{p:[0,3.35,.51],soft:.4});x.push(roof(b,{w:2.0,d:1.05,h:.95,ridge:1.1,y:3.72,lift:.42,out:.3,cap:.09,thick:.12}));
  return assemble(b,l,x,px,pz,0);
 }
@@ -96,14 +88,14 @@ function bridge(z0){
  for(const s of [-1,1]){const rail=k=>Array.from({length:11},(_,i)=>[lerp(-L,L,i/10),y(i/10)+k,s*1.2]);b.rope(rail(.95),.085,C.son,{steps:40});b.rope(rail(.52),.05,C.son,{steps:40});b.rope(rail(-.12),.13,C.go,{steps:40});for(let i=0;i<=8;i++){const t=i/8;b.tube(.075,.085,1.1,C.son,{p:[lerp(-L,L,t),y(t)+.5,s*1.2],n:9});b.ball(.12,C.vang,{p:[lerp(-L,L,t),y(t)+1.1,s*1.2],n:10});}for(const t of [.3,.7])b.tube(.13,.16,2.6,C.go,{p:[lerp(-L,L,t),y(t)-1.3,s*.95],n:9});}
  const g=b.mesh();g.position.set(x0,height(x0+6,z0)*.5,z0);return {g,x0,L,top:(x)=>{const t=(x-x0+L)/(2*L);return t<0||t>1?-9:g.position.y+y(t)+.07;}};
 }
-function sampan(){const b=new Bo(),g=new THREE.SphereGeometry(1,22,12,0,Math.PI*2,Math.PI*.5,Math.PI*.5),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setY(i,p.getY(i)*.8+Math.abs(x)**3*.95);}g.computeVertexNormals();b.add(g,C.go,{s:[1.9,.45,.55]});b.add(g.clone().scale(.93,.85,.88),C.goSang,{s:[1.9,.45,.55],p:[0,.03,0]});for(const x of [-.8,0,.8])b.box(.22,.06,.9,C.goSang,{p:[x,.02,0],soft:.4});
+function sampan(){const b=new Bo(),g=new THREE.SphereGeometry(1,8,3,0,Math.PI*2,Math.PI*.5,Math.PI*.5),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setY(i,p.getY(i)*.8+Math.abs(x)**3*.95);}g.computeVertexNormals();b.add(g,C.go,{s:[1.9,.45,.55]});b.add(g.clone().scale(.93,.85,.88),C.goSang,{s:[1.9,.45,.55],p:[0,.03,0]});for(const x of [-.8,0,.8])b.box(.22,.06,.9,C.goSang,{p:[x,.02,0],soft:.4});
  for(let i=0;i<14;i++)b.ball(.1,[0xf2a03c,0x9cc04a,0xd9483b][i%3],{p:[.5+(i%4)*.13,.12+.1*(i>7),-.2+(i%5)*.11],n:8});b.tube(.03,.03,2.4,C.tre,{p:[-1,.75,.25],r:[.2,0,.7],n:7});return b.mesh();}
 export function belongings(){
  const b=new Bo(),l=new Bo(),h=height;
  // Lantern posts around the square.
- for(const [x,z] of [[-4.4,1],[-2.4,7.6],[7.4,7],[7.6,-2.2],[-2.6,-7.3],[8.8,-7.6],[.6,17],[5,17],[-8.7,6.3],[12.4,5]]){const y=h(x,z);b.tube(.075,.11,2.5,C.go,{p:[x,y+1.2,z],n:9});b.ring(.17,.05,C.go,{p:[x,y+.12,z],r:[Math.PI/2,0,0],n:12});b.rope([[x,y+2.4,z],[x+.2,y+2.66,z],[x+.5,y+2.58,z]],.05,C.go,{n:7});lantern(b,l,x+.5,y+2.15,z,1.05,x>3?0xf0a030:0xe8472f);}
+ for(const [x,z] of [[-4.4,1],[-1.2,8.9],[7.4,7],[8.7,.3],[-2.6,-7.3],[8.8,-7.6],[.6,17],[5,17],[-8.7,6.3],[12.4,5]]){const y=h(x,z);b.tube(.075,.11,2.5,C.go,{p:[x,y+1.2,z],n:9});b.ring(.17,.05,C.go,{p:[x,y+.12,z],r:[Math.PI/2,0,0],n:12});b.rope([[x,y+2.4,z],[x+.2,y+2.66,z],[x+.5,y+2.58,z]],.05,C.go,{n:7});lantern(b,l,x+.5,y+2.15,z,1.05,x>3?0xf0a030:0xe8472f);}
  // A string of small lights over the square.
- for(const [p,q] of [[[-4.4,1],[7.6,-2.2]],[[-2.4,7.6],[7.4,7]]]){const pts=[];for(let i=0;i<=16;i++){const t=i/16;pts.push([lerp(p[0],q[0],t),2.95+.75*(2*t-1)**2,lerp(p[1],q[1],t)]);}b.rope(pts,.018,C.goSam,{n:4,steps:40});pts.forEach(([x,y,z],i)=>{if(i%2)l.ball(.1,[0xff8a5c,0xffd35c,0x8fd0bd,0xff9fb4][(i>>1)%4],{p:[x,y-.13,z],n:9,low:1});});}
+ for(const [p,q] of [[[-4.4,1],[8.7,.3]],[[-1.2,8.9],[7.4,7]]]){const pts=[];for(let i=0;i<=16;i++){const t=i/16;pts.push([lerp(p[0],q[0],t),2.95+.75*(2*t-1)**2,lerp(p[1],q[1],t)]);}b.rope(pts,.018,C.goSam,{n:4,steps:40});pts.forEach(([x,y,z],i)=>{if(i%2)l.ball(.1,[0xff8a5c,0xffd35c,0x8fd0bd,0xff9fb4][(i>>1)%4],{p:[x,y-.13,z],n:9,low:1});});}
  // Hay, jars, crates, a cart, fences, benches.
  const hay=(x,z,s)=>{const y=h(x,z);b.turn([[0,0],[1.05,0],[1.18,.5],[.95,1.25],[.45,1.95],[.08,2.25],[0,2.25]].map(p=>[p[0]*s,p[1]*s]),C.rom,{p:[x,y,z],n:18,low:.7});for(let i=0;i<4;i++)b.ring((1.17-.12*i)*s,.05*s,0xc99a3a,{p:[x,y+(.35+i*.34)*s,z],r:[Math.PI/2,0,0]});b.tube(.05,.05,.7*s,C.go,{p:[x,y+2.4*s,z],n:7});};hay(-24,5.7-4.2,1);hay(-26.4,2.6,.8);hay(18.4,-9.4,.9);
  for(const [x,z,s,c] of [[13.3,1.1,2.2,0x7a4630],[14.1,.7,1.7,0xa85c36],[13.6,.3,1.3,0x5f3a2a],[-5.9,-4.3,1.8,0x7a4630],[-6.6,-3.7,1.4,0xa85c36],[7.8,14.2,1.9,0x8a5233]])pot(b,x,h(x,z),z,s,c);
@@ -114,6 +106,26 @@ export function belongings(){
  fence([10.4,-10],[17.6,-10.6]);fence([17.6,-10.6],[20.4,-5]);fence([19.6,8.6],[15.8,12]);fence([-5,18.4],[-.6,20.4]);fence([4.8,24],[9.4,20]);
  return [b.mesh(),l.mesh(lampMaterial,false)];
 }
+// ---- What the mayor can build. Prices are those of the present game. -------------------
+function schoolBlocks(b,l){
+ b.box(4.5,.3,4.2,C.da,{p:[0,.12,0]});b.box(3.9,1.7,2.5,0xffe2a0,{p:[0,1.1,-.45]});for(const x of [-1.95,-.65,.65,1.95])b.tube(.11,.12,1.8,C.son,{p:[x,1.15,1.35]});
+ for(const x of [-1.25,1.25]){l.box(.8,.72,.06,0xffe08a,{p:[x,1.2,.82]});b.box(.94,.1,.14,C.go,{p:[x,.8,.84]}).box(.94,.1,.14,C.go,{p:[x,1.6,.84]}).box(.07,.76,.12,C.go,{p:[x,1.2,.85]});}
+ b.box(.86,1.3,.12,C.ngoc,{p:[0,.92,.84]});b.box(.09,.09,.09,C.vang,{p:[.28,.92,.93]});roof(b,{w:2.45,d:2.05,h:1.15,ridge:1.4,y:2.08,lift:.42});
+ b.box(1.5,.42,.12,C.son,{p:[0,2.02,2.14]}).box(1.3,.24,.05,C.vang,{p:[0,2.02,2.21]});
+ b.tube(.045,.05,3,C.daSang,{p:[-2,1.6,1.9]});[[.8,C.ngoc],[.6,C.vang],[.4,C.hong],[.2,C.son]].forEach(([w,c],i)=>b.box(w,w,.05+i*.03,c,{p:[-1.53,2.66,1.9]}));
+ for(const x of [1.2,1.8]){b.box(.5,.08,.3,C.goSang,{p:[x,.52,1.75]}).box(.08,.3,.24,C.goSam,{p:[x-.17,.36,1.75]}).box(.08,.3,.24,C.goSam,{p:[x+.17,.36,1.75]});}
+}
+function homeBlocks(b,l){
+ b.box(3.9,.3,3.7,C.da,{p:[0,.12,0]});b.box(3,1.7,2.6,0xbfe3ee,{p:[0,1.1,-.1]});for(const x of [-1.5,1.5])b.tube(.11,.12,1.75,C.go,{p:[x,1.12,1.22]});
+ b.box(.8,1.3,.12,C.son,{p:[-.6,.9,1.22]});b.box(.09,.09,.09,C.vang,{p:[-.34,.9,1.31]});l.box(.72,.66,.06,0xffe08a,{p:[.68,1.25,1.22]});b.box(.86,.1,.14,C.go,{p:[.68,.88,1.24]}).box(.86,.1,.14,C.go,{p:[.68,1.62,1.24]}).box(.07,.7,.12,C.go,{p:[.68,1.25,1.25]});
+ roof(b,{w:2.1,d:1.95,h:1.2,ridge:1.05,y:2.05,lift:.32,kind:'ngoc'});b.box(.86,.2,.28,C.goSang,{p:[.68,.72,1.4]});for(let i=0;i<5;i++)b.box(.14,.14,.14,[0xff94ab,0xffc02e,0xffffff][i%3],{p:[.36+i*.16,.88,1.42]});
+}
+function gardenBlocks(b){
+ b.box(4.2,.2,3.8,0x8a552c,{p:[0,.06,0]});for(let i=0;i<4;i++){const z=-1.35+i*.88;b.box(3.7,.18,.5,0x6f4020,{p:[0,.2,z]});for(let k=0;k<7;k++){const x=-1.56+k*.52;b.box(.17,.2,.17,i%2?0xf07a28:0x57b53a,{p:[x,.36,z]});b.box(.09,.22,.09,0x35862f,{p:[x,.54,z]});b.box(.2,.08,.08,0x57b53a,{p:[x,.6,z]});}}
+ for(const s of [-1,1]){for(let i=0;i<9;i++)b.brick(.12,.6,.12,C.goSang,{p:[-2.1+i*.525,.42,s*1.95]});b.brick(4.3,.1,.07,C.go,{p:[0,.5,s*1.95]});}b.tube(.05,.05,1.5,C.go,{p:[1.9,.9,-1.6]});b.box(.8,.1,.1,C.go,{p:[1.9,1.2,-1.6]}).box(.36,.36,.36,0xffd2a0,{p:[1.9,1.65,-1.6]}).box(.62,.09,.62,C.rom,{p:[1.9,1.86,-1.6]}).box(.36,.12,.36,C.rom,{p:[1.9,1.95,-1.6]}).box(.42,.5,.24,C.cham,{p:[1.9,1.18,-1.6]});
+}
+export const buildings={school:{name:'Trường làng',note:'Mở lớp học cho trẻ',cost:[28,20,6],blocks:schoolBlocks},house:{name:'Nhà ở',note:'Đón thêm cư dân',cost:[18,10,0],blocks:homeBlocks},garden:{name:'Vườn cây',note:'Trồng rau cho làng',cost:[18,6,0],blocks:gardenBlocks}};
+
 export function village(){
  const g=new THREE.Group(),br=bridge(4),boat=sampan();
  g.add(communalHouse(),house(13.4,-7.4,-.42,{kind:'ngoi',seed:1}),house(18.2,4.4,-1.45,{kind:'rom',wall:0xe8b577,shutter:C.ngoc,seed:2}),house(11.4,14.6,-2.5,{kind:'ngoc',wall:C.kem,shutter:C.son,seed:3}),house(-3.6,13.6+3.4,2.2,{kind:'hong',wall:0xf4d9b0,shutter:C.ngoc,seed:4,w:2,d:1.7}),
@@ -125,4 +137,4 @@ export const walls=[{x:-6.2,z:-9,r:1.75},{x:-4,z:-2.9,r:1.4},{x:.55,z:21.4,r:.8}
  {x:13.4,z:-7.4,a:-.42,w:2.75,d:2.35},{x:18.2,z:4.4,a:-1.45,w:2.75,d:2.35},{x:11.4,z:14.6,a:-2.5,w:2.75,d:2.35},{x:-3.6,z:17,a:2.2,w:2.5,d:2.1},{x:-5.3,z:8.9,a:1,w:1.5,d:.75},{x:8.7,z:11,a:-2.35,w:1.5,d:.75},
  {x:3,z:-16.3,a:0,w:5.2,d:.5},{x:-1.9,z:-14.9,a:0,w:.35,d:1.5},{x:7.9,z:-14.9,a:0,w:.35,d:1.5},{x:-.4,z:-12.8,r:.8},{x:3.2,z:-15.1,a:0,w:1.4,d:.6},
  ...[[-4.9,2.75],[-2.5,2.75],[2.5,2.75],[4.9,2.75],[-4.9,0],[4.9,0]].map(([x,z])=>({x:3+x,z:z-13.4,r:.36})),
- ...[[-4.4,1],[-2.4,7.6],[7.4,7],[7.6,-2.2],[-2.6,-7.3],[8.8,-7.6],[.6,17],[5,17],[-8.7,6.3],[12.4,5]].map(([x,z])=>({x,z,r:.28}))];
+ ...[[-4.4,1],[-1.2,8.9],[7.4,7],[8.7,.3],[-2.6,-7.3],[8.8,-7.6],[.6,17],[5,17],[-8.7,6.3],[12.4,5]].map(([x,z])=>({x,z,r:.28}))];

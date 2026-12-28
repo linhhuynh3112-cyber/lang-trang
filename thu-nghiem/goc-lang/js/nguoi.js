@@ -3,37 +3,32 @@
 import {THREE,Bo,C,solid,canvas,clamp,lerp} from './bo.js';
 const ink=0x3a2620,skin=0xffd2a6;
 const pivot=(b,p)=>{const g=new THREE.Group();g.position.set(...p);if(b)g.add(b.mesh());return g;};
+// Faces are painted once per mood: two tall eyes, a glint, a blush and an easy smile.
+const faces={};
+function faceMaterial(skinColour,shut,hair){const key=skinColour+(shut?'s':'o')+hair;return faces[key]??=new THREE.MeshStandardMaterial({roughness:.6,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,map:canvas(256,256,x=>{const css=c=>'#'+new THREE.Color(c).getHexString();x.lineCap='round';
+ for(const q of [-1,1]){const cx=128+q*50;x.fillStyle='rgba(255,120,110,.5)';x.fillRect(cx+q*18-20,150,40,20);if(shut){x.strokeStyle='#2b1a16';x.lineWidth=10;x.beginPath();x.arc(cx,112,20,.25,Math.PI-.25);x.stroke();}else{x.fillStyle='#2b1a16';x.beginPath();x.roundRect(cx-15,82,30,56,13);x.fill();x.fillStyle='#fff';x.fillRect(cx-7,90,13,15);x.fillRect(cx+4,120,7,8);}x.strokeStyle=css(hair);x.lineWidth=9;x.beginPath();x.moveTo(cx-19,60);x.lineTo(cx+19,60);x.stroke();}
+ x.fillStyle='#8f2f28';x.beginPath();x.arc(128,160,25,0,Math.PI);x.fill();x.fillStyle='#ff8d86';x.beginPath();x.arc(128,174,11,Math.PI,0);x.fill();},{repeat:false})});}
 export function person({coat=C.cham,trim=C.vang,legs=C.kem,hair=ink,hat='khan',hatColour=C.cham,face=skin,skirt=false,s=1}={}){
- const root=new THREE.Group(),body=new THREE.Group();root.add(body);
- const t=new Bo();
- // Long tunic: narrow shoulders, a soft flare, a crossed collar and a sash.
- t.turn(skirt?[[0,.24],[.36,.24],[.33,.42],[.235,.72],[.215,.86],[.16,1.0],[.07,1.04],[0,1.04]]:[[0,.34],[.31,.34],[.29,.46],[.235,.7],[.22,.86],[.165,1.0],[.07,1.04],[0,1.04]],coat,{n:22,low:.72});
- t.ring(.232,.036,trim,{p:[0,.7,0],r:[Math.PI/2,0,0]});t.rope([[-.1,1.0,.1],[0,.88,.2],[.06,.74,.225]],.024,trim,{n:6});t.ring(.095,.03,C.kem,{p:[0,1.02,0],r:[Math.PI/2,0,0],n:14});t.ball(.03,trim,{p:[.09,.6,.262],n:7});
- body.add(t.mesh());
- const head=pivot(null,[0,1.06,0]),h=new Bo();
- h.ball(.335,face,{p:[0,.3,0],s:[1.06,.95,1],n:24,low:.93,top:1.02});for(const q of [-1,1])h.ball(.07,face,{p:[q*.345,.27,0],n:10});h.ball(.036,0xf2a987,{p:[0,.235,.335],n:8,low:1});
- h.ball(.352,hair,{p:[0,.36,-.055],s:[1.06,.93,1.0],n:22,low:.75});
- for(let i=0;i<5;i++)h.ball(.12,hair,{p:[-.22+i*.11,.52-.02*Math.abs(i-2),.245-.035*Math.abs(i-2)],s:[1,.72,.55],r:[0,0,(2-i)*.16],n:10});
- if(hat==='khan'){h.ball(.27,hatColour,{p:[0,.6,-.04],s:[1,.34,1],n:16,low:.6});for(let i=0;i<4;i++)h.ring(.31-.012*i,.052,i%2?hatColour:trim,{p:[0,.5+i*.056,-.03],r:[Math.PI/2-.1,0,0]});}
- else if(hat==='non'){h.add(new THREE.ConeGeometry(.62,.42,26,1,true),0xf1dca0,{p:[0,.7,-.02],low:.9});h.add(new THREE.ConeGeometry(.6,.4,26,1,true).scale(-1,1,1),0xc9a45e,{p:[0,.69,-.02],low:.7,top:.7});for(let i=1;i<4;i++)h.ring(.62*i/4,.008,0xd0aa62,{p:[0,.91-.42*i/4,-.02],r:[Math.PI/2,0,0]});}
- else if(hat==='bui'){h.ball(.16,hair,{p:[0,.72,-.08],n:12});h.ring(.09,.03,trim,{p:[0,.63,-.07],r:[Math.PI/2,0,0],n:12});}
- else if(hat==='hai')for(const q of [-1,1]){h.ball(.13,hair,{p:[q*.28,.62,-.06],n:12});h.ring(.07,.028,trim,{p:[q*.24,.55,-.06],r:[1.2,0,q*.7],n:10});}
- head.add(h.mesh());
- // Eyes are glossy beads, with two glints and a blush below.
- const e=new Bo();for(const q of [-1,1]){e.ball(.057,0x2b1a16,{p:[q*.135,.295,.292],s:[.86,1.3,.5],n:14,low:.9});e.ball(.019,0xffffff,{p:[q*.135+.02,.332,.322],n:8,low:1,top:1.2});e.ball(.01,0xffffff,{p:[q*.135-.016,.268,.322],n:6,low:1,top:1.2});e.ball(.056,0xff9a86,{p:[q*.215,.195,.262],s:[1,.62,.3],n:10,low:1});e.rope([[q*.09,.4,.3],[q*.135,.418,.297],[q*.185,.402,.28]],.0115,hair,{n:5});}
- e.rope([[-.045,.178,.327],[0,.158,.332],[.045,.178,.327]],.0115,0xa3402f,{n:5});const eyes=e.mesh(solid,false);head.add(eyes);
- body.add(head);
- const limb=(len,r1,r2,c,end,ec)=>{const b=new Bo();b.add(new THREE.CapsuleGeometry(r1,len,5,12),c,{p:[0,-len/2-.02,0],s:[1,1,1]});if(end==='tay'){b.tube(r1*1.12,r2,.12,c,{p:[0,-len-.02,0],n:12});b.ball(.062,ec,{p:[0,-len-.1,.005],n:10});}else{b.add(new THREE.SphereGeometry(.1,14,10),ec,{p:[0,-len-.06,.045],s:[.9,.66,1.35]});}return b;};
- const armL=pivot(limb(.24,.068,.1,coat,'tay',face),[.225,.93,0]),armR=pivot(limb(.24,.068,.1,coat,'tay',face),[-.225,.93,0]),legL=pivot(limb(.24,.085,.09,legs,'chan',ink),[.105,.42,0]),legR=pivot(limb(.24,.085,.09,legs,'chan',ink),[-.105,.42,0]);
- armL.rotation.z=.28;armR.rotation.z=-.28;body.add(armL,armR,legL,legR);root.scale.setScalar(s);
- let phase=Math.random()*6,blink=2+Math.random()*3,pace=0;
+ const root=new THREE.Group(),body=new THREE.Group();root.add(body);const t=new Bo();
+ // A square-shouldered tunic with a split hem, sash and crossed collar.
+ t.box(.58,.5,.32,coat,{p:[0,.76,0]});t.box(skirt?.64:.6,skirt?.32:.2,skirt?.4:.35,coat,{p:[0,skirt?.4:.44,0],low:.78});t.box(.6,.08,.345,trim,{p:[0,.58,0]});t.box(.09,.3,.02,trim,{p:[.06,.83,.165],r:[0,0,.42]});t.box(.3,.05,.34,C.kem,{p:[0,1.0,0]});t.box(.1,.1,.03,trim,{p:[.14,.58,.18]});body.add(t.mesh());
+ const head=pivot(null,[0,1.02,0]),h=new Bo();h.box(.6,.54,.54,face,{p:[0,.29,0],low:.95,top:1.02});
+ h.box(.66,.16,.6,hair,{p:[0,.56,-.01]}).box(.66,.42,.14,hair,{p:[0,.36,-.25]});for(const q of [-1,1])h.box(.07,.3,.36,hair,{p:[q*.31,.44,-.08]});for(let i=0;i<4;i++)h.box(.165,.1+.03*(i%2),.07,hair,{p:[-.245+i*.163,.5,.275]});
+ if(hat==='khan')for(let i=0;i<3;i++)h.box(.74-.05*i,.105,.7-.05*i,i%2?trim:hatColour,{p:[0,.6+i*.1,-.02]});
+ else if(hat==='non')for(let i=0;i<5;i++)h.box(1.08-.23*i,.085,1.08-.23*i,i%2?0xe9cf86:0xf8e6ae,{p:[0,.62+i*.08,-.01]});
+ else if(hat==='bui'){h.box(.28,.24,.28,hair,{p:[0,.74,-.08]});h.box(.32,.07,.32,trim,{p:[0,.67,-.08]});}
+ else if(hat==='hai')for(const q of [-1,1]){h.box(.22,.22,.22,hair,{p:[q*.36,.66,-.05]});h.box(.1,.1,.24,trim,{p:[q*.28,.6,-.05]});}
+ else if(hat==='mu'){h.box(.7,.16,.64,hatColour,{p:[0,.63,-.02]}).box(.5,.05,.26,hatColour,{p:[0,.58,.4]});}
+ head.add(h.mesh());const open=faceMaterial(face,false,hair),shut=faceMaterial(face,true,hair),plate=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),open);plate.position.set(0,.25,.274);head.add(plate);body.add(head);
+ const arm=()=>new Bo().box(.2,.36,.24,coat,{p:[0,-.16,0]}).box(.215,.06,.255,trim,{p:[0,-.33,0]}).box(.17,.14,.2,face,{p:[0,-.43,0]}),leg=()=>new Bo().box(.24,.32,.27,legs,{p:[0,-.15,0]}).box(.25,.12,.34,ink,{p:[0,-.35,.03]});
+ const armL=pivot(arm(),[.4,.98,0]),armR=pivot(arm(),[-.4,.98,0]),legL=pivot(leg(),[.14,.41,0]),legR=pivot(leg(),[-.14,.41,0]);body.add(armL,armR,legL,legR);root.scale.setScalar(s);
+ let phase=Math.random()*6,blink=2+Math.random()*3,pace=0,cheer=0;root.userData.cheer=()=>{cheer=1.6;};
  root.userData.move=(speed,dt,now,mood='')=>{
-  pace=lerp(pace,speed,Math.min(1,dt*10));phase+=dt*(3+pace*2.55);const k=clamp(pace/3.4),w=Math.sin(phase);
-  legL.rotation.x=w*.85*k;legR.rotation.x=-w*.85*k;armL.rotation.x=-w*.75*k;armR.rotation.x=w*.75*k;
-  body.position.y=Math.abs(Math.cos(phase))*.055*k+(1-k)*.008*Math.sin(now*2.2);body.rotation.x=.09*k;body.rotation.z=w*.035*k;head.rotation.z=-w*.03*k+(1-k)*.03*Math.sin(now*.9+phase*.01);head.rotation.x=-.06*k;
-  if(mood==='chao'){armR.rotation.x=-2.5+.1*Math.sin(now*3);armR.rotation.z=-.35+.35*Math.sin(now*9);}else armR.rotation.z=-.28;
-  if(mood==='lam'){armR.rotation.x=-1.1+.55*Math.sin(now*5);armL.rotation.x=-.9;}
-  blink-=dt;eyes.scale.y=blink<.12?.12:1;eyes.position.y=blink<.12?.26:0;if(blink<0)blink=2+Math.random()*3.5;
+  pace=lerp(pace,speed,Math.min(1,dt*10));phase+=dt*(3+pace*2.55);const k=clamp(pace/3.4),w=Math.sin(phase);cheer=Math.max(0,cheer-dt);
+  legL.rotation.x=w*.95*k;legR.rotation.x=-w*.95*k;armL.rotation.x=-w*.95*k;armR.rotation.x=w*.95*k;armL.rotation.z=.05+.03*Math.sin(now*2);armR.rotation.z=-armL.rotation.z;
+  body.position.y=Math.abs(Math.cos(phase))*.05*k+(cheer?Math.abs(Math.sin(cheer*8))*.32:0);body.rotation.x=.05*k;body.rotation.z=w*.025*k;head.rotation.z=(1-k)*.03*Math.sin(now*.9);head.rotation.x=(1-k)*.02*Math.sin(now*1.7);
+  if(cheer)armL.rotation.x=armR.rotation.x=-2.9+.2*Math.sin(now*14);else if(mood==='chao'){armR.rotation.x=-2.75;armR.rotation.z=-.2+.3*Math.sin(now*9);}else if(mood==='lam'){armR.rotation.x=-1.1+.55*Math.sin(now*5);armL.rotation.x=-.9;}
+  blink-=dt;plate.material=blink<.12?shut:open;if(blink<0)blink=2+Math.random()*3.5;
  };
  return root;
 }
