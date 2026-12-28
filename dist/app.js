@@ -46,8 +46,7 @@ import {developmentPanel,paintStages} from './development.js';
 import {trail,unlock} from './lantern-trail.js';
 import {bonusRates,rewardQuote} from './reward-bonus.js';
 import {startSquareShow,joinEvent} from './life-events.js';
-import {campArt} from './camp-art.js';
-import {isCamp} from './camp.js';
+import {structureArt} from './camp-art.js';
 import {buildingSrc} from './era-buildings.js';
 import {characterAsset} from './art.js';
 import {contribution,goods,forecast,schoolOrder,practicalOrder,availableTurns} from './village-economy.js';
@@ -557,6 +556,19 @@ function seasonalView(){
  scheduleFair(current);
  return seasonPanel(state,button,current,fairDraft);
 }
+// Menu pictures come from the solid models, a few per frame.
+function paintStructures(){
+ const waiting=[...dialog.querySelectorAll('canvas[data-structure]')],period=periodIndex(state);
+ const next=()=>{
+  for(const box of waiting.splice(0,3)){
+   if(!box.isConnected)return;
+   const k=box.dataset.structure,b=BUILDINGS[k];
+   box.getContext('2d').drawImage(structureArt(k,{period:b.era>state.era?4+b.era:period,planet:state.active,race:state.race}),0,0);
+  }
+  if(waiting.length)requestAnimationFrame(next);
+ };
+ next();
+}
 function renderDialog(fromStep){
  if(layer==='cart'&&loadingYard&&loadingHere(state)&&!!dialog.querySelector('.meal-promise')===!!trip(state).promise){
   const reminder=dialog.querySelector('.meal-promise');
@@ -593,6 +605,7 @@ function renderDialog(fromStep){
  };
  const {title,caption='',glyph='spark',body,footer='',style=''}=views[layer]();
  dialog.className=`panel ${style}`;
+ setTimeout(paintStructures);
  dialog.innerHTML=`<div class="panel-inner"><div class="panel-heading">${backToVillage?round('village','arrow','Quay lại Làng em'):'<span class="panel-icon">'+icon(glyph)+'</span>'}<div><h2 id="panel-title" tabindex="-1">${title}</h2>${caption?`<p>${caption}</p>`:''}</div>${round('close','close','Đóng')}</div><p class="panel-toast" role="status"></p><div class="panel-body">${body}</div>${footer}</div>`;
  scene.paused=true;scene.eventsPaused=true;
  if(layer==='neighbour'){
@@ -868,9 +881,8 @@ function buildPanel(){
   <div class="filters">${categories.map(([k,v])=>`<button type="button" data-act="filter" data-value="${k}" class="choice filter${filter===k?' active':''}"${selected(filter===k)}>${v}</button>`).join('')}</div>
   <div class="build-grid">${options.map(([k,b])=>{
    const locked=b.era>state.era;const rac=RACES[state.race],special=rac.special===k;
-   const card=k==='house'&&['woodland','fairy'].includes(state.race)?'wood-house':k;
-   const src=isCamp(k,state.active,state.race,period)?campArt(k).toDataURL():buildingSrc(card,Math.max(state.era,b.era),period);
-   const art=`<img alt="" loading="lazy" src="${src}">`;
+   const art=['path','bridge'].includes(k)?`<img alt="" loading="lazy" src="${buildingSrc(k,Math.max(state.era,b.era),period)}">`:
+    `<canvas width="192" height="240" data-structure="${k}" aria-hidden="true"></canvas>`;
    return `<button class="build-card${locked?' locked':''}" type="button" data-act="build-pick" data-value="${k}"${locked?' aria-disabled="true"':''}><span class="building-art">${art}</span>
    <strong>${getBuildName(k,state.race)}</strong><span class="card-description">${special?rac.feature:b.description}</span><small class="work-yield">${contribution({type:k,level:1},state.race)}</small>
    ${locked?`<span class="lock-label">${icon('lock')} ${ERAS[b.era]}</span>`:price(getCost(k))}</button>`;}).join('')}</div>`};

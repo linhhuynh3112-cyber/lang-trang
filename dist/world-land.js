@@ -3,6 +3,7 @@ import {buildProgress,cropStage} from './village-work.js';
 import {bridgeEnds} from './bridge.js';
 import {camp,isCamp,campLite} from './camp.js';
 import {building,construction} from './model.js';
+import {heritage,ornament} from './heritage.js';
 import {Mesh,rise,WATER,GRASS,LAMP,rgb} from './world-geometry.js';
 import {groundZ,meadow,grove,bamboo,lotus,trail,hearth,fireCentre} from './riverside.js';
 import {streamPaint} from './earth-light.js';
@@ -110,64 +111,12 @@ export function architecture(part,b,s,progress=1,lite=campLite(s)){
   return;
  }
  if(type==='bridge'){crossing(part,s,b);return;}
- const low=s.period<2,high=s.period>=6;
- const roof=(low?1.07:high?.94:1.19)+.27*(level-1);
- const race=RACES[s.race],trim=rgb(race.colour);
- const draw=(x,y,h,w,d,l,col,cap,end)=>{
-  if(col===0x61a537&&type==='garden')col=0x83b738;
-  if(col===0xffc23e&&h===.24)col=LAMP+gold;
-  if(col===0xe89b42&&type==='house'&&s.race!=='human')col=trim;
-  if(type==='house'&&s.period===2&&col===0xffebbd)col=0xe99862;
-  if(type==='house'&&s.period===3&&col===0xdf5033)col=0x299387;
-  if(type==='house'&&s.period===5&&col===0xdf5033)col=slate;
-  if(type==='house'&&s.period===7&&col===0x5c8fb7)col=0x6274cf;
-  box(x,y,h,w,d,l,col,cap,end);
- };
- if(low&&type==='plaza'&&b.starter&&s.v.planet==='earth')hearth(part);
- else building(draw,b,s.period,{shade:0x739c56},type==='pond');
- if(!['garden','path','plaza','dock','pond'].includes(type)){
-  // Curved ridge caps on tiled roofs, after the thatch period.
-  if(!low&&!high&&s.v.planet==='earth'&&s.race==='human'){
-   const eave=.8+.27*(level-1);
-   for(const side of [-1,1]){
-    for(let j=0;j<3;j++){
-     const x=side*(.317+j*.059);
-     box(x,0,eave+.364+j*j*.016,.08,.097,.089,0x884129);
-     box(x,0,eave+.44+j*j*.016,.075,.10,.024,gold);
-    }
-    box(side*.319,.344,eave-.216,.067,.071,.213,0x913622);
-    box(side*.319,.344,eave-.076,.096,.093,.046,gold);
-    for(let j=-1;j<=1;j++)box(side*.376,j*.096,.178,.018,.018,.174,0xe2ac66);
-   }
-  }
-  // Structural trim, shutters, glazed clerestory or a thatch binding.
-  for(const k of [-1,1]){
-   box(k*.352,0,.2,.024,.24,.095,LAMP+0xffcf70);
-   box(k*.36,.29,.1,.04,.045,low?.35:.61,wood);
-   if(s.period===3||s.period===4)round(k*.31,.405,.08,.048,.046,.75,cream,6);
-  }
-  box(0,.37,.41,.29,.15,.045,trim);
-  if(high){
-   for(let i=-1;i<=1;i++)box(i*.212,.21,roof+.01,.18,.24,.047,0x28589a);
-   if(s.period===7)round(.25,-.18,roof,.1,.04,.42,LAMP+0x9ee1ff);
-  }
-  if(s.period===5||type==='workshop'){
-   box(-.24,-.15,roof-.29,.145,.15,.55,slate);
-   box(-.24,-.15,roof+.23,.175,.18,.09,red);
-  }
-  if(type==='school'||type==='library'){
-   for(let i=0;i<4;i++)box(-.3+i*.07,.407,.09,.069,.095,.13+i*.018,[red,gold,slate,0x7a66b4][i]);
-   if(level>=2)round(.25,.42,.1,.094,.08,.2,b.track==='food'?0x55a33f:0x6facf1);
-  }
-  if(type==='station'||type==='centre'){
-   round(0,0,roof+.07,.24,.16,.22,0x94cce3);
-   round(0,0,roof+.29,.16,.035,.11,0xf8f1c4);
-  }
-  if(type==='market'||type==='hall')for(const k of [-1,1]){
-   box(k*.24,.41,0,.23,.15,.3,wood);round(k*.24,.41,.3,.095,.041,.13,k===1?red:gold);
-  }
-  if(type==='greenhouse')for(let k=-1;k<=1;k++)box(k*.25,0,roof+.02,.035,.8,.065,cream);
- }
+ const trim=rgb(RACES[s.race].colour);
+ if(type==='path')building(box,b,s.period,{shade:0x739c56},false);
+ else if(s.period<2&&type==='plaza'&&b.starter&&s.v.planet==='earth')hearth(part);
+ // Peoples without a camp of their own begin in the farming village.
+ else heritage(part,b,{period:Math.max(1,s.period),planet:s.v.planet,race:s.race});
+ if(type!=='path')ornament(part,b);
  if(type==='plaza'&&b.starter){
   const col=s.fairColour||s.lanternColour||'#ee8845';
   for(const k of [-1,1]){
