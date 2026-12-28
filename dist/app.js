@@ -47,6 +47,10 @@ import {trail,unlock} from './lantern-trail.js';
 import {bonusRates,rewardQuote} from './reward-bonus.js';
 import {startSquareShow,joinEvent} from './life-events.js';
 import {structureArt} from './camp-art.js';
+import {print,drum} from './folk-art.js';
+import {stallPanel,stallAct,openStall} from './stall.js';
+import {worksDone} from './stall-rules.js';
+import {jobs,bench,helpSteps,finishHelp,helpsToday,helpLimit,spotOf} from './helping.js';
 import {buildingSrc} from './era-buildings.js';
 import {characterAsset} from './art.js';
 import {contribution,goods,forecast,schoolOrder,practicalOrder,availableTurns} from './village-economy.js';
@@ -476,6 +480,8 @@ function syncGame(reset){
  document.querySelector('#goal').insertAdjacentHTML('beforeend',button('adviser',icon('people')+' Trợ lý Mây','map-adviser'));
  syncFest();
  scene.seedFlowers=state.seedStory===3;
+ scene.helped=new Set(helpsToday(state).filter(k=>k.startsWith(state.active+':')).map(k=>k.slice(state.active.length+1)));
+ scene.shared=state.active===state.origin?worksDone(state.stall):0;
  scene.duoLights=state.active===state.origin&&state.duoWins?duoRound(state.seed,state.duoWins-1).order:null;
  scene.fairColour=state.active===state.origin&&state.flowerFair?.step===3?flowers[field(state).beds[state.flowerFair.bed]][2]:null;scene.festivalSeed=state.seed;scene.festivalLights=state.active===state.origin?(state.puzzleStage||0):0;
  const study=document.querySelector('.dock-button[data-act="learn"]');
@@ -598,7 +604,7 @@ function renderDialog(fromStep){
   nature:()=>notebook(activeVillage(state),button),
   'bread-routes':()=>breadPanel(state,button),
   cart:()=>cartPanel(state,cartSelected),
-  villagers:residentList,resident:residentPanel,
+  villagers:residentList,resident:residentPanel,stall:()=>stallPanel(state,button),
   grove:()=>grovePanel(state,getBuildName('garden',state.race),button),
   development:()=>developmentPanel(state,villageName(activeVillage(state))),flowerFair:()=>fairPanel(state,button),parent:parentPanel,duo:duoPanel,adviser:adviserPanel,trail:trailPanel,economy:economyPanel,cake:()=>kitchen(state),garden:()=>garden(state,valveDraft()),archive:archivePanel,neighbours:scorePanel,neighbour:neighbourPanel,journal:journalPanel,visit:visitPanel,tailor:tailorPanel,build:buildPanel,learn:learningPanel,quest:questPanel,world:worldPanel,settle:settlementPanel,
   settings:settingsPanel,reset:resetPanel,coordinates:coordinatesPanel,about:aboutPanel
@@ -711,8 +717,9 @@ function residentPanel(){
  return {title:t.name+' · '+t.title,glyph:'people',body:`<article class="folk-talk" style="--trade:${t.colour}">
   <div class="folk-intro"><canvas width="144" height="144" aria-hidden="true"></canvas><div><strong>${getBuildName(w.job.type,state.race)} · cấp ${w.job.level}</strong>${today?`<p><b>${today.action} · ${today.place}</b><br>${today.reason}</p><small>${today.next}</small>`:''}
   <p>${!today||visiblePose(w)?.historical?eraGreeting(scene.period,w.role,scene.motif):''}${memory?' '+escape(memory):''}</p></div></div>
-  <blockquote role="status" tabindex="-1">${past?`<strong>${escape(past)}</strong>`:''}${escape(line)}</blockquote>
+  <blockquote role="status" tabindex="-1">${past?`<strong>${escape(past)}</strong>`:''}${escape(line)}</blockquote>${reply&&conversation.prize?'<div class="help-prize">'+price(conversation.prize)+'<b class="xu">+6 xu</b>'+button('stall-open','Bỏ vào hũ','button secondary','jars')+'</div>':''}
   <div class="folk-choices">
+  ${working?helpInvite(w,t):''}
   ${working&&task.action?button('help-resident',task.action.label,'button primary',helpToken(w,task.action)):''}
   ${conversation.served&&scene.receipt?button('shift-report','Xem kết quả ca vừa rồi','button secondary'):''}
   ${!working?button('resident-topic','Hôm nay cần gì?','button secondary','work'):''}
@@ -742,6 +749,31 @@ function giveResident(token){
   person.served=false;
   refreshConversation();sound('good');
  });
+}
+// Three questions beside the villager. Leaving halfway costs nothing.
+function helpInvite(w,t){
+ const today=helpsToday(state),spot=spotOf(state.active,w);
+ if(today.includes(spot))return '<p class="stall-note ok">Hôm nay em đã phụ '+t.name+' xong rồi. '+jobs[t.prop].done+'</p>';
+ if(today.length>=helpLimit)return '<p class="stall-note">Hôm nay em đã phụ đủ '+helpLimit+' việc. Mai lại sang nhé!</p>';
+ return button('lend-hand',bench(t.prop,0)+'<span>Phụ một tay: '+jobs[t.prop].verb.toLowerCase()+'<small>3 câu ngắn · 6 xu tiền công · hôm nay còn '+(helpLimit-today.length)+' việc</small></span>','button help-hand',w.id);
+}
+let helping=false;
+async function lendHand(id){
+ const w=currentSpeaker();
+ if(!w||String(w.id)!==id||helping)return;
+ const t=identity(w,activeVillage(state),localPeople()),spot=spotOf(state.active,w),person=conversation,steps=helpSteps(state,t.prop,spot);
+ helping=true;
+ try{
+  const {openStation}=await import('./station.js');
+  openStation({id:'phu-viec',title:jobs[t.prop].verb,look:'help',direct:true,stages:[{name:jobs[t.prop].verb,note:'',art:'',build:()=>steps}],finish(first){
+   transact(s=>finishHelp(s,spot,first),r=>{
+    sound('festival');
+    if(layer!=='resident'||conversation!==person)return;
+    conversation.reply=jobs[t.prop].done+' Cảm ơn em, đây là tiền công của em.';conversation.prize=r.prize;refreshConversation();
+   });
+  }},audio);
+ }catch{toast('Chưa mở được việc này. Kiểm tra mạng rồi thử lại nhé.','error');}
+ finally{helping=false;}
 }
 const helpToken=(w,a)=>[state.active,w.id,state.rev,actionKey(a)].join('|');
 function drawPortrait(){
@@ -853,7 +885,7 @@ function economyPanel(){
  ${shiftPlanner(state,f,shiftChoice,type=>getBuildName(type,state.race),button)}
  ${f.idle.length?`<details><summary>${f.idle.length} công trình thiếu lối đi</summary><p>${f.idle.map(b=>getBuildName(b.type,state.race)+' ('+b.x+', '+b.y+')').join(' · ')}</p></details>`:''}
  ${r?`<div class="service-results"><strong>Đã phục vụ qua ${r.runs} ca</strong><p>${Object.entries(goods).map(([k,g])=>r.served[k]+' '+g.use).join(' · ')}</p>${button('see-service','Ghé sân chung','button secondary')}</div>`:''}
- ${button('commons','Xem bếp bánh và đơn xay bột','button secondary')}
+ ${button('stall-open','Mở sạp hàng của em','button primary')}${button('commons','Xem bếp bánh và đơn xay bột','button secondary')}
  <header class="era-banner"><img src="${buildingSrc('school',state.era,period)}" alt=""><div><small>${stage.name}</small><h3>${stage.invention||guide.activity}</h3><p>${stage.benefit||guide.economy}</p></div></header>
  ${projectBoard(state,button)}<section class="shift-status"><h3>Luống rau của làng</h3><p>${['Đất đã xới. Gieo một luống rau để bổ sung thực phẩm cho phiên chợ.','Hạt đang nảy mầm.','Rau non đã lên lá.','Rau đang lớn.','Rau đã đủ lớn. Thu hoạch được '+harvestSize(v)+' giỏ thực phẩm.'][cropStage(v)+1]}</p>${cropStage(v)<0?button('crop','Gieo rau','button primary','sow'):cropStage(v)===3?button('crop','Thu '+harvestSize(v)+' giỏ rau','button primary','harvest'):button('economy','Xem lại luống rau','button secondary')}<small>Một vụ kéo dài một phút. Rau chín chờ em thu hoạch.</small></section>
  <section class="shift-status"><strong>Quầy đổi hàng của cư dân</strong><p>Người làm vườn mang 3 giỏ thực phẩm đến chợ. Người thợ nhận rau và gửi lại 1 kiện dụng cụ.</p>${Object.values(v.buildings).some(b=>b.type==='market')?button('barter','Đổi 3 giỏ lấy 1 kiện','button secondary'):button('build-pick','Xem vị trí xây chợ','button secondary','market')}</section>
@@ -875,7 +907,7 @@ function buildPanel(){
  const period=periodIndex(state);
  const options=Object.entries(BUILDINGS).filter(([,b])=>filter==='all'||(filter==='ready'?b.era<=state.era:b.role===filter));
  const categories=[['all','Tất cả'],['ready','Đã mở'],['Học tập','Học tập'],['Đi lại','Đi lại'],['Trồng trọt','Trồng trọt']];
- return {title:'Xây dựng',caption:'Em hãy chọn một công trình, sau đó chọn vị trí trên bản đồ.',glyph:'hammer',style:'wide',body:`
+ return {title:'Xây dựng',caption:'Em hãy chọn một công trình, sau đó chọn vị trí trên bản đồ.',glyph:'hammer',style:'wide carpenter',body:`
   ${groveInvite(state,button)}
   ${projectAdvice()?'<section class="shift-status"><strong>Công trình đã ghim</strong><p>'+projectAdvice()[0]+'</p>'+button(projectAdvice()[2],projectAdvice()[1],'button primary',projectAdvice()[3])+'</section>':''}<div class="shift-link">${button('economy',icon('market')+' Sinh hoạt & kinh tế','button secondary')}</div>
   <div class="filters">${categories.map(([k,v])=>`<button type="button" data-act="filter" data-value="${k}" class="choice filter${filter===k?' active':''}"${selected(filter===k)}>${v}</button>`).join('')}</div>
@@ -1151,7 +1183,7 @@ function learningPanel(){
   return {title:'Luyện tập',glyph:'book',style:'wide field-journal study-home',body:`
   <h3 class="journal-subhead">Em muốn luyện môn nào?</h3><div class="study-routes">${subjects.map(k=>{
    const x=SUBJECTS[k];
-   return button('study-subject',item({math:7,vi:2,en:4}[k])+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
+   return button('study-subject',print(k)+'<span>'+x.name+'<small>'+x.currency+'</small></span>','study-route '+k,k);
   }).join('')}</div>
   ${festPicks()}
   ${button('explore',item(5)+'<span>Sổ khám phá<small>100 câu · 4 nhiệm vụ phụ</small></span>','hl-entry')}
@@ -1423,11 +1455,11 @@ function worldPanel(){
  return {title:'Bản đồ hành tinh',caption:'Các làng dùng chung Vàng, Năng lượng và Điểm ngoại giao.',glyph:'planet',style:'wide map-panel',body:`
  <div class="meet-link"><div>${icon('flag')} <strong>Hội làng láng giềng</strong></div>${button('neighbours','Thăm làng & thi tài','button secondary')}</div>
  <div class="meet-link"><div>${icon('rocket')} <strong>Giao thương vũ trụ</strong></div>${button('space','Bến tàu vũ trụ','button primary')}</div>
- <div class="planet-stage">${Object.entries(PLANETS).map(([p,x])=>{
+ <div class="drum-stage">${drum()}<div class="planet-stage">${Object.entries(PLANETS).map(([p,x])=>{
   const w=state.worlds[p],reason=planetAvailability(state,p);
   return `<article class="planet-card${p===state.active?' current':''}">${sphere(p)}<h3>${x.name}</h3>
    <p>${w?TERRAINS[w.terrain].name:reason||x.story}</p>
-   ${p===state.active?tag('Làng đang mở','done'):w?button('switch-world','Đến làng','button secondary',p):reason?`<span class="lock-label">${icon('lock')} Chưa mở</span>`:button('settle','Lập làng','button primary',p)}</article>`;}).join('')}</div>
+   ${p===state.active?tag('Làng đang mở','done'):w?button('switch-world','Đến làng','button secondary',p):reason?`<span class="lock-label">${icon('lock')} Chưa mở</span>`:button('settle','Lập làng','button primary',p)}</article>`;}).join('')}</div></div>
   <div class="expansion"><span class="tile-icon">${icon('expand')}</span><div><h3>Mở rộng ${villageName(v).toLowerCase()}</h3><p>Em mở thêm vành đất quanh làng để đặt công trình mới.</p></div>${price(newPrice)}${button('expand-land','Mở thêm đất','button primary')}</div>
   <div class="world-footer">${button('zoom-region','Xem toàn làng','button secondary')}${tag(`${settlementCount(state)}/3 hành tinh có làng`)}</div>`};
 }
@@ -1877,7 +1909,7 @@ const menuActions={
  'talk-resident':v=>openResident(Number(v)),
  'visit-friend':v=>openResident(Number(v),conversation?.id),
  'resident-gift':giveResident,
- 'resident-topic':v=>{if(!currentSpeaker())return show('villagers');conversation.reply='';conversation.topic=v;conversation.from=undefined;refreshConversation();},
+ 'resident-topic':v=>{if(!currentSpeaker())return show('villagers');conversation.reply='';conversation.prize=null;conversation.topic=v;conversation.from=undefined;refreshConversation();},
  'space-village':()=>{
   const draft=structuredClone(state);
   if(!spaceVillage(activeVillage(draft)))return;
@@ -1893,6 +1925,18 @@ const menuActions={
  },
  'resident-work':()=>{const w=currentSpeaker();if(!w)return show('villagers');close();scene.cx=w.job.x;scene.cy=w.job.y;tileClick({x:w.job.x,y:w.job.y});},
  'help-resident':assistSpeaker,
+ 'lend-hand':lendHand,
+ 'stall-open':v=>{openStall(v);show('stall');},
+ stall:v=>stallAct(v,{state,transact,sound:kind=>sound(kind),answer:dialog.querySelector('#stall-answer')?.value,redraw:from=>{
+  if(layer!=='stall')return;
+  renderDialog();
+  const moved=/^(trade|settle|finish|close|tab)/.test(from);
+  const target=!moved&&[...dialog.querySelectorAll('[data-act=stall]')].find(b=>b.dataset.value===from&&!b.disabled)||dialog.querySelector('.stall-body .stall-note[role=status], .stall-body h3, .stall-tab[aria-pressed=true]');
+  if(!target)return;
+  if(target.tagName!=='BUTTON')target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  if(moved||from.startsWith('thing'))target.scrollIntoView({block:'center'});
+ }}),
  'shift-report':()=>show('shift-report'),
  'work-step':value=>{
   if(!scene.production?.replay)return;

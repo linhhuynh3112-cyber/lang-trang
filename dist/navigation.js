@@ -1,5 +1,5 @@
 import {item} from './festival-art.js';
-import {icon} from './icons.js';
+import {print} from './folk-art.js';
 import {capacity,activeVillage,PLANETS} from './world.js';
 import {availableTurns} from './village-economy.js';
 
@@ -28,20 +28,21 @@ export function villageMenu(state,name,button){
  const v=activeVillage(state),plots=Object.values(v.buildings);
  const beds=plots.filter(b=>b.type==='house').reduce((sum,b)=>sum+capacity(b,state.race),0);
  const links=[
-  ['commons','journal','Sổ làng','Xem kho, mở ca và giao hàng'],
-  ['explore-quests','book','Đố vui quanh làng','4 nhiệm vụ phụ · Sổ khám phá'],
-  ['villagers','people','Cư dân','Trò chuyện và theo chân bạn'],
-  ['development','flag','Phát triển làng','Tìm điều kiện mở thời kỳ mới'],
-  ['coordinates','center','Chọn tọa độ','Tìm một ô trên bản đồ'],
-  ['model','expand','Sa bàn 3D','Xoay làng và chọn nơi muốn đến']
+  ['stall-open','stall','Sạp hàng','Buôn bán, để dành, sẻ chia'],
+  ['commons','commons','Sổ làng','Xem kho, mở ca, giao hàng'],
+  ['villagers','people','Cư dân','Trò chuyện và phụ việc'],
+  ['explore-quests','quiz','Đố vui quanh làng','4 nhiệm vụ phụ'],
+  ['development','flag','Phát triển làng','Mở thời kỳ mới'],
+  ['coordinates','stone','Chọn tọa độ','Tìm một ô trên bản đồ'],
+  ['model','table','Sa bàn 3D','Xoay và ngắm cả làng']
  ];
  return {title:'Làng em',glyph:'home',style:'village-menu',body:`
   <div class="village-summary ${v.planet}">
    <small>${PLANETS[v.planet].name}</small><h3>${name}</h3>
    <p>${plots.length} công trình · ${beds} chỗ ở · ${availableTurns(state)} lượt</p>
   </div>
-  ${links.map(([action,glyph,label,detail])=>button(action,
-   icon(glyph)+'<span><strong>'+label+'</strong><small>'+detail+'</small></span>'+icon('arrow'),'village-link')).join('')}`};
+  <div class="village-lane">${links.map(([action,cut,label,detail])=>button(action,
+   print(cut)+'<strong>'+label+'</strong><small>'+detail+'</small>','village-spot')).join('')}</div>`};
 }
 
 // The keyboard can pan the visual viewport without resizing the layout viewport.

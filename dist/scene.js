@@ -19,12 +19,12 @@ import {paintTool} from './trade-art.js';
 import {buildProgress,carrier,cropStage,workLabels} from './village-work.js';
 import {groundScroll} from './ground-scroll.js';
 import {visibleTiles,indexTerrain,tileUnderPointer} from './map-view.js';
-import {frontage,seedFlowers,festival,overhead,plotDetails} from './village-details.js';
+import {seedFlowers,festival,overhead,plotDetails} from './village-details.js';
 import {activityNames,meetNeighbours,paintActivity} from './resident-life.js';
 import {gather} from './village-shifts.js';
 import {bindMapGestures} from './map-gestures.js';
 import {structureArt} from './camp-art.js';
-import {buildingImage,buildingRevision} from './era-buildings.js';
+import {buildingRevision} from './era-buildings.js';
 import {paintService,paintCargo} from './service-scene.js';
 import {stepEvent,paintEvent} from './life-events.js';
 import {addMayor,mayorId,mayorSheet,paintMayor} from './mayor-map.js';
@@ -378,6 +378,7 @@ export class Scene {
     return;
    }
    drawBuilding(c,sx,sy,u,b,this.race,this.era,questGarden,this.period,this.motif,this.v.planet);
+   if(!this.guestView&&this.helped?.has(b.x+','+b.y))for(const k of [-1,1]){c.fillStyle='#b93420';c.fillRect(sx+u*(k*.3-.035),sy+u*.02,u*.07,u*.07);c.fillStyle='#5c9a3f';c.fillRect(sx+u*(k*.3-.05),sy-u*.05,u*.1,u*.07);c.fillStyle='#ffd75b';c.fillRect(sx+u*(k*.3-.02),sy-u*.08,u*.04,u*.04);}
    if(b.type==='school'&&b.level>=2){
     const colors=['#6b9981','#4185ab','#8665ad'];
     c.fillStyle='#8a603c';c.fillRect(sx-u*.32,sy,u*.30,u*.05);

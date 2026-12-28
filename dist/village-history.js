@@ -1,7 +1,7 @@
 // Only count completed activities. Opening a menu or reloading never creates a day.
 import {turnNumber} from './village-economy.js';
 const fields=['lessons','builds','shifts','visits','duos'];
-const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+export const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
 function buildingTotal(s){return Object.values(s.worlds).reduce((n,v)=>n+Object.values(v.buildings).reduce((m,b)=>m+(b.starter?b.level-1:b.level),0),0);}
 function totals(s){return [Object.values(s.counts).reduce((a,b)=>a+b,0),buildingTotal(s),turnNumber(s),s.fieldwork?.visits||0,s.duoWins||0];}
 export function recordDay(before,after,date=new Date()){

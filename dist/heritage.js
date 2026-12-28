@@ -210,7 +210,7 @@ const docks={
 };
 const halls={
  6(k,up){ // Nhà đón khách đội chiếc nón lá
-  k.round(0,0,0,.47,.46,.05,C.stoneLight,14);k.round(0,0,.05,.31,.31,.30+up,C.glass,12);for(let i=0;i<10;i++){const a=i*Math.PI/5;k.round(.36*Math.cos(a),.36*Math.sin(a),.05,.02,.02,.33+up,C.bamboo,6);}k.round(0,0,.36+up,.49,.47,.02,C.beam,16);k.round(0,0,.38+up,.485,.33,.14,0xf5dfa4,16);k.round(0,0,.52+up,.33,.17,.15,0xefd38c,16);k.round(0,0,.67+up,.17,.012,.16,0xf5dfa4,16);for(let i=0;i<3;i++)k.round(0,0,.43+i*.115+up,.44-i*.13,.43-i*.13,.012,0xc99a4c,16);k.box(0,.32,.05,.20,.05,.24,CLOTH+C.red);for(const s of sides){k.lantern(s*.26,.36,.20);k.flag(s*.40,.36,.02,.30,s>0?C.gold:C.red);}},
+  k.round(0,0,0,.47,.46,.05,C.stoneLight,14);k.round(0,0,.05,.31,.31,.30+up,C.glass,12);for(let i=0;i<10;i++){const a=i*Math.PI/5;k.round(.36*Math.cos(a),.36*Math.sin(a),.05,.02,.02,.33+up,C.bamboo,6);}k.round(0,0,.36+up,.49,.47,.02,C.beam,16);k.round(0,0,.38+up,.485,.33,.14,0xf5dfa4,16);k.round(0,0,.52+up,.33,.17,.15,0xefd38c,16);k.round(0,0,.67+up,.17,.012,.16,0xf5dfa4,16);for(let i=0;i<3;i++)k.round(0,0,.43+i*.115+up,.44-i*.13,.43-i*.13,.012,0xc99a4c,16);k.box(0,.32,.05,.20,.05,.24,CLOTH+C.red);for(const s of sides){k.lantern(s*.26,.36,.20);k.flag(s*.36,.36,.02,.30,s>0?C.gold:C.red);}},
  7(k,up){k.round(0,0,0,.47,.45,.05,C.white,14);k.round(0,0,.05,.24,.26,.26+up,C.glass,10);k.petals(0,0,.22+up,.47,.40,0xffa7c1,9,.45);k.petals(0,0,.28+up,.33,.50,0xffc9d8,8,.5);k.round(0,0,.40+up,.13,.15,.10,C.gold,10);for(let i=0;i<6;i++)k.round(.08*Math.cos(i*1.05),.08*Math.sin(i*1.05),.50+up,.018,.018,.03,C.glow,5);k.door(0,.26,.05,.14,.18,0x6a7fd2,true);}
 };
 const centres={

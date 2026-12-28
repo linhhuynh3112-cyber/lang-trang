@@ -53,7 +53,7 @@ export function startWorld(s){
   view=mapCamera(s);
   const stages=s.jobs.map(({b})=>{const p=buildProgress(b);return p<.48?0:p<.65?1:p<1?2:3;}).join('.');
   const sig=[s.routeSig,stages,cropStage(s.v),campLite(s),
-   s.duoLights,s.seedFlowers,s.fairColour,s.lanternColour,s.festivalLights,s.storyProgress,s.fieldColours].join('|');
+   s.duoLights,s.seedFlowers,s.fairColour,s.lanternColour,s.festivalLights,s.storyProgress,s.fieldColours,s.shared,[...s.helped||[]]].join('|');
   const reuse=cache&&cache.sig===sig&&cache.v===s.v&&cache.preview===s.preview;
   // A small inward pinch can keep the existing buffer. Account for the
   // combined screen shift from zoom and pan before spending the margin.

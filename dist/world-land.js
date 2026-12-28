@@ -103,11 +103,25 @@ function landmark({box,round},motif){
   box(x,y+.08,.56,.14,.09,.14,red);
  }
 }
+// Pots of flowers where the child lent a hand today, and what the share jar bought.
+function thanks({box,round},b,s){
+ if(s.guestView)return;
+ if(s.helped?.has(b.x+','+b.y))for(const k of [-1,1]){
+  round(k*.43,.45,0,.05,.07,.10,0xc33d27,7);round(k*.43,.45,.10,.07,.07,.09,0x4f9a45,7);
+  for(let i=0;i<3;i++)round(k*.43+.045*Math.cos(i*2.1),.45+.045*Math.sin(i*2.1),.18,.03,.012,.05,[0xffd75b,0xff8f73,0xffffff][i],6);
+ }
+ if(b.type==='plaza'&&b.starter&&s.shared){
+  box(-.42,-.05,0,.10,.34,.11,0xc9a354);box(-.46,-.05,.11,.03,.34,.12,0xb98a3c);
+  if(s.shared>1){round(.43,-.12,0,.05,.09,.10,0x9a5a32,9);round(.43,-.12,.10,.09,.06,.08,0x9a5a32,9);round(.43,-.12,.18,.05,.05,.01,0x68b7c9,9);}
+  if(s.shared>2){box(.43,.12,0,.10,.24,.30,0x8a5a34);for(let i=0;i<4;i++)box(.41,.04+i*.05,.30,.08,.04,.09,[0xc33d27,0x1f5a6b,0xe9b13c,0x5c9a3f][i]);}
+ }
+}
 export function architecture(part,b,s,progress=1,lite=campLite(s)){
  const {box,round}=part,{type,level}=b;
  if(progress<.65)return construction(box,progress);
  if(isCamp(type,s.v.planet,s.race,s.period)){
   camp(part,b,s.v,lite,b.starter&&type==='garden'?(s.fieldColours||[]).map(rgb):[]);
+  thanks(part,b,s);
   return;
  }
  if(type==='bridge'){crossing(part,s,b);return;}
@@ -117,6 +131,7 @@ export function architecture(part,b,s,progress=1,lite=campLite(s)){
  // Peoples without a camp of their own begin in the farming village.
  else heritage(part,b,{period:Math.max(1,s.period),planet:s.v.planet,race:s.race});
  if(type!=='path')ornament(part,b);
+ thanks(part,b,s);
  if(type==='plaza'&&b.starter){
   const col=s.fairColour||s.lanternColour||'#ee8845';
   for(const k of [-1,1]){
