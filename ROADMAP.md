@@ -6,6 +6,10 @@ Mỗi mục nâng cấp phải đủ sức tạo thay đổi ít nhất ngang [0
 
 Các mục bên dưới là lịch sử. Tiếp tục tuân thủ quy trình duyệt khi thay đổi lớn về kiến trúc, dữ liệu lưu, kinh tế, chương trình học hoặc hướng sản phẩm.
 
+## Mục 96 · [Học kì 2 và Trạm Movers](docs/96/README.md) · 1.1.0
+
+Tiếng Anh đi đủ cấu trúc Movers và có cầu sang Flyers. Toán, Tiếng Việt, Khoa học, Công nghệ, Lịch sử và Địa lí theo học kì 2 lớp 4. Đợt sau nên có giáo viên rà câu chữ, thu giọng đọc thật cho phần Nghe và quan sát học sinh.
+
 ## Mục 95 · [Đại hội làng](docs/95/README.md) · 1.0.0
 
 Một nơi cho mọi trò, thành quả hiện trong làng, trẻ tự tổ chức đêm rước. Đợt tiếp theo nên ưu tiên quan sát học sinh, máy thật và trò tiếng Anh trước khi thêm trò Toán.

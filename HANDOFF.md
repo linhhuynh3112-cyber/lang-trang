@@ -1,5 +1,7 @@
 # Bắt đầu phiên phát triển mới
 
+Xem [phiếu Mục 96](docs/96/README.md) và [tiến độ](PROGRESS.md#hoc-ki-2-96). Chín trò mới dùng chung khung `dist/station.js`, luật chấm ở `dist/station-rules.js`, nội dung ở `dist/st-*.js`. Thêm câu cho ngân hàng luyện tập ở `dist/hk2-*.js`, luôn nối vào cuối để giữ bản lưu cũ. Kiểm tra bằng `node tools/station-smoke.mjs [dist|site] [mã trò]`.
+
 Xem [phiếu Mục 95](docs/95/README.md) và [tiến độ](PROGRESS.md#dai-hoi-95). Vào **Đại hội** từ màn hình đầu hoặc trong làng. Thêm trò mới ở `dist/fest-list.js` và `dist/fest-games.js`, kèm tranh trong `dist/assets/fest`. Chạy `npm ci`, `npm run index`, `npm test`, `npm run build`, rồi `node tools/fest-smoke.mjs site`.
 
 Xem [phiếu Mục 94](docs/94/README.md), [tiến độ](PROGRESS.md#ruoc-94) và [nhật ký](AUDIT_BACKLOG.md#lt-012). Đọc cả nhánh của PR nhật ký nếu đang mở. Vào Chợ nổi → Sân hội → Rước rồng hoặc mở hội sau khi lát. Thử Đồi chè hai đường 12 và 10 m, rồi đổi thế Bến sen. Kiểm tra ấn sau khi thoát và tải lại.

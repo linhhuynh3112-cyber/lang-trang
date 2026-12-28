@@ -29,11 +29,15 @@ test('gợi ý mỗi ngày có một trò mỗi môn, giữ nguyên trong ngày 
  const full=Object.fromEntries(games.filter(g=>g.id!=='mural'&&g.subject==='vi').map(g=>[g.id,g.max]));
  for(let d=1;d<29;d++){
   const day='2026-12-'+d,picks=todayPicks(full,day);
-  assert.deepEqual(picks.map(g=>g.subject),['math','vi','en']);
+  assert.deepEqual(picks.map(g=>g.subject).slice(0,3),['math','vi','en']);
+  assert.ok(picks.length===4&&['khoa','cong','sudia'].includes(picks[3].subject));
+  // The second term comes first while anything there is unfinished.
+  assert.ok(picks.every(g=>g.term===2));
   assert.equal(picks[1].id,'mural');
   assert.deepEqual(todayPicks(full,day),picks);
  }
- assert.ok(new Set(Array.from({length:20},(_,i)=>todayPicks({},'d'+i)[0].id)).size>5);
+ assert.ok(new Set(Array.from({length:20},(_,i)=>todayPicks({},'d'+i)[0].id)).size>3);
+ assert.equal(new Set(Array.from({length:40},(_,i)=>todayPicks({},'d'+i)[3].subject)).size,3);
 });
 test('sổ sao bỏ dữ liệu hỏng và không vượt số sao của trò',()=>{
  const store=box();
@@ -51,6 +55,15 @@ test('quà đúng tài nguyên của môn, nhận một lần cho mỗi mốc v�
  assert.deepEqual(claimGifts(s,{...stars,river:4}).gifts,{math:8});
  const back=decodeSave(encodeSave(s));
  assert.deepEqual(back.fest,s.fest);assert.deepEqual(giftsDue(back,{...stars,river:4}),[]);
+});
+test('Khoa học, Công nghệ, Sử và Địa tặng hàng vào kho chung, không đổi thành vàng',()=>{
+ const s=make(),before={...s.wallet};
+ assert.deepEqual(claimGifts(s,{nature:1,craft:6,journey:2}).gifts,{khoa:2,cong:5,sudia:2});
+ assert.deepEqual(s.wallet,before);
+ assert.deepEqual(s.supplies,{food:2,books:2,craft:5});
+ assert.ok(usable(s));assert.deepEqual(decodeSave(encodeSave(s)).supplies,s.supplies);
+ assert.deepEqual(claimGifts(s,{nature:6,craft:6,journey:2}).gifts,{khoa:3});
+ assert.equal(s.supplies.food,5);
 });
 test('đêm rước thưởng vàng lần đầu, lần sau chỉ đổi đội hình',()=>{
  const s=make(),gold=s.wallet.math;

@@ -2,7 +2,7 @@ import {hash,random} from './questions.js';
 
 export const words=s=>s.trim().split(/\s+/);
 export const clean=s=>s.normalize('NFC').replace(/^[“"(]+|[.,!?;:”")]+$/g,'').trim();
-const extractSkills=['vi-subject','vi-predicate','vi-time','vi-place','vi-purpose','vi-reason'];
+const extractSkills=['vi-subject','vi-predicate','vi-time','vi-place','vi-purpose','vi-reason','vi-adverbial'];
 export function challenge(q){
  if(Number(q.id.split('-').at(-1))%4===0)return 'choice';
  if(q.skill==='m-fraction-read'&&/^\d+\/\d+$/.test(q.answer))return 'garden';

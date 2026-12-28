@@ -2,7 +2,7 @@ import {LAMP,WOOD,CLOTH,LEAF,rise} from './world-geometry.js';
 import {ring,poleSpot,places,speed} from './march-route.js';
 
 const wood=WOOD+0x89503b,gold=0xffc233,cream=0xfff2cf,dark=0x33262f;
-const subjectColour={math:0xffb72c,vi:0x5fd07f,en:0xb38cff};
+const subjectColour={math:0xffb72c,vi:0x5fd07f,en:0xb38cff,khoa:0x8fd14f,cong:0xff8f4a,sudia:0xf26d6d};
 export function festRoute(s){
  if(s.festSig!==s.routeSig){s.festSig=s.routeSig;s.festRing=ring(s.v);s.festPole=poleSpot(s.v);}
  return s.festRing;

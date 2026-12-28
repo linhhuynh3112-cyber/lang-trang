@@ -20,7 +20,8 @@ test('coverage enumerates each actual skill, no unnamed groups and no unverified
    }else{
     const {volume,page,lesson,scope}=r.reference;
     assert.ok(volume===1||volume===2);
-    assert.ok(Number.isInteger(page)&&page>0&&page<147);
+    // Later maths lessons name the lesson only: their printed page is unverified.
+    assert.ok(page===null?volume===2&&!r.reference.label.includes('trang'):Number.isInteger(page)&&page>0&&page<147);
     assert.ok(Number.isInteger(lesson)&&lesson>0&&scope.trim());
     assert.equal(r.lesson,lesson);
    }
@@ -164,7 +165,7 @@ test('LT-022 old fraction choices survive a reload and new wrong choices survive
 test('printed Grade 4 pages are keyed by skill, including partial matches and repeated lesson numbers',()=>{
  const rows=[...learningCoverage('math'),...learningCoverage('vi')];
  const ref=id=>rows.find(row=>row.id===id).reference;
- assert.equal(rows.filter(r=>r.reference).length,34);
+ assert.equal(rows.filter(r=>r.reference).length,59);
  assert.equal(ref('m-fraction-add').label,'Tập 2 · Bài 60 · trang 74');
  assert.equal(ref('m-fraction-multiply').label,'Tập 2 · Bài 63 · trang 86');
  assert.match(ref('m-round').scope,/hàng chục/);

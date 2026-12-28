@@ -5,7 +5,7 @@ import {openMarch} from './march.js';
 import {soundButton,toggleChimes,motes} from './festival-art.js';
 import {icon} from './icons.js';
 
-const currency={math:['Vàng','coin'],vi:['Năng lượng','bolt'],en:['Điểm ngoại giao','flag']};
+const currency={khoa:['giỏ thực phẩm'],cong:['kiện dụng cụ'],sudia:['bộ học liệu'],math:['Vàng','coin'],vi:['Năng lượng','bolt'],en:['Điểm ngoại giao','flag']};
 const btn=(k,label,extra='')=>`<button type="button" data-ft="${k}" ${extra}>${label}</button>`;
 let lastTab='math',lastTop=0;
 // village is null on the title screen: games open, gifts and the march wait
@@ -44,7 +44,7 @@ export function openFest({audio,scene,village,today}){
     ${village?btn('march',nights?'Mở đêm rước · ☾ '+nights+'/4':'Làm trưởng ban hội','class="ft-go"'):''}</div></section>
    <section><h3>Hôm nay chơi gì?</h3><div class="ft-today">${picks.map(g=>card(g,true)).join('')}</div></section>
    <section class="ft-all"><h3 id="ft-all">Tất cả trò chơi</h3><div class="ft-tabs" role="tablist" aria-labelledby="ft-all">${Object.entries(subjectNames).map(([k,n])=>btn('tab-'+k,n+' <i>'+games.filter(g=>g.subject===k).length+'</i>',`role="tab" aria-selected="${tab===k}"`)).join('')}</div>
-   <div class="ft-grid" role="tabpanel">${games.filter(g=>g.subject===tab).map(g=>card(g)).join('')}</div></section></div>`;
+   <div role="tabpanel">${[[2,'Học kì 2'],[1,'Ôn học kì 1']].map(([term,name])=>{const list=games.filter(g=>g.subject===tab&&(g.term||1)===term);return list.length?(tab==='math'||tab==='vi'?`<h4>${name}</h4>`:'')+`<div class="ft-grid">${(term===2?list.reverse():list).map(g=>card(g)).join('')}</div>`:'';}).join('')}</div></section></div>`;
   const scroll=el.querySelector('.ft-scroll');scroll.scrollTop=lastTop;
   const target=focus&&el.querySelector('[data-ft="'+focus+'"]')||(gained&&el.querySelector('.got'))||el.querySelector('h2');
   target.focus({preventScroll:true});

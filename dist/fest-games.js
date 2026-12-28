@@ -31,6 +31,15 @@ import {openMural,signed} from './mural.js';
 import {openFerry,tickets} from './ferry.js';
 import {rescue as fixFair,badges} from './courtyard.js';
 import {openMarket,marketCount} from './market.js';
+import {openStation} from './station.js';
+import {stationStars} from './station-store.js';
+import {movers} from './st-movers.js';
+import {flyers} from './st-flyers.js';
+import {bakery,stall,census} from './st-math.js';
+import {train4} from './st-vi.js';
+import {nature} from './st-khoa.js';
+import {craft} from './st-cong.js';
+import {journey} from './st-sudia.js';
 import {games} from './fest-list.js';
 import {writeStars} from './fest-ledger.js';
 
@@ -69,6 +78,8 @@ const table={
  rescueFair:[badges,a=>fixFair(a,none,null)],
  market:[marketCount,(a,s)=>openMarket(a,s)]
 };
+export const stations=[movers,flyers,bakery,stall,census,train4,nature,craft,journey];
+for(const g of stations)table[g.id]=[()=>stationStars(g.id,g.stages.length),a=>openStation(g,a)];
 export function countStars(){
  const out={};
  for(const g of games){

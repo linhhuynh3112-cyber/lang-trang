@@ -65,7 +65,7 @@ function channel(ctx){
 }
 
 export function villageSound(current,changed){
- let mix=audioSettings(),ctx,noise,timer,clip,reading,unlocked=false,away=false;
+ let ducked=false,mix=audioSettings(),ctx,noise,timer,clip,reading,unlocked=false,away=false;
  let sceneKey='',lastScene,pausing;
  let supported=!!(window.AudioContext||window.webkitAudioContext);
  const buses={},tracks={music:scoreBar,env:surroundings},next={},index={};
@@ -124,7 +124,7 @@ export function villageSound(current,changed){
   if(playing)timer=setTimeout(tick,180);
  }
  function levels(){
-  for(const k in buses)buses[k].level(mix[k].level);
+  for(const k in buses)buses[k].level(ducked&&k!=='feedback'?0:mix[k].level);
   if(!enabled('feedback'))stop('feedback');
   if(!enabled('voice'))stopVoice();
   else if(clip)clip.volume=mix.voice.level;
@@ -191,6 +191,8 @@ export function villageSound(current,changed){
  });
  return {
   get mix(){return mix;},get supported(){return supported;},sync,update,feedback,stopVoice,
+  // Music steps aside while a child listens to English or records.
+  duck(on){if(ducked!==on){ducked=on;levels();}},
   get canSpeak(){return visible()&&enabled('voice');},
   speak(utterance){
    stopVoice();

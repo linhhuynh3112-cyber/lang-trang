@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="hoc-ki-2-96"></a>
+## 28/12 · Mục 96 · [Học kì 2 và Trạm Movers](docs/96/README.md) · 1.1.0
+
+Nhánh `claude/hoc-ki-2` nối tiếp nhánh của Mục 95. Thêm chín trò, 68 chặng và 37 kỹ năng luyện tập. 529/529, bốn khổ, bản lưu cũ, hai thẻ, ngoại tuyến. Kỹ năng Toán mới ghi theo số bài, chưa đối chiếu trang sách. Chưa thử giọng đọc trên điện thoại thật hoặc quan sát trẻ.
+
 <a id="dai-hoi-95"></a>
 ## 28/12 · Mục 95 · [Đại hội làng](docs/95/README.md) · 1.0.0
 

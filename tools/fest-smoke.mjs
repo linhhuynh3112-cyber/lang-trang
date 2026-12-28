@@ -47,7 +47,7 @@ try{
   const camera=()=>p.locator('.map-scale').textContent();
   await p.waitForTimeout(500);const zoom=await camera();
   await p.locator('.fest-invite').click();await p.waitForSelector('.ft-gift');await fits('.ft');await shot('hub');
-  assert.equal(await p.locator('.ft-today .ft-card').count(),3);
+  assert.equal(await p.locator('.ft-today .ft-card').count(),4);
   await p.locator('[data-ft=claim]').click();await p.waitForSelector('.ft-gift.got');
   let s=await save();
   assert.deepEqual(s.wallet,{math:before.math+12,vi:before.vi+4,en:before.en+4});

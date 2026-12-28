@@ -1,6 +1,13 @@
 // Grade 4 only. Printed pages in the supplied Kết nối tri thức volumes.
 // A reference identifies a related skill, not the source of a generated item.
+import {hk2Math} from './hk2-math.js';
+import {hk2Vi} from './hk2-vi.js';
+// Lessons of volume 2 checked against its table of contents, page not verified.
+const lessonOnly=Object.fromEntries(Object.entries({...hk2Math,...hk2Vi}).map(([id,[name,lesson]])=>[id,[2,lesson,null,name]]));
+const viPages={'vi-sentence':9,'vi-main-parts':42,'vi-adverbial':49,'vi-means':82,'vi-org-name':107,'vi-word-choice':114,'vi-punctuation':129};
+for(const [id,page] of Object.entries(viPages))lessonOnly[id][2]=page;
 const grade4Pages={
+ ...lessonOnly,
  'm-add':[1,2,9,"Ôn phép cộng với số nhỏ"],
  'm-subtract':[1,2,9,"Ôn phép trừ với số nhỏ"],
  'm-multiply':[2,38,4,"Nhân với số có một chữ số"],
@@ -55,5 +62,8 @@ export function bookReference(id,prompt){
  const entry=matchingPage(id,prompt);
  if(!Array.isArray(entry))return null;
  const [volume,lesson,page,scope]=entry;
- return {volume,lesson,page,scope,label:`Tập ${volume} · Bài ${lesson} · trang ${page}`};
+ return {volume,lesson,page,scope,label:`Tập ${volume} · Bài ${lesson}${page?' · trang '+page:''}`};
 }
+
+// The second term is volume 2 of each textbook. English has no volume.
+export const secondTerm=id=>id.startsWith('en-')||grade4Pages[id]?.[0]===2;
