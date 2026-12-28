@@ -13,7 +13,7 @@ const f=(x,y,k,late,d=1)=>m(d,x,y,k,fire,Box.fire,'flick',late),fl=(x,y,k,c,late
 const puff='<path d="M-6 40q-46-6-34-44-6-40 34-42 34-8 40 26 26 34-4 54-16 14-36 6z" fill="#e6dcc3"/>';
 const smoke=(x,y,k)=>[0,1,2].map(i=>m(.5,x,y,k,puff,Box.smoke,'puff',i*1.3));
 // A neighbour, seen whole. Colours change, the ink does not.
-const folk=(c,h='nón',skin='#f3c79a')=>`<path d="M-26 0q-6-74 26-78 32 4 26 78z" fill="${c}"/><path d="M-12-74 0-60l12-14" stroke="${Y}" stroke-width="6"/><circle cy="-98" r="25" fill="${skin}"/><g fill="${K}" stroke="none"><circle cx="-8" cy="-98" r="3.4"/><circle cx="9" cy="-98" r="3.4"/></g><path d="M-8-87q8 7 16 0" stroke-width="4"/>${h==='nón'?'<path d="M-40-104 0-142l40 38q-40 14-80 0z" fill="#f3e2ad"/>':h==='khăn'?`<path d="M-26-102q0-30 26-30t26 30q-26-12-52 0z" fill="${R}"/>`:`<path d="M-26-100q-2-32 26-32t26 32q-10-16-26-14-16-2-26 14z" fill="${K}"/>`}<path d="M-24-56-38-26m62-30 14 30" stroke-width="13"/><path d="M-24-56-38-26m62-30 14 30" stroke="${skin}" stroke-width="5"/><path d="M-10 0v14m20-14v14" stroke-width="9"/>`;
+export const folk=(c,h='nón',skin='#f3c79a')=>`<path d="M-26 0q-6-74 26-78 32 4 26 78z" fill="${c}"/><path d="M-12-74 0-60l12-14" stroke="${Y}" stroke-width="6"/><circle cy="-98" r="25" fill="${skin}"/><g fill="${K}" stroke="none"><circle cx="-8" cy="-98" r="3.4"/><circle cx="9" cy="-98" r="3.4"/></g><path d="M-8-87q8 7 16 0" stroke-width="4"/>${h==='nón'?'<path d="M-40-104 0-142l40 38q-40 14-80 0z" fill="#f3e2ad"/>':h==='khăn'?`<path d="M-26-102q0-30 26-30t26 30q-26-12-52 0z" fill="${R}"/>`:`<path d="M-26-100q-2-32 26-32t26 32q-10-16-26-14-16-2-26 14z" fill="${K}"/>`}<path d="M-24-56-38-26m62-30 14 30" stroke-width="13"/><path d="M-24-56-38-26m62-30 14 30" stroke="${skin}" stroke-width="5"/><path d="M-10 0v14m20-14v14" stroke-width="9"/>`;
 const who=(x,y,k,c,h,late=0,d=1)=>m(d,x,y,k,folk(c,h),Box.folk,late%2?'cheer':'talk',late*.37);
 const drum=(x,y,k,lit,d=1)=>m(d,x,y,k,drumSide(lit),Box.drum,lit?'boom':'still');
 const frog=(x,y,k)=>m(1,x,y,k,frogOn,Box.frog,'breathe');
@@ -85,12 +85,14 @@ const airs={than:[26,['#ffcf5a','#ff9a3c','#fff1b0'],-46,2.6],dom:[22,['#ffe48a'
 export function startAir(canvas,kind){
  const set=airs[kind];if(!set)return ()=>{};
  const [n,inks,rise,size]=set,g=canvas.getContext('2d');if(!g)return ()=>{};
- let id,last=0,w=0,h=0;
+ let id,last=0,w=0,h=0,seen=0,slow=0;
  const fit=()=>{const r=canvas.getBoundingClientRect();w=canvas.width=Math.round(r.width);h=canvas.height=Math.round(r.height);};
  fit();
  const bits=Array.from({length:n},(_,i)=>({x:(i*.618)%1,y:(i*.755)%1,p:i*1.7,c:inks[i%inks.length],r:size*(.6+(i%5)*.16)}));
  const tick=t=>{
   id=requestAnimationFrame(tick);if(t-last<33)return;
+  // A phone that cannot keep up drops the small motions and keeps the people talking.
+  if(last&&t-last<1000){seen++;if(t-last>58)slow++;if(seen===45){if(slow>22){canvas.closest('dialog')?.classList.add('lite');cancelAnimationFrame(id);g.clearRect(0,0,w,h);return;}seen=slow=0;}}
   const dt=Math.min(.06,(t-last)/1000);last=t;if(!canvas.isConnected){cancelAnimationFrame(id);return;}
   g.clearRect(0,0,w,h);
   for(const b of bits){

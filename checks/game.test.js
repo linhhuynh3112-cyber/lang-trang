@@ -1079,7 +1079,7 @@ test('history follows lesson milestones, preserves old villages and pays once',a
  }
  for(let i=0;i<8;i++){
   s.era=Math.max(0,i-4);
-  for(const kind of ['school','house','garden','plaza']){
+  for(const kind of ['path','bridge']){
    assert.ok(existsSync(new URL('../dist/'+buildingSrc(kind,s.era,i),import.meta.url)));
   }
  }

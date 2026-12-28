@@ -4,6 +4,7 @@ import {Mesh} from './world-geometry.js';
 import {campModel,heritageModel} from './model.js';
 import {canvasModel} from './model-render.js';
 import {isCamp} from './camp.js';
+import {periodIndex} from './human-history.js';
 
 const cache=new Map();
 // style: {period,planet,race}. The menu, the light map and the tabletop all
@@ -27,3 +28,20 @@ export function structureArt(type,{period=0,planet='earth',race='human',level=1,
  cache.set(key,canvas);
  return canvas;
 }
+
+// The same drawing as an address for <img> and CSS, trimmed to what is drawn.
+const addresses=new Map();
+export function modelSrc(type,style={}){
+ if(typeof document==='undefined'||!document.createElement)return '';
+ const key=JSON.stringify([type,style.period??0,style.planet||'',style.race||'']);
+ if(addresses.has(key))return addresses.get(key);
+ let src='';
+ try{
+  const from=structureArt(type,style),{width,height}=from,bytes=from.getContext('2d').getImageData(0,0,width,height).data;
+  let l=width,r=0,t=height,b=0;
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(bytes[(y*width+x)*4+3]>8){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y;}
+  if(r>l){const cut=document.createElement('canvas');cut.width=r-l+3;cut.height=b-t+3;cut.getContext('2d').drawImage(from,1-l,1-t);src=cut.toDataURL();}
+ }catch{}
+ addresses.set(key,src);return src;
+}
+export const villageStyle=s=>({period:periodIndex(s),planet:s.active,race:s.race});

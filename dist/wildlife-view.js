@@ -7,7 +7,7 @@ export function notebook(v,button){
  return {title:'Sổ tay thiên nhiên',glyph:'leaf',style:'nature',body:`
  <header class="dev-hero"><div><small>${PLANETS[v.planet].name} · ${TERRAINS[v.terrain].name}</small>
  <h3>${count===3?'Đã tìm đủ dấu!':'Ai vừa đi qua?'}</h3><strong>Đã khảo sát ${count}/3 địa điểm</strong></div>
- <img src="./assets/${{earth:'bamboo',moon:'lunar-basalt',mars:'mars-mesa'}[v.planet]}.webp" alt=""></header>
+ <img src="./assets/blocks/${{earth:'bamboo-1',moon:'lunar-basalt',mars:'mars-mesa'}[v.planet]}.webp" alt=""></header>
  ${sites.map((t,i)=>`<article><canvas width="144" height="144" aria-hidden="true"></canvas><div>
  <small>${t.label} · (${t.x}, ${t.y})</small><h3>${t.found?'✓ '+t.name:t.sign}</h3>
  <p>${t.found?t.role:t.clue}</p>

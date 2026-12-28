@@ -10,9 +10,6 @@
  background:linear-gradient(90deg,#152d34 4%,#152c31f0 41%,#252c3599 76%),var(--field-art) 70% center/cover;
  border:2px solid #d29d54;box-shadow:inset 0 3px #efd49c66,inset 0 -4px #4e3d2e}
 .quest-feature::before {content:"";position:absolute;z-index:-1;right:2%;bottom:10%;width:30%;height:82%;background:var(--landmark) center bottom/contain no-repeat;filter:drop-shadow(4px 6px 0 #12272877);pointer-events:none}
-.quest-feature[data-place=cake]{--landmark:url('./assets/blocks/market.webp')}
-.quest-feature[data-place=garden]{--landmark:url('./assets/blocks/garden.webp')}
-.quest-feature[data-place=archive]{--landmark:url('./assets/blocks/hall.webp')}
 .quest-feature small,.panel .story-art span {display:inline-block;background:#302b28;color:#ffda89;border-left:4px solid #eda744;padding:.2rem .5rem;font:750 .8rem/1.35 system-ui}
 .panel .quest-feature h3 {font-size:clamp(1.55rem,4vw,2.3rem);color:#fff1cf;text-shadow:0 3px #21202a;margin:.65rem 0 .45rem}
 .quest-feature p {line-height:1.5;color:#fff3df}

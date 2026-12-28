@@ -1,5 +1,6 @@
 // Read-only comparison. Buying and serving still go through the normal transactions.
 import {activeVillage,getCost,key,canAfford,PLANETS,checkEra} from './world.js';
+import {modelSrc,villageStyle} from './camp-art.js';
 import {previewPlan,startPlan} from './plot-plan.js';
 import {survey,behaviour} from './wildlife.js';
 import {goods,forecast,planShift,availableTurns} from './village-economy.js';
@@ -45,7 +46,7 @@ const butterfly=`<svg aria-hidden="true" viewBox="0 0 100 78" fill="#ffb632" str
  <g fill="#fffaab" stroke="none"><circle cx="23" cy="23" r="6"/><circle cx="77" cy="23" r="6"/><circle cx="33" cy="34" r="4"/><circle cx="67" cy="34" r="4"/></g></svg>`;
 export function groveInvite(s,button){
  const t=survey(activeVillage(s)).find(t=>t.kind==='butterfly');
- return button('grove',`${t?butterfly:'<img src="./assets/blocks/garden.webp" alt="">'}<span><strong>${t?'Bên cánh bướm':'Bên dấu chân'}</strong>Tính phần ăn, tìm dấu thiên nhiên</span><b aria-hidden="true">›</b>`,'grove-link');
+ return button('grove',`${t?butterfly:`<img src="${modelSrc('garden',villageStyle(s))}" alt="">`}<span><strong>${t?'Bên cánh bướm':'Bên dấu chân'}</strong>Tính phần ăn, tìm dấu thiên nhiên</span><b aria-hidden="true">›</b>`,'grove-link');
 }
 function balance({one},goal){
  if(one.error)return 'Dùng bớt hàng trước khi mở ca.';
@@ -75,7 +76,7 @@ export function grovePanel(s,name,button){
  ${balance(before,goal)}
  ${action('grove-find',site.found?'Xem lại trên bản đồ':'Đi theo dấu')}
  </article><article>
- <h3><img src="./assets/blocks/garden.webp" alt="">${name}</h3>
+ <h3><img src="${modelSrc('garden',villageStyle(s))}" alt="">${name}</h3>
  ${existing?`<p>Đã có ở (${existing.x}, ${existing.y}). ${built?'Góp '+built.made.food+' giỏ mỗi ca.':'Thiếu lối đi từ nhà.'}</p>
  ${site.found&&isWing?'<p>Sáng nắng · '+sunny.text+'</p>':''}
  ${action('grove-visit','Ghé vườn',true)}`:tile?`

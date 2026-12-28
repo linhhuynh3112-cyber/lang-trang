@@ -25,7 +25,6 @@ import {activityNames,meetNeighbours,paintActivity} from './resident-life.js';
 import {gather} from './village-shifts.js';
 import {bindMapGestures} from './map-gestures.js';
 import {structureArt} from './camp-art.js';
-import {buildingRevision} from './era-buildings.js';
 import {paintService,paintCargo} from './service-scene.js';
 import {stepEvent,paintEvent} from './life-events.js';
 import {addMayor,mayorId,mayorSheet,paintMayor} from './mayor-map.js';
@@ -283,7 +282,7 @@ export class Scene {
  }
  refreshObjects(){
   const u=this.unit();
-  this.artKey=buildingRevision+'|'+sceneryRevision;
+  this.artKey=sceneryRevision;
   this.shadowKey=null;
   this.objects=[];this.ripples=[];
   for(const t of this.visible){
@@ -655,7 +654,7 @@ export class Scene {
    this.cx+=(shiftX+2*shiftY)/u;this.cy+=(2*shiftY-shiftX)/u;
    try{this.rebuild(scroll);}finally{this.cx=cx;this.cy=cy;}
    this.cacheKey=signature;
-  }else if(this.artKey!==buildingRevision+'|'+sceneryRevision){
+  }else if(this.artKey!==sceneryRevision){
    this.refreshObjects();
   }
   c.setTransform(1,0,0,1,0,0);
@@ -883,7 +882,7 @@ export class Scene {
   c.restore();
  }
  objectAt(x,y){
-  const u=this.unit(),dprKey=this.motif+'|'+this.period+'|'+this.race+'|'+buildingRevision+'|'+sceneryRevision;
+  const u=this.unit(),dprKey=this.motif+'|'+this.period+'|'+this.race+'|'+sceneryRevision;
   if(this.maskKey!==dprKey){this.masks=new Map();this.maskKey=dprKey;}
   for(let i=(this.objects?.length||0)-1;i>=0;i--){
    const o=this.objects[i];if(o.lights)continue;
