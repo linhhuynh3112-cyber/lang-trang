@@ -86,7 +86,7 @@ try{
   assert.equal(await p.title(),'Làng Trạng');
   await capture('lang-trang');
   if(width===390){
-   await tap('step');await p.locator('[data-act=step][data-value="2"]').tap();await tap('start');
+   await tap('step');await p.locator('[data-act=step][data-value="2"]').tap();await p.evaluate(()=>localStorage.setItem('lang-mo-het-tro-v1','1'));await tap('start');await p.locator('[data-tale=skip]').click();
   }else{
    const old=newGame('earth','valley','human','female',82);
    delete old.history;
@@ -120,7 +120,7 @@ try{
   await tap('review-skill');
   await p.waitForSelector('[data-act=check-answer]');
   let saved=await read();
-  assert.equal(saved.wallet.math,initial.wallet.math+12);
+  assert.equal(saved.wallet.math,initial.wallet.math+(saved.story.old?12:15));
   assert(saved.pending);
   await p.keyboard.press('Escape');
   await tap('settings');await p.locator('.offline-panel summary').click();

@@ -68,3 +68,7 @@ test('the sender keeps, sends once and forgets',async t=>{
  status=201;await post('/dat',{sub,nhac:[{at:now+6e4,kind:'lang'}]},undefined,now);await post('/xoa',{endpoint:sub.endpoint});assert.equal(row(),0);
  await post('/dat',{sub,nhac:[{at:now,kind:'lang'}]},undefined,now);const n=knocks.length;await sendDue(env,now+3*36e5);assert.equal(knocks.length,n);
 });
+test('bé đang trong truyện thì lời mời nhắc đúng chương',async()=>{
+ const {beginStory}=await import('../dist/story-rules.js'),s=game();s.story=beginStory();
+ const [n]=noticePlan(s,{daily:true,hour:18},at(10));assert.equal(n.title,'Chương 1 · Đốm lửa đầu tiên');assert.equal(n.open,'quest');
+});

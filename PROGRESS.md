@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tieng-trong-105"></a>
+## 28/12 · Mục 105 · [Tiếng trống ba thế giới](docs/105/README.md) · 2.0.0
+
+Nhánh `claude/tieng-trong-lang`. Cốt truyện 14 chương, 58 nhiệm vụ qua tám thời kỳ và ba hành tinh. Tính năng mở dần, bé mới bắt đầu với hai nút. Bản lưu cũ giữ mọi phần đã mở. 587/587. Chưa thử máy thật, chưa có trẻ chơi thử.
+
 <a id="mot-net-ve-104"></a>
 ## 28/12 · Mục 104 · [Một nét vẽ cho cả làng](docs/104/README.md) · 1.9.0
 

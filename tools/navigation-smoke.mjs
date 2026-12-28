@@ -46,7 +46,7 @@ try{
   };
   await p.goto(url);
   if(width===390){
-   await tap('[data-act=step][data-value="1"]');await tap('[data-act=step][data-value="2"]');await tap('[data-act=start]');
+   await tap('[data-act=step][data-value="1"]');await tap('[data-act=step][data-value="2"]');await p.evaluate(()=>localStorage.setItem('lang-mo-het-tro-v1','1'));await tap('[data-act=start]');await p.locator('[data-tale=skip]').click();await p.waitForTimeout(400);
   }else{
    const old=newGame('earth','valley','human','female',82);
    delete old.history;
@@ -128,7 +128,8 @@ try{
   await keyboard(false);
   await p.waitForSelector('.reaction.good');
   await second.waitForSelector('#lesson-number',{state:'detached'});
-  assert.equal((await read()).wallet.math,initial.wallet.math+12);
+  // The first right answer also finishes the first task of a new story, worth 3.
+  {const now=await read();assert.equal(now.wallet.math,initial.wallet.math+(now.story.old?12:15));}
   await second.close();
   await tap('.learn-actions [data-act=close]');
   await tap('.dock [data-act=quest]');await tap('dialog [data-act=field-go][data-value=garden]');

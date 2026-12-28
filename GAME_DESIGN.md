@@ -37,6 +37,14 @@ Xem [tiêu chuẩn kiểm chứng](QUALITY_STANDARDS.md) và [tiến độ hiệ
 
 Ví dụ đã chơi được ở làng khởi đầu trên Trái Đất, địa hình thung lũng, chủng tộc Người, hạt giống 82 và kho trống. Khi giao hai phần ăn ở ca đầu, làng sản xuất hai giỏ thực phẩm và năm bộ học liệu. Kho còn năm bộ học liệu. Chạm **Xem lại** ở Lều kể chuyện để xem làm thẻ gỗ. Đây là kết quả của cấu hình mẫu, không phải sản lượng cố định của mọi làng.
 
+## Cốt truyện và nhịp mở
+
+Trống đồng của làng câm lặng vì một điều hay bị giấu đi. Mỗi thời kỳ thắp lại một vành trống, hai dùi trống ở Mặt Trăng và Sao Hỏa, kết thúc khi ba làng cùng đánh trống. Lời thoại nằm ở [story-book.js](dist/story-book.js), nhiệm vụ và thứ tự mở ở [story-rules.js](dist/story-rules.js), bảng đầy đủ ở [Mục 105](docs/105/README.md).
+
+- Tính năng mới phải gắn với một chương trong `doors` và có nhiệm vụ dẫn tới.
+- Mỗi lúc chỉ mời một việc chính. Quà mỗi nhiệm vụ trao một lần.
+- Bản lưu cũ không bao giờ bị khóa lại phần đã dùng.
+
 ## Quy tắc cần giữ
 
 | Hệ thống | Hành vi cần bảo toàn | Nơi đối chiếu |

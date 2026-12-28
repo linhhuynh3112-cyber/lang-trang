@@ -146,6 +146,7 @@ export function paintLetter(scene,c,time){
  const garden=starter(scene.v,'garden')||{x:-1,y:-2};
  // The letter is pinned to a landmark and follows the camera on every world.
  scene.letterAnchor=null;
+ if(scene.hushGuides)return;
  if(!scene.guestView&&!scene.placement&&(!reveal||scene.reduce)){
   const school=starter(scene.v,'school')||{x:0,y:-1};
   const locations=[[garden.x,garden.y],[school.x,school.y],[-1,0]],spot=locations[stage%3];

@@ -18,7 +18,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  if(width===390){
   await p.locator('[data-act=step]').first().tap()
   await p.locator('[data-act=step][data-value="2"]').tap()
-  await p.locator('[data-act=start]').first().tap()
+  await p.evaluate(()=>localStorage.setItem('lang-mo-het-tro-v1','1'));await p.locator('[data-act=start]').first().tap();await p.locator('[data-tale=skip]').click()
   await p.waitForSelector('#scene')
  }else{
   const s=newGame('earth','valley','human','female',82)

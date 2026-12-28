@@ -132,7 +132,11 @@ export const settlementCount=s=>Object.keys(s.worlds).length;
 export const activeVillage=s=>s.worlds[s.active];
 export const buildCount=v=>Object.values(v.buildings).filter(b=>!b.starter&&!BUILDINGS[b.type].infra).length;
 export const studyCount=mastered;
+// In the long story an age ends with its chapter, after everything else in it is done.
+const eraChapter=[5,7,9];
 export function checkEra(s){
+ const st=s.story;
+ if(st&&!st.old&&!st.all&&!(st.at===eraChapter[s.era]&&st.ready))return false;
  const goals=projectGoals(s,s.era+1);
  if(!goals.length||!goals.every(g=>g.value>=g.target))return false;
  s.era++;return true;

@@ -781,9 +781,9 @@ export class Scene {
   }
   let cartBadge;
   for(const {p,x,y} of this.peopleOnScreen){
-   if(p.cartIcon&&!p.mam&&(!following||Math.abs(x+16-this.width*.49)>u*.19+14||Math.abs(y-16-this.height*.49)>u*.55+14))
+   if(p.cartIcon&&!this.hushCart&&!p.mam&&(!following||Math.abs(x+16-this.width*.49)>u*.19+14||Math.abs(y-16-this.height*.49)>u*.55+14))
     cartBadge=[x+16,y-16,p.cartIcon];
-   if(p.guide!==undefined&&!this.placement&&!following){
+   if(p.guide!==undefined&&!this.hushGuides&&!this.placement&&!following){
     c.save();oval(c,x,y-u*.61,7,7,'#ffdf83');
     c.textAlign='center';c.font='bold 12px system-ui';c.fillStyle='#694421';c.fillText('!',x,y-u*.61+4);c.restore();
    }
@@ -795,7 +795,7 @@ export class Scene {
   festivalCanvas(this,c,time);
   if(this.mamFocus){if(!this.world&&cartBadge)cartLabel(c,...cartBadge);return;}
   const u=this.unit();
-  this.traceHits=this.traces&&!this.watch?paintTraces(this,c):[];
+  this.traceHits=this.traces&&!this.watch&&!this.hushWild?paintTraces(this,c):[];
   paintLetter(this,c,time);
   if(cartBadge)cartLabel(c,...cartBadge);
   overhead(this,c,time);

@@ -63,7 +63,7 @@ try{
   await p.goto(url);
   if(width===390){
    for(const n of [1,2])await p.locator('[data-act=step][data-value="'+n+'"]').tap();
-   await act('start').tap();
+   await p.evaluate(()=>localStorage.setItem('lang-mo-het-tro-v1','1'));await act('start').tap();await p.locator('[data-tale=skip]').click();
   }else{
    const s=newGame('earth','valley','human','female',82);
    s.era=3;s.worlds.moon=makeVillage('moon','coast',25);s.worlds.mars=makeVillage('mars','plateau',5);

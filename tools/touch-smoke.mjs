@@ -24,7 +24,7 @@ try{for(const [width,height,calm] of [[390,844],[768,1024],[844,390],[390,844,tr
  assert.ok(await p.evaluate(()=>performance.getEntriesByType('resource').some(r=>/hoi\/(tall|day)\.webp/.test(r.name)&&r.responseEnd>0)));
  await p.click('[data-act=sound-on]');assert.equal(await p.locator('[data-act=sound-on]').count(),0);
  await p.waitForFunction(()=>window.tones>8);
- await p.click('[data-act=step]');await p.click('[data-act=step][data-value="2"]');await p.click('[data-act=start]');await p.waitForSelector('#scene');await p.waitForTimeout(500);
+ await p.click('[data-act=step]');await p.click('[data-act=step][data-value="2"]');await p.evaluate(()=>localStorage.setItem('lang-mo-het-tro-v1','1'));await p.click('[data-act=start]');await p.click('[data-tale=skip]');await p.waitForSelector('#scene');await p.waitForTimeout(500);
  assert.equal(await p.locator('.sound-ask').count(),0);
  const look=await p.evaluate(()=>{const c=getComputedStyle(document.body),h=getComputedStyle(document.documentElement);return [c.userSelect,h.overscrollBehaviorY,h.webkitTapHighlightColor,document.documentElement.scrollHeight<=innerHeight];});
  assert.deepEqual(look,['none','none','rgba(0, 0, 0, 0)',true]);

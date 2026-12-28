@@ -58,11 +58,14 @@ export const periods=[
   voice:'Mình gói cả lời chào vào kiện dụng cụ. Các bạn bên trạm quỹ đạo sẽ nhận được!',
   activity:'Đóng kiện cho trạm quỹ đạo',input:'craft',cost:8,reward:'en',gain:18}
 ];
+// The age each chapter of the long story plays in. A new village grows with the story.
+const chapterAge=[0,1,2,3];
 export function periodIndex(s){
  if(s.era>0)return 4+s.era;
  if(!s.history)return 4; // Saves from before the historical campaign started in the medieval village.
  const lessons=Object.values(s.counts).reduce((sum,n)=>sum+n,0);
- return Math.max(s.history.floor,periods.slice(0,5).findLastIndex(p=>lessons>=p.lessons));
+ const reached=Math.max(s.history.floor,periods.slice(0,5).findLastIndex(p=>lessons>=p.lessons));
+ return s.story&&!s.story.old&&!s.story.all?Math.min(reached,chapterAge[s.story.at]??4):reached;
 }
 export function validHistory(h){
  return h===undefined||(h&&[0,4].includes(h.floor)&&Array.isArray(h.done)&&h.done.length<=periods.length&&
