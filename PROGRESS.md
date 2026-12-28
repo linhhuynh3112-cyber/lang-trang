@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="net-muc-107"></a>
+## 28/12 · Mục 107 · [Làng lên nét mực](docs/107/README.md) · 2.2.0
+
+Nhánh `claude/net-muc-ban-do`. Bản đồ 3D có nét viền mực, bóng mây, quầng sáng đêm, màu cỏ dịu hơn. Máy yếu tự tắt phần này. Chưa đo trên điện thoại thật.
+
 <a id="tieng-noi-106"></a>
 ## 28/12 · Mục 106 · [Làng có tiếng nói](docs/106/README.md) · 2.1.0
 

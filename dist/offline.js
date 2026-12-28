@@ -1,6 +1,6 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='16cd998d239f5bb0';
-const release={"version":"2.1.0","date":"2026-12-28","title":"Làng có tiếng nói","changes":["Cốt truyện có giọng đọc: Trạng Cóc, Bà Thu, Mầm, chú Cuội, cô Lửa và cả làng nói với em. Chữ sáng dần theo lời.","Nhân vật chớp mắt, gật đầu, vung tay và mấp máy theo tiếng nói. Mỗi cảnh truyện có lửa cháy, cờ bay, khói, thuyền và bánh răng chuyển động.","Làng có nhạc riêng với đàn tranh, đàn bầu, sáo trúc và t'rưng: ngày, đêm, Mặt Trăng, Sao Hỏa, Đại hội và cho từng đoạn truyện.","Tiếng động mới: trống đồng, gõ gỗ, tiếng reo, tiếng Trạng Cóc và Ba sừng.","Trong Nhiệm vụ, chạm Nghe để nghe lời dặn."]};
+const version='7ceb8556c5b256c1';
+const release={"version":"2.2.0","date":"2026-12-28","title":"Làng lên nét mực","changes":["Nhà cửa, cây cối và mọi người trên bản đồ có nét viền mực như tranh trong truyện.","Bóng mây trôi chậm qua ruộng. Đêm xuống, đèn và bếp lửa tỏa sáng dịu.","Màu cỏ buổi trưa dịu mắt hơn.","Máy yếu tự bỏ nét viền để bản đồ vẫn chạy mượt."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
  "advanced-math.js": "sha256-LCHGhuG3bFCwNYuk+EVbrT78Ja+NmWkGMQOc3c5yx9Y=",
@@ -836,7 +836,7 @@ const assets={
  "rail-grade4.js": "sha256-XrwKwAd+wGb/7HW+8SG3QkkamF8Flow5b4z151R3Tdc=",
  "rail.js": "sha256-4zlDmWqnLYr7dfPKNmMcd0sDfCHTaz5iXPCxqL6fBdA=",
  "reading-grade4.js": "sha256-SbsjqFOFlObE2eN+SgvFpcfKfxU51efghcbfXSxSaro=",
- "releases.js": "sha256-FhGkHQlg7kFIc8WMJD4X8jvqgpBFf3YkUbEaMHrFgSE=",
+ "releases.js": "sha256-4IFM2a/NtCWCblbEfQBcMhEUoFh4DlI/FEav2/HyfG4=",
  "rescue-art.js": "sha256-On6GWtYFQ8FfSwknDT05vDfkPV5rmb0OIigqMJ419qc=",
  "rescue-game.js": "sha256-17E4Lrzivw5fiOSvFsL3CETUaNxVsnOQkAEnSFZQuy0=",
  "rescue-grade4.js": "sha256-HrTRzbBZYqDG6kUrYnOcq0rA66XB4nTGdXZUUsQUawA=",
@@ -962,10 +962,10 @@ const assets={
  "work-mesh.js": "sha256-Kx0bwKRPjhuVdCbTeGb4A3Jts8N8W/jJdA8Y6cx+kzM=",
  "world-actors.js": "sha256-BlQWU76xxwVx6/xZAHUpWkr9HHQ68Bb/q6PjmcQ4GC0=",
  "world-geometry.js": "sha256-49osJ3cZxwCtTZ2c5tlkNuKLJikk2fQuaSeqnQoeIUU=",
- "world-gl.js": "sha256-4xtkSb6gj5z/uKyJvEPOLxEttTwKl52mW8dkIN1jeKw=",
+ "world-gl.js": "sha256-0qmzSIcv3SskgImtp4Iu1HBZkFRP/AbJZ0jlLL/UhEQ=",
  "world-land.js": "sha256-ExdZBaqQJIftyFjz9Dbgg7fGdiG/cHiEGZH46Sh0m7I=",
  "world-room.js": "sha256-cKgx80siAGkmM0KOPxSQqZYWgdjmB5kMJ/dhWnIbf0Y=",
- "world-view.js": "sha256-ADVQLOMu4082tMmBmVDz+2VTOaculaXlVZGg2nDf5Yw=",
+ "world-view.js": "sha256-m1goifzbJ4MLh+eWz77/7KORVnBB2kTJbVXdQsAZsjA=",
  "world.js": "sha256-qI3UmrYa5b3tQ3ZI6WCxJXP4GReU5gRK/N2ObFou5Sg=",
  "yard-view.js": "sha256-515oAZ/Rt+3EE2LGMw5S0Bhl3sfD7vzE7L4mz1NGgEs="
 };

@@ -97,6 +97,10 @@ const fragment=`
   float dark=night*night;
   float sunlit=exposure*(1.-cover);
   vec3 light=daylight(n,exposure,cover);
+  // Slow clouds. Their shadows cross the fields together with everything on them.
+  vec2 w=world.xy*.34+vec2(clock*.055,clock*.021);
+  float cloudy=sin(w.x+sin(w.y*1.3+1.7))+sin(w.y*.9+sin(w.x*.7)*1.4);
+  light*=1.-.2*smoothstep(.35,1.25,cloudy)*detail;
   vec3 moon=vec3(.322,.421,.712)+vec3(.14,.19,.26)*sunlit+.04*n.z;
   vec3 lit=rgb*mix(light,moon,dark);
   // Warm bounce under the brim and on hands, without washing out the eyes.
@@ -189,20 +193,96 @@ const fragment=`
    }
    lit=mix(lit,lit*vec3(.55,.65,.87)+glow*vec3(.99,.53,.16),night);
   }
+  // Bright noon grass used to run into neon. Highlights roll off instead of clipping.
+  if(earth){
+   if(material==4.)lit*=mix(vec3(1.02,.92,1.06),vec3(1.),night);
+   lit=lit*1.07*(1.+lit*.1)/(1.+lit*.3);
+  }
   if(material==2.)lit=earth?rgb*1.11+night*vec3(.15,.05,.016):mix(rgb*1.03,vec3(1.,.84,.42),night);
   if(max(abs(world.x),abs(world.y))>range+.5)lit=mix(lit,vec3(.28,.42,.46),.43);
   gl_FragColor=vec4(lit,1.);
  }`;
 
+// The village is lit first, then inked: a line falls wherever something near stands in
+// front of something far, the same brown-black line as every drawing in the game.
+// The view is parallel, so depth is even across a flat face and only outlines show.
+const inkVertex=`#version 300 es
+ in vec2 position;out vec2 uv;void main(){uv=position*.5+.5;gl_Position=vec4(position,0.,1.);}`;
+const inkFragment=`#version 300 es
+ precision highp float;in vec2 uv;out vec4 colour;
+ uniform sampler2D picture;uniform highp sampler2D depth;uniform vec2 pixel;uniform float span,line,night,bloom;
+ float far(vec2 p){return texture(depth,p).r;}
+ void main(){
+  vec4 base=texture(picture,uv);vec3 c=base.rgb;
+  if(line>0.){
+   float d=far(uv);
+   vec2 a=pixel*vec2(1.,0.),b=pixel*vec2(0.,1.);
+   float l=far(uv-a),r=far(uv+a),u=far(uv-b),v=far(uv+b);
+   float edge=max(abs(l+r-2.*d),abs(u+v-2.*d))*span;
+   c=mix(c,mix(vec3(.17,.125,.11),vec3(.05,.06,.13),night),smoothstep(.07,.24,edge)*line);
+  }
+  if(bloom>0.){
+   vec3 soft=textureLod(picture,uv,3.5).rgb*.6+textureLod(picture,uv,5.).rgb*.4;
+   c+=max(soft-mix(.80,.42,night),0.)*bloom*mix(vec3(.55),vec3(1.05,.8,.5),night);
+  }
+  // A little more colour and contrast, and corners that step back.
+  float grey=dot(c,vec3(.3,.59,.11));c=mix(vec3(grey),c,1.04);c=mix(c,c*c*(3.-2.*c),.16);
+  vec2 q=uv-.5;c*=1.-.34*smoothstep(.22,.62,dot(q,q)*1.35);
+  colour=vec4(c*base.a,base.a);
+ }`;
+// The two programs above were written for the older language. The words that changed
+// are swapped here, so a phone with only the older one still gets the same village.
+const modern=(source,kind)=>'#version 300 es\n'+(kind==='vertex'?source.replace(/\battribute\b/g,'in').replace(/\bvarying\b/g,'out')
+ :source.replace('#extension GL_OES_standard_derivatives : enable','').replace('precision highp float;','precision highp float;out vec4 inkOut;').replace(/\bvarying\b/g,'in').replace(/\btexture2D\b/g,'texture').replace(/\bgl_FragColor\b/g,'inkOut').replace(/\bpatch\b/g,'meadow'));
+
+function createInk(gl){
+ const program=gl.createProgram();
+ for(const [type,source] of [[gl.VERTEX_SHADER,inkVertex],[gl.FRAGMENT_SHADER,inkFragment]]){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);gl.attachShader(program,sh);gl.deleteShader(sh);}
+ gl.bindAttribLocation(program,0,'position');gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
+ const at=Object.fromEntries('picture depth pixel span line night bloom'.split(' ').map(k=>[k,gl.getUniformLocation(program,k)]));
+ const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+ const many=gl.createFramebuffer(),flat=gl.createFramebuffer(),paint=gl.createRenderbuffer(),deep=gl.createRenderbuffer(),picture=gl.createTexture(),depth=gl.createTexture();
+ let width=0,height=0,good=false;
+ function size(w,h){
+  if(w===width&&h===height)return good;
+  width=w;height=h;const n=Math.min(4,gl.getParameter(gl.MAX_SAMPLES));
+  gl.bindRenderbuffer(gl.RENDERBUFFER,paint);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.RGBA8,w,h);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,deep);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,gl.DEPTH_COMPONENT24,w,h);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,many);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,paint);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,deep);
+  good=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,picture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,depth);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,w,h,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+  for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);
+  for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,flat);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,picture,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depth,0);
+  good=good&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+  gl.activeTexture(gl.TEXTURE0);return good;
+ }
+ return {many,size,finish(style){
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,many);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,flat);
+  gl.blitFramebuffer(0,0,width,height,0,0,width,height,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.blitFramebuffer(0,0,width,height,0,0,width,height,gl.DEPTH_BUFFER_BIT,gl.NEAREST);
+  gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER,[gl.COLOR_ATTACHMENT0,gl.DEPTH_ATTACHMENT]);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,width,height);gl.useProgram(program);gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+  if(style.bloom){gl.activeTexture(gl.TEXTURE2);gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);}
+  gl.uniform1i(at.picture,2);gl.uniform1i(at.depth,3);gl.uniform2f(at.pixel,style.width/width,style.width/height);gl.uniform1f(at.span,style.span);gl.uniform1f(at.line,style.line);gl.uniform1f(at.night,style.night);gl.uniform1f(at.bloom,style.bloom);
+  gl.bindVertexArray(vao);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+ },dispose(){for(const f of [many,flat])gl.deleteFramebuffer(f);for(const r of [paint,deep])gl.deleteRenderbuffer(r);for(const t of [picture,depth])gl.deleteTexture(t);gl.deleteBuffer(quad);gl.deleteVertexArray(vao);gl.deleteProgram(program);}};
+}
+
 export function createWorldGL(canvas){
- const gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,powerPreference:'low-power'});
+ const wish={alpha:true,antialias:true,depth:true,powerPreference:'low-power'};
+ let gl=canvas.getContext('webgl2',wish);const two=!!gl;gl??=canvas.getContext('webgl',wish);
  if(!gl)return null;
  const lose=()=>gl.getExtension('WEBGL_lose_context')?.loseContext();
- if(!gl.getExtension('OES_standard_derivatives')||!gl.getContextAttributes()?.depth){lose();return null;}
+ if(!two&&!gl.getExtension('OES_standard_derivatives')||!gl.getContextAttributes()?.depth){lose();return null;}
  const program=gl.createProgram();
  for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
   const sh=gl.createShader(type);
-  gl.shaderSource(sh,source);gl.compileShader(sh);gl.attachShader(program,sh);gl.deleteShader(sh);
+  gl.shaderSource(sh,two?modern(source,type===gl.VERTEX_SHADER?'vertex':'fragment'):source);gl.compileShader(sh);gl.attachShader(program,sh);gl.deleteShader(sh);
  }
  gl.linkProgram(program);
  if(!gl.getProgramParameter(program,gl.LINK_STATUS)){lose();return null;}
@@ -236,6 +316,8 @@ export function createWorldGL(canvas){
  gl.activeTexture(gl.TEXTURE0);
  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.frontFace(gl.CW);
  gl.uniform1f(loc.texel,1/side);
+ // Lines need a second copy of the picture in memory. A small phone goes without.
+ let ink=two&&!((globalThis.navigator?.deviceMemory??8)<=2)?createInk(gl):null,inkFrames=0;gl.useProgram(program);
  let uploaded,sunKey,shadowFrame=0,checked=0,healthy=true;
  function paint(buffer,mesh,selected,tracked=-1){
   if(!mesh?.used)return;
@@ -247,7 +329,8 @@ export function createWorldGL(canvas){
  function render(fixed,moving,view,lighting,selected=-1){
   if(gl.isContextLost())return false;
   const {width,height,right,down,near,center,span}=view;
-  const ground=uploaded!==fixed;
+  const ground=uploaded!==fixed,inked=!!(lighting.ink&&ink?.size(canvas.width,canvas.height));
+  gl.useProgram(program);
   if(ground){
    gl.bindBuffer(gl.ARRAY_BUFFER,terrain);gl.bufferData(gl.ARRAY_BUFFER,fixed.vertices,gl.STATIC_DRAW);
    const map=lightField(lighting.earth?fixed.lights:[]);
@@ -278,7 +361,7 @@ export function createWorldGL(canvas){
   if(fresh){sunKey=nextSun;shadowFrame=0;}
   for(const cast of fresh?[true,false]:[false]){
    gl.bindTexture(gl.TEXTURE_2D,cast?null:texture);
-   gl.bindFramebuffer(gl.FRAMEBUFFER,cast?shadow:null);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,cast?shadow:inked?ink.many:null);
    gl.viewport(0,0,cast?side:canvas.width,cast?side:canvas.height);
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.frontFace(cast?gl.CCW:gl.CW);
@@ -294,12 +377,18 @@ export function createWorldGL(canvas){
    gl.disable(gl.BLEND);gl.depthMask(true);
    gl.uniform1i(loc.contactPass,0);
   }
+  if(inked){
+   ink.finish({...lighting.ink,span:2*(span+10),night:lighting.night});
+   // Some drivers accept the setup and then refuse the copy. Drop the lines, keep the village.
+   if(inkFrames<3){inkFrames++;if(gl.getError()!==gl.NO_ERROR&&!gl.isContextLost()){ink.dispose();ink=null;sunKey='';return render(fixed,moving,view,{...lighting,ink:null},selected);}}
+  }
   // Asking for errors makes the browser wait for the graphics process. Check
   // after new ground arrives and then once every couple of seconds.
   if(ground||++checked%80===0)healthy=gl.getError()===gl.NO_ERROR;
   return healthy&&!gl.isContextLost();
  }
  function dispose(){
+  ink?.dispose();
   gl.deleteBuffer(terrain);gl.deleteBuffer(actors);gl.deleteProgram(program);
   gl.deleteBuffer(contacts);gl.deleteTexture(field);gl.deleteTexture(texture);gl.deleteFramebuffer(shadow);gl.deleteRenderbuffer(depth);lose();
  }
