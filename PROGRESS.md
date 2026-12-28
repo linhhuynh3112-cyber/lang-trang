@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="tieng-noi-106"></a>
+## 28/12 · Mục 106 · [Làng có tiếng nói](docs/106/README.md) · 2.1.0
+
+Nhánh `claude/lang-co-tieng`. 143 câu truyện có giọng, chín nhân vật cử động theo tiếng, 15 cảnh chuyển động, tám bản nhạc và 19 tiếng động mới. Âm thanh nặng tải sau. 589/589. Chưa ai nghe bằng tai, chưa thử máy thật.
+
 <a id="tieng-trong-105"></a>
 ## 28/12 · Mục 105 · [Tiếng trống ba thế giới](docs/105/README.md) · 2.0.0
 

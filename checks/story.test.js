@@ -9,6 +9,12 @@ import {chapters as projects} from '../dist/town-projects.js';
 import {SKILLS} from '../dist/questions.js';
 import {openGames,todayPicks} from '../dist/fest-list.js';
 import {book,beginStory,noteStory,storyOf,taskNow,tasksNow,canUse,doors,isOpen,sceneNow,tellScene,fairSize,nextDoors,doorNames,doorsBetween} from '../dist/story-rules.js';
+import {scenes,stageHtml} from '../dist/story-stage.js';
+import {actor,hasActor} from '../dist/cast-art.js';
+import {spoken} from '../dist/voice-lines.js';
+import {lines} from '../tools/giong/loi.mjs';
+import {tunes} from '../dist/village-sound.js';
+import {tuneOf} from '../dist/story-view.js';
 import {initialTrip} from '../dist/cart-journey.js';
 import {field} from '../dist/field.js';
 import {fresh as freshStall} from '../dist/stall-rules.js';
@@ -91,7 +97,7 @@ test('truyện viết đủ: có hình, có người nói, câu vừa miệng',(
  assert.equal(rings.length,8);assert.deepEqual(chapters.map(c=>c.ring).filter(r=>r!==undefined),[0,1,2,3,4,5,6,7]);
  const ids=new Set();
  for(const c of book){
-  assert.ok(existsSync('dist/assets/truyen/'+c.id+'.webp'),c.id);assert.ok(c.tasks.length>=2&&c.meaning);
+  assert.ok(scenes[c.id],c.id);assert.ok(c.tasks.length>=2&&c.meaning);
   for(const part of ['open','close'])for(const [who,words] of c[part]){assert.ok(cast[who],who);assert.ok(words.length<=190,words);}
   for(const t of c.tasks){assert.ok(!ids.has(t.id),t.id);ids.add(t.id);assert.ok(t.title.length<=48,t.title);assert.ok(cast[t.who]);assert.ok(Math.max(...t.gift)<=20);}
  }
@@ -106,4 +112,16 @@ test('Đại hội mở ba trò, năm trò, rồi tám trò',()=>{
 });
 test('truyện hỏng trong tệp bị từ chối',()=>{
  for(const bad of [{at:99,done:[],told:[],ready:false},{at:0,done:['<b>'],told:[],ready:false},{at:0,done:[],told:[1],ready:false},[],{at:0,done:[],told:[]}]){const s=fresh();s.story=bad;assert.throws(()=>decodeSave(encodeSave(s)));}
+});
+
+test('mỗi câu truyện có giọng thu đúng lời đang viết, có nhạc và có cảnh sống',()=>{
+ for(const l of lines()){
+  assert.equal(spoken[l.id]?.[0],l.text,'thu lại '+l.id);assert.match(spoken[l.id][1],/^[0-9]{6,}$/);
+  assert.ok(existsSync('dist/assets/giong/'+l.id+'.mp3'),l.id);assert.ok(hasActor(l.who)||l.who==='ke',l.who);
+ }
+ assert.equal(Object.keys(spoken).length,lines().length);
+ for(const t in tunes)assert.ok(existsSync('dist/assets/am/nhac/'+t+'.mp3'),t);
+ for(const c of book)for(const part of ['open','close'])assert.ok(tunes[tuneOf(c.id,part)]);
+ for(const id in scenes)for(const end of [false,true])assert.doesNotMatch(stageHtml(id,end),/undefined|NaN/);
+ for(const w of ['coc','em','ba'])for(const k of [0,1,2,3])assert.match(actor(w),new RegExp(k||w!=='ba'?'class="m'+k:'logo|svg'));
 });

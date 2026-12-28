@@ -45,6 +45,7 @@ const paths={
  sprout:'<path d="M12 21v-9M12 13C12 8 8.5 6 4 6c0 5 3 7.5 8 7.500M12 11c0-4.5 3-7 8-7 0 5-3 7.5-8 7.5" fill="#8fc25a" stroke="#2f6a2a"/>',
  gift:'<path d="M4 10h16v10H4z" fill="#c33d27" stroke="#6d1f12"/><path d="M3 7h18v3.500H3z" fill="#e2583c" stroke="#6d1f12"/><path d="M12 7v13M12 7C9 2 5.5 3 7 7m5 0c3-5 6.5-4 5 0" stroke="#ffc53d"/>',
  lantern:'<path d="M12 2v3M8.5 5h7v2h-7zM8.5 17h7v2h-7zM12 19v3" stroke="#7a3a12"/><ellipse cx="12" cy="12" rx="7" ry="5.5" fill="#e2583c" stroke="#6d1f12"/><path d="M12 6.500v11M8.5 7.500q-2 4.5 0 9m7-9q2 4.5 0 9" stroke="#6d1f12"/>',
+ mute:'<path d="M4 9.5h4l5-4.5v14l-5-4.5H4zM16.5 9.5l5 5m0-5-5 5"/>',
  sound:'<path d="M4 9.5h4l5-4.5v14l-5-4.5H4zM16.5 9a4.5 4.5 0 0 1 0 6m2.5-8.5a8 8 0 0 1 0 11"/>',
  arrow:'<path d="m9 6 6 6-6 6"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/>'

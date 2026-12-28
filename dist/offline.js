@@ -1,6 +1,6 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='4d48696e417ea600';
-const release={"version":"2.0.0","date":"2026-12-28","title":"Tiếng trống ba thế giới","changes":["Làng Trạng có một câu chuyện trọn vẹn 14 chương: chiếc trống đồng im tiếng, tám vành hoa văn cần thắp sáng, từ bếp lửa đầu tiên tới Mặt Trăng và Sao Hỏa.","Mục Nhiệm vụ có 58 việc nối liền nhau. Mỗi lúc game chỉ ra một việc tiếp theo.","Bé mới chơi bắt đầu với hai nút. Xây dựng, Làng em, Đại hội và các phần khác mở dần theo truyện.","Làng cũ vào đúng chương của mình, giữ nguyên mọi phần đang dùng. Nghe lại truyện từ đầu ở mục Nhiệm vụ.","Bố mẹ, thầy cô có thể mở hết các phần trong Cài đặt."]};
+const version='16cd998d239f5bb0';
+const release={"version":"2.1.0","date":"2026-12-28","title":"Làng có tiếng nói","changes":["Cốt truyện có giọng đọc: Trạng Cóc, Bà Thu, Mầm, chú Cuội, cô Lửa và cả làng nói với em. Chữ sáng dần theo lời.","Nhân vật chớp mắt, gật đầu, vung tay và mấp máy theo tiếng nói. Mỗi cảnh truyện có lửa cháy, cờ bay, khói, thuyền và bánh răng chuyển động.","Làng có nhạc riêng với đàn tranh, đàn bầu, sáo trúc và t'rưng: ngày, đêm, Mặt Trăng, Sao Hỏa, Đại hội và cho từng đoạn truyện.","Tiếng động mới: trống đồng, gõ gỗ, tiếng reo, tiếng Trạng Cóc và Ba sừng.","Trong Nhiệm vụ, chạm Nghe để nghe lời dặn."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
  "advanced-math.js": "sha256-LCHGhuG3bFCwNYuk+EVbrT78Ja+NmWkGMQOc3c5yx9Y=",
@@ -8,7 +8,7 @@ const assets={
  "adventure-ui.css": "sha256-6jAySYp7s4A6mx2RI4OODF3pVmxrlenqNbGZBGzjFxo=",
  "adventure.js": "sha256-0Hk0kIn6m3lZ1yhoIXCDjyKsipQFXXwnGGI87bcbPSs=",
  "answer-reactions.js": "sha256-TmGP/vlfGtSC9n8n4+v5BqAXP8ceHACqWEDzMOA1wHQ=",
- "app.js": "sha256-TytxAbxxkPqvw8QkEqZON+40tbg7FV5JfB7Mu4mS7Ug=",
+ "app.js": "sha256-Jlzl0RQbPhdYcViumi3AOva5ZotLUm8/eLas8a/sJzc=",
  "art.js": "sha256-F1U6HMHb9j7nltDw4HhKS3CG8l7dApp7NUU0hBSgXLA=",
  "ask.js": "sha256-ZqDYtpjqzCkItziObIvQea8lLZAgxcTiTPi+qIol1wU=",
  "assets/adviser-beast.webp": "sha256-L3BFk132DVDOc/VZ+futDJPrCLfCZ5FvIiqeK5acyMY=",
@@ -17,6 +17,33 @@ const assets={
  "assets/adviser-human.webp": "sha256-7Tehu+rzmJEROzIRv+nuXJhktLGoUxY6QIKGl1m+TOk=",
  "assets/adviser-tiny.webp": "sha256-Yg6bA2dZzmSqdP/i2UpemD2oLo8O37kGT/35YJAmKt4=",
  "assets/adviser-woodland.webp": "sha256-gV5kT0rLmRrwoJXYUIvMQPgLu/ppc6RIZngUcULEh1w=",
+ "assets/am/nhac/bi.mp3": "sha256-erNd3FRcTtQJPp+2VGhLXnSf832GtU6NsE5AeQR3GQ4=",
+ "assets/am/nhac/dem.mp3": "sha256-vHv6UKYjjgA31HPC0ugNvdUDf+Pf5dAt0838hwLtHN0=",
+ "assets/am/nhac/diu.mp3": "sha256-cL/+TNIDiHv6mcH6gzX2kTWmbF11QngPw+uC3moc/3M=",
+ "assets/am/nhac/hoa.mp3": "sha256-amA0isPhL9QMzrCH2JKxsfWVHsZgd4vZ7Ip5iUTCOVU=",
+ "assets/am/nhac/hoi.mp3": "sha256-vSP4nFF71vbeFHnL5ryqnyEal6te5V3rEGUdeEghGBU=",
+ "assets/am/nhac/khai.mp3": "sha256-vkaI7H5Ba3tQlxP/oYBm76CZ4RfX4JT8kPam/kCGw/c=",
+ "assets/am/nhac/que.mp3": "sha256-I7p/hfMREz3et2Vs9TAFyjD9dVMFP1dJW2VcMCI8hrQ=",
+ "assets/am/nhac/trang.mp3": "sha256-V/IQ/G7ePWqt/EVnHasCsgFeUpyqDRxDEVdyk74uMzA=",
+ "assets/am/tieng/banh.mp3": "sha256-ygY1+oOjktE8xaHE3Kx5cFFJkrrdGFNdAxJdJFQmeeI=",
+ "assets/am/tieng/cham.mp3": "sha256-kTQfIJwDSEOwf6iU/ehe5q2PjrKBjKoGXdhx1W8pD+4=",
+ "assets/am/tieng/coc.mp3": "sha256-tmIFp6p1cMxNCh77S4Uow4k1JOknxKhId80FiV6QWbM=",
+ "assets/am/tieng/dung.mp3": "sha256-654JI/rQxiGxZKra3JnuTFFnRXm2iYRAf2kIKc0UYMs=",
+ "assets/am/tieng/giay.mp3": "sha256-A8KUOV1BUz+atylRR2Fxs77bUCNq/jQriABgNR6xofU=",
+ "assets/am/tieng/go.mp3": "sha256-/mKgAJqANy2GhaDv5vWtDJxFa4XZ6QnRRCyeQBe7e2g=",
+ "assets/am/tieng/gru.mp3": "sha256-TkU/UrIDZmy0StDJKeudQpqf3sQf1jZk8Lvm2aBBMe0=",
+ "assets/am/tieng/hoi.mp3": "sha256-Apon0vN584PJtS5+gCqqUvYcfOUKFSgWThRDHBgIoNg=",
+ "assets/am/tieng/mo.mp3": "sha256-yfqgnOGT6/iC1PXTOIyp1fViPSeBGF3iv68zgRwgTyc=",
+ "assets/am/tieng/sai.mp3": "sha256-qWwAyvFXpTYwwAsafYrI6P97z64ebq9C8eda/7CNxTs=",
+ "assets/am/tieng/sup.mp3": "sha256-pwQ1hteKVYOADL1xpHATGHN916BzovS3zrdmJLiTKqY=",
+ "assets/am/tieng/tung1.mp3": "sha256-XsJOFslXXDKUN22XhQV0IkjcTcM57JydUA0iVjYg//8=",
+ "assets/am/tieng/tung2.mp3": "sha256-BJ1UiwBCaOTMtvag+L+Xh8TbIETmOvV69wDoB1il2iA=",
+ "assets/am/tieng/tung3.mp3": "sha256-dJm5Xk46bfF3C4ZkRTgmJESopnE+rpaLf4oKTvpV/9Y=",
+ "assets/am/tieng/tung4.mp3": "sha256-4fOKN9m7j6NV6JgrzYFKSbqYvUNcvtaA5l+1GMv11/s=",
+ "assets/am/tieng/tung5.mp3": "sha256-7wcSgOnEPv+1cBx9F+snhgiFw5mzNBUR0EqEvFj+DM0=",
+ "assets/am/tieng/vui.mp3": "sha256-kF550Bs+3szH6kwKV4oRowoy0NhqJx3kJO8Z30Que1o=",
+ "assets/am/tieng/xay.mp3": "sha256-Ka1WMN9TGN4spxDTa/arzI+o2frw2FDjvC8BgRHraZM=",
+ "assets/am/tieng/xu.mp3": "sha256-FfNfL57WdeI5Kz0sjVXEcDPCLiXBrA1q8hkscNedbQQ=",
  "assets/ba-sung-180.png": "sha256-J5C/qTG+tcEhpENBvawkGp7ZfZIUjVkP6e6AhcFXSjg=",
  "assets/ba-sung-192.png": "sha256-6JAN2SXiOpWOd3ekeLtHg0RfHMlmx1wuxAFOOb/z2bI=",
  "assets/ba-sung-32.png": "sha256-tgq8hz88n3mIT9hgowaVwScKPSUcswvTJvm1zGYy0pI=",
@@ -323,6 +350,149 @@ const assets={
  "assets/flame-tree.webp": "sha256-1JuG5QVH2v2W/vpnqq8JxFhszh0EfmOmhURl1bpFC3I=",
  "assets/flower-cart.webp": "sha256-kXe9jBltpg/0nD9qk0TTqJ9gow40ieSR/NrOIxPcu54=",
  "assets/garden.webp": "sha256-cPbvxN4+mHcs2g2mabphCviTxV+eixkiEwbMANZw1L4=",
+ "assets/giong/cho-het-0.mp3": "sha256-CPOTA6gXxtKUgAV1aNGeGt4nopjVM1GHGYa0+CA3rZ4=",
+ "assets/giong/cho-het-1.mp3": "sha256-jG0QedCra0loN3ogLfbNf84xkHw/G3QpKtxR/+angy0=",
+ "assets/giong/cho-het-2.mp3": "sha256-TRh4ozQ3hVX3SbJxy9KReyomwVBz8MSoVbBW3OTt4bA=",
+ "assets/giong/cho-mo-0.mp3": "sha256-0qbW+FAi3mSa1kSsikCruspqsZ7HVPsoEOza9dqhdmk=",
+ "assets/giong/cho-mo-1.mp3": "sha256-fYQXCi3JHpLcy+vn/JkY6tt9J15Cg0WhVBE/W45DzaI=",
+ "assets/giong/cho-mo-2.mp3": "sha256-PkcT7477yaCArR+qWB1GMyrcZGaV/xTrYElaVBApt/k=",
+ "assets/giong/cho-mo-3.mp3": "sha256-32rDDQ2vMn2QkD857KQt22RqkSIIdFyZKDlfzUEXwqg=",
+ "assets/giong/dinh-het-0.mp3": "sha256-kdDQPe5WTj7quRaX6AgetMZeh8/DcWPHDrazUVB35mg=",
+ "assets/giong/dinh-het-1.mp3": "sha256-GxH7jUzG0ZeNoEXJKbKTfZ3pmzH6pLXwf7LugjHfLzc=",
+ "assets/giong/dinh-mo-0.mp3": "sha256-xlGZzdKooYxUt9S/NVsJb6mBEMFtZJGh4dh3zZj67gw=",
+ "assets/giong/dinh-mo-1.mp3": "sha256-Mbz+URIeYu8QQWtg0TmLeioEhOYRf75p5qrKNPTQKYw=",
+ "assets/giong/dinh-mo-2.mp3": "sha256-B43iuaQRDfOElgrqr18H8oO5KcO5Zxv3nyyQO83cTwg=",
+ "assets/giong/dinh-mo-3.mp3": "sha256-GLRUEIQjS7IZZvPjOdPC0prQ99ar96NezezmECpHQ4A=",
+ "assets/giong/dong-het-0.mp3": "sha256-+nk+X486BYSLBxw9Dges/JiVl0Z1Teq468e5AGcqEX0=",
+ "assets/giong/dong-het-1.mp3": "sha256-+Ek1weuYW+AeAC1Qygup7m1E+PJP9y6RAI7mgmlI+j0=",
+ "assets/giong/dong-mo-0.mp3": "sha256-HEYo/pJhraN4esAN1HlkjjMwHzokOGfyWaM7eMyiubo=",
+ "assets/giong/dong-mo-1.mp3": "sha256-L7ogXuZhshJ+cyVa9oaHye9lLalu9TQIePxRlQJw70U=",
+ "assets/giong/dong-mo-2.mp3": "sha256-y5JjglpOTlGN2LypMaXzS2qHCa2m2cA3EWmj40N/s/U=",
+ "assets/giong/goi-het-0.mp3": "sha256-oAGNUk0m/0SMvT8Rq374nUGyxGfOpSLEIwLtIKaNvzw=",
+ "assets/giong/goi-het-2.mp3": "sha256-l6WNp+GeCVul4hjblriLONsnacIjJ8o4CJ1LzxHODPU=",
+ "assets/giong/goi-mo-0.mp3": "sha256-dPxMIBCg/khy0Mzhvvup7VqtlA+mGdLq+H4slXNOD1k=",
+ "assets/giong/goi-mo-1.mp3": "sha256-Xy9qh+OXTyJqfIc0GpqHS0KLi0IWdDNPgMbi4Ss/eqg=",
+ "assets/giong/goi-mo-2.mp3": "sha256-BGjm2xDPuxBU2/qol6OiBLii/dJ27Fvjj8sNULxNXKI=",
+ "assets/giong/hang-het-0.mp3": "sha256-+gplA9niGBAcmBBeFOe0A710ut6eDro92T/QcRaH9a4=",
+ "assets/giong/hang-het-2.mp3": "sha256-16cQEsr6c3hnopA//QTLWxS2213QITxD4505J2phyQI=",
+ "assets/giong/hang-mo-0.mp3": "sha256-QzJQspjB4Mn999vplP4nLV3XmTMYJJcNckfaSfY2sCg=",
+ "assets/giong/hang-mo-1.mp3": "sha256-RUzQ4a9WdRCz/OJ2axYq9BnUaswkdThEg7WOGDNu4j0=",
+ "assets/giong/hang-mo-2.mp3": "sha256-+uVD1Gcv7ZZkbrM3xmZ2wWfYIxfr8d+5oMZahOvrwms=",
+ "assets/giong/hat-het-1.mp3": "sha256-H7zffKVNImvo2zVBjswE3fEAZw4eR7V7YmW+kah20Xs=",
+ "assets/giong/hat-het-2.mp3": "sha256-jLmCj7CJcY7+KQw7CCcWAeU9CzqvBXicd3DkQabmJ3s=",
+ "assets/giong/hat-mo-0.mp3": "sha256-tK3nhQ4zRLHvzVviAIgvNkMbfopSf1174myaBF6Jl/k=",
+ "assets/giong/hat-mo-1.mp3": "sha256-QfmHSB+dcBc3al0sc/P8MATmxm6cBSXRDaHCHtUkwoY=",
+ "assets/giong/hat-mo-2.mp3": "sha256-uXf6lwwhZ8wYA6ipF1RU+1IQhALo+sEmjR2Z0HKPJi4=",
+ "assets/giong/hat-mo-3.mp3": "sha256-gmO587nQ3hqq9YlYfxvmPf+sd02O+P6VI3/IDiGZyEM=",
+ "assets/giong/hoa-het-0.mp3": "sha256-LGo2dCpnnT7BYIfM070O7HTsIAD/fLJ3oiahQ7o8ZYU=",
+ "assets/giong/hoa-het-1.mp3": "sha256-TLCTflCI7REWnEtwWmBwWHggKlJ9YEIzqJOk4sXr9dE=",
+ "assets/giong/hoa-mo-0.mp3": "sha256-3DOUtYsn2ye9eDeoLR9Q4HJ7WblzZgXmOvPGlFztoyo=",
+ "assets/giong/hoa-mo-1.mp3": "sha256-s6PbKrcl1pSSdV2DkQ2U4CKatCkX2r1amW6HMwn6fY0=",
+ "assets/giong/hoa-mo-2.mp3": "sha256-W6NhDKSgS1F9pyuw37+LiJPfKGsvpdWkEm0aQ+k9rGM=",
+ "assets/giong/lua-het-0.mp3": "sha256-JWrFS890qVrfscip8S/7nksvek1p3I3+Z3Da69FBjgQ=",
+ "assets/giong/lua-het-2.mp3": "sha256-DZjOjRhkFRU7H0dQcQD3auOdzp7wDvk+6c7ojMqJt8k=",
+ "assets/giong/lua-mo-0.mp3": "sha256-5kLHHob72n/xxSG9G3nWLzrzHkxQ+S+Pgwl68W31ZeQ=",
+ "assets/giong/lua-mo-1.mp3": "sha256-eKjuJUEW3YDTuInKTCUFGAMdz3qLHEYvV5L4XrWH1oU=",
+ "assets/giong/lua-mo-2.mp3": "sha256-b0ubTwcXNgVmZmpXHAn/iEfia+KbgPZTZ9GfTsAd/Is=",
+ "assets/giong/lua-mo-3.mp3": "sha256-XQsh1Ex4E6+zQq66h8wvdDgKlplaY+68Y0GUPKaHSNk=",
+ "assets/giong/lua-mo-4.mp3": "sha256-uTVKBCxrulF2V8x7CrcK6jx/KiSC4nbaODs7INfgHJs=",
+ "assets/giong/lua-mo-5.mp3": "sha256-XK6F5HXd/ulD9UbHpzfALJYpjWACdfrT0Tu9026Bk9s=",
+ "assets/giong/may-het-0.mp3": "sha256-J2/9XYJqkkf6yJODzyd7MZVZP2K+SxyrRqG+UoRgsLQ=",
+ "assets/giong/may-het-1.mp3": "sha256-9T0ie+bEYJIpQ8iKknQZCBJE9Un4b9cSH/C1ecg1FF0=",
+ "assets/giong/may-mo-0.mp3": "sha256-xY/qqbCCSHpa9/snxuvAsbNMjfsfEPN8JCkl9brzTG0=",
+ "assets/giong/may-mo-1.mp3": "sha256-xvOqeKPj5l9tX7Li4TlA64dDeXsSqxX/FfhyoJ3fbyA=",
+ "assets/giong/may-mo-2.mp3": "sha256-nPUwTM3ectdw0bG8jWv//vSU5Qs4XZ5ctFJjUhr2Yq8=",
+ "assets/giong/nho-het-0.mp3": "sha256-i6zFuMo0C9mEfxTt5zPMjJiTN6mFPEQmIxVpb6UsEG0=",
+ "assets/giong/nho-het-1.mp3": "sha256-9ONQPNF20kae8IZZEsPNVxKWU764CG3iG4qzPbcXfVY=",
+ "assets/giong/nho-het-2.mp3": "sha256-e4NYxCBwIgjVUCMfo1AEN8s2aydTRw8v2HFVi/51lds=",
+ "assets/giong/nho-mo-0.mp3": "sha256-jI6+g/ZbPwR/WSkQ3AKDEkQ+uukW5WCIE8WcnfyEQ3U=",
+ "assets/giong/nho-mo-1.mp3": "sha256-yEGxca1fuswYCKQULHeB2Rlyp0/8OV5e8qbQnk8P7XI=",
+ "assets/giong/nho-mo-2.mp3": "sha256-+6BgWHvVt+hnb0ewcf/HoxkavB0rvx8k/P4CPgHCgvA=",
+ "assets/giong/nho-mo-3.mp3": "sha256-XOf9GfZCa8KkVenDmwdc5zp44J6wzB4wtfKcGtJbFO4=",
+ "assets/giong/tau-het-0.mp3": "sha256-f6gGX38rCq9fBN0bDpZCsRv7iXlXLSAPRxpjpD6dVYE=",
+ "assets/giong/tau-het-1.mp3": "sha256-H9pLxglckwvuqlZI5pmWZCq8LblDQx3aob1jV0f01rg=",
+ "assets/giong/tau-mo-0.mp3": "sha256-EBI6tVRLGNJSsWPj5EdQizPNsX1uwArDEjjpTZfFDpE=",
+ "assets/giong/tau-mo-2.mp3": "sha256-VwBxnKP9u41CCYLq/WZ88w60Iz/MP5t9WtpgFppqcvM=",
+ "assets/giong/tau-mo-3.mp3": "sha256-u73fQFYe3TQNOYdt8sGr37sHrW7RUXhaQj/51t9Qwtk=",
+ "assets/giong/trang-het-0.mp3": "sha256-eYbh1/2lTDUIpsfTatIwzT9H+6nUTxbHgCMN+0m/NVw=",
+ "assets/giong/trang-het-2.mp3": "sha256-WJzdBWswImrSjZW+70Q2SWNT9hrvDfRaQvmFWSSr+OA=",
+ "assets/giong/trang-het-3.mp3": "sha256-0PonMJNWiDfMhp1pz83NBu8JtoJqVDUzN6eqocWjivs=",
+ "assets/giong/trang-mo-0.mp3": "sha256-Msce2UcVAuRk9dXf7kUChMUWQRCDj2QYTpGZbPjnOuI=",
+ "assets/giong/trang-mo-1.mp3": "sha256-wLXjrk4NLG2pZHovI/gSEGe99VTvaLlTQnB8GH68YhE=",
+ "assets/giong/trang-mo-2.mp3": "sha256-q1esIM4NmWjfn+UtnnV5dMHtSw6f57KuY1r4MMWpf4o=",
+ "assets/giong/trang2-het-0.mp3": "sha256-gkoi/715sTfooN4ibqLyXF0S7yT8sVaV6a2yGpefbwM=",
+ "assets/giong/trang2-het-1.mp3": "sha256-ot2Eet+rjtavCbkwygjfrwfUh+F41StyjfJ4HFg1gY4=",
+ "assets/giong/trang2-het-2.mp3": "sha256-CqvXrOas6xX7e1v12XS+o9DZEyFkcqNVC/XfqXKm4RU=",
+ "assets/giong/trang2-mo-0.mp3": "sha256-TfB/VBVoD/0q8iqzKKImn/yq+Ke97e+gD32YIVUlUB0=",
+ "assets/giong/trang2-mo-1.mp3": "sha256-3jZ/6e+xac6bddqt/5GcOsNwjzSiLMGfQjhJ7w1YR/c=",
+ "assets/giong/trang2-mo-2.mp3": "sha256-+5jgvq6tMp7qFWQGJ33xy5pg+6WOKN7bmm0wmhfH50w=",
+ "assets/giong/trang2-mo-3.mp3": "sha256-wPddiASsabjNzCc/rO16YXWGjfdex6eReqP1X373C9k=",
+ "assets/giong/vang-het-0.mp3": "sha256-5JuddSR6BsNZQA/DQzFT6f4Wlcqrd742O8eIu0Z9oJ0=",
+ "assets/giong/vang-het-2.mp3": "sha256-GjrustCqYMZRxJgM7tlQlx/80HSeqbYtN2mbN6rDaRg=",
+ "assets/giong/vang-het-3.mp3": "sha256-Ce+xl9CVBiS9VKIBwdFL8SdDyW1X7D9+fdV4ZnLDYzc=",
+ "assets/giong/vang-het-5.mp3": "sha256-lY5Ub0O+Z/PdgcHRHGQc/5zEHnHbrWxqioJYTuAiX/M=",
+ "assets/giong/vang-mo-0.mp3": "sha256-C1ByNqExvWb3XigC9fXVb3Tw0ZRAIe3MT8dkvgBKJWA=",
+ "assets/giong/vang-mo-1.mp3": "sha256-KCPgky/g0ucTTydlPokgMycs03z5ub20hOOSkz0NbwY=",
+ "assets/giong/vang-mo-2.mp3": "sha256-AVvZvsK5Zr93njkrTTy8bYpmyCKh9eZjV3IDCskvRxM=",
+ "assets/giong/vang-mo-3.mp3": "sha256-IaMVHluE8OXpIgkYYBHFCkIA3RVX4FgguFVgNPcYgsI=",
+ "assets/giong/viec-banh.mp3": "sha256-RnmUd+2Qq081JKWhVBk/YXdgqvGp5LYJhh9Na0qM+ko=",
+ "assets/giong/viec-banlam.mp3": "sha256-4do48eIj5/6AEU/Xe3sAoCLk6GMu3zDYX+ZbKXC7zBA=",
+ "assets/giong/viec-boat.mp3": "sha256-1pB/Gi9U8R7nF8gq6sxFLaRkFU5OtCf3LHiI5xsmBIQ=",
+ "assets/giong/viec-ca1.mp3": "sha256-TCu9l8arc43xtCZAkoaT9EHaCCg2/uLU8o+f6/H72VM=",
+ "assets/giong/viec-cham1.mp3": "sha256-/YKhPfh9dpGYe2P0A1rOwXGBsDhX008G9++2+o7ITwE=",
+ "assets/giong/viec-chung.mp3": "sha256-/DoZl/yvXMQ36v9FqF04vlUh13ucxo3FnyGMPeUFWog=",
+ "assets/giong/viec-chuyen.mp3": "sha256-dTLpFQT6ks7apmyOeVJjJXTCfjquRP3wmuDfe8/kXQQ=",
+ "assets/giong/viec-dau1.mp3": "sha256-6yrf08AwuOp2St5KY2KC6/YRM2642/12DQ52Z+bRa8g=",
+ "assets/giong/viec-dau3.mp3": "sha256-li04n18PaiHlUA/CcMwR1RDpa5lw/bWJdKz86vEhSXw=",
+ "assets/giong/viec-dieu.mp3": "sha256-K6tYgQ4G8WozI9xHsH/qOA5M/6pKD6csM5ENFv6xlMo=",
+ "assets/giong/viec-dinh.mp3": "sha256-D86NIbhdCW7VgzvPLAcq3Th6QidtCJfsX6j5/vg3vro=",
+ "assets/giong/viec-dung2.mp3": "sha256-Sr5ecGHKgmvPCFN8Gxjz5mub4O5NffmVEzbr4MEhmVg=",
+ "assets/giong/viec-dung3.mp3": "sha256-g9ByY3mxovHghMv1hblCkuek/QVr0CFalpVdV+UViaE=",
+ "assets/giong/viec-era1.mp3": "sha256-HCN0MdJaClhxs5waBNG0jlY5sp2sbsFSwLZPxM841H4=",
+ "assets/giong/viec-era2.mp3": "sha256-emoCEmt/lBGcBpv3p0aZpsAmoiAaUq6IaF0YWzTvSfk=",
+ "assets/giong/viec-era3.mp3": "sha256-12J1xp3mN7yGd299ou0ZA/5HrEhLDDcE7m/UEqLz/Yw=",
+ "assets/giong/viec-ferry.mp3": "sha256-2Ntn1weVDbEo9sC2E4L6BbLE85rFt8fz6hNNnbIyMTY=",
+ "assets/giong/viec-hat1.mp3": "sha256-gGaT1Aqit67CDg/YbRHDnaTwebegxlbAJJaV8h67lnY=",
+ "assets/giong/viec-hat2.mp3": "sha256-TPboIqbRgQv/mwzXiqQ79r9uFWKrOn17JW6Upfr16AY=",
+ "assets/giong/viec-hat3.mp3": "sha256-zUoRo5/10uH1hhH3KpqzC5AjTY2ODMddv7vY5up1NbY=",
+ "assets/giong/viec-hoa1.mp3": "sha256-i957mnal1dRVGsJv9NQQQQayx/9FjYL7CqbH+C2BctU=",
+ "assets/giong/viec-hoa3.mp3": "sha256-AzxDTYRl0STOob8SPuGPGmR81+E9zatJQG7CEX86QRQ=",
+ "assets/giong/viec-hoc1.mp3": "sha256-uMhC7B34Hi+wh87EjSOK7HZqX+8IhvaxK3IWobsKM4E=",
+ "assets/giong/viec-hoc10.mp3": "sha256-yW0jAErJ7BuR696JbG4dubMtQuq+TljwWn02l0/ixSw=",
+ "assets/giong/viec-hoc150.mp3": "sha256-AIZQhjmP87+ta1uaAjH0Gs/Y2EOvp6xGcrEySHaXcFg=",
+ "assets/giong/viec-hoc17.mp3": "sha256-RwB9m4LrJA4ZAPB67Fqkd1C69Ox7NiElkvn+Hiz3gCU=",
+ "assets/giong/viec-hoc24.mp3": "sha256-mwqmT2O/lDtANW9tNlBOxtq9mQbk6Q4l6ycendbUQYQ=",
+ "assets/giong/viec-hoc245.mp3": "sha256-4++qNLIW9fjaQxd17pWuyzweCguXpeaH/GWUNABF2Oc=",
+ "assets/giong/viec-hoc4.mp3": "sha256-aATA+ywy1c3t/LaLh6I+nWiHJxjXoJp0pOTtWMy2mWw=",
+ "assets/giong/viec-hoc60.mp3": "sha256-ise4HB7IXaMur6jZhsbg1AwSPXivrL8Up4CyvIIBAHI=",
+ "assets/giong/viec-hoi.mp3": "sha256-OrU40bjFmYPy4R0AZwoFQxkVSmw98RErwEykj7cAjBU=",
+ "assets/giong/viec-hole.mp3": "sha256-wJfzPkhyqmPmhr6nOYmHL34tLhCmQJA5wjlD7VtiTbs=",
+ "assets/giong/viec-home.mp3": "sha256-GrXuc2hMIGo3BczUJn65mXK1nJlsOHdP7bnneH6ePHk=",
+ "assets/giong/viec-huong.mp3": "sha256-xtk59ipWoywtJsrrIfz1OjJNm0bd4U0nh69Qew/i5gI=",
+ "assets/giong/viec-jugs.mp3": "sha256-ip19DBCEa+YMWRdq/OMc6XqLmbhOama6kX8h21FHZx8=",
+ "assets/giong/viec-kyuc.mp3": "sha256-bQ1pgoEuQTTtycZ9BqjFaMzsWsZjsKzJz+utik3JKxA=",
+ "assets/giong/viec-legs.mp3": "sha256-xWJEdDVIBQ86KApZIzric3gv2yVtytC8Ombema3UntE=",
+ "assets/giong/viec-nang1.mp3": "sha256-CWUk0tGM6oQ39d9OEm0sGwgBBoQrkLmfnWvBgMR+/yI=",
+ "assets/giong/viec-nghe.mp3": "sha256-ptIPQAl/d4bakVblGNG5z9NtSG+Cm/5gUi7MrH8QByA=",
+ "assets/giong/viec-nha1.mp3": "sha256-2u9pJ8VEMKGvkRXOShcQ/Koj2xdO+iNz8n2jNjsn0qg=",
+ "assets/giong/viec-orders.mp3": "sha256-EBarGUbDk1c61/CREgzopHHan2iW1S553jVaxz76O70=",
+ "assets/giong/viec-phu1.mp3": "sha256-sgLrvcligM05/lgs4kFmSAlTDHCyhOjyxCAD8/51qKE=",
+ "assets/giong/viec-phu5.mp3": "sha256-taZ/hPIRFRjrg8/GtD0NEgDK/UAxP4gNV60dIYy1JS4=",
+ "assets/giong/viec-ruoc1.mp3": "sha256-TVkdwkbscy8k3o4cqs3/O+xQEu/+QWq4uLTt0q5ufFE=",
+ "assets/giong/viec-sao1.mp3": "sha256-Yu3PjLk3ZvMAO5nghGuaC6HN3PR3oT8Ysj+YOQ7b7qY=",
+ "assets/giong/viec-sao10.mp3": "sha256-F56QvrLZK5r8Ho7nMNsgkRGJ4eqC+Jjms9NxJogcOsI=",
+ "assets/giong/viec-sao18.mp3": "sha256-kp1L5dC8fVFnh/vQQ1u6k5gq3MWKxtVny7QuCLeFMiE=",
+ "assets/giong/viec-sao28.mp3": "sha256-zhIS0kmY4dL3MlO6LAwa8G+yzal2wOSfdtGZaadQXYY=",
+ "assets/giong/viec-sao38.mp3": "sha256-6oXXmDNLqP1ZXBDWhso68zopPWtzqq71w68TvDdgswQ=",
+ "assets/giong/viec-sao4.mp3": "sha256-dXfmlG/so4XjhtaGeH5F9evne0/BR2AAk0ZoNPufiKs=",
+ "assets/giong/viec-sap1.mp3": "sha256-JEM0PnyeFtmas7sSaSAh0YIKuuJt+mL/kTQcwKoiK0s=",
+ "assets/giong/viec-sap3.mp3": "sha256-PS9As+RfNPPCNdLUFFnUGOnB8o6qCt1X/xuFtYoFcZY=",
+ "assets/giong/viec-tones.mp3": "sha256-oAhF1gE4xDpTb1s2nuC7x+/fEIpLQ5z8CWHeODiKwmA=",
+ "assets/giong/viec-tram.mp3": "sha256-BhcRnlXPOYqBBb5wP2Q8drWjf7WKh6uVI5tIi3Ov3S4=",
+ "assets/giong/viec-trang.mp3": "sha256-qzFPefsLUfUJcBqOhYDf8IcnBCyiESIkIOtFdSLMhv0=",
+ "assets/giong/viec-trang3.mp3": "sha256-I6Wsrwtxt5tGfn4Glx1WVd2mXtLwNlWFdRltbShSyj0=",
+ "assets/giong/viec-vuon.mp3": "sha256-e459eAEB/oPkmVVWv39W9miiuJM8JfIjEWxzHYdJed8=",
+ "assets/giong/viec-xe.mp3": "sha256-UOAN0lEc2ORS30vDxLjEtqUI74wnsBfW1CW3KRdUtZE=",
  "assets/greenhouse.webp": "sha256-GQJREtJV+kB/Bn65w8JLQ/+AzN+ZBEIx8QthyXTjnTA=",
  "assets/ground.webp": "sha256-OhTk/0IGtVc0UzMevirmUd1lDdfbqEp7lC2vMjL93xQ=",
  "assets/guest-left.mp3": "sha256-z1NgksIOC4P860vawRHiUDutfqWtT1Sydt/THKtIn1E=",
@@ -432,21 +602,6 @@ const assets={
  "assets/stride-tiny.webp": "sha256-n1Cfqq3OR/hwDXqeFl3KS40xyhFltRj1EHwcm544vnQ=",
  "assets/stride-woodland.webp": "sha256-a6xZJ1sAuAaGniLhI+FRiCfKIRcdrtcyODY35pZLgmE=",
  "assets/trader.webp": "sha256-5HMbRhEQAunFp+oDwulbvM5cCbHsscYd+wwZeQVPGJ4=",
- "assets/truyen/cho.webp": "sha256-NaUQzfusPOJQdwYvzcKcmi+FVPUO/10nDMgravkv3X4=",
- "assets/truyen/dau.webp": "sha256-ep3XwBH0JlWxhP8Fyesc9tSpRalsjVo+RgCCzLdJ4c0=",
- "assets/truyen/dinh.webp": "sha256-TDuoHwB/Ob7EBN02dbn2jkecxJMdlodhJPIR/JfcrcY=",
- "assets/truyen/dong.webp": "sha256-UVm6VOXyC1H+9p8yyCa9XlYY5+UVttEkb1AQ1GuIIHQ=",
- "assets/truyen/goi.webp": "sha256-PDrYhabAGf1VxgJnA4/DzOFRv3JyCHtSW3wb1I3ebkU=",
- "assets/truyen/hang.webp": "sha256-0hmpEFStOav2fC6OLJx+0waTo3QUeUobmabp1/Ga/24=",
- "assets/truyen/hat.webp": "sha256-aaHcX2Kr3DCH9vQxGi+JbnJMI0cixbRnShhz7Nf9Fk0=",
- "assets/truyen/hoa.webp": "sha256-LXEBX0vFLaoDo2AmPVs7Ewio0peh30GiC+6L4HSpwE4=",
- "assets/truyen/lua.webp": "sha256-EjMoA26T6BV+eKlpr4MHdesX4mI8d4E+H1Qmk+ZouYI=",
- "assets/truyen/may.webp": "sha256-ed4yRznxEaZjXnJViQahvq/fyHACsMNKZ+1tIB3h4bo=",
- "assets/truyen/nho.webp": "sha256-/sGvnpEacCikof2LJ4aVc1Dk/5/fhyGv8MJEdA+jQO0=",
- "assets/truyen/tau.webp": "sha256-/3wsr7RE09lf8WwlEy/ViI9HXK/Enb3HhZXFBwNHTo8=",
- "assets/truyen/trang.webp": "sha256-P6DOw01ZxcCeSwZJBBnsgp7SJaxxZfNmA/lCJBfU4KE=",
- "assets/truyen/trang2.webp": "sha256-Go/SUQtUoZITmvpKpkkk3Pm9Oqx7EOMA39KmFbZo6MY=",
- "assets/truyen/vang.webp": "sha256-gz69pyTSQ2f+PwR8KM7bBp3e4+cy3mQW2To7NqhfJFI=",
  "assets/voxel-valley.webp": "sha256-+n758cIExgAu+oq8Q0GkMX1CjHaghSNq48UoRsWompQ=",
  "assets/water.webp": "sha256-ltBihWwmY6FuRhGGLD7TkuvYpCNLpE1LAjpQe5igtLQ=",
  "assets/wood-house.webp": "sha256-MPrgtyKd7uv88rIBrQ8zFX8HEF5Lq5QY88v8G1+24aQ=",
@@ -464,6 +619,7 @@ const assets={
  "cart-map.js": "sha256-cPz3vxZUOfbynfqkyx4T2xLuspZBKQ8YHnOwXE9g7Lw=",
  "cart-view.js": "sha256-V8lSV3BobbVoe5ZhUyXIziUAtg0ur+dWmpUKbovCJIs=",
  "cart-yard.js": "sha256-Ykm46xG8VHsmfiCvI7joi0kv83Rxy4F67N874iM14RU=",
+ "cast-art.js": "sha256-a9TsMJOjXvbGmTRt8HslTPGb0jUBYf7vcyp6xbbXzdY=",
  "challenges.js": "sha256-ZeOhbsEN6Do3doeCbiru22YguhQ3ba94NZUTrLEgiP8=",
  "chart-art.js": "sha256-HKsZV1GrwfNt9GTvpDe7uPJmctXBzOmZ90bxeJkIPEs=",
  "chart-game.js": "sha256-sNyfjgE5joEplULLjqe+UOadY3pu93muUcmNLymrubA=",
@@ -553,8 +709,9 @@ const assets={
  "hk2-math.js": "sha256-kBw5Xr6Wrdvi4Gqh18if27cWtCgPtsL+m/uRSEmNaoQ=",
  "hk2-vi.js": "sha256-FKu/eNOajEdqEt6RL3+AEffF49osmxqEqm5W70w1jYM=",
  "human-history.js": "sha256-CN6bmyxnPBxZzfXLnfkmwNg7Jyt6Ig010opJz5IL5A4=",
- "icons.js": "sha256-+uQFvpNQQ6/jHYd8Gc0Rvk7JSAc59OwPVi7rOkipoTI=",
- "index.html": "sha256-E8EGwuDYQBPjqqJG9T4b89cfn3BpeXufYfhAvcBJeC8=",
+ "icons.js": "sha256-9SpNhHjXBbhi0LYKS03QW+65/Bji0yiuGLQZZWPCIOY=",
+ "index.html": "sha256-kcS9RSckIjZqM4HduThIXIgXgScdjDSorWAjI8VEqhg=",
+ "ink.js": "sha256-szDAzJBmp82fEAbarui9sJvP2eFb+17BAfhHNtx1qx4=",
  "interior-art.js": "sha256-Bz9nTVgu6lRHhWvY9BFYECkjSH00koBLUTiDzt57vMs=",
  "interior-view.js": "sha256-Fh7tJH5RMkV4wSk9zOvEB+om11T6HecxD3hge5lM29g=",
  "interiors.js": "sha256-CIwkfrVPc9QgPCv1eztT7tqtBZYthEz8TjAwgThij/o=",
@@ -679,7 +836,7 @@ const assets={
  "rail-grade4.js": "sha256-XrwKwAd+wGb/7HW+8SG3QkkamF8Flow5b4z151R3Tdc=",
  "rail.js": "sha256-4zlDmWqnLYr7dfPKNmMcd0sDfCHTaz5iXPCxqL6fBdA=",
  "reading-grade4.js": "sha256-SbsjqFOFlObE2eN+SgvFpcfKfxU51efghcbfXSxSaro=",
- "releases.js": "sha256-n3O2WOGdu/FFT9nbrNjfEIKgOeW4Eo9UhivwFHfNEOo=",
+ "releases.js": "sha256-FhGkHQlg7kFIc8WMJD4X8jvqgpBFf3YkUbEaMHrFgSE=",
  "rescue-art.js": "sha256-On6GWtYFQ8FfSwknDT05vDfkPV5rmb0OIigqMJ419qc=",
  "rescue-game.js": "sha256-17E4Lrzivw5fiOSvFsL3CETUaNxVsnOQkAEnSFZQuy0=",
  "rescue-grade4.js": "sha256-HrTRzbBZYqDG6kUrYnOcq0rA66XB4nTGdXZUUsQUawA=",
@@ -751,8 +908,10 @@ const assets={
  "stories.js": "sha256-/eyt6PLO/+y7tH+4rzP753e7gF2ThnxMVzKtq7zW5fo=",
  "story-book.js": "sha256-NoPnGuxZ2ES1RRW5IDfyiY4R52qIyyJwx8vaYvRSEks=",
  "story-rules.js": "sha256-HeYwSgTy0gnUM6f+on4zddjC2fPHfugCcLVf1KdMTgQ=",
- "story-view.js": "sha256-ETwK/PJeMHd3OyjxyiTe+2EeVa1ySfL+UvaY+yFE9IU=",
- "story.css": "sha256-q04ibLfFPqPAB6nDskpr8/J44ld9e24NTntf6SaifEk=",
+ "story-scene.css": "sha256-3mRraUR0VlkPgSGDgKLHr26Au8xZQMEnp3EvBeU9Z/E=",
+ "story-stage.js": "sha256-fuimiO6ix6qsEjlkBn56o4xsV4islOI/dd8+gHE4Gdc=",
+ "story-view.js": "sha256-GM9ZD1i5dtDkdNDxQhRa5Avbh8YajP8EeoffUOTtfSU=",
+ "story.css": "sha256-WYELXiogkYNw8GpT5UZCwUUy8zjLum8MV/hC7T3xgPE=",
  "street-art.js": "sha256-MGsU4yYcE7Dkc7jeC/dF6XFo+GifsQREUkSaGfo1umk=",
  "street-grade4.js": "sha256-pzVySmDlaQJgpcXUn4PF86CL2dxUktHWTaV/opdWCoA=",
  "street-stock.js": "sha256-bL5TNeF84a/mLAyy83bdLKhQ4JH8NnN+To0HDvatRYU=",
@@ -788,9 +947,10 @@ const assets={
  "village-history.js": "sha256-9IPalk75/fajmiKRaUT3GsrwfewXb8EGLH5Qcesk7OY=",
  "village-score.js": "sha256-jPqo2aIODUt0bAq9xxFiOHNrFds2NX0UTAfHT+U42Xg=",
  "village-shifts.js": "sha256-F/yrxIlmepgfrzUy3rAICl5+hY/kto6Hcglu19h3v9A=",
- "village-sound.js": "sha256-jdANR/NNmlAhSx8vFmUuOtejhb+Yce6pwEecN0VWp1o=",
+ "village-sound.js": "sha256-B6m81tTNgqcvjiB0FqKb7s26WCNEtOJfvOLBNa7yZvk=",
  "village-work.js": "sha256-FPdCj5XYaHM7NvKVMCv9gCQ7+AeLPN2aPO3piI+b+Aw=",
  "villagers.js": "sha256-X0W5WrD+7fQpUZqsstKnZWAInrI1HPjop7LQ5+Rv7ZY=",
+ "voice-lines.js": "sha256-I99qQz2Wi3YkM6K4EpQ6tw84v45q/jpqYS8+kaPbOrw=",
  "voice.js": "sha256-bjVuqV5iuA2f4eblbAosdTRP2sjJS22Us6qX3c+00fk=",
  "voyage.js": "sha256-JoQ6nLwcAow/khvacTAJAk0ewg6hhbddloWaR369AaE=",
  "wardrobe-art.js": "sha256-4+jfnlP4mpg+Yp4VSU2TQSKCnSV3k+aOOYgd8SVCWcg=",
@@ -814,6 +974,15 @@ const prefix='lang-trang:'+scope+':';
 const cacheName=prefix+version;
 const files=new Map(Object.entries(assets).map(([path,integrity])=>[new URL(path,scope).href,integrity]));
 
+// Music and voices are large. The game installs without them and fetches them after,
+// so a slow connection still gets a playable village first.
+const later=url=>/\/assets\/(giong|am\/nhac)\//.test(url);
+const core=[...files.keys()].filter(url=>!later(url)),extra=[...files.keys()].filter(later);
+async function fillLater(){
+ const cache=await caches.open(cacheName),present=new Set((await cache.keys()).map(key=>key.url));
+ for(const url of extra)if(!present.has(url))await fill(cache,[url]);
+}
+
 async function fill(cache,urls){
  for(let i=0;i<urls.length;i+=12){
   // Reject incomplete or mixed deployments, even when a server returns 200 for a missing file.
@@ -825,7 +994,7 @@ async function fill(cache,urls){
 
 async function install(){
  try{
-  await fill(await caches.open(cacheName),[...files.keys()]);
+  await fill(await caches.open(cacheName),core);
  }catch(error){
   await caches.delete(cacheName);
   throw error;
@@ -834,10 +1003,19 @@ async function install(){
 
 // Normal activation still waits for all windows. Only a checked, idle client can opt in.
 self.addEventListener('install',event=>event.waitUntil(install()));
+// Voices seldom change between versions. Carry over every recording that is still the same.
+async function keepSound(name){
+ const old=await caches.open(name),cache=await caches.open(cacheName);
+ for(const url of extra){
+  const r=await old.match(url);if(!r)continue;
+  const bytes=await r.clone().arrayBuffer(),sum=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))));
+  if('sha256-'+sum===files.get(url))await cache.put(url,r);
+ }
+}
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys()){
   if(name===cacheName)continue;
-  if(name.startsWith(prefix))await caches.delete(name);
+  if(name.startsWith(prefix)){await keepSound(name).catch(()=>{});await caches.delete(name);}
   // Earlier versions shared a prefix across all GitHub Pages projects.
   if(/^lang-ba-hanh-tinh-[a-f0-9]{14}$/.test(name)){
    const keys=await (await caches.open(name)).keys();
@@ -845,6 +1023,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
   }
  }
  await self.clients.claim();
+ fillLater().catch(()=>{});
 })()));
 
 // A waiting worker can see clients of the previous worker only with includeUncontrolled.
@@ -857,7 +1036,7 @@ async function updateRequest(event,port){
    return port.postMessage({error:'changed'});
   const cache=await caches.open(cacheName);
   const present=new Set((await cache.keys()).map(key=>key.url));
-  if([...files.keys()].some(url=>!present.has(url)))return port.postMessage({error:'incomplete'});
+  if(core.some(url=>!present.has(url)))return port.postMessage({error:'incomplete'});
   const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
   const game=windows.filter(client=>client.url.startsWith(scope));
   if(game.length!==1||game[0].id!==source.id)return port.postMessage({error:'windows'});
@@ -879,7 +1058,9 @@ self.addEventListener('message',event=>{
    const present=new Set((await cache.keys()).map(key=>key.url));
    const missing=[...files.keys()].filter(url=>!present.has(url));
    if(event.data.repair&&missing.length)await fill(cache,missing);
-   port.postMessage({ready:!missing.length||event.data.repair===true});
+   else if(missing.length)fillLater().catch(()=>{});
+   // The village plays without its music. Only missing game files make it not ready.
+   port.postMessage({ready:!missing.some(url=>!later(url))||event.data.repair===true});
   }catch{port.postMessage({ready:false});}
  })());
 });

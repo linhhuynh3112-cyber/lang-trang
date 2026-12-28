@@ -107,6 +107,15 @@ test('missing files prevent a ready signal and can be repaired',async()=>{
  assert(await status(false));
 });
 
+test('nhạc và giọng tải sau, thiếu chúng game vẫn sẵn sàng khi mất mạng',async()=>{
+ const {self,call,stores,status}=worker();
+ self.reject=scope+'assets/am/nhac/que.mp3';
+ await call('install');
+ const cache=[...stores.values()][0];
+ assert(cache.has(scope+'assets/am/tieng/dung.mp3')&&!cache.has(scope+'assets/giong/lua-mo-0.mp3'));
+ assert(await status(false));
+});
+
 test('the home screen and known files work with a query string, unrelated requests pass through',async()=>{
  const {call,get}=worker();
  await call('install');

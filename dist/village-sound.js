@@ -6,6 +6,13 @@ const effects={
  basket:[210],balanced:[392,523],festival:[392,494,587,784,880],
  cheer:[523,659,784,1047],oops:[440,330,370],good:[523,659,784],build:[392,494,587]
 };
+// Recorded sounds. The tones above stay for a browser that cannot decode them yet.
+const samples={tap:'cham',good:'dung',correct:'dung',oops:'sai',wrong:'sai',wood:'go','wood-level':'xay',build:'xay',cheer:'vui',festival:'hoi',wheel:'banh',soup:'sup',coin:'xu',open:'mo',page:'giay',
+ tung1:'tung1',tung2:'tung2',tung3:'tung3',tung4:'tung4',tung5:'tung5',frog:'coc',growl:'gru'};
+// Seconds from one start to the next. The file rings on a little longer, so the end
+// of one round fades under the beginning of the following one.
+export const tunes={que:62.609,dem:58.182,trang:66.667,hoa:57.6,hoi:60.952,diu:50.526,bi:46.452,khai:36.923};
+export const tuneFor=(planet,hour)=>planet==='moon'?'trang':planet==='mars'?'hoa':hour===3?'dem':'que';
 export const channels={music:'Nhạc nền',env:'Môi trường',feedback:'Phản hồi',voice:'Lời nói'};
 const key=k=>'lang-audio-'+k;
 export function audioSettings(store=preferences){
@@ -43,6 +50,14 @@ function channel(ctx){
   src.start(at);src.stop(end);
  }
  return {
+  sample(buffer,at,peak=1,pan=0){
+   const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=buffer;gain.gain.setValueAtTime(peak,at);src.connect(gain);
+   const stereo=pan&&ctx.createStereoPanner?.();
+   if(stereo){stereo.pan.value=pan;gain.connect(stereo);stereo.connect(bus);}else gain.connect(bus);
+   active.add(src);src.onended=()=>{active.delete(src);src.disconnect();gain.disconnect();if(stereo)stereo.disconnect();};
+   src.start(at);
+   return {fade(over=1.2){gain.gain.setTargetAtTime(0,ctx.currentTime,over/3);src.stop(ctx.currentTime+over*1.4);},cut(){active.delete(src);src.onended=null;src.stop();src.disconnect();}};
+  },
   level(value){bus.gain.setTargetAtTime(value,ctx.currentTime,.015);},
   stop(){
    for(const src of active){src.disconnect();src.stop();}
@@ -69,15 +84,39 @@ export function villageSound(current,changed){
  let sceneKey='',lastScene,pausing,ringing=0;
  let supported=!!(window.AudioContext||window.webkitAudioContext);
  const buses={},tracks={music:scoreBar,env:surroundings},next={},index={};
+ // Files are fetched once and kept decoded, except music, where two tunes are plenty.
+ const kept=new Map();
+ function fetchSound(path){
+  if(!ctx?.decodeAudioData)return null;
+  if(!kept.has(path)){
+   const job={buffer:null,failed:false};kept.set(path,job);
+   job.ready=fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.arrayBuffer();}).then(b=>ctx.decodeAudioData(b)).then(b=>job.buffer=b).catch(()=>{job.failed=true;setTimeout(()=>kept.delete(path),20000);return null;});
+  }
+  return kept.get(path);
+ }
+ const drop=(folder,most)=>{const old=[...kept.keys()].filter(k=>k.includes(folder));for(const k of old.slice(0,Math.max(0,old.length-most)))kept.delete(k);};
+ let theme=null,tune=null,line=null,soft=false;
+ function endTune(over){tune?.now?.fade(over);tune=null;}
+ // One tune at a time. A new place fades the old tune out and starts its own.
+ function playTune(name){
+  if(tune?.name!==name){endTune(1.6);tune={name,next:0};}
+  const job=fetchSound('./assets/am/nhac/'+name+'.mp3');
+  if(!job||job.failed)return false;
+  drop('/nhac/',2);
+  if(!job.buffer){job.ready.then(()=>{if(tune?.name===name)tick();});return true;}
+  if(ctx.currentTime>tune.next-.6){const at=Math.max(tune.next,ctx.currentTime+.05);tune.now=buses.music.sample(job.buffer,at,.62);tune.next=at+tunes[name];}
+  return true;
+ }
  const visible=()=>!away&&!document.hidden&&document.hasFocus();
  const enabled=k=>!mix.muted&&mix[k].on&&mix[k].level>0;
  function stopVoice(){
-  clip?.pause();clip=null;
+  clip?.pause();clip=null;hushLine();
   if(reading){reading=null;window.speechSynthesis?.cancel();}
  }
  function stop(k){
-  buses[k]?.stop();next[k]=0;index[k]=0;
+  buses[k]?.stop();next[k]=0;index[k]=0;if(k==='music')tune=null;
  }
+ function hushLine(){if(!line)return;const l=line;line=null;l.now?.cut();l.end();levels();}
  function silence(){
   clearTimeout(timer);
   for(const k in buses)stop(k);
@@ -110,7 +149,15 @@ export function villageSound(current,changed){
   const reset=lastScene!==s||id!==sceneKey;
   lastScene=s;sceneKey=id;
   let playing=false;
+  // Real music goes on under panels and stories. Tones only fill in when it cannot load.
+  const name=theme||(s?tuneFor(s.v.planet,w.hour):soft&&tune?.name)||null;
+  let real=false;
+  if(ctx?.state==='running'&&ctx.decodeAudioData){
+   if(name&&enabled('music')){real=playTune(name);if(real)playing=true;}
+   else if(tune)endTune(.8);
+  }
   for(const k in tracks){
+   if(k==='music'&&(real||tune)){next.music=0;continue;}
    if(reset||!enabled(k)||!s)stop(k);
    if(!s||!enabled(k)||ctx?.state!=='running')continue;
    playing=true;
@@ -124,7 +171,7 @@ export function villageSound(current,changed){
   if(playing)timer=setTimeout(tick,180);
  }
  function levels(){
-  for(const k in buses)buses[k].level(ducked&&k!=='feedback'?0:mix[k].level);
+  for(const k in buses)buses[k].level(ducked&&!['feedback','voice'].includes(k)?0:mix[k].level*(k==='music'?(line?.4:soft?.5:1):1));
   if(!enabled('feedback'))stop('feedback');
   if(!enabled('voice'))stopVoice();
   else if(clip)clip.volume=mix.voice.level;
@@ -134,9 +181,10 @@ export function villageSound(current,changed){
   try{
    if(!ctx){
     ctx=new (window.AudioContext||window.webkitAudioContext)();
-    for(const k of ['music','env','feedback'])buses[k]=channel(ctx);
+    for(const k of ['music','env','feedback','voice'])buses[k]=channel(ctx);
     levels();
     ctx.onstatechange=()=>{if(ctx.state==='running')tick();};
+    if(ctx.decodeAudioData)for(const f of ['cham','dung','sai','go','giay'])fetchSound('./assets/am/tieng/'+f+'.mp3');
    }
    if(pausing||ctx.state!=='running')ctx.resume().catch(()=>{});
   }catch{supported=false;changed();return false;}
@@ -156,7 +204,11 @@ export function villageSound(current,changed){
   if(!enabled('feedback')||!visible())return;
   unlocked=true;
   if(!wake())return;
-  const now=ctx.currentTime;
+  const now=ctx.currentTime,job=samples[kind]&&fetchSound('./assets/am/tieng/'+samples[kind]+'.mp3');
+  if(job?.buffer){
+   if(kind==='tap'){if(now>=ringing)buses.feedback.sample(job.buffer,now,.5,pan);return;}
+   ringing=now+(kind==='festival'||kind==='cheer'?.8:.3);buses.feedback.stop();buses.feedback.sample(job.buffer,now,.8,pan);return;
+  }
   // A tap is quieter than anything it leads to, and never cuts a tune short.
   if(kind==='tap'){if(now>=ringing)buses.feedback.at(now,pan)(560,300,0,.05,.034,'triangle');return;}
   ringing=now+(kind==='festival'||kind==='cheer'?.8:.3);
@@ -182,6 +234,23 @@ export function villageSound(current,changed){
   levels();sync();changed();
   if(k==='feedback'&&field==='on'&&value)feedback('good');
  }
+ // One recorded sentence. The promise ends with the voice; at() tells how far it is.
+ function tell(id,{sound=false}={}){
+  stopVoice();
+  const none={at:()=>0,playing:()=>false,done:Promise.resolve(false)};
+  if(!enabled(sound?'feedback':'voice')||!visible())return none;
+  unlocked=true;if(!wake())return none;
+  const job=fetchSound(sound?'./assets/am/tieng/'+samples[id]+'.mp3':'./assets/giong/'+id+'.mp3');if(!job)return none;
+  drop('/giong/',14);
+  let end;const done=new Promise(ok=>end=ok),mine=line={end:()=>end(true),from:0};levels();
+  job.ready.then(buffer=>{
+   if(line!==mine)return;
+   if(!buffer){hushLine();return;}
+   mine.from=ctx.currentTime+.03;mine.length=buffer.duration;mine.now=buses[sound?'feedback':'voice'].sample(buffer,mine.from,sound?.9:1);
+   const watch=()=>{if(line!==mine)return;if(ctx.currentTime>=mine.from+mine.length)hushLine();else setTimeout(watch,60);};setTimeout(watch,60);
+  });
+  return {at:()=>mine.now?Math.max(0,ctx.currentTime-mine.from):0,playing:()=>line===mine&&!!mine.now,waiting:()=>line===mine&&!mine.now,done};
+ }
  document.addEventListener('click',unlock);
  document.addEventListener('keydown',unlock);
  document.addEventListener('visibilitychange',sync);
@@ -194,6 +263,9 @@ export function villageSound(current,changed){
   mix=audioSettings();levels();sync();changed();
  });
  return {
+  tell,hush:stopVoice,ready(ids){if(enabled('voice')&&unlocked&&ctx)for(const id of ids)fetchSound('./assets/giong/'+id+'.mp3');},
+  // A story or the fair names its own tune. null gives the village tune back.
+  theme(name,quiet=false){if(theme===name&&soft===quiet)return;theme=name;soft=quiet;levels();if(name)wake();tick();},
   get mix(){return mix;},get supported(){return supported;},sync,update,feedback,stopVoice,
   // Music steps aside while a child listens to English or records.
   duck(on){if(ducked!==on){ducked=on;levels();}},
