@@ -25,7 +25,7 @@ export function noticeState(){
 export function noticePanel(){
  const now=noticeState(),w=read();
  if(now==='none')return '';
- const row=(id,label,on)=>`<label class="setting-row"><input type="checkbox" data-bao="${id}" ${on?'checked':''}> ${label}</label>`;
+ const row=(id,label,on)=>`<label class="setting-row motion-option"><input type="checkbox" data-bao="${id}" ${on?'checked':''}> ${label}</label>`;
  const body={
   install:`<p>Trên iPhone và iPad, thông báo chỉ chạy khi mở game từ Màn hình chính.</p><ol><li>Mở trang này bằng Safari.</li><li>Bấm Chia sẻ, chọn Thêm vào MH chính.</li><li>Mở Làng Trạng từ biểu tượng mới, vào lại mục này.</li></ol><p>Biểu tượng mới có sổ lưu riêng. Hãy tải bản lưu từ Sổ lưu làng trước, rồi mở tệp đó trong game vừa cài.</p>`,
   unable:'<p>Trình duyệt này chưa nhận được thông báo. Trên Android, hãy mở bằng Chrome rồi cài game.</p>',

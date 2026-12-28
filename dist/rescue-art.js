@@ -1,3 +1,4 @@
+import {stretch,puff,waves,koi} from './tall-scene.js';
 import {floats} from './rescue-grade4.js';
 import {reading} from './rescue-game.js';
 const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -46,7 +47,7 @@ export function sea(id,q,s,animate){
  const desc=rays.map((a,i)=>'Tháp '+(i?'B':'A')+', cờ bên '+((i===0)!==flags[i]?'phải':'trái')+', tia cách đường hướng vào giữa '+a/15+' khoảng').join('. ');
  const bg=['#067c89','#197456','#205da6','#754696'][id%4];
  const ride=animate&&home;
- return `<svg viewBox="0 0 640 440" role="img" aria-label="${home?q.end:desc}">
+ const svg=`<svg viewBox="0 0 640 440" role="img" aria-label="${home?q.end:desc}">
  <defs><linearGradient id="bay78" x2="0" y2="1"><stop stop-color="#ffb881"/><stop offset=".14" stop-color="${bg}"/><stop offset="1" stop-color="#04234b"/></linearGradient></defs>
  <rect width="640" height="440" fill="url(#bay78)"/>
  <circle cx="92" cy="37" r="28" fill="#fff4b2"/>
@@ -76,4 +77,7 @@ export function sea(id,q,s,animate){
  ${home?'':'<ellipse cy="9" rx="32" ry="16" stroke="#ff9e34" stroke-width="6" fill="#092743"/>'}
  ${friend(id)}</g>`:''}
  </svg>`;
+ return stretch(svg,640,440,230,
+  `<rect y="-232" width="640" height="234" fill="#ffb881"/>${puff(170,-56,.9,'#fff1cfcc')}${puff(500,-92,.75,'#fff1cfcc')}<g fill="none" stroke="#7a3f4a" stroke-width="5" stroke-linecap="round"><path d="M300-60q12-14 24 0 12-14 24 0M372-28q9-11 18 0 9-11 18 0"/></g>`,
+  `<rect y="438" width="640" height="234" fill="#04234b"/>${waves(590,462,190,'#2f7f9c')}${koi(150,508,.9,'#f08a3c')}${koi(430,546,.75,'#7fd0c8')}<path d="M40 674q-14-40 6-70 10 30 22 0 14 36 2 70zM560 674q-14-50 8-84 8 36 22 6 16 40 0 78z" fill="#1b7a72" stroke="#0a1f3a" stroke-width="4"/>`);
 }

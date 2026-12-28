@@ -52,7 +52,7 @@ export function openPrints(audio,refresh,start){
     ${stories.map((t,i)=>button('v'+i,(earned(i)?printScene(t.final,i):'<span>✉</span>')+t.village+' · '+(i%2+1)+(earned(i)?' ✓':''))).join('')}
    </div></section>`:
    `<main><section><b>${q.title}</b><p>${stage===3?'':q.village+' · '}${caption}</p>
-    ${printScene(picks,stage===3?id:null)}<strong aria-live="polite">${sentence(picks)}</strong></section>
+    ${printScene(picks,stage===3?id:null,true)}<strong aria-live="polite">${sentence(picks)}</strong></section>
     <section class="bp-panel">${panel()}</section></main>`);
   if(!focus)box.scrollTop=0;
   (box.querySelector('[data-bp="'+focus+'"]')||box.querySelector('h2')).focus({preventScroll:true});

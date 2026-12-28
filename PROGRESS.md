@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="mot-net-ve-104"></a>
+## 28/12 · Mục 104 · [Một nét vẽ cho cả làng](docs/104/README.md) · 1.9.0
+
+Nhánh `claude/net-khac-go`. 203 hình bài học thay emoji, màn đầu, Hội đèn trăng, Én đưa thư, chín hình nút và ba hành tinh vẽ lại từ mã nguồn, bốn trò có cảnh cao trên điện thoại cầm dọc. 578/578. Bản lưu, bài học, phần thưởng không đổi. Chưa thử máy thật.
+
 <a id="logo-thong-bao-103"></a>
 ## 28/12 · Mục 103 · [Ba sừng đội mũ Trạng](docs/103/README.md) · 1.8.0
 

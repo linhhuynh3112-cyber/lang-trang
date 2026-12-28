@@ -1,11 +1,11 @@
-import {headOnly,wordmark} from './logo.js';
+import {wordmark} from './logo.js';
 export const item=i=>'<i aria-hidden="true" class="fair-icon item-'+i+'"></i>';
 export function motes(n=24){
  return '<div class="motes" aria-hidden="true">'+Array.from({length:n},(_,i)=>
   '<i style="left:'+((i*39)%99)+'%;top:'+((i*67)%98)+'%;animation-delay:-'+(i*.61)+'s"></i>').join('')+'</div>';
 }
 export function logo(){
- return `<h1 class="fair-logo village-logo" aria-label="Làng Trạng">${headOnly()}${wordmark()}<span>Từ học trò thành Trạng</span></h1>`;
+ return `<h1 class="fair-logo village-logo" aria-label="Làng Trạng">${wordmark()}<span>Từ học trò thành Trạng</span></h1>`;
 }
 export function speaker(on){
  return `<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="${on?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 10l5 5m0-5-5 5'}"/></svg>`;

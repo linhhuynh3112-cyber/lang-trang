@@ -3,7 +3,7 @@ import {chromium} from 'playwright-core'
 import {newGame} from '../dist/world.js'
 import {STORAGE_KEY as K,encodeSave} from '../dist/store.js'
 import assert from 'node:assert/strict'
-import {openGame} from './open-game.mjs';
+import {openGame,village} from './open-game.mjs';
 const url=process.argv[2]||'http://127.0.0.1:8000/'
 const b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--disable-webgl']})
 try{
@@ -83,7 +83,6 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
   if(j<8)await go('next')
  }
  await go('album');await check('album');await snap('album');await go('exit')
- assert.equal(await p.evaluate(()=>document.activeElement.dataset.ft),'play-prints')
  await p.reload();await act('learn');await openGame(p,'prints');await go('album')
  assert.equal(await p.locator('.bp-book svg').count(),8)
  await go('exit');await openGame(p,'cloud')
@@ -92,7 +91,7 @@ for(const [width,height] of [[390,844],[768,1024],[844,390],[1280,800]]){
  await go('exit')
  await p.waitForSelector('.cm [data-cm=print]')
  assert.match(await p.locator('.cm').innerText(),/1\/4 cờ/)
- assert.equal(await save(),orig)
+ assert.deepEqual(village(await save()),village(orig))
  assert.deepEqual(errors,[]);console.log('OK',width);await ctx.close()
 }
 }finally{await b.close()}

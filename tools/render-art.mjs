@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {chromium} from 'playwright-core';
 import {appIcon,mark} from '../dist/logo.js';
 import {covers} from './cover-art.mjs';
+import {day,tall,night,items,post,props,planets} from './scene-art.mjs';
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM}),page=await browser.newPage();
 const draw=async(svg,w,h,type,file,alpha)=>{
  const data=await page.evaluate(async([svg,w,h,type,alpha])=>{
@@ -23,4 +24,10 @@ const flat=mark.replaceAll('fill="#2b211c"/>','fill="#fff"/>').replace(/stroke="
 await draw('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -4 496 496">'+flat+'</svg>',96,96,'image/png',a+'ba-sung-bao-96.png',true);
 writeFileSync(a+'ba-sung.svg',appIcon());
 for(const [id,svg] of Object.entries(covers))await draw(svg,320,200,'image/webp',a+'fest/'+id+'.webp');
+await draw(day(),1672,941,'image/webp',a+'hoi/day.webp');await draw(tall(),941,1672,'image/webp',a+'hoi/tall.webp');
+await draw(night(),1672,941,'image/webp',a+'hoi/night.webp');await draw(items(),660,660,'image/webp',a+'hoi/items.webp');
+for(const [n,svg] of Object.entries(planets))writeFileSync(a+'hanh-tinh-'+n+'.svg',svg);
+mkdirSync(a+'en',{recursive:true});
+for(const [i,f] of post.entries())await draw(f(),941,1400,'image/webp',a+'en/noi-'+i+'.webp');
+for(const [n,svg] of Object.entries(props))await draw(svg,320,320,'image/webp',a+'en/'+n+'.webp');
 await browser.close();

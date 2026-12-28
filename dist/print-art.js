@@ -1,3 +1,4 @@
+import {stretch,puff} from './tall-scene.js';
 // Original layered woodcut. The four sentence slots also drive the miniature.
 const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const flower=(x,y,r,c)=>`<g transform="translate(${x} ${y})">
@@ -52,9 +53,10 @@ function actor(x,blue,action){
  <path fill="${blue?'#71f4e1':'#ffc348'}" d="M10-125L35-146L61-125L35-98Z"/><path fill="#ee5540" d="M10-125H61L35-98Z"/><path d="M35-146V-99"/></g>`
  ][action]}</g>${flower(-26,-56,5,'#ffe9c5')}</g>`;
 }
-export function printScene([time,place,who,action],seal=null){
+// held: the postcard being made may fill a phone. Small ones in the album never do.
+export function printScene([time,place,who,action],seal=null,held=false){
  const sky=['#5ecadb','#e0636b','#222651'][time];
- return `<svg viewBox="0 0 400 218" aria-hidden="true">
+ const svg=`<svg viewBox="0 0 400 218" aria-hidden="true">
  <rect width="400" height="218" fill="${sky}"/>
  <circle cx="337" cy="${[58,85,44][time]}" r="27" fill="#fff2ae"/>
  ${time===2?many(21,i=>`<circle cx="${19*i}" cy="${6+i*53%86}" r="1.8" fill="white"/>`):
@@ -70,4 +72,9 @@ export function printScene([time,place,who,action],seal=null){
  ${many(17,i=>flower(i*83%395,202+i*23%19,3+i%3,i%2?'#ff9b81':'#fff9da'))}
  ${seal!==null?`<g class="bp-seal"><circle cx="52" cy="57" r="34" fill="${['#b62937','#006555','#204a87','#78247a'][Math.floor(seal/2)]}" stroke="#fff1a4" stroke-width="4"/>
  ${seal%2?'<path fill="#ffe899" d="M52 29L59 48L80 48L62 61L69 81L52 69L35 81L42 61L24 48L45 48Z"/>':flower(52,57,13,'#fff4be')}</g>`:''}</svg>`;
+ if(!held)return svg;
+ const land=time===2?'#1f4a5c':'#528948',path=time===2?'#3a6f7e':'#eabe69';
+ return stretch(svg,400,218,160,
+  `<rect y="-162" width="400" height="164" fill="${time===2?'#24204f':sky}"/>${time===2?many(24,i=>`<circle cx="${i*67%400}" cy="${-6-i*31%150}" r="1.8" fill="white"/>`):puff(90,-44,.6,'#ffecbbcc')+puff(300,-72,.5,'#ffecbbcc')}`,
+  `<rect y="216" width="400" height="164" fill="${land}"/><path d="M150 216q90 30 40 60t30 110h70q-60-64-10-114t-40-58z" fill="${path}"/>${many(26,i=>flower(Math.round((i*.618)%1*390),Math.round(228+(i*.7549)%1*140),4+i%3,i%2?'#ff9b81':'#fff9da'))}`);
 }

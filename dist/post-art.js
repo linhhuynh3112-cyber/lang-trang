@@ -20,7 +20,7 @@ export const kite=`<svg class="post-kite" viewBox="0 0 160 130" aria-hidden="tru
  <path d="M80 17L101 45L80 79L59 45Z" fill="#088598"/>
  <path d="M80 30L85 42H97L87 50L90 62L80 55L70 62L73 50L63 42H75Z" stroke="none"/>
  <rect x="55" y="10" width="50" height="9" rx="4"/></svg>`;
-export const prop=name=>`<img alt="" draggable="false" src="./assets/${name}.webp">`;
+export const prop=name=>`<img alt="" draggable="false" src="./assets/en/${name}.webp">`;
 const coords=[[24,23],[76,23],[24,78],[76,78]];
 export function airspace(t,result){
  const {n,target,slots,won}=t;

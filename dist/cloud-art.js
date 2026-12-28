@@ -1,3 +1,4 @@
+import {stretch,puff} from './tall-scene.js';
 // Original miniature landscape. The trays stay vertical as the beam tilts.
 const colors=['#f46b89','#76bc46','#ffb42f','#fff0be'];
 const fruit=(id,x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="11" ry="12" fill="${colors[id]}" stroke="#793c23" stroke-width="2"/><path fill="#236850" d="M0 -9Q3 -23 16 -17Q14 -8 0 -9"/><circle cx="-4" cy="-4" r="3" fill="#fff" opacity=".6"/></g>`;
@@ -61,5 +62,8 @@ export function picture(id,s,diff){
  ${s.ids.map((i,j)=>`<rect x="0" width="71" y="${101-29*j}" height="28" rx="7" stroke="#703639" stroke-width="3" fill="#ffe0a0"/><text x="35" y="${121-29*j}" font-size="19" fill="#4d2732" text-anchor="middle">${String.fromCharCode(65+i)}</text>`).join('')}
  <path d="M-101 131H101L87 157H-87Z" fill="#b83f2b" stroke="#602638" stroke-width="5"/>
  <path d="M-91 142H91" stroke="#ffcc56" stroke-width="6"/></g></g>`;
- return `<svg aria-hidden="true" viewBox="0 0 600 304">${hills}${s.stage<2?scale:cable}${host(id,s.stage===3)}</svg>`;
+ const svg=`<svg aria-hidden="true" viewBox="0 0 600 304">${hills}${s.stage<2?scale:cable}${host(id,s.stage===3)}</svg>`;
+ return stretch(svg,600,304,210,
+  `<rect y="-212" width="600" height="214" fill="#64ccd2"/>${puff(130,-60,.9,'#ffffeacc')}${puff(470,-96,.75,'#ffffeacc')}<g fill="none" stroke="#2b5d78" stroke-width="5" stroke-linecap="round"><path d="M270-40q12-14 24 0 12-14 24 0M330-74q9-11 18 0 9-11 18 0"/></g>`,
+  `<rect y="302" width="600" height="214" fill="#629639"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M0 ${312+i*30}Q180 ${290+i*30} 330 ${316+i*30}T600 ${306+i*30}" stroke="#366d46" stroke-width="9" fill="none"/><path d="M0 ${306+i*30}Q180 ${284+i*30} 330 ${310+i*30}T600 ${300+i*30}" stroke="#f4d24e" stroke-width="4" fill="none"/>`).join('')}${[70,190,330,450,560].map((x,i)=>`<g transform="translate(${x} ${350+i%3*32})" stroke="#793c23" stroke-width="3"><circle r="20" cy="-12" fill="#f46b89"/><circle r="15" cx="-16" cy="2" fill="#ffa3a4"/><circle r="15" cx="16" cy="2" fill="#ffc6b3"/><path d="M0 10v24" stroke-width="7"/></g>`).join('')}`);
 }

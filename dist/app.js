@@ -23,6 +23,7 @@ import {loadingHere,mountLoad} from './cart-load.js';
 import {focusMam,leaveMam,releaseCamera} from './mam-focus.js';
 import {releases} from './releases.js';
 import {offlinePanel,connectOffline} from './pwa.js';
+import {withPictures} from './pictures.js';
 import {noticePanel,phoneNotices} from './notify.js';
 import {dock,sign,villageMenu,fitPanels,navigateDock,submitField} from './navigation.js';
 import {canReplay,report,replayCard} from './production.js';
@@ -293,7 +294,7 @@ function celebrateGain(){
 function price(cost){
  return `<div class="price">${Object.entries(cost).filter(([,n])=>n>0).map(([k,n])=>`<span class="${k}" title="${CURRENCIES[k]}" aria-label="${n} ${CURRENCIES[k]}">${icon(SUBJECTS[k].icon)}${number(n)}</span>`).join('')}</div>`;
 }
-function sphere(p){return `<span class="sphere ${p}" aria-hidden="true"><i></i></span>`;}
+function sphere(p){return `<span class="sphere ${p}" aria-hidden="true"></span>`;}
 function terrainSketch(t){return `<span class="terrain-sketch ${t}" aria-hidden="true"><i></i><b></b><em></em></span>`;}
 function portrait(r,g){
  const col=Object.keys(RACES).indexOf(r);
@@ -641,7 +642,7 @@ function renderDialog(fromStep){
  const {title,caption='',glyph='spark',body,footer='',style=''}=views[layer]();
  dialog.className=`panel ${style}`;
  setTimeout(paintStructures);setTimeout(paintDinos);
- dialog.innerHTML=`<div class="panel-inner"><div class="panel-heading">${backToVillage?round('village','arrow','Quay lại Làng em'):'<span class="panel-icon">'+icon(glyph)+'</span>'}<div><h2 id="panel-title" tabindex="-1">${title}</h2>${caption?`<p>${caption}</p>`:''}</div>${round('close','close','Đóng')}</div><p class="panel-toast" role="status"></p><div class="panel-body">${body}</div>${footer}</div>`;
+ dialog.innerHTML=withPictures(`<div class="panel-inner"><div class="panel-heading">${backToVillage?round('village','arrow','Quay lại Làng em'):'<span class="panel-icon">'+icon(glyph)+'</span>'}<div><h2 id="panel-title" tabindex="-1">${title}</h2>${caption?`<p>${caption}</p>`:''}</div>${round('close','close','Đóng')}</div><p class="panel-toast" role="status"></p><div class="panel-body">${body}</div>${footer}</div>`);
  scene.paused=true;scene.eventsPaused=true;
  if(layer==='neighbour'){
   const canvas=dialog.querySelector('.visiting-map');
@@ -1716,7 +1717,7 @@ function aboutPanel(){
  <h3>Sổ khám phá · Lớp 4</h3>
  <p>42 câu Toán, 20 câu Tiếng Việt, 16 câu A1 Movers và 6 câu thử sức <a target="_blank" rel="noopener noreferrer" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/young-learners/paper/flyers/format/">A2 Flyers</a>. Bài tiếng Anh luyện đọc và dùng từ, chưa đánh giá nghe và nói.</p>
  <p>16 câu đố phụ về Lịch sử, Địa lí, Khoa học và Công nghệ. Phần Công nghệ là tài liệu bổ sung, chưa đối chiếu sách gốc. Dấu và câu đang làm lưu trên trình duyệt này và đi theo tệp tải từ Sổ lưu làng.</p>
- <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li></ul>
+ <h3>Nguồn tham khảo</h3><ul class="sources"><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.school}">Chương trình giáo dục phổ thông</a>. Trang ghi theo số in trong sách lớp 4. Danh sách chỉ gồm các kỹ năng đang có.</li><li><a target="_blank" rel="noopener noreferrer" href="${learningSources.movers}">Cambridge English A1 Movers</a>. Không thay thế chương trình Tiếng Anh 4 ở trường.</li><li>Hình minh họa trong bài học: <a target="_blank" rel="noopener noreferrer" href="https://openmoji.org/">OpenMoji</a>, giấy phép <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>. Làng Trạng đã đổi màu và nét, dùng cùng giấy phép.</li></ul>
  ${button('settings','Về cài đặt','button secondary')}`};
 }
 function resetPanel(){

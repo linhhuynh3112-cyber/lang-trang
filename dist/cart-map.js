@@ -1,3 +1,4 @@
+import {emoji,pictureImage} from './pictures.js';
 import {starter} from './world.js';
 import {mamPose,mamEnd,mamKey} from './mam-story.js';
 import {carrier} from './village-work.js';
@@ -43,7 +44,7 @@ export function cartResident(scene,time){
 
 export function cartLabel(c,x,y,text){
   c.save();c.font='bold 15px system-ui';c.textAlign='center';c.textBaseline='middle';
-  c.fillStyle='#fff3ce';c.beginPath();c.roundRect(x-14,y-14,28,28,7);c.fill();c.fillStyle='#674728';c.fillText(text,x,y);c.restore();
+  c.fillStyle='#fff3ce';c.beginPath();c.roundRect(x-14,y-14,28,28,7);c.fill();c.fillStyle='#674728';const img=pictureImage(text);if(img)c.drawImage(img,x-12,y-12,24,24);else if(!emoji.test(text))c.fillText(text,x,y);emoji.lastIndex=0;c.restore();
 }
 
 // These landmarks follow the original garden, school, house and plaza through zoom/pan.
