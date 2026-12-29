@@ -63,7 +63,7 @@ export function roads(v){
    exits.forEach(([dx,dy],d)=>{
     const n=[at[0]+dx,at[1]+dy],nk=key(...n);if(!passable(v,...n)||!canStep(v,at,n)||n.some((c,i)=>c<reach[i][0]||c>reach[i][1]))return;
     const beside=net.has(nk)?0:exits.filter(([a,c])=>{const k=key(n[0]+a,n[1]+c);return k!==key(...at)&&net.has(k);}).length;
-    const next=cost+(net.has(nk)?.3:1)+(dir<4&&dir!==d?1.6:0)+beside*1.1+(terrainAt(v,...at).height!==terrainAt(v,...n).height?.8:0);
+    const next=cost+(net.has(nk)?.3:1)+(dir<4&&dir!==d?1.6:0)+beside*1.6+(terrainAt(v,...at).height!==terrainAt(v,...n).height?.8:0);
     if((best.get(id(n,d))??Infinity)<=next)return;best.set(id(n,d),next);prev.set(id(n,d),here);queue.add([n,d],next);
    });
   }

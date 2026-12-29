@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='09064b9a36d7f02b';
+const version='a347a797bfa18e74';
 const release={"version":"3.0.0","date":"2026-12-29","title":"Làng khối 3D","changes":["Bản đồ làng dựng lại bằng khối 3D có ánh sáng, bóng đổ mềm và màu tươi hơn. Góc nhìn, nút bấm và bài học giữ nguyên.","Cây, đá, tre, hoa, đường làng và bờ đất thành khối vuông vát cạnh. Mùa xuân có vài cây nở hoa.","Làng thoáng hơn: quanh mỗi nhà có bãi cỏ, đường làng gọn lại thành một trục chính và các nhánh ngắn. Dân làng có gương mặt tươi hơn.","Sông trong hơn, ban đêm nhìn rõ hơn.","Máy đời cũ vẫn chạy với bộ vẽ trước đây. Bản lưu không thay đổi."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -809,7 +809,7 @@ const assets={
  "resident-life.js": "sha256-WjKuoc/0iaL0mHIgMhDq5/zpyYyqXjZi5f7teg9/GJw=",
  "resident-memory.js": "sha256-pgpE8LfwwYgIWBryEaByZn3BzOODWTcGFIQqeMekdhg=",
  "resident-routines.js": "sha256-UNboj6vy6a/DAQU+EIY/uTbkK6VTnWkgiTBppxSJ9nk=",
- "residents.js": "sha256-wJwjlKyIvIDMTmI+yTGeDkEhc0ZzgVT5Kzqm1XCOlZo=",
+ "residents.js": "sha256-WmIN1BLql6W7/DsXjzhJd+2iSd5BtulEsEpP5GOIU8U=",
  "review-view.js": "sha256-n0Uoksq8gFpJViHHHO6JAnZrPSvm2YRUr/Xo7QHXS0g=",
  "reward-bonus.js": "sha256-SAwFutZpDyqbvtZtpEG5YtfrpRTQQ2xdHYe9BzXD0bk=",
  "riddle-art.js": "sha256-k0UFWGkY018D0GbzNbF0f9wl9IDUSVn4jPa6b8C+P/Y=",
