@@ -57,18 +57,22 @@ export class Mesh{
    this.used=k;
   };
   function quad(a,b,d,e,col){triangle(a,b,d,col);triangle(a,d,e,col);}
-  function solid(bottom,top,col){
+  function solid(bottom,top,col,open){
    for(let i=0;i<top.length;i++){
     const j=(i+1)%top.length;
     if(bottom)quad(bottom[i],bottom[j],top[j],top[i],col);
-    if(i>0&&j)triangle(top[0],top[i],top[j],col);
+    if(!open&&i>0&&j)triangle(top[0],top[i],top[j],col);
    }
   }
   // The last argument pivots limbs and tools about the upper joint.
   function box(u,v,h,w,d,l,col,cap=w,end=d,swing=0){
    const dy=l*Math.sin(swing),dz=l*(1-Math.cos(swing));
    const ring=(a,b,t,q)=>[point(u-a,q-b,t),point(u+a,q-b,t),point(u+a,q+b,t),point(u-a,q+b,t)];
-   solid(l?ring(w/2,d/2,h+dz,v+dy):null,ring(cap/2,end/2,h+l,v),col);
+   // A cut edge around the top catches the light, as on a moulded toy block.
+   const e=l>.07&&cap>.11&&end>.11?Math.min(.026,.13*Math.min(cap,end,l)):0;
+   if(!e){solid(l?ring(w/2,d/2,h+dz,v+dy):null,ring(cap/2,end/2,h+l,v),col);return;}
+   const k=e/l,rim=ring(cap/2+(w-cap)/2*k,end/2+(d-end)/2*k,h+l-e+dz*k,v+dy*k);
+   solid(ring(w/2,d/2,h+dz,v+dy),rim,col,true);solid(rim,ring(cap/2-e,end/2-e,h+l,v),col);
   }
   function round(u,v,h,r,t,l,col,n=8){
    const ring=(radius,level)=>Array.from({length:n},(_,i)=>{

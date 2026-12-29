@@ -56,10 +56,10 @@ test('A bank has a joined turf lip and soil down below the lowest water displace
   const rim=new Set(),depths=new Set();
   for(let i=0;i<points.length;i+=7){
    const [x,y,h]=points.subarray(i,i+3);
-   if(x>4.32&&Math.abs(y-1)<.4&&Math.abs(h-z)<1e-5)rim.add(x);
-   if(x>=4.35&&y===1)depths.add(h);
+   if(x===4.5&&Math.abs(Math.abs(y-1)-.5)<1e-6&&Math.abs(h-z)<1e-5)rim.add(y);
+   if(x===4.5&&y===1.5)depths.add(h);
   }
-  assert.ok([...rim].some(x=>x<4.5));
+  assert.equal(rim.size,2);
   assert.ok(depths.size>=4&&Math.min(...depths)<-.084);
   assert.equal(mesh.indexes.get('4,1'),0);
   assert.ok(mesh.vertices.every(Number.isFinite));

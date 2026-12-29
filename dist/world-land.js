@@ -18,16 +18,14 @@ const surfaces={
 };
 export {groundZ};
 
-function outcrop({round},planet,lite){
-  const stone=planet==='mars'?0xa64b37:planet==='moon'?0x75689e:0x85968a;
-  round(-.08,0,0,.39,.26,.31,stone,6);
+function outcrop({box},planet,lite){
+  const stone=planet==='mars'?0xb4523c:planet==='moon'?0x8173ab:0x9aa6a4;
+  box(-.08,0,0,.62,.52,.24,stone,.54,.44);
   if(lite)return;
-  if(planet==='moon'){
-   for(const k of [-1,0,1])round(k*.17,.02,.29,.134,.016,k===0?.75:.43,k?0x9db6ff:0x71e4e9,5);
-  }else if(planet==='mars'){
-   round(-.08,0,.3,.26,.3,.15,0xe48151,6);round(-.08,0,.45,.3,.18,.26,0xc95b36,6);
-  }
-  round(.25,.21,0,.19,.11,.18,stone,5);
+  box(-.12,-.04,.23,.38,.32,.16,planet==='mars'?0xd96f4a:planet==='moon'?0x9b8cc6:0xb5bfba,.32,.26);
+  if(planet==='moon')for(const k of [-1,0,1])box(k*.17,.05,.24,.11,.11,k===0?.6:.34,LAMP+(k?0x9db6ff:0x71e4e9),.05,.05);
+  else if(planet==='mars')box(-.12,-.04,.38,.24,.22,.18,0xe8895a,.2,.18);
+  box(.27,.2,0,.24,.22,.15,stone,.2,.18);
 }
 function farmland({box,round},kind,d){
  if(kind==='paddy'){
@@ -266,8 +264,8 @@ export function landMesh(s,tiles,lite,previous){
     if(d<.12){
      for(let j=0;j<3;j++){
       const x=u+.124*j,y=u+.117*(j%2);
-      part.round(x,y,0,.09,.012,.13,0x4c903a,5);
-      part.round(x,y,.098,.055,.068,.044,j===1?0xffce47:cream,6);
+      box(x,y,0,.026,.026,.12,0x4c903a);
+      box(x,y,.115,.10,.10,.05,j===1?0xffce47:[cream,0xff9db0][Math.abs(t.x+t.y)%2]);box(x,y,.16,.045,.045,.025,j===1?0xf08a3c:0xffc23e);
      }
     }else{
      box(u,u,.005,.05,.04,.125,0x589642);

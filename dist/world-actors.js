@@ -26,17 +26,8 @@ function animal({box},walk){
  }
 }
 
-// Octagonal cheeks keep a flat plane for eyes, with a narrower chin.
-function face({point,quad},y,z,skin){
- const ring=(r,h)=>[[-.10,-.14],[.10,-.14],[.17,-.079],[.17,.082],
-  [.102,.146],[-.102,.146],[-.17,.082],[-.17,-.079]].map(([x,v])=>point(x*r,y+v*r,z+h));
- const jaw=ring(.72,0),cheeks=ring(1,.065),temples=ring(1,.244);
- for(let i=0;i<8;i++){
-  const j=(i+1)%8;
-  quad(jaw[i],jaw[j],cheeks[j],cheeks[i],skin);
-  quad(cheeks[i],cheeks[j],temples[j],temples[i],skin);
- }
-}
+// A square head, the same size as the hair and hats that were made for it.
+function face({box},y,z,skin){box(0,y,z,.335,.29,.244,skin);}
 
 // The shoes stay planted; body mass shifts forward from the hips.
 export function mamMesh(part,p,skin,hair){
@@ -191,15 +182,16 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  box(0,0,.23+bob,.279,.198,.046,band);
  box(0,.074,.344+bob,.085,.052,.082,cream);
  face(part,0,.43+bob,skin);
- box(0,.148,.501+bob,.043,.015,.014,0x873d33);
+ box(0,.148,.493+bob,.062,.015,.013,0x9c3f35);
+ for(const k of [-1,1])box(k*.034,.148,.501+bob,.014,.015,.014,0x9c3f35);
  box(.068,.103,.261+bob,.036,.023,.087,band,.032,.026,-.34);
  box(0,-.02,.665+bob,.36,.331,.103,hair,.313,.29);
  box(0,-.134,.502+bob,.35,.072,.18,hair);
  for(const k of [-1,1]){
   box(k*.164,0,.58+bob,.052,.21,.113,hair);
-  box(k*.077,.148,.54+bob,.047,.022,.061,ink);
-  box(k*.077-.01,.162,.576+bob,.016,.008,.018,cream);
-  box(k*.072,.144,.622+bob,.065,.019,.015,hair);
+  box(k*.077,.148,.533+bob,.05,.022,.082,ink);
+  box(k*.077-.01,.162,.585+bob,.018,.008,.022,0xffffff);
+  box(k*.074,.144,.635+bob,.06,.019,.014,hair);
   box(k*.112,.148,.506+bob,.043,.017,.023,0xed8262);
   if(s.race==='fairy')box(k*.196,-.109,.29+bob,.19,.052,.24,0xffaed3,.086,.03);
   if(['demon','beast','woodland'].includes(s.race))box(k*.153,0,.69+bob,.091,.117,.152,s.race==='demon'?gold:hair,.026,.03);
