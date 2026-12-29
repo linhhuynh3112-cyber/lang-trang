@@ -9,6 +9,8 @@ Chủ dự án muốn đổi công nghệ và đồ họa bản đồ sang kiể
 - `riverside.js`, `world-land.js`, `world-geometry.js`, `world-actors.js`: cây, đá, tre, hoa, đường, bờ đất, đầu người thành khối; khối lớn có cạnh vát.
 - Máy không có WebGL 2 dùng lại `world-gl.js`. Mất đồ họa giữa chừng thì về bản đồ vẽ phẳng như trước. Chế độ tiết kiệm không đổi.
 
+- Giãn làng: công trình chiếm 74% bề ngang ô (vườn 84%), người bằng 74% cỡ cũ, quanh nhà có bãi cỏ và lối gạch dẫn tới tường. Vị trí ô, đường đi và bản lưu giữ nguyên. Hai số này ở `footprint` và `stature` trong `world-geometry.js`. Góc nhìn mở đầu gần hơn khoảng 10%.
+
 Không đổi: giao diện, luật chơi, bài học, giá, bản lưu, các cảnh nhỏ (phòng, xe, bữa cơm, thư, biển chỉ đường).
 
 ## Đã thử

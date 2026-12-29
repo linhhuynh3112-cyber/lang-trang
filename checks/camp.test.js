@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {newGame,key} from '../dist/world.js';
 import {encodeSave,startPractice} from '../dist/store.js';
 import {periodBuildingName} from '../dist/human-history.js';
-import {Mesh,mapCamera} from '../dist/world-geometry.js';
+import {Mesh,mapCamera,footprint} from '../dist/world-geometry.js';
 import {architecture,facing} from '../dist/world-land.js';
 import {modelMesh} from '../dist/model.js';
 import {plotAt,project} from '../dist/model-render.js';
@@ -145,7 +145,7 @@ test('Crossing the detail boundary preserves the roof in front of neighbouring t
    const land=landMesh(s,windowTiles(s),false),view=mapCamera(s);
    for(const id of plots){
     const b=v.buildings[id],{x,y,type}=b;
-    const z=groundZ(s.tile(x,y))+({house:1.16,garden:.86,school:1.02})[type];
+    const z=groundZ(s.tile(x,y))+({house:1.16,garden:.86,school:1.02})[type]*footprint(type);
     const at=row=>project(row,x,y,z);
     assert.equal(plotAt(land,view,at(view.right),at(view.down))?.b,b,[turn,zoom,type,at(view.right),at(view.down)].join('/'));
    }

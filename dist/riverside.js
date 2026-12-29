@@ -125,6 +125,16 @@ export function trail(part,t,street,lite){
  }
 }
 
+// The walk crosses the lawn to the wall of the house it serves.
+export function doorstep({box},{x,y},streets,snow){
+ if(snow)return;
+ for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){
+  if(!streets.get(key(x+dx,y+dy))?.has(key(x,y)))continue;
+  box(dx*.4,dy*.4,.003,dx?.2:.37,dy?.2:.37,.012,SOIL+0xc08d56);
+  for(const j of [-1,1])box(dx*.42+(dx?0:j/12),dy*.42+(dy?0:j/12),.012,.15,.15,.022,paving[j+1]);
+ }
+}
+
 // A notched lotus leaf with five cupped petals, entirely on its water tile.
 export function lotus({point,triangle,round},t){
  const angle=t.detail*tau,u=.15*Math.sin(angle),v=.13*Math.cos(angle);

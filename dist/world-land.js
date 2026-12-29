@@ -6,8 +6,8 @@ import {building,construction} from './model.js';
 import {heritage,ornament} from './heritage.js';
 import {guildMesh,steles} from './guild-mesh.js';
 import {queSpots,queProp,feastDoor,feastDoors} from './que-mesh.js';
-import {Mesh,rise,WATER,GRASS,LAMP,rgb} from './world-geometry.js';
-import {groundZ,meadow,grove,bamboo,lotus,trail,hearth,fireCentre} from './riverside.js';
+import {Mesh,rise,WATER,GRASS,LAMP,rgb,footprint} from './world-geometry.js';
+import {groundZ,meadow,grove,bamboo,lotus,trail,doorstep,hearth,fireCentre} from './riverside.js';
 import {streamPaint} from './earth-light.js';
 
 const wood=0x915339,gold=0xffbf55,cream=0xffedc6,slate=0x355268,red=0xe74e35;
@@ -223,7 +223,8 @@ export function landMesh(s,tiles,lite,previous){
   }
   if(b){
    if(s.preview?.plot&&(s.preview.fade.has(k)||s.preview.plot.x===x&&s.preview.plot.y===y))continue;
-   const progress=buildProgress(b),structure=mesh.part(item,x,y,z,facing(b));
+   const progress=buildProgress(b),structure=mesh.part(item,x,y,z,facing(b),footprint(b.type));
+   if(planet==='earth'&&footprint(b.type)<1)doorstep(part,t,s.streets,snow);
    if(progress===1&&!['garden','bridge','path','pond'].includes(b.type)){
     const fire=b.starter&&b.type==='plaza'&&s.period<2&&planet==='earth';
     const [a,c]=fire?fireCentre:[0,.36];

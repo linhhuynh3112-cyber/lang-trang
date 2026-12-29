@@ -4,7 +4,7 @@ import {stepAside} from './march-route.js';
 import {RACES,key} from './world.js';
 import {walkingHeight} from './bridge.js';
 import {mayorId} from './mayor-map.js';
-import {LAMP,rgb,rise,SKIN,WOOD,CLOTH} from './world-geometry.js';
+import {LAMP,rgb,rise,SKIN,WOOD,CLOTH,footprint,stature} from './world-geometry.js';
 import {architecture,facing,groundZ} from './world-land.js';
 import {skits,patterns,palette} from './square-comedy.js';
 import {kiteDesign} from './kite.js';
@@ -112,7 +112,7 @@ export function actorMesh(mesh,s,p,z,time,tracked){
  const hat=items.find(o=>o.slot===0),shirt=items.find(o=>o.slot===1),bag=items.find(o=>o.slot===2);
  const asleep=p.activity==='sleep'&&!p.walking;
  const angle=guide||asleep?-s.yaw-Math.PI/4:Math.atan2(-(p.dx??.7),p.dy??.7);
- const scale=p.mam?1.24:mayor?1.13:child?.85:1;
+ const scale=stature*(p.mam?1.24:mayor?1.13:child?.85:1);
  const part=mesh.part({p,tracked},p.x,p.y,z,angle,scale);
  const {box,round,contact}=part;
  const kind=mayor||p.mam?null:guide?guideMotions[p.guide]:motion(p),pose=kind&&posture(kind,s.reduce?1:time,p);
@@ -347,7 +347,7 @@ export function movingMesh(mesh,s,people,following,time){
  const plot=s.preview?.plot;
  if(plot){
   const {x,y}=plot;
-  architecture(mesh.part({b:plot,t:{x,y}},x,y,groundZ(s.tile(x,y)),facing(plot)),plot,s);
+  architecture(mesh.part({b:plot,t:{x,y}},x,y,groundZ(s.tile(x,y)),facing(plot),footprint(plot.type)),plot,s);
  }
  festivalMesh(mesh,s,time);
  festMesh(mesh,s,time,(p,z)=>actorMesh(mesh,s,p,z,time,false));

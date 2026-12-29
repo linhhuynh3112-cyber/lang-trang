@@ -4,7 +4,7 @@ import {festivalCanvas} from './river-lights.js';
 import {advanceFocus,releaseCamera} from './mam-focus.js';
 import {identity} from './villagers.js';
 import {startWorld,terrainHit} from './world-view.js';
-import {turnOffset} from './world-geometry.js';
+import {turnOffset,footprint} from './world-geometry.js';
 import {invitation} from './kite.js';
 import {paintKite} from './kite-art.js';
 import {survey} from './wildlife.js';
@@ -57,7 +57,7 @@ function drawBuilding(c,x,y,u,b,race,era,questGarden=false,period=4,motif,planet
  }
  if(b.type==='bridge'){paintBridge(c,x,y,u,b,[0,0],false,era);paintBridge(c,x,y,u,b,[0,0],true,era);return;}
  // Drawn from the same solid model as the 3D map, one drawing per style.
- const width=u,height=width*1.25;
+ u*=footprint(b.type);const width=u,height=width*1.25;
  c.drawImage(structureArt(b.type,{period,planet,race,level:b.level,gate:b.gate??(b.flipped?0:1),guild:b.guild,plot:b}),x-width/2,y-width,width,height);
  // Replace the usual awning so that it cannot cover the new landmark.
  if(motif&&b.type==='school')landmark(c,x-width*.14,y-width*.045,width*.78,motif);
@@ -203,7 +203,7 @@ export class Scene {
   if(this.v&&this.v.layout!==v.layout)reset=true;
   if(!this.v||this.v.layout!==v.layout){
    const width=this.canvas.getBoundingClientRect().width||window.innerWidth;
-   this.zoom=v.layout===2?Math.min(1.65,width/((width<580?70:88)*5.25)):width<=360?1.18:width<580?1.35:1.65;
+   this.zoom=v.layout===2?Math.min(1.8,width/((width<580?70:88)*4.75)):width<=360?1.18:width<580?1.35:1.65;
   }
   if(!this.guestView&&(reset||!this.traces||this.v?.planet!==v.planet||this.v?.seed!==v.seed||
     this.v?.foundSites?.join()!==v.foundSites?.join()))this.traces=survey(v);

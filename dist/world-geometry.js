@@ -2,6 +2,10 @@
 // tabletop, so selecting a ridge or a hand uses the same depth test as a tile.
 export const WATER=0x1000000,LAMP=0x2000000,LEAF=0x3000000,GRASS=0x4000000;
 export const SKIN=0x5000000,WOOD=0x6000000,CLOTH=0x7000000,SOIL=0x8000000,ROOF=0x9000000;
+// Houses leave a strip of lawn on every side of their plot, so a full village still has room
+// to breathe. What must touch its neighbours, or the square people gather on, keeps its size.
+export const footprint=type=>['bridge','path','pond','dock','plaza'].includes(type)?1:type==='garden'?.84:.74;
+export const stature=.74;
 export const rgb=hex=>parseInt(hex.slice(1),16);
 export const rise=.2/Math.sqrt(.375);
 export function mapCamera(s){

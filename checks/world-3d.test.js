@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {newGame,makeVillage,PLANETS,TERRAINS,BUILDINGS,key} from '../dist/world.js';
 import {startPractice,encodeSave,decodeSave} from '../dist/store.js';
 import {Scene} from '../dist/scene.js';
-import {Mesh,rise,mapCamera,offset,WATER,GRASS} from '../dist/world-geometry.js';
+import {Mesh,rise,mapCamera,offset,WATER,GRASS,footprint,stature} from '../dist/world-geometry.js';
 import {windowTiles,terrainHit} from '../dist/world-view.js';
 import {landMesh,groundZ} from '../dist/world-land.js';
 import {movingMesh} from '../dist/world-actors.js';
@@ -77,10 +77,10 @@ test('A tap picks the nearer triangle across terrain, roof and walking meshes',(
  for(let turn=0;turn<4;turn++){
   s.yaw=turn*Math.PI/2;
   const view=mapCamera(s),screen=(x,y,z)=>[project(view.right,x,y,z),project(view.down,x,y,z)];
-  const roof=screen(1,-1,rise+1),ray={};
+  const roof=screen(1,-1,rise+footprint('school')),ray={};
   assert.equal(plotAt(land,view,...roof,ray).b?.type,'school');
   assert.equal(plotAt(moving,view,...roof,ray),undefined);
-  const face=screen(p.x,p.y,rise+.55),hit={};
+  const face=screen(p.x,p.y,rise+.55*stature),hit={};
   const first=plotAt(land,view,...face,hit);
   const next=plotAt(moving,view,...face,hit);
   if(first?.b?.type==='school')assert.equal(next,undefined);
@@ -181,5 +181,16 @@ test('Resting, eating and work across all periods have distinct poses without ad
  for(let i=0;i<8;i++){
   s.period=i;
   for(const role of ['pupil','farmer','trader'])draw(localWork({...p,role,working:true},i));
+ }
+});
+
+test('Neighbouring houses always keep a strip of lawn between them',()=>{
+ for(let period=0;period<8;period++)for(const type of ['house','school','workshop','market','library','hall']){
+  const v=village().worlds.earth,s=scene(v);s.period=period;s.zoom=2;
+  for(const x of [-4,-3])v.buildings[key(x,3)]={type,x,y:3,level:3,starter:false};
+  const mesh=landMesh(s,[-4,-3].map(x=>({x,y:3,...s.tile(x,3)})),false),reach={};
+  for(let i=0;i<mesh.used;i+=7){const id=mesh.buffer[i+6],z=mesh.buffer[i+2];if(z<groundZ(s.tile(-4,3))+.2)continue;const r=reach[id]??=[Infinity,-Infinity];r[0]=Math.min(r[0],mesh.buffer[i]);r[1]=Math.max(r[1],mesh.buffer[i]);}
+  const [a,b]=Object.values(reach).sort((p,q)=>p[0]-q[0]);
+  assert.ok(b[0]-a[1]>.18,type+' '+period+' '+(b[0]-a[1]));
  }
 });
