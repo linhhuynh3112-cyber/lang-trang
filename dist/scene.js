@@ -783,8 +783,8 @@ export class Scene {
    if(p.cartIcon&&!this.hushCart&&!p.mam&&(!following||Math.abs(x+16-this.width*.49)>u*.19+14||Math.abs(y-16-this.height*.49)>u*.55+14))
     cartBadge=[x+16,y-16,p.cartIcon];
    if(p.guide!==undefined&&!this.hushGuides&&!this.placement&&!following){
-    c.save();oval(c,x,y-u*.61,7,7,'#ffdf83');
-    c.textAlign='center';c.font='bold 12px system-ui';c.fillStyle='#694421';c.fillText('!',x,y-u*.61+4);c.restore();
+    c.save();oval(c,x,y-u*.5,7,7,'#ffdf83');
+    c.textAlign='center';c.font='bold 12px system-ui';c.fillStyle='#694421';c.fillText('!',x,y-u*.5+4);c.restore();
    }
   }
   this.mapHints(c,time,cartBadge);
@@ -927,7 +927,7 @@ export class Scene {
    const actor=visible.find(a=>a.p===front?.p)||visible.slice().reverse().find(a=>{
     if(this.world){
      if(a.p.cartIcon&&!a.p.mam&&Math.abs(x-a.x-16)<=14&&Math.abs(y-a.y+16)<=14)return true;
-     if(a.p.guide!==undefined&&Math.hypot(x-a.x,y-a.y+u*.61)<12)return true;
+     if(a.p.guide!==undefined&&Math.hypot(x-a.x,y-a.y+u*.5)<14)return true;
      return false;
     }
     if(o&&o.depth>a.depth)return false;
@@ -954,7 +954,7 @@ export class Scene {
   const action=p.walking&&p.plan?.goal==='home'?'Đang về nhà':p.walking&&p.plan?.goal==='plaza'?'Đang ra sân chung':p.walking?(p.returning?'Đang về nhà':'Đang đến '+(this.visit?.destination||BUILDINGS[p.job].name).toLocaleLowerCase('vi')):p.working?({garden:'Đang tưới luống rau',school:'Đang đọc bài',plaza:this.v.service?({food:'Đang chia cơm ở sân',books:'Đang phát sách',craft:'Đang sửa đồ'})[this.v.service.last]:'Đang nghỉ ở sân làng',dock:'Đang chuyển hàng lên ghe',station:'Đang lắp linh kiện',pond:'Đang gom cá',hall:'Đang đón khách',centre:'Đang chuẩn bị bộ thí nghiệm',market:'Đang trông gian hàng',workshop:'Đang làm việc ở xưởng',library:'Đang đọc sách',greenhouse:'Đang chăm cây'}[p.job]||'Đang làm việc'):'Đang nghỉ ở hiên nhà';
   const label=(this.visit?.name||names[p.id%names.length])+' · '+(p.waiting?'Đang đợi qua cầu':activityNames[p.activity]||action);
   c.save();c.font='600 14px system-ui';const w=c.measureText(label).width+24,h=32;
-  const left=Math.max(6,Math.min(this.width-w-6,x-w/2)),top=Math.max(6,y-(this.world?this.unit()*(p.activity==='sleep'?.31:.65):residentHeight(p.role,this.unit()))-4-h);
+  const left=Math.max(6,Math.min(this.width-w-6,x-w/2)),top=Math.max(6,y-(this.world?this.unit()*(p.activity==='sleep'?.25:.52):residentHeight(p.role,this.unit()))-4-h);
   c.beginPath();c.roundRect(left,top,w,h,9);c.fillStyle='#183d37f0';c.fill();c.strokeStyle='#d6b67e';c.lineWidth=1;c.stroke();
   c.fillStyle='#fff5dc';c.textBaseline='middle';c.fillText(label,left+12,top+h/2);c.restore();
  }
