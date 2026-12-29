@@ -14,7 +14,7 @@ import {plotAt} from '../dist/model-render.js';
 const game=(terrain='valley',seed=82)=>newGame('earth',terrain,'human','female',seed);
 function scene(v){
  return Object.assign(Object.create(Scene.prototype),{
-  v,race:'human',period:0,terrainCache:new Map(),streets:streetMap(makeResidents(v,'human'),v),
+  v,race:'human',period:0,terrainCache:new Map(),streets:streetMap(v),
   weather:{season:0,sky:'sun'},yaw:0,cx:5,cy:1,zoom:1.44,width:390,height:844
  });
 }
@@ -56,10 +56,10 @@ test('A bank has a joined turf lip and soil down below the lowest water displace
   const rim=new Set(),depths=new Set();
   for(let i=0;i<points.length;i+=7){
    const [x,y,h]=points.subarray(i,i+3);
-   if(x>4.32&&Math.abs(y-1)<.4&&Math.abs(h-z)<1e-5)rim.add(x);
-   if(x>=4.35&&y===1)depths.add(h);
+   if(x===4.5&&Math.abs(Math.abs(y-1)-.5)<1e-6&&Math.abs(h-z)<1e-5)rim.add(y);
+   if(x===4.5&&y===1.5)depths.add(h);
   }
-  assert.ok([...rim].some(x=>x<4.5));
+  assert.equal(rim.size,2);
   assert.ok(depths.size>=4&&Math.min(...depths)<-.084);
   assert.equal(mesh.indexes.get('4,1'),0);
   assert.ok(mesh.vertices.every(Number.isFinite));

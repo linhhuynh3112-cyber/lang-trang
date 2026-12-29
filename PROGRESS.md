@@ -1,6 +1,11 @@
 <a id="tien-do-47-52"></a>
 # Tiến độ 47–52 · Bắt đầu từ sân làng
 
+<a id="lang-khoi-115"></a>
+## 29/12 · Mục 115 · [Làng khối 3D](docs/115/README.md) · 3.0.0
+
+Bản đồ chính vẽ bằng Three.js với cây, đường, đá, người dạng khối. Góc nhìn, giao diện, bài học và bản lưu giữ nguyên. Máy không có WebGL 2 dùng bộ vẽ cũ. Chưa thử trên iPad, điện thoại thật và Safari.
+
 <a id="chuyen-que-114"></a>
 ## 28/12 · Mục 114 · [Chuyện quê](docs/114/README.md) · 2.9.0
 

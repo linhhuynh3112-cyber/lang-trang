@@ -8,7 +8,7 @@ import {eraActivity} from '../dist/period-life.js';
 import {crowdLimit,shifts,gather,errandStop} from '../dist/village-shifts.js';
 import {motions,posture} from '../dist/work-mesh.js';
 import {actorMesh} from '../dist/world-actors.js';
-import {Mesh} from '../dist/world-geometry.js';
+import {Mesh,stature} from '../dist/world-geometry.js';
 import {forecast} from '../dist/village-economy.js';
 import {makeVillage,TERRAINS,terrainAt} from '../dist/world.js';
 import {addMayor} from '../dist/mayor-map.js';
@@ -102,7 +102,7 @@ test('mọi hoạt động có dáng 3D riêng, cử động theo giờ và đ�
 test('mưa thì người đang làm đội nón, chỉ người đi đường che ô',()=>{
  const s={v:{planet:'earth'},race:'human',period:0,reduce:true,yaw:0};
  const top=(walking,sky)=>{const m=new Mesh();actorMesh(m,{...s,weather:{sky}},{id:3,x:0,y:0,dx:1,dy:0,role:'trader',activity:'pack',walking},0,1,false);let z=0;for(let i=2;i<m.used;i+=7)z=Math.max(z,m.vertices[i]);return z;};
- assert.ok(top(true,'rain')>1.1);assert.ok(top(false,'rain')<1.05);assert.ok(top(false,'sun')<.95);
+ assert.ok(top(true,'rain')>1.1*stature);assert.ok(top(false,'rain')<1.05*stature);assert.ok(top(false,'sun')<.95*stature);
 });
 test('ba trợ lý mỗi người một góc, tránh bếp lửa, ruộng, cửa nhà và nước ở mọi địa hình',async()=>{
  globalThis.Image??=class{};globalThis.document??={baseURI:'http://x/'};

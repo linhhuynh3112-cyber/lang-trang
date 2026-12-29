@@ -30,6 +30,51 @@ function doors(v,b){
  return choices.map(([dx,dy])=>[b.x+dx,b.y+dy]).filter(([x,y])=>v.buildings[key(x,y)]?.type!=='bridge'&&passable(v,x,y)&&canStep(v,[b.x,b.y],[x,y]));
 }
 
+// The village lays out its streets once for everyone. The farthest house gets a road to the
+// square first, which becomes the main street; every other house joins it by the shortest
+// spur. Turning, climbing and running beside an existing street all cost extra, so the plan
+// stays straight and never doubles up. Rules never depend on it: grass is still walkable.
+const plans=new WeakMap();
+export function roads(v){
+ const sites=Object.values(v.buildings),sig=v.radius+'|'+sites.map(b=>b.type+b.x+','+b.y+':'+(b.gate??'')+(b.direction??'')).join('|'),kept=plans.get(v);
+ if(kept?.sig===sig)return kept.net;
+ const net=new Map(),link=(a,b)=>{for(const [p,q] of [[a,b],[b,a]]){const k=key(...p);if(!net.has(k))net.set(k,new Map());net.get(k).set(key(...q),q);}};
+ plans.set(v,{sig,net});
+ // Paving the child has laid is already street.
+ for(const b of sites)if(b.type==='path'){
+  net.set(key(b.x,b.y),net.get(key(b.x,b.y))??new Map());
+  for(const [dx,dy] of exits){const n=v.buildings[key(b.x+dx,b.y+dy)];if(n&&(n.type==='path'||n.type==='plaza'||n.type==='bridge'&&canStep(v,[b.x,b.y],[n.x,n.y])))link([b.x,b.y],[n.x,n.y]);}
+ }
+ const homes=sites.filter(b=>!openSpace.has(b.type)&&b.type!=='pond'),centre=sites.find(b=>b.type==='plaza'&&b.starter)??sites.find(b=>b.type==='plaza')??homes[0];
+ if(!centre)return net;
+ const hub=centre.type==='plaza'?[centre.x,centre.y]:doors(v,centre)[0];if(!hub)return net;
+ if(!net.has(key(...hub)))net.set(key(...hub),new Map());
+ const reach=[0,1].map(i=>[Math.min(...sites.map(b=>i?b.y:b.x))-3,Math.max(...sites.map(b=>i?b.y:b.x))+3]),far=b=>Math.abs(b.x-hub[0])+Math.abs(b.y-hub[1]);
+ const squares=sites.filter(b=>b.type==='plaza'&&b!==centre);
+ for(const b of [...homes,...squares].sort((a,c)=>far(c)-far(a)||a.x-c.x||a.y-c.y)){
+  const ends=doors(v,b).map(p=>key(...p));if(!ends.length)continue;
+  const joined=new Set([key(...hub)]),grow=[key(...hub)];for(const k of grow)for(const n of net.get(k)?.keys()??[])if(!joined.has(n)&&passable(v,...n.split(',').map(Number))){joined.add(n);grow.push(n);}
+  const queue=frontier(),best=new Map(),prev=new Map(),id=(p,d)=>key(...p)+'/'+d;
+  for(const k of joined){const p=k.split(',').map(Number);best.set(id(p,4),0);queue.add([p,4],0);}
+  let last=null;
+  while(queue.length){
+   const {p:[at,dir],cost}=queue.pop(),here=id(at,dir);if(best.get(here)!==cost)continue;
+   if(ends.includes(key(...at))){last=here;break;}
+   exits.forEach(([dx,dy],d)=>{
+    const n=[at[0]+dx,at[1]+dy],nk=key(...n);if(!passable(v,...n)||!canStep(v,at,n)||n.some((c,i)=>c<reach[i][0]||c>reach[i][1]))return;
+    const beside=net.has(nk)?0:exits.filter(([a,c])=>{const k=key(n[0]+a,n[1]+c);return k!==key(...at)&&net.has(k);}).length;
+    const next=cost+(net.has(nk)?.3:1)+(dir<4&&dir!==d?1.6:0)+beside*1.6+(terrainAt(v,...at).height!==terrainAt(v,...n).height?.8:0);
+    if((best.get(id(n,d))??Infinity)<=next)return;best.set(id(n,d),next);prev.set(id(n,d),here);queue.add([n,d],next);
+   });
+  }
+  if(!last)continue;
+  const steps=[];for(let k=last;k;k=prev.get(k))steps.push(k.split('/')[0].split(',').map(Number));
+  for(let i=1;i<steps.length;i++)link(steps[i-1],steps[i]);
+  if(b.type!=='plaza')link(steps[0],[b.x,b.y]);
+ }
+ return net;
+}
+
 // Dijkstra on the pedestrian network. The cost of a paved street is lower
 // than grass. Solid buildings, water, and the sides of bridges are barriers.
 export function findWalk(v,home,job){
@@ -73,7 +118,7 @@ function frontier(){
  };
 }
 function walkTo(v,starts,targets){
- const queue=frontier(),prev=new Map(),best=new Map();
+ const queue=frontier(),prev=new Map(),best=new Map(),streets=roads(v);
  starts.forEach((p,i)=>{best.set(key(...p),i*.18);queue.add(p,i*.18);});
  let goal=null,goalCost=Infinity;
  while(queue.length){
@@ -85,8 +130,8 @@ function walkTo(v,starts,targets){
    const n=[p[0]+dx,p[1]+dy],nk=key(...n);
    if(!passable(v,...n)||!canStep(v,p,n)) continue;
    const type=v.buildings[nk]?.type;
-   const road=type==='path'||type==='bridge';
-   const next=cost+(road ? .66 : 1);
+   const road=type==='path'||type==='bridge'||streets.get(k)?.has(nk);
+   const next=cost+(road ? .45 : 1);
    if((best.get(nk)??Infinity)<=next) continue;
    best.set(nk,next);prev.set(nk,k);queue.add(n,next);
   }

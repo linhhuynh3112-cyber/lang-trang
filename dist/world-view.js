@@ -2,6 +2,7 @@ import {key} from './world.js';
 import {cropStage,buildProgress} from './village-work.js';
 import {Mesh,mapCamera,offset} from './world-geometry.js';
 import {createWorldGL} from './world-gl.js';
+import {createWorldToy} from './world-toy.js';
 import {campLite} from './camp.js';
 import {landMesh} from './world-land.js';
 import {movingMesh} from './world-actors.js';
@@ -38,7 +39,8 @@ export function startWorld(s){
  const canvas=document.createElement('canvas');
  canvas.className='world-3d';canvas.setAttribute('aria-hidden','true');
  let gpu;
- try{gpu=createWorldGL(canvas);}catch{return null;}
+ // A phone without the newer graphics keeps the earlier painter.
+ try{gpu=createWorldToy(canvas);if(gpu)canvas.classList.add('khoi');else gpu=createWorldGL(canvas);}catch{return null;}
  if(!gpu)return null;
  s.canvas.before(canvas);
  const moving=new Mesh(65536);

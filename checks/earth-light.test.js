@@ -5,7 +5,7 @@ import {climate,groundLight} from '../dist/climate.js';
 import {newGame} from '../dist/world.js';
 import {landMesh,facing,groundZ} from '../dist/world-land.js';
 import {Scene} from '../dist/scene.js';
-import {Mesh,SKIN,CLOTH,WOOD,ROOF} from '../dist/world-geometry.js';
+import {Mesh,SKIN,CLOTH,WOOD,ROOF,stature} from '../dist/world-geometry.js';
 import {actorMesh} from '../dist/world-actors.js';
 import {campModel} from '../dist/model.js';
 
@@ -98,7 +98,7 @@ test('A loaded walk keeps one foot down and both hands at the rim, even mid-stri
   actorMesh(m.reset(),s,{...person,phase},0,phase,false);
   const shoes=[Infinity,Infinity],grip=[false,false];
   for(let j=0;j<m.used;j+=7){
-   const [x,y,z,r,g,b]=m.buffer.subarray(j,j+6),side=+(x>0);
+   const [x,y,z]=[...m.buffer.subarray(j,j+3)].map(n=>n/stature),[r,g,b]=m.buffer.subarray(j+3,j+6),side=+(x>0);
    if((r<<16|g<<8|b)===wood)shoes[side]=Math.min(shoes[side],z);
    if(Math.floor(r/256)===SKIN>>>24&&y>.17&&z<.45){
     const rim=.29+.035*Math.sin(phase*4+person.id)+.062;
