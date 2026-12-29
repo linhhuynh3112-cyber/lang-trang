@@ -1,5 +1,6 @@
 import {timeline,stageCommunity} from './inventions.js';
 import {periods} from './human-history.js';
+import {travelIn} from './vehicles.js';
 import {chapters,projectGoals,cargoNames} from './town-projects.js';
 import {ERAS, BUILDINGS, PLANETS, TERRAINS, CURRENCIES, activeVillage, capacity} from './world.js';
 import {SUBJECTS} from './questions.js';
@@ -90,6 +91,7 @@ export function historyPanel(state,rows=timeline(state)){
     <div class="stage-body">${gate}${benefit}
      <p><b>Trong làng</b> · ${row.landmark?row.landmark+'. ':''}Người làm vườn ${work('farmer')}, học trò ${work('pupil')}.</p>
      <p>${info.society} ${info.culture} ${info.economy||''}</p>
+    <p><strong>Đi lại:</strong> ${travelIn('earth',row.period).join(', ')}.</p>
      <q>${info.voice}</q>
      <div class="stage-links">
       ${invention?jump(i-1,'Việc chung · '+base.activity):''}

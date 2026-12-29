@@ -1,5 +1,7 @@
 import {paintFest,directShow} from './march-mesh.js';
 import {paintDino} from './dino-map.js';
+import {stepVehicles,paintVehicles,vehicleAt} from './vehicle-mesh.js';
+import {vehicles} from './vehicles.js';
 import {festivalCanvas} from './river-lights.js';
 import {advanceFocus,releaseCamera} from './mam-focus.js';
 import {identity} from './villagers.js';
@@ -535,7 +537,8 @@ export class Scene {
   this.pinchBitmap=null;if(!this.world)this.lastPaint={at:performance.now(),cx:this.cx,cy:this.cy,unit:u,w:this.canvas.width,h:this.canvas.height};
   this.peopleOnScreen=[];this.pad=Math.round(Math.min(160,this.width*.19));
   const cart=cartResident(this,time);
-  const obstacles=cart?[...this.guides,cart]:this.guides;
+  const wheels=(this.fleet||[]).filter(c=>!vehicles[c.kind].air&&!vehicles[c.kind].water);
+  const obstacles=[...this.guides,...(cart?[cart]:[]),...wheels.map(({x,y,dx,dy,id})=>({x,y,dx,dy,id,walking:true}))];
   const stamp=Math.floor(Date.now()/1000),preview=this.watch?.preview||this.visit?.preview,preset=preview||this.skyPreset;
   const weatherKey=[stamp,this.v.planet,this.v.seed,preset].join('|');
   if(this.weatherKey!==weatherKey){
@@ -615,6 +618,7 @@ export class Scene {
   actors.push(...this.guides);
   if(!this.guestView&&!this.walkers.length)actors.push({id:mayorId,x:-1,y:0,dx:1,dy:0,walking:false,phase:0});
   const people=actors.sort((a,b)=>a.x+a.y-b.x-b.y);
+  stepVehicles(this,time,people);
   const elapsed=time/1000-(this.production?.start||0);
   if(this.production&&!this.production.replay&&(elapsed>=12||this.reduce))this.production=null;
   const work=this.production?.sites;
@@ -752,7 +756,7 @@ export class Scene {
   }
   drawPeopleBefore(Infinity);c.restore();
   this.clock=time/1000;
-  paintVillageEffects(this,c,time,light);paintFest(this,c,time);paintDino(this,c,time);
+  paintVillageEffects(this,c,time,light);paintFest(this,c,time);paintVehicles(this,c);paintDino(this,c,time);
   this.atmosphere(c,time,shiftX,shiftY);
   paintSky(this,c,time/1000,this.weather);
   lanterns(this,c,sites,time,shiftX,shiftY,light.lamps);
@@ -913,7 +917,8 @@ export class Scene {
   if(!this.placement&&this.letterAnchor&&Math.hypot(x-this.letterAnchor[0],y-this.letterAnchor[1])<20){
    this.openLetter?.();return;
   }
-  const front=!this.placement&&this.world?.pick(x,y);
+  const front=!this.placement&&this.world?.pick(x,y),wheel=!this.placement&&!this.guestView&&(front?.vehicle||!front?.p&&vehicleAt(this,x,y));
+  if(wheel&&this.openVehicle){this.openVehicle(wheel);return;}
   if(front?.p?.dino||!this.world&&!this.placement&&this.dinoAt&&Math.hypot(x-this.dinoAt[0],y-this.dinoAt[1])<this.unit()*.3){this.openDino?.();return;}
   const o=this.placement?null:this.world?front?.t?front:null:this.objectAt(x,y);
   if(!this.placement){
