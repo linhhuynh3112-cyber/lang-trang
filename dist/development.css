@@ -328,7 +328,7 @@
 .wildlife .round-button{width:44px;height:44px}
 .wild-actions .button{min-height:44px;margin-top:6px;padding:.45rem;flex:1}
 @media(max-width:575px) and (orientation:portrait){
- .map-panels:has(.wildlife) #build-callout{width:100%}
+ .map-panels:has(.wildlife) #build-callout,.map-panels:has(.vehicle-card) #build-callout{width:100%}
  .nature article{padding:.65rem;gap:.65rem}
 }
 
@@ -653,3 +653,8 @@ canvas.room-scene:active{cursor:grabbing}
 .sign-talk .cart-btn{padding-inline:.3rem}
 .sign-talk .sign-land{max-width:30rem}
 .sign-talk .sign-questions .cart-btn:first-child{background:#fffaf0;color:#30473b;border-color:#af9b77}
+
+.vehicle-card header{display:grid;grid-template-columns:80px 1fr 44px;align-items:center;gap:8px}
+.vehicle-card header canvas{width:80px;height:60px;border-radius:10px;background:#cfe8d4}
+.vehicle-card .round-button{width:44px;height:44px}
+.vehicle-card .plan-row .button{flex:1}

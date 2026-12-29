@@ -32,7 +32,7 @@ import {openSaves,download} from './save-panel.js';
 import {keepStorage} from './game-progress.js';
 import {keptTurn,keepTurn,dropTurn} from './exam-draft.js';
 import {preferences} from './preferences.js';
-import {periodIndex,periodBuildingName,celebratePeriod} from './human-history.js';
+import {periods,periodIndex,periodBuildingName,celebratePeriod} from './human-history.js';
 import {trip,cartMove,cartMemory,dishes,loads,tilt} from './cart-journey.js';
 import {cartPanel,english,names as cartActivities} from './cart-view.js';
 import {friendship} from './resident-memory.js';
@@ -62,6 +62,8 @@ import {playScene,taskCard,taskFace,storyPage,drumFace,litRings,giftText} from '
 import {rings} from './story-book.js';
 import {nextStop,solveRiddle,passExam,comeHome,careFor,nameDino,dinoStage,dinoName,caresToday,chooseGuild,roadOf,exams,guilds,examNeeds,rank,starsPending,noteStars} from './road-rules.js';
 import {dinoArt} from './dino-art.js';
+import {vehicles} from './vehicles.js';
+import {vehicleArt,vehicleSpots} from './vehicle-mesh.js';
 import {guestsOf} from './fest-guests.js';
 import {cardArt,cardById} from './que-cards.js';
 import {print,drum} from './folk-art.js';
@@ -408,6 +410,9 @@ function enterGame(){
  scene.onGraphics(!!scene.world);
  scene.talkTo=id=>openResident(id);
  scene.openDino=()=>{dinoSaid='';show('dino');};
+ // Where each vehicle is on screen now, for tools/xe-smoke.mjs.
+ scene.canvas.vehicleSpots=()=>vehicleSpots(scene);
+ scene.openVehicle=c=>{stopWorkVisit();picked=null;scene.watch=null;scene.ride=null;scene.car=c;sound('wheel');renderCallout();};
  scene.onFollow=p=>{
   const visit=scene.visit;
   if(visit.lastPlan===p.plan&&visit.waiting===p.waiting&&visit.walking===p.walking&&visit.activity===p.activity)return;
@@ -430,7 +435,7 @@ function enterGame(){
   if(notice.contains(document.activeElement))scene.canvas.focus({preventScroll:true});
   notice.innerHTML=event&&isOpen(state,'meet')?button('join-event',icon('spark')+'<span><strong>'+event.words[0]+'</strong><small>'+event.words[1]+'</small></span>','event-button'):'';
  };
- scene.onManualPan=()=>{releaseCamera(scene);if(scene.visit){stopWorkVisit();renderCallout();}};
+ scene.onManualPan=()=>{releaseCamera(scene);if(scene.ride){scene.ride=null;renderCallout();}if(scene.visit){stopWorkVisit();renderCallout();}};
  scene.openMayor=()=>show('hero');
  scene.openCart=()=>isOpen(state,'cart')?approachMam(scene.canvas):notYet('cart');
  scene.openLetter=()=>{if(!dialog?.open)travel(objective());};
@@ -1277,7 +1282,9 @@ function renderCallout(){
   announce.textContent=w.site.found?w.site.name:w.site.clue+' Nhấn Enter để quan sát.';
   highlightDock();return;
  }
- if(plan){renderPlan(el,v);highlightDock();return;}
+ if(plan){scene.car=scene.ride=null;renderPlan(el,v);highlightDock();return;}
+ if(picked||scene.car&&!scene.fleet?.includes(scene.car))scene.car=scene.ride=null;
+ if(scene.car){renderVehicle(el);highlightDock();return;}
  if(scene.visit?.follow){
   const visit=scene.visit;
   visit.lastPlan=null;
@@ -1313,6 +1320,13 @@ function renderCallout(){
  }
  highlightDock();
 }
+function renderVehicle(el){
+ const c=scene.car,kind=vehicles[c.kind],riding=scene.ride===c;
+ el.innerHTML=`<section class="build-inspector vehicle-card" aria-label="${kind.name}"><header><div><h2>${kind.name}</h2><p>${kind.tale?'Xe tưởng tượng':state.active==='earth'?periods[scene.period].name:PLANETS[state.active].name}</p></div>${round('car-close','close','Đóng')}</header>
+  <p>${kind.fact}</p><div class="plan-row">${riding?button('car-off',kind.seat?'Xuống xe':'Thôi theo','button secondary'):button('car-ride',kind.seat?kind.water?'Lên thuyền':'Đi một vòng':'Đi theo xem','button primary')}</div></section>`;
+ el.querySelector('header').prepend(vehiclePicture(c.kind));
+}
+const vehiclePicture=kind=>{const canvas=document.createElement('canvas'),art=vehicleArt(kind);canvas.width=160;canvas.height=120;canvas.setAttribute('aria-hidden','true');canvas.getContext('2d').drawImage(art,0,0,160,120);return canvas;};
 function renderPlan(el,v){
  const {type,source,gate,ornament}=plan,old=v.buildings[source],def=BUILDINGS[type];
  const sides=['Dưới phải','Dưới trái','Trên trái','Trên phải'];
@@ -1360,6 +1374,7 @@ function tileClick(tile){
  if(plan&&(busy||activeVillage(state).buildings[plan.source]?.starter))return;
  compactPlot=false;
  stopWorkVisit();
+ scene.car=scene.ride=null;
  picked=tile;
  renderCallout();
 }
@@ -2284,6 +2299,8 @@ const menuActions={
  'resident-work':()=>{const w=currentSpeaker();if(!w)return show('villagers');close();scene.cx=w.job.x;scene.cy=w.job.y;tileClick({x:w.job.x,y:w.job.y});},
  'help-resident':assistSpeaker,
  'lend-hand':lendHand,
+ 'car-close':()=>{scene.car=scene.ride=null;renderCallout();scene.canvas.focus({preventScroll:true});},'car-off':()=>{scene.ride=null;renderCallout();document.querySelector('[data-act=car-ride]')?.focus({preventScroll:true});},
+ 'car-ride':()=>{if(!scene.car)return;scene.ride=scene.car;scene.zoom=Math.max(scene.zoom,1.5);sound('wheel');renderCallout();document.querySelector('[data-act=car-off]')?.focus({preventScroll:true});},
  road:()=>show('road'),dino:()=>{dinoSaid='';show('dino');},guild:()=>show('guild'),
  'road-go':id=>goRoad(id),'road-lead':id=>{show('road');goRoad(id);},'road-again':id=>playRiddle(id,false),
  'road-parade':()=>showHome(),

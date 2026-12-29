@@ -9,6 +9,7 @@ import {architecture,facing,groundZ} from './world-land.js';
 import {skits,patterns,palette} from './square-comedy.js';
 import {kiteDesign} from './kite.js';
 import {drawDino} from './dino-mesh.js';
+import {drawVehicles} from './vehicle-mesh.js';
 import {motion,guideMotions,posture,tools,shuttlecock,shoulderPole} from './work-mesh.js';
 
 const ink=0x302636,cream=0xffedbd,gold=0xffb632,wood=0x89503b;
@@ -351,7 +352,7 @@ export function movingMesh(mesh,s,people,following,time){
  }
  festivalMesh(mesh,s,time);
  festMesh(mesh,s,time,(p,z)=>actorMesh(mesh,s,p,z,time,false));
- kite(mesh,s);production(mesh,s,time);comedy(mesh,s);drawDino(mesh,s,time);
+ kite(mesh,s);production(mesh,s,time);comedy(mesh,s);drawDino(mesh,s,time);drawVehicles(mesh,s,time);
  const parade=festSpots(s,time);
  if(parade)people=stepAside(people,parade.r,parade.d,parade.m.show);
  for(const p of people){
