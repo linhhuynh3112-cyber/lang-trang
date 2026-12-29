@@ -13,6 +13,8 @@ Chủ dự án muốn đổi công nghệ và đồ họa bản đồ sang kiể
 
 - Đường làng: một mặt đường liền có gờ, góc bo tròn, phiến đá lớn; chạy vào tận sân và nhà, có bậc ở chỗ chênh cao. Thời đầu là đường đất.
 
+- Quy hoạch đường: `roads` trong `residents.js` tính một mạng đường chung, trục chính qua sân và nhánh ngắn vào từng nhà, tránh khúc gãy và đường song song. Dân làng ưu tiên đi theo đường này; cỏ vẫn đi được nên luật nối đường không đổi. Mạng đường tính lại từ vị trí nhà, không ghi vào bản lưu.
+
 Không đổi: giao diện, luật chơi, bài học, giá, bản lưu, các cảnh nhỏ (phòng, xe, bữa cơm, thư, biển chỉ đường).
 
 ## Đã thử

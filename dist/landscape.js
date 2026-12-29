@@ -1,27 +1,11 @@
 import {surfacePattern} from './surface-art.js';
 import {field,key,noise} from './world.js';
+import {roads} from './residents.js';
 
-export function streetMap(people,v){
- const ways=new Map();
- function link(a,b){
-  if(!a||!b||a[0]===b[0]&&a[1]===b[1])return;
-  const k=key(...a);
-  if(!ways.has(k))ways.set(k,new Map());
-  ways.get(k).set(key(...b),b);
- }
- for(const p of people){
-  const cells=p.steps,first=cells[0];
-  const entrance=[p.home.x,p.home.y];
-  link(first,entrance);link(cells.at(-1),[p.job.x,p.job.y]);
-  for(let i=1;i<cells.length;i++){link(cells[i-1],cells[i]);link(cells[i],cells[i-1]);}
- }
- for(const b of Object.values(v.buildings)){
-  if(b.type!=='path')continue;
-  for(const [dx,dy] of [[0,1],[1,0],[0,-1],[-1,0]]){
-   const n=v.buildings[key(b.x+dx,b.y+dy)];
-   if(n)link([b.x,b.y],[n.x,n.y]);
-  }
- }
+// Streets as the painters need them: each open plot with the plots its road runs on to.
+export function streetMap(v){
+ const ways=new Map(),solid=k=>{const type=v.buildings[k]?.type;return type&&!['path','bridge','plaza'].includes(type);};
+ for(const [k,ends] of roads(v))if(!solid(k))ways.set(k,new Map(ends));
  return ways;
 }
 

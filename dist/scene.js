@@ -237,7 +237,7 @@ export class Scene {
     if(prior&&!w.transfer)this.traffic.set(w.id,{...prior,delay:0});
    }
    this.mamWalker=v.planet==='earth'?next.find(w=>identity(w,v)?.name==='Mầm'):null;
-   this.residentPoses=null;this.walkers=next;this.streets=streetMap(this.walkers,v);this.terrainCache=new Map();this.cacheKey=null;
+   this.residentPoses=null;this.walkers=next;this.streets=streetMap(v);this.terrainCache=new Map();this.cacheKey=null;
   }
  }
  tile(x,y){

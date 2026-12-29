@@ -14,7 +14,7 @@ import {plotAt} from '../dist/model-render.js';
 const game=(terrain='valley',seed=82)=>newGame('earth',terrain,'human','female',seed);
 function scene(v){
  return Object.assign(Object.create(Scene.prototype),{
-  v,race:'human',period:0,terrainCache:new Map(),streets:streetMap(makeResidents(v,'human'),v),
+  v,race:'human',period:0,terrainCache:new Map(),streets:streetMap(v),
   weather:{season:0,sky:'sun'},yaw:0,cx:5,cy:1,zoom:1.44,width:390,height:844
  });
 }

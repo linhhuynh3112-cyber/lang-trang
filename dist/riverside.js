@@ -126,7 +126,7 @@ export function trail(part,t,arms,lite,{paved=true,drops=[]}={}){
  const {point,triangle,quad,box}=part,{x,y}=t,open=ways.map(([dx,dy])=>arms.has(key(x+dx,y+dy)));
  const layer=(w,z,col)=>{const mid=point(0,0,z),rim=outline(open,w).map(([a,b])=>point(a,b,z));rim.forEach((p,i)=>triangle(mid,p,rim[(i+1)%rim.length],col));};
  const edge=outline(open,.27);
- edge.forEach(([a,b],i)=>{const [c,d]=edge[(i+1)%edge.length];if(Math.max(Math.abs(a),Math.abs(b))===.5&&Math.max(Math.abs(c),Math.abs(d))===.5)return;quad(point(a,b,-.01),point(c,d,-.01),point(c,d,.026),point(a,b,.026),SOIL+(paved?0xa9794a:0xa5733f));});
+ edge.forEach(([a,b],i)=>{const [c,d]=edge[(i+1)%edge.length];if(a===c&&Math.abs(a)===.5||b===d&&Math.abs(b)===.5)return;quad(point(a,b,-.01),point(c,d,-.01),point(c,d,.026),point(a,b,.026),SOIL+(paved?0xa9794a:0xa5733f));});
  layer(.27,.026,SOIL+(paved?0xc99a64:0xbd8850));layer(.222,.03,SOIL+(paved?0xd9b47c:0xdcae6e));
  ways.forEach(([dx,dy],i)=>{
   const drop=open[i]&&drops[i];if(!drop)return;
