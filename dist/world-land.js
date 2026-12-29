@@ -7,7 +7,7 @@ import {heritage,ornament} from './heritage.js';
 import {guildMesh,steles} from './guild-mesh.js';
 import {queSpots,queProp,feastDoor,feastDoors} from './que-mesh.js';
 import {Mesh,rise,WATER,GRASS,LAMP,rgb,footprint} from './world-geometry.js';
-import {groundZ,meadow,grove,bamboo,lotus,trail,doorstep,hearth,fireCentre} from './riverside.js';
+import {groundZ,meadow,grove,bamboo,lotus,trail,hearth,fireCentre} from './riverside.js';
 import {streamPaint} from './earth-light.js';
 
 const wood=0x915339,gold=0xffbf55,cream=0xffedc6,slate=0x355268,red=0xe74e35;
@@ -224,7 +224,12 @@ export function landMesh(s,tiles,lite,previous){
   if(b){
    if(s.preview?.plot&&(s.preview.fade.has(k)||s.preview.plot.x===x&&s.preview.plot.y===y))continue;
    const progress=buildProgress(b),structure=mesh.part(item,x,y,z,facing(b),footprint(b.type));
-   if(planet==='earth'&&footprint(b.type)<1)doorstep(part,t,s.streets,snow);
+   // Walks run on under the walls of the house or up to the square they serve.
+   if(planet==='earth'&&!wet&&!snow&&b.type!=='bridge'){
+    const near=new Set();for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){const n=key(x+dx,y+dy);if(s.streets.get(n)?.has(k)||b.type==='path'&&s.streets.get(k)?.has(n))near.add(n);}
+    if(near.size||b.type==='path')trail(part,t,near,lite,{paved:s.period>0});
+    if(b.type==='path')continue;
+   }
    if(progress===1&&!['garden','bridge','path','pond'].includes(b.type)){
     const fire=b.starter&&b.type==='plaza'&&s.period<2&&planet==='earth';
     const [a,c]=fire?fireCentre:[0,.36];
@@ -245,7 +250,7 @@ export function landMesh(s,tiles,lite,previous){
    if(season!==3)lotus(part,t);
    range.foliage=true;
   }else if(street&&!wet){
-   if(planet==='earth')trail(part,t,street,lite);
+   if(planet==='earth')trail(part,t,street,lite,{paved:s.period>0,drops:[[1,0],[0,1],[-1,0],[0,-1]].map(([dx,dy])=>{const n=s.tile(x+dx,y+dy);return n.wet||s.v.buildings[key(x+dx,y+dy)]?.type==='bridge'?0:Math.max(0,z-groundZ(n));})});
    else{
     box(0,0,.009,.39,.39,0,0xe0b575);
     for(const [tx,ty] of street.values()){

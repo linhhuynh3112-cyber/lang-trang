@@ -11,6 +11,8 @@ Chủ dự án muốn đổi công nghệ và đồ họa bản đồ sang kiể
 
 - Giãn làng: công trình chiếm 74% bề ngang ô (vườn 84%), người bằng 74% cỡ cũ, quanh nhà có bãi cỏ và lối gạch dẫn tới tường. Vị trí ô, đường đi và bản lưu giữ nguyên. Hai số này ở `footprint` và `stature` trong `world-geometry.js`. Góc nhìn mở đầu gần hơn khoảng 10%.
 
+- Đường làng: một mặt đường liền có gờ, góc bo tròn, phiến đá lớn; chạy vào tận sân và nhà, có bậc ở chỗ chênh cao. Thời đầu là đường đất.
+
 Không đổi: giao diện, luật chơi, bài học, giá, bản lưu, các cảnh nhỏ (phòng, xe, bữa cơm, thư, biển chỉ đường).
 
 ## Đã thử

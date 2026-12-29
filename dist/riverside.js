@@ -107,32 +107,42 @@ export function meadow(part,s,t,top,lite,clear){
  }
 }
 
-// Paving on a grid of six to a plot. Arms reach the edge only where the walk goes on.
-const paving=[0xf3d9a6,0xe9c78e,0xf8e4ba,0xdfba80];
-export function trail(part,t,street,lite){
- const {box}=part,{x,y}=t,arms=[[1,0],[0,1],[-1,0],[0,-1]].filter(([dx,dy])=>street.has(key(x+dx,y+dy)));
- box(0,0,.003,.37,.37,.012,SOIL+0xc08d56);
- for(const [dx,dy] of arms)box(dx*.34,dy*.34,.003,dx?.32:.37,dy?.32:.37,.012,SOIL+0xc08d56);
- if(lite){
-  box(0,0,.016,.31,.31,.006,paving[0]);
-  for(const [dx,dy] of arms)box(dx*.33,dy*.33,.016,dx?.34:.31,dy?.34:.31,.006,paving[0]);
+// One outline runs around the whole walk: straight sides, rounded bends, a soft fillet
+// wherever two arms meet and a round end. Both ends of an arm meet the next plot exactly.
+const ways=[[1,0],[0,1],[-1,0],[0,-1]];
+function outline(open,w){
+ const ring=[],lone=open.filter(Boolean).length<2,put=(i,a,b)=>{const [x,y]=ways[i];ring.push([x*a-y*b,y*a+x*b]);};
+ for(let i=0;i<4;i++){
+  const next=open[(i+1)%4];
+  if(open[i]){put(i,.5,-w);put(i,.5,w);}
+  if(open[i]&&next)for(let k=0;k<=3;k++){const q=k*Math.PI/6,f=.1;put(i,w+f-f*Math.sin(q),w+f-f*Math.cos(q));}
+  else if(!open[i]&&!next){const r=lone?w:.36;for(let k=0;k<=5;k++){const q=k*Math.PI/10;put(i,w-r+r*Math.cos(q),w-r+r*Math.sin(q));}}
+ }
+ return ring;
+}
+const flags=[0xf0d5a2,0xe9ca92,0xf5e0b4,0xe3c087];
+// arms names the neighbours the walk goes on to. drops gives the step down to each of them.
+export function trail(part,t,arms,lite,{paved=true,drops=[]}={}){
+ const {point,triangle,quad,box}=part,{x,y}=t,open=ways.map(([dx,dy])=>arms.has(key(x+dx,y+dy)));
+ const layer=(w,z,col)=>{const mid=point(0,0,z),rim=outline(open,w).map(([a,b])=>point(a,b,z));rim.forEach((p,i)=>triangle(mid,p,rim[(i+1)%rim.length],col));};
+ const edge=outline(open,.27);
+ edge.forEach(([a,b],i)=>{const [c,d]=edge[(i+1)%edge.length];if(Math.max(Math.abs(a),Math.abs(b))===.5&&Math.max(Math.abs(c),Math.abs(d))===.5)return;quad(point(a,b,-.01),point(c,d,-.01),point(c,d,.026),point(a,b,.026),SOIL+(paved?0xa9794a:0xa5733f));});
+ layer(.27,.026,SOIL+(paved?0xc99a64:0xbd8850));layer(.222,.03,SOIL+(paved?0xd9b47c:0xdcae6e));
+ ways.forEach(([dx,dy],i)=>{
+  const drop=open[i]&&drops[i];if(!drop)return;
+  for(let k=0;k<3;k++)box(dx*(.54+k*.085),dy*(.54+k*.085),-drop,dx?.09:.5,dy?.09:.5,drop*(.76-k*.25),[0xe9ca92,0xdcb980,0xcfa96f][k]);
+ });
+ if(lite)return;
+ const tone=n=>flags[Math.abs(Math.floor(noise(91,x*7+n,y*7-n)*4))%4];
+ if(!paved){
+  for(let n=0;n<3;n++){const q=tau*noise(17,x*5+n,y*5),r=.14*noise(23,x+n,y*3);box(r*Math.cos(q),r*Math.sin(q),.03,.05,.045,.014,[0xc79a63,0xf0d2a0,0xb98a55][n]);}
   return;
  }
- const slab=(i,j)=>{const k=Math.abs(Math.floor(noise(91,x*6+i,y*6+j)*4))%4;box((i-2.5)/6,(j-2.5)/6,.012,.15,.15,.022,paving[k]);};
- for(const i of [2,3])for(const j of [2,3])slab(i,j);
- for(const [dx,dy] of arms)for(const k of [0,1])for(const j of [2,3]){
-  if(dx)slab(dx>0?4+k:k,j);else slab(j,dy>0?4+k:k);
- }
-}
-
-// The walk crosses the lawn to the wall of the house it serves.
-export function doorstep({box},{x,y},streets,snow){
- if(snow)return;
- for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){
-  if(!streets.get(key(x+dx,y+dy))?.has(key(x,y)))continue;
-  box(dx*.4,dy*.4,.003,dx?.2:.37,dy?.2:.37,.012,SOIL+0xc08d56);
-  for(const j of [-1,1])box(dx*.42+(dx?0:j/12),dy*.42+(dy?0:j/12),.012,.15,.15,.022,paving[j+1]);
- }
+ // Large flags, two to a row, with the joint shifted from one row to the next.
+ const row=(dx,dy,at,n)=>{const j=(n+x+y)%2?.045:-.045;for(const k of [-1,1]){const len=.2-k*j,mid=k*(.004+len/2)+j;box(dx*at-dy*mid,dy*at+dx*mid,.03,dx?.308:len-.012,dx?len-.012:.308,.012,tone(n*2+k));}};
+ const axis=open[0]&&open[2]&&!open[1]&&!open[3]?0:open[1]&&open[3]&&!open[0]&&!open[2]?1:-1;
+ if(axis>=0)row(...ways[axis],0,0);else box(0,0,.03,.29,.29,.012,tone(5),.27,.27);
+ ways.forEach(([dx,dy],i)=>{if(open[i])row(dx,dy,.333,i<2?1:-1);});
 }
 
 // A notched lotus leaf with five cupped petals, entirely on its water tile.

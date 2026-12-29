@@ -1,5 +1,5 @@
 // Rebuild the offline index with node checks/offline.mjs after changing dist.
-const version='8d04f2dffaa63b7c';
+const version='559911444602d11d';
 const release={"version":"3.0.0","date":"2026-12-29","title":"Làng khối 3D","changes":["Bản đồ làng dựng lại bằng khối 3D có ánh sáng, bóng đổ mềm và màu tươi hơn. Góc nhìn, nút bấm và bài học giữ nguyên.","Cây, đá, tre, hoa, đường làng và bờ đất thành khối vuông vát cạnh. Mùa xuân có vài cây nở hoa.","Làng thoáng hơn: quanh mỗi nhà có bãi cỏ và lối gạch vào cửa. Dân làng có gương mặt tươi hơn.","Sông trong hơn, ban đêm nhìn rõ hơn.","Máy đời cũ vẫn chạy với bộ vẽ trước đây. Bản lưu không thay đổi."]};
 const assets={
  "advanced-en.js": "sha256-US3TmJqMsmojW0JL7eE0BaI+nMuyhR5GAyZf3+EERwY=",
@@ -816,7 +816,7 @@ const assets={
  "riddle-rules.js": "sha256-5C+qTtaWOSIxCeQ9BK6MlgikszV+fg4E8OT/hfSnyV8=",
  "riddle.js": "sha256-HnDNKMqp8fIxxiTzDJGWbAR2xP8Dl3nH4WoS+4GrkGs=",
  "river-lights.js": "sha256-jy6Els+Wqo1BcU0nrjbAsdmifk+KTe9pkhBwdchiA+c=",
- "riverside.js": "sha256-rtxops4ZFul/HT69QmkxF26LvDnblzT77rZH8M90AMM=",
+ "riverside.js": "sha256-6q/gNkYouB/+U+QYv20YVzhpSwteIYyfN55XRtX0QBg=",
  "road-rules.js": "sha256-BCK2kwEk2Y8jUmGH+b4I/tHY43KyZUblwdlhskNsssU=",
  "road.css": "sha256-+maTOMbLc8imKxAKf6K08DVoruqtl1/hCRMYgaebrEU=",
  "road.js": "sha256-DAp0EXCe42PHrmOpNLNBTyJPWXCUg1yUWV58RSlQcTs=",
@@ -931,7 +931,7 @@ const assets={
  "world-actors.js": "sha256-9OcXjaZdvRNlVvC4xMwXnDalzeyDa1kqx960A6R/Z3Q=",
  "world-geometry.js": "sha256-ZPPM7Wxnm6J7/gKDFRCC2RaLfFt5iyuN9ZRBxnZrG2M=",
  "world-gl.js": "sha256-0qmzSIcv3SskgImtp4Iu1HBZkFRP/AbJZ0jlLL/UhEQ=",
- "world-land.js": "sha256-9g0A/UfJIDF8jQRDBTCstg+XKJF7Ly9zGWYyMTIFmuU=",
+ "world-land.js": "sha256-FCFqgKj+mnoS1cW9/GkqhaUj7oBFV7lkiei7N3WMMKA=",
  "world-room.js": "sha256-cKgx80siAGkmM0KOPxSQqZYWgdjmB5kMJ/dhWnIbf0Y=",
  "world-toy.js": "sha256-wzANC3IHU7BEoOiVXw7NngDEcCHbedyDAyTlhwaNCio=",
  "world-view.js": "sha256-Cp8NA/4cWVuDLFivgfsIqvqOrglIm5feXKreMtXcl1Y=",
